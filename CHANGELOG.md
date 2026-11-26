@@ -6,6 +6,23 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **`:::tabs` renders the Framework Smart tabs.** The block is now `sf-tabs`
+  with its `items` setting and one `<div role="tabpanel" data-entry="<tab
+  name>">` per tab, the panel route of the sf-tabs manifest (sf-tabs 1.5.6):
+  the Framework draws the tab row, moves the panels into place, links tabs and
+  panels and handles the keyboard. Authors write `:::tabs` as before; `sync`,
+  `default` and `variant` keep their meaning (`variant` is the sf-tabs
+  `type`), and two tabs of one label now get their own names (`name`,
+  `name-2`). A page read without scripts shows every tab's content under its
+  label (it showed only the open tab before). An entity in a tab heading
+  (`A & B`) is shown once, not as `&amp;`.
+- **`ui.tabs` stays unadmitted as a direct call.** The Framework tabs reach a
+  page through `:::tabs`; a `:::ui.*` directive still takes only scalar JSON
+  settings and no Markdown, so it has no place for the tabs' panels. The
+  catalogue's gap record says so.
+
 ## [3.20.0] - 2026-11-26
 
 ### Added

@@ -1108,29 +1108,43 @@ MD);
     }
 
     #[Test]
-    public function tabs_render_as_the_framework_underline_tabs_with_the_first_tab_selected(): void
+    public function tabs_render_as_the_framework_smart_tabs_with_a_page_panel_per_tab(): void
     {
         $html = (new PortableMarkdownRenderer)->render(":::tabs\n### Linux\n\nОдин.\n\n### macOS\n\nДва.\n:::\n");
 
+        // sf-tabs names its tabs with the items setting and takes each panel
+        // from a direct child <div role="tabpanel" data-entry="<item id>">
+        // (its manifest's slots.panels). Every panel is printed shown and
+        // under its label, so a page read without scripts shows them all.
         self::assertMatchesRegularExpression(
-            '~^<div data-docara-block="tabs" data-active-index="0" class="sf-tabs sf-tabs--underline flex flex-col m-bottom-1">'
-            . '<div class="sf-tabs-top-container flex"><nav class="sf-tabs-top flex" role="tablist">'
-            . '<button type="button" role="tab" id="(docara-tabs-[0-9a-f]{12})-tab-0" aria-controls="\\1-panel-0" aria-selected="true" data-docara-tab="linux" class="sf-button sf-button--default sf-button--primary sf-button--size-1 selected"><span class="sf-button-text-container">Linux</span></button>'
-            . '<button type="button" role="tab" id="\\1-tab-1" aria-controls="\\1-panel-1" aria-selected="false" tabindex="-1" data-docara-tab="macos" class="sf-button sf-button--default sf-button--primary sf-button--size-1"><span class="sf-button-text-container">macOS</span></button>'
-            . '</nav></div><div class="sf-tabs-main-container">'
-            . '<section role="tabpanel" id="\\1-panel-0" aria-labelledby="\\1-tab-0" data-docara-tab="linux" class="sf-tabs-main-tab selected"><p>Один.</p></section>'
-            . '<section role="tabpanel" id="\\1-panel-1" aria-labelledby="\\1-tab-1" data-docara-tab="macos" class="sf-tabs-main-tab" hidden><p>Два.</p></section>'
-            . '</div></div>$~',
+            '~^<div data-docara-block="tabs" class="m-bottom-1"><sf-tabs id="docara-tabs-[0-9a-f]{12}" type="underline"'
+            . ' items="\[\{&quot;id&quot;:&quot;linux&quot;,&quot;label&quot;:&quot;Linux&quot;\},\{&quot;id&quot;:&quot;macos&quot;,&quot;label&quot;:&quot;macOS&quot;\}\]"'
+            . ' active-index="0">'
+            . '<div role="tabpanel" data-entry="linux" data-docara-tabs-open><p data-docara-tabs-label class="docara-tabs__label bold">Linux</p><p>Один.</p></div>'
+            . '<div role="tabpanel" data-entry="macos"><p data-docara-tabs-label class="docara-tabs__label bold">macOS</p><p>Два.</p></div>'
+            . '</sf-tabs></div>$~',
             trim($html),
         );
-        // A block without a sync name carries no sync marker, and the
-        // Framework tabs script alone switches its panels.
+        self::assertStringNotContainsString(' hidden', $html);
+        // A block without a sync name carries no sync marker, and sf-tabs
+        // alone switches its panels.
         self::assertStringNotContainsString('data-docara-tabs-sync', $html);
 
-        // variant=pills is the Framework's rounded tabs style; the panels
-        // may hold live examples.
+        // The labels are text: an entity in a heading is decoded once, and the
+        // items setting is valid JSON.
+        $amp = (new PortableMarkdownRenderer)->render(":::tabs\n### A & B\n\nОдин.\n\n### A & B\n\nДва.\n:::\n");
+        self::assertSame(1, preg_match('/ items="([^"]*)"/', $amp, $items));
+        self::assertSame(
+            [['id' => 'a-amp-b', 'label' => 'A & B'], ['id' => 'a-amp-b-2', 'label' => 'A & B']],
+            json_decode(html_entity_decode($items[1], ENT_QUOTES | ENT_HTML5, 'UTF-8'), true, 512, JSON_THROW_ON_ERROR),
+        );
+        // Two tabs of one label keep apart: each has its own panel.
+        self::assertStringContainsString('<div role="tabpanel" data-entry="a-amp-b-2">', $amp);
+
+        // variant=pills is the Framework's rounded tabs type; the panels may
+        // hold live examples.
         $pills = (new PortableMarkdownRenderer)->render("::::tabs {variant=pills}\n### Кнопки\n\n:::example\n```html\n<p>a</p>\n```\n:::\n\n### Поля\n\n:::example\n```html\n<p>b</p>\n```\n:::\n::::\n");
-        self::assertStringContainsString('class="sf-tabs sf-tabs--pills flex flex-col m-bottom-1"', $pills);
+        self::assertStringContainsString(' type="pills" ', $pills);
         self::assertSame(2, substr_count($pills, 'data-docara-example="'));
         try {
             (new PortableMarkdownRenderer)->render(":::tabs {variant=segmented}\n### A\n\nx\n\n### B\n\ny\n:::\n");
@@ -1138,6 +1152,12 @@ MD);
         } catch (PortableConfigurationException $exception) {
             self::assertSame('MARKDOWN_COMPONENT_ATTRIBUTE_VALUE_INVALID', $exception->errorCode);
         }
+
+        // The shell sheet shows one panel and no labels while scripts run, and
+        // every panel under its label without them.
+        $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/portable/declarative-shell.css');
+        self::assertStringContainsString('@media (scripting:enabled){[data-docara-tabs-label]{display:none}[data-docara-block="tabs"]>sf-tabs:not(:defined)>[role="tabpanel"]:not([data-docara-tabs-open]){display:none}}', $css);
+        self::assertStringContainsString('sf-tabs:defined [data-docara-tabs-label]{display:none}', $css);
     }
 
     #[Test]
@@ -1147,20 +1167,23 @@ MD);
             ":::tabs {sync=os default=\"Пакетный менеджер\"}\n### Linux\n\nОдин.\n\n### Пакетный менеджер\n\nДва.\n:::\n",
         );
 
-        self::assertStringContainsString('data-docara-tabs-sync="os" data-active-index="1"', $html);
-        self::assertStringContainsString('data-docara-tab="пакетный-менеджер" class="sf-button', $html);
-        self::assertMatchesRegularExpression('~role="tab"[^>]*data-docara-tab="пакетный-менеджер"[^>]*selected~', $html);
-        self::assertStringContainsString('data-docara-tab="пакетный-менеджер" class="sf-tabs-main-tab selected"', $html);
-        self::assertStringContainsString('data-docara-tab="linux" class="sf-tabs-main-tab" hidden', $html);
+        self::assertMatchesRegularExpression('~<div data-docara-block="tabs" class="m-bottom-1"><sf-tabs id="docara-tabs-[0-9a-f]{12}" data-docara-tabs-sync="os" type="underline"~', $html);
+        self::assertStringContainsString(' active-index="1">', $html);
+        self::assertStringContainsString('&quot;id&quot;:&quot;пакетный-менеджер&quot;', $html);
+        self::assertStringContainsString('<div role="tabpanel" data-entry="пакетный-менеджер" data-docara-tabs-open>', $html);
+        self::assertStringContainsString('<div role="tabpanel" data-entry="linux">', $html);
 
         // The name of a tab also works in place of its label.
         $byKey = (new PortableMarkdownRenderer)->render(":::tabs {default=macos}\n### Linux\n\nОдин.\n\n### macOS\n\nДва.\n:::\n");
-        self::assertStringContainsString('data-active-index="1"', $byKey);
+        self::assertStringContainsString(' active-index="1">', $byKey);
 
-        // The shell script passes a click on to the other blocks of the name.
+        // The shell script hears sf-tabs-change and writes the tab's id as
+        // `selected` on the other blocks of the name.
         $script = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/portable/declarative-shell.js');
         self::assertStringContainsString("var syncPrefix='docara.tabs.';", $script);
-        self::assertStringContainsString('[data-docara-block="tabs"][data-docara-tabs-sync]', $script);
+        self::assertStringContainsString('[data-docara-block="tabs"]>sf-tabs[data-docara-tabs-sync]', $script);
+        self::assertStringContainsString("document.addEventListener('sf-tabs-change',", $script);
+        self::assertStringContainsString("group.setAttribute('selected',key)", $script);
     }
 
     #[Test]

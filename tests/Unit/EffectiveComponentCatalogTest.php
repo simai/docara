@@ -773,8 +773,8 @@ final class EffectiveComponentCatalogTest extends TestCase
                 'data-docara-content-width="container"',
             ],
             'docara.tabs' => [
-                '<div data-docara-block="tabs" class="sf-tabs sf-tabs--underline',
-                'role="tablist"',
+                '<div data-docara-block="tabs" class="m-bottom-1"><sf-tabs id="docara-tabs-',
+                '<div role="tabpanel" data-entry="composer" data-docara-tabs-open>',
             ],
             'docara.tree' => [
                 '<div data-docara-block="tree"',

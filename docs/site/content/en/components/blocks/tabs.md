@@ -49,7 +49,9 @@ The content of the second tab.
 - You need at least two tabs, and each must have content: ordinary
   Markdown — text, lists, links, code.
 
-The block is built on SIMAI Framework tabs (`sf-tabs`, the underlined look).
+The block is built on the SIMAI Framework Smart tabs (`sf-tabs`, the
+underlined look): the headings become the tabs, and the content under each
+heading becomes its panel.
 
 ## Which tab is open
 
@@ -95,8 +97,8 @@ apt install docara
   characters.
 - Tabs are matched by name, not by order: a block can list a different set
   of tabs, and the matching ones switch together.
-- The choice is stored in the reader's browser (`localStorage`). Without
-  scripts and without a saved choice, the tab from the markup is open.
+- The choice is stored in the reader's browser (`localStorage`). Without a
+  saved choice, the tab from the markup is open.
 
 ## Variants
 
@@ -164,6 +166,8 @@ tab is visible before the scripts load too, so put the important one first.
   last one.
 - Each tab is linked to its content, and screen readers hear which tab is
   selected.
+- If scripts are turned off in the browser, the tabs are not drawn: their
+  contents follow one another, each under the tab's label.
 - Do not put the steps of one process on tabs: the reader would see only
   one step. For a sequence use [steps](../steps/).
 

@@ -1458,11 +1458,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/blocks/tabs.md",
-            "source_sha256": "36aadaa7179946a8a8a1a234ad5a5150a9973e84607fc5116a7420e82027a52c",
-            "source_structure_sha256": "45dcee54b51fc862c9d49933e85337e01c7f0483bd132a777f5d2a320c230dd0",
+            "source_sha256": "9410c7071581eed73cde50622e6575635e7ec213661374d2b097dfad8025ce1b",
+            "source_structure_sha256": "98b122676f76432ff9d57ad29a9b3f4739816e72173e25cf37c54ecab617bb29",
             "target_path": "content/en/components/blocks/tabs.md",
-            "target_sha256": "169f05592d6b65fd91d211dd97db023572ad8a811b84cae21481f5d2ce85739c",
-            "target_structure_sha256": "45dcee54b51fc862c9d49933e85337e01c7f0483bd132a777f5d2a320c230dd0"
+            "target_sha256": "6ccb832dc0ec4b83e60483f928c988504f16e6bec8a8cfd602e038a4cb17aba5",
+            "target_structure_sha256": "98b122676f76432ff9d57ad29a9b3f4739816e72173e25cf37c54ecab617bb29"
         },
         {
             "key": "components/blocks/tree.md",
@@ -1818,10 +1818,10 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/simai-framework/smart-ui.md",
-            "source_sha256": "48733378e2f266d2b5c49cd01a193bb12cd9a4055d80787aaf3eb4bea67989e6",
+            "source_sha256": "6e8f9973792cebd686d2941b184f412c67bff280ea890724843d9e6354c79817",
             "source_structure_sha256": "ea60625059fb8fe3ef1f3e17bba047cba7a8bf64c71d17ad564ed8e37d38b47f",
             "target_path": "content/en/components/simai-framework/smart-ui.md",
-            "target_sha256": "908cb256406908848b76c2f7f9221d592533244216d29722b02b8d5668f40ee8",
+            "target_sha256": "5c2b596847ef92f6c574abc50a555f66976f0e7114d707c830d46cc84a605ab0",
             "target_structure_sha256": "ea60625059fb8fe3ef1f3e17bba047cba7a8bf64c71d17ad564ed8e37d38b47f"
         },
         {

@@ -2542,7 +2542,14 @@ HTML;
             if ($label === '' || $content === '') {
                 throw new PortableConfigurationException('MARKDOWN_TABS_ITEM_INVALID', 'Every tab requires a label and visible content.');
             }
-            $items[] = ['label' => $label, 'content' => $content, 'key' => self::tabKey($label, $index)];
+            // The name is the panel's data-entry, so two tabs of one label
+            // keep apart: the second is <name>-2.
+            $key = self::tabKey($label, $index);
+            $taken = array_column($items, 'key');
+            for ($suffix = 2, $base = $key; in_array($key, $taken, true); $suffix++) {
+                $key = $base . '-' . $suffix;
+            }
+            $items[] = ['label' => $label, 'content' => $content, 'key' => $key];
         }
         $selectedIndex = 0;
         if ($wanted !== '') {
@@ -2558,31 +2565,39 @@ HTML;
             }
             $selectedIndex = (int) $found;
         }
-        $tabs = '';
+        // The block is the Framework Smart tabs (sf-tabs): the items setting
+        // names the tabs, and each tab's panel is a direct child
+        // <div role="tabpanel" data-entry="<item id>"> of the host, the route
+        // its manifest gives a Markdown renderer (slots.panels). The item id is
+        // the tab's own name, the one `default` and `sync` use. sf-tabs draws
+        // the tab row, moves the panels into its panel row, writes their ids,
+        // hidden and aria-labelledby, and handles the keyboard; the host's id
+        // is the root of those ids. active-index is the tab open at load.
+        //
+        // Every panel is printed without hidden, and each starts with its
+        // label, so a page read without scripts shows every tab under its
+        // name. With scripts, the shell sheet shows only the open panel
+        // (data-docara-tabs-open) and no labels until sf-tabs is defined.
+        // With a sync name the shell script keeps every block of that name on
+        // one tab and remembers the reader's choice.
+        $list = [];
         $panels = '';
         foreach ($items as $index => $item) {
-            $selected = $index === $selectedIndex;
-            $tabId = $id . '-tab-' . $index;
-            $panelId = $id . '-panel-' . $index;
-            $key = ' data-docara-tab="' . $this->escapeHtml($item['key']) . '"';
-            $tabs .= '<button type="button" role="tab" id="' . $tabId . '" aria-controls="' . $panelId
-                . '" aria-selected="' . ($selected ? 'true' : 'false') . '"' . ($selected ? '' : ' tabindex="-1"') . $key
-                . ' class="sf-button sf-button--default sf-button--primary sf-button--size-1' . ($selected ? ' selected' : '') . '">'
-                . '<span class="sf-button-text-container">' . $this->escapeHtml($item['label']) . '</span></button>';
-            $panels .= '<section role="tabpanel" id="' . $panelId . '" aria-labelledby="' . $tabId . '"' . $key
-                . ' class="sf-tabs-main-tab' . ($selected ? ' selected' : '') . '"' . ($selected ? '' : ' hidden') . '>' . $item['content'] . '</section>';
+            $label = html_entity_decode($item['label'], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            $list[] = ['id' => $item['key'], 'label' => $label];
+            $panels .= '<div role="tabpanel" data-entry="' . $this->escapeHtml($item['key']) . '"'
+                . ($index === $selectedIndex ? ' data-docara-tabs-open' : '') . '>'
+                . '<p data-docara-tabs-label class="docara-tabs__label bold">' . $this->escapeHtml($label) . '</p>'
+                . $item['content'] . '</div>';
         }
+        $itemsJson = json_encode($list, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
-        // The block is the Framework tabs component: its script switches the
-        // panels and handles the keyboard. The selected tab is selected in the
-        // markup, so the page reads the same before the script runs, and
-        // data-active-index tells the Framework which tab that is. With a sync
-        // name the shell script keeps every block of that name on one tab and
-        // remembers the reader's choice.
-        return '<div data-docara-block="tabs"' . ($sync === '' ? '' : ' data-docara-tabs-sync="' . $this->escapeHtml($sync) . '"')
-            . ' data-active-index="' . $selectedIndex . '" class="sf-tabs sf-tabs--' . $variant . ' flex flex-col m-bottom-1">'
-            . '<div class="sf-tabs-top-container flex"><nav class="sf-tabs-top flex" role="tablist">' . $tabs . '</nav></div>'
-            . '<div class="sf-tabs-main-container">' . $panels . '</div></div>';
+        // The sf-tabs host is display: contents once defined, so the block's
+        // space below sits on a wrapper.
+        return '<div data-docara-block="tabs" class="m-bottom-1"><sf-tabs id="' . $id . '"'
+            . ($sync === '' ? '' : ' data-docara-tabs-sync="' . $this->escapeHtml($sync) . '"')
+            . ' type="' . $variant . '" items="' . $this->escapeHtml($itemsJson) . '" active-index="' . $selectedIndex . '">'
+            . $panels . '</sf-tabs></div>';
     }
 
     /**

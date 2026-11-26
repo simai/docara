@@ -81,7 +81,7 @@ final class SharedSurfaceAdoptionTest extends TestCase
             self::assertNotContains($retired, $typed);
         }
         self::assertSame(
-            '8a046cb399806fee2f794f2b7b9fbaffa264d7474f1ffe780355aa9385e5a173',
+            '340a1a6348c04a27be6781e24b300dc4bef1c97bbec43a79c8fbaa55f71687b9',
             hash('sha256', $result->contentHtml),
         );
         foreach (['hero' => 1, 'grid' => 5, 'tabs' => 2, 'details' => 6, 'surface' => 1, 'features' => 0, 'columns' => 0, 'cta' => 0] as $block => $count) {

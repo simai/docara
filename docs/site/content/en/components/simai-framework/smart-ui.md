@@ -388,8 +388,9 @@ Result:
   components use them, for example the install command builder — see the
   [extension examples](/en/examples/extensions/). Directly in Markdown they
   can be called only on a site whose lock allows them.
-- `ui.tabs` and `ui.dataview` are not accepted yet. Use the Docara
-  [tabs](/en/components/blocks/tabs/) and
+- The Framework tabs (`sf-tabs`) come to a page through the Docara
+  [tabs](/en/components/blocks/tabs/); a direct `ui.tabs` call is not
+  accepted. `ui.dataview` is not accepted yet either — use the Docara
   [table](/en/authoring/markdown/#tables) instead.
 
 The `php vendor/bin/docara atlas --json` command shows which components are

@@ -396,7 +396,7 @@ final class DocumentationContractTest extends TestCase
                         $this->repositoryRoot() . '/stubs/portable/content/ru/lang.json',
                         $temporary . '/content/ru/lang.json',
                     );
-                    foreach (['alert', 'backlinks', 'badge', 'banner', 'button', 'card', 'code', 'code-from-file', 'details', 'diagram', 'download', 'embed', 'example', 'figure', 'footnotes-and-sources', 'grid', 'headings-and-text', 'hero', 'html', 'icon', 'kbd', 'links-and-images', 'lists-and-quotes', 'logos', 'math', 'media', 'steps', 'table', 'tabs', 'tree'] as $slug) {
+                    foreach (['alert', 'backlinks', 'badge', 'button', 'card', 'code', 'code-from-file', 'details', 'diagram', 'download', 'embed', 'example', 'figure', 'footnotes-and-sources', 'grid', 'headings-and-text', 'hero', 'html', 'icon', 'kbd', 'links-and-images', 'lists-and-quotes', 'logos', 'math', 'media', 'steps', 'table', 'tabs', 'tree'] as $slug) {
                         copy(
                             $this->repositoryRoot() . "/stubs/portable/content/ru/components/$slug.md",
                             $temporary . "/content/ru/components/$slug.md",

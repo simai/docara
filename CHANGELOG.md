@@ -6,6 +6,18 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **A badge can carry a value: `:badge[@simai-studio/view]{value=1.19.1}`.**
+  The badge draws the SIMAI Framework name and value badge (sf-badge,
+  decisions C317-C319): after the name a `.sf-badge-divider` as high as the
+  text line and a `.sf-badge-value`, in one pill. The pair does not wrap
+  inside, a long name is cut with an ellipsis and the value never is. Docara
+  adds no styles of its own; the look is the Framework's. A badge without
+  `value` renders exactly as before, and a blank value is an error
+  (`CONTENT_COMPONENT_PROP_INVALID`). The badge stays static: it copies
+  nothing on click.
+
 ### Changed
 
 - **`:::tabs` renders the Framework Smart tabs.** The block is now `sf-tabs`

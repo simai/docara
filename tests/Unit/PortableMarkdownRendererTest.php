@@ -1207,6 +1207,48 @@ MD);
     }
 
     #[Test]
+    public function a_badge_with_a_value_is_the_framework_name_and_value_badge(): void
+    {
+        $renderer = new PortableMarkdownRenderer;
+        $open = '<span class="sf-badge sf-badge--outline sf-badge--neutral sf-badge--size-1 inline-flex flex-row flex-nowrap justify-center items-center">'
+            . '<span class="sf-badge-text-container flex items-center justify-center"><span class="sf-badge-text">@simai-studio/view</span></span>';
+
+        // sf-badge's class form (decisions C317-C319): the divider and the
+        // value follow the name inside the one badge.
+        self::assertStringContainsString(
+            $open . '<span class="sf-badge-divider" aria-hidden="true"></span><span class="sf-badge-value">1.19.1</span></span>',
+            $renderer->render(":badge[@simai-studio/view]{value=1.19.1 variant=outline scheme=neutral size=1}\n"),
+        );
+        // The value is text: its characters are escaped, not read as markup.
+        self::assertStringContainsString(
+            '<span class="sf-badge-value">1 &lt; 2 &amp; &quot;x&quot;</span>',
+            $renderer->render(":badge[Name]{value=\"1 < 2 & \\\"x\\\"\"}\n"),
+        );
+
+        // Without a value the badge is the markup it always was, byte for byte.
+        self::assertSame(
+            '<p><span class="sf-badge sf-badge--tonal sf-badge--primary sf-badge--size-1/3 inline-flex flex-row flex-nowrap justify-center items-center">'
+            . '<span class="sf-badge-text-container flex items-center justify-center"><span class="sf-badge-text">New</span></span></span></p>',
+            trim($renderer->render(":badge[New]\n")),
+        );
+        self::assertStringNotContainsString('sf-badge-divider', $renderer->render(":badge[New]{variant=outline}\n"));
+
+        // A value that says nothing is refused: empty by the attribute parser,
+        // blank by the badge's contract.
+        foreach ([
+            ':badge[Name]{value=""}' => 'MARKDOWN_COMPONENT_ATTRIBUTES_INVALID',
+            ':badge[Name]{value="   "}' => 'CONTENT_COMPONENT_PROP_INVALID',
+        ] as $markdown => $code) {
+            try {
+                $renderer->render($markdown . "\n");
+                self::fail("A badge with a blank value unexpectedly rendered: [$markdown].");
+            } catch (PortableConfigurationException $exception) {
+                self::assertSame($code, $exception->errorCode);
+            }
+        }
+    }
+
+    #[Test]
     public function a_fenced_diagram_source_stops_the_build(): void
     {
         $this->expectException(PortableConfigurationException::class);

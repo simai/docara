@@ -1662,11 +1662,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/inline/badge.md",
-            "source_sha256": "dfe5c4104808c776f5e6a29a20ece057b0718c0eb32ed9316d5747c1a562b7c0",
-            "source_structure_sha256": "4a2d3a86a64229f532d4214f80dbc276f37fc7f16ca6ed6f17ce18922ddaab4e",
+            "source_sha256": "a68bc5e5b674a4185e21294e23227a0970f1b8ee6c5226f9c3717bc7d8021e0e",
+            "source_structure_sha256": "b815e6c10baf4b491e47ae368b1e7ad5e0280737ebb337415b8c33e8bd9c63bf",
             "target_path": "content/en/components/inline/badge.md",
-            "target_sha256": "e383768a4ce51a83098cdc58e5eb64e5b7523c8ec3e8d6bc2bc81f8da24939e7",
-            "target_structure_sha256": "4a2d3a86a64229f532d4214f80dbc276f37fc7f16ca6ed6f17ce18922ddaab4e"
+            "target_sha256": "610091cf41a0f3950669780e263eea97de69ad3fc96154e586544b07c6a8764f",
+            "target_structure_sha256": "b815e6c10baf4b491e47ae368b1e7ad5e0280737ebb337415b8c33e8bd9c63bf"
         },
         {
             "key": "components/inline/button.md",

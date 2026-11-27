@@ -9,3 +9,6 @@
 
 <!-- docara-parameter:size -->
 :badge[Small]{size=1/3} :badge[Medium]{size=1/2} :badge[Regular]{size=1}
+
+<!-- docara-parameter:value -->
+:badge[@simai-studio/view]{value=1.19.1 variant=outline scheme=neutral size=1}

@@ -40,13 +40,13 @@ final class MarkdownCompilerTest extends TestCase
         ksort($counts, SORT_STRING);
 
         self::assertSame([
-            'code_block' => 5,
-            'component' => 16,
-            'example' => 4,
-            'heading' => 10,
+            'code_block' => 6,
+            'component' => 19,
+            'example' => 5,
+            'heading' => 11,
             'html_comment' => 2,
             'list' => 3,
-            'paragraph' => 6,
+            'paragraph' => 8,
             'table' => 1,
         ], $counts);
         $components = array_values(array_filter(

@@ -166,7 +166,7 @@
         },
         {
             "source_ref": "docs/site/content/ru/components/inline/badge.md",
-            "source_sha256": "e1a753299211fa7731c0eb9a604162cad577f24253042385698175000ae81b74",
+            "source_sha256": "f52e974f9666ef504663a71de3864b296f00229fee1f11c9037631dd14e4d261",
             "release": "3.20.0",
             "source_url": "https://github.com/simai/docara/blob/v3.20.0/docs/site/content/ru/components/inline/badge.md",
             "history_url": "https://github.com/simai/docara/commits/v3.20.0/docs/site/content/ru/components/inline/badge.md",
@@ -278,7 +278,7 @@
         },
         {
             "source_ref": "resources/component-catalog/inline/docara.badge.json",
-            "source_sha256": "987d0927f02a0c9e5cb99bb343cdb43a658fd38f79f2a937977cde307e4feeb4",
+            "source_sha256": "df40a46f48afce9e60e7667754d4ea3a9bcc885ac2a6a793a7ee281342365fca",
             "release": "3.20.0",
             "source_url": "https://github.com/simai/docara/blob/v3.20.0/resources/component-catalog/inline/docara.badge.json",
             "history_url": "https://github.com/simai/docara/commits/v3.20.0/resources/component-catalog/inline/docara.badge.json",
@@ -637,5 +637,5 @@
             "history_exact": false
         }
     ],
-    "content_sha256": "c8ae5daa989f2e9561cf992e7fa0516d413b2197f11a1f132a48a658e183b497"
+    "content_sha256": "9f99f59b8d02dee8d1579e07325909075cc73ca94074c468d407f37d151703c5"
 }

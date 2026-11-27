@@ -325,6 +325,10 @@
         "sections": {
             "components": ["component_reference"],
             "reason": "Which parts of the component reference to show, in order; a list of fixed part names, so it is no layout, type or variant."
+        },
+        "value": {
+            "components": ["badge"],
+            "reason": "The second text of a name and value badge (package | version), drawn after a divider. It is visible content, so it is no label or title; SIMAI Framework names the same sf-badge setting value (owner decision C318)."
         }
     },
     "meaning_exceptions": {

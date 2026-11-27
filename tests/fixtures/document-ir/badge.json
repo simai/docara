@@ -568,8 +568,8 @@
         {
             "children": [],
             "data": {
-                "level": 2,
-                "text": "Доступность"
+                "level": 3,
+                "text": "Имя и значение"
             },
             "source": {
                 "column": 1,
@@ -582,7 +582,7 @@
         {
             "children": [],
             "data": {
-                "ordered": false
+                "text": "`value` добавляет к метке второй текст: бейдж становится парой «имя │ значение», например пакет и его версия. Между ними — тонкая вертикальная черта высотой в строку текста. Пара не разрывается: бейдж не переносится внутри, длинное имя обрезается многоточием, а значение остаётся целым. Без `value` бейдж выглядит как обычно."
             },
             "source": {
                 "column": 1,
@@ -590,62 +590,106 @@
                 "file": "content/ru/components/badge.md",
                 "line": 81
             },
-            "type": "list"
+            "type": "paragraph"
         },
         {
-            "children": [],
+            "children": [
+                {
+                    "children": [],
+                    "data": {
+                        "language": "markdown"
+                    },
+                    "source": {
+                        "column": 1,
+                        "end_line": 92,
+                        "file": "content/ru/components/badge.md",
+                        "line": 88
+                    },
+                    "type": "code_block"
+                },
+                {
+                    "alias": "badge",
+                    "component": "docara.badge",
+                    "label": "@simai-studio/view",
+                    "props": {
+                        "scheme": "neutral",
+                        "size": "1",
+                        "value": "1.19.1",
+                        "variant": "outline"
+                    },
+                    "source": {
+                        "column": 1,
+                        "end_line": 89,
+                        "file": "content/ru/components/badge.md",
+                        "line": 89
+                    },
+                    "type": "component"
+                },
+                {
+                    "alias": "badge",
+                    "component": "docara.badge",
+                    "label": "docara",
+                    "props": {
+                        "scheme": "primary",
+                        "size": "1",
+                        "value": "3.20.0",
+                        "variant": "outline"
+                    },
+                    "source": {
+                        "column": 1,
+                        "end_line": 90,
+                        "file": "content/ru/components/badge.md",
+                        "line": 90
+                    },
+                    "type": "component"
+                },
+                {
+                    "alias": "badge",
+                    "component": "docara.badge",
+                    "label": "Статус сборки",
+                    "props": {
+                        "scheme": "success",
+                        "size": "1",
+                        "value": "Готово"
+                    },
+                    "source": {
+                        "column": 1,
+                        "end_line": 91,
+                        "file": "content/ru/components/badge.md",
+                        "line": 91
+                    },
+                    "type": "component"
+                }
+            ],
             "data": {
-                "level": 2,
-                "text": "Параметры"
+                "label": "Бейдж с именем и значением"
             },
             "source": {
                 "column": 1,
-                "end_line": 87,
+                "end_line": 93,
                 "file": "content/ru/components/badge.md",
                 "line": 87
             },
-            "type": "heading"
-        },
-        {
-            "children": [],
-            "data": [],
-            "source": {
-                "column": 1,
-                "end_line": 89,
-                "file": "content/ru/components/badge.md",
-                "line": 89
-            },
-            "type": "html_comment"
+            "type": "example"
         },
         {
             "children": [],
             "data": {
-                "rows": 3
+                "text": "Значение с пробелами пишите в кавычках: `value=\"1.19.1 beta\"`. Пустое значение — ошибка сборки. Бейдж статичный: по нажатию он ничего не копирует."
             },
-            "source": {
-                "column": 1,
-                "end_line": 95,
-                "file": "content/ru/components/badge.md",
-                "line": 91
-            },
-            "type": "table"
-        },
-        {
-            "children": [],
-            "data": [],
             "source": {
                 "column": 1,
                 "end_line": 97,
                 "file": "content/ru/components/badge.md",
-                "line": 97
+                "line": 95
             },
-            "type": "html_comment"
+            "type": "paragraph"
         },
         {
             "children": [],
             "data": {
                 "level": 2,
-                "text": "См. также"
+                "text": "Доступность"
             },
             "source": {
                 "column": 1,
@@ -662,9 +706,85 @@
             },
             "source": {
                 "column": 1,
-                "end_line": 103,
+                "end_line": 105,
                 "file": "content/ru/components/badge.md",
                 "line": 101
+            },
+            "type": "list"
+        },
+        {
+            "children": [],
+            "data": {
+                "level": 2,
+                "text": "Параметры"
+            },
+            "source": {
+                "column": 1,
+                "end_line": 107,
+                "file": "content/ru/components/badge.md",
+                "line": 107
+            },
+            "type": "heading"
+        },
+        {
+            "children": [],
+            "data": [],
+            "source": {
+                "column": 1,
+                "end_line": 109,
+                "file": "content/ru/components/badge.md",
+                "line": 109
+            },
+            "type": "html_comment"
+        },
+        {
+            "children": [],
+            "data": {
+                "rows": 4
+            },
+            "source": {
+                "column": 1,
+                "end_line": 116,
+                "file": "content/ru/components/badge.md",
+                "line": 111
+            },
+            "type": "table"
+        },
+        {
+            "children": [],
+            "data": [],
+            "source": {
+                "column": 1,
+                "end_line": 118,
+                "file": "content/ru/components/badge.md",
+                "line": 118
+            },
+            "type": "html_comment"
+        },
+        {
+            "children": [],
+            "data": {
+                "level": 2,
+                "text": "См. также"
+            },
+            "source": {
+                "column": 1,
+                "end_line": 120,
+                "file": "content/ru/components/badge.md",
+                "line": 120
+            },
+            "type": "heading"
+        },
+        {
+            "children": [],
+            "data": {
+                "ordered": false
+            },
+            "source": {
+                "column": 1,
+                "end_line": 124,
+                "file": "content/ru/components/badge.md",
+                "line": 122
             },
             "type": "list"
         }
@@ -672,4 +792,3 @@
     "schema": "docara.document_ir.v1",
     "source": "content/ru/components/badge.md"
 }
-

@@ -174,7 +174,13 @@ final readonly class ContentComponentRenderer
             }
             $value = $node->props[$name] ?? $contract['default'];
             $kind = (string) ($contract['kind'] ?? 'enum');
-            if (! is_string($value) || ! $this->validProp($kind, $value, $contract)) {
+            // An optional text that is written must say something: a badge
+            // value of spaces would draw a divider before nothing.
+            $blankGiven = ($contract['blank'] ?? null) === 'forbidden'
+                && array_key_exists($name, $node->props)
+                && is_string($value)
+                && trim($value) === '';
+            if (! is_string($value) || $blankGiven || ! $this->validProp($kind, $value, $contract)) {
                 throw $this->error('CONTENT_COMPONENT_PROP_INVALID', $node, "Invalid value for prop [$name].");
             }
             $props[$name] = $value;

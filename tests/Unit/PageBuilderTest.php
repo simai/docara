@@ -99,7 +99,7 @@ final class PageBuilderTest extends TestCase
         self::assertSame(4, substr_count($result->contentHtml, 'data-docara-example='));
     }
 
-    public function test_badge_uses_one_pagebuilder_with_typed_ir_and_sixteen_gateway_artifacts(): void
+    public function test_badge_uses_one_pagebuilder_with_typed_ir_and_nineteen_gateway_artifacts(): void
     {
         $root = dirname(__DIR__, 2) . '/docs/site';
         $plan = (new PortableConfigurationLoader($root))->resolve('content/ru/components/inline/badge.md');
@@ -111,7 +111,7 @@ final class PageBuilderTest extends TestCase
         );
 
         self::assertNotNull($result->document);
-        self::assertCount(16, $result->componentArtifacts);
+        self::assertCount(19, $result->componentArtifacts);
         self::assertSame(
             ['heading', 'paragraph', 'list', 'blockquote', 'image', 'table', 'code_block', 'example', 'typed_directive', 'html_comment', 'component', 'component_block'],
             $result->componentArtifacts === []
@@ -128,7 +128,7 @@ final class PageBuilderTest extends TestCase
                 ]))->types(),
         );
         self::assertSame(
-            'e20f415bbde6e06aa231f7ac88250d2e4f1e586e5aaefab3109cc8d0ee0d98ef',
+            '1da8217433588c85f5e9d739f4ffe84f12881d9b51e4d1cfe0305f2c46cde997',
             hash('sha256', $result->contentHtml),
         );
         foreach ($result->componentArtifacts as $artifact) {

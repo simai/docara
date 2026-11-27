@@ -5,7 +5,8 @@
     "props": {
         "variant": {"default": "tonal", "enum": ["main", "tonal", "outline"]},
         "scheme": {"default": "primary", "enum": ["primary", "secondary", "tertiary", "neutral", "info", "success", "warning", "danger", "on-surface"]},
-        "size": {"default": "1/3", "enum": ["1/3", "1/2", "1"]}
+        "size": {"default": "1/3", "enum": ["1/3", "1/2", "1"]},
+        "value": {"kind": "string", "default": "", "blank": "forbidden"}
     },
     "slots": {
         "default": {"required": true, "kind": "plain_text"}

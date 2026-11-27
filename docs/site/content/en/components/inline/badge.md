@@ -76,6 +76,25 @@ small so that it does not stand out of the line of text.
 ```
 :::
 
+### Name and value
+
+`value` adds a second text to the label: the badge becomes a "name │ value"
+pair, such as a package and its version. A thin vertical divider as high as
+the line of text stands between them. The pair never breaks: the badge does
+not wrap inside, a long name is cut with an ellipsis and the value stays
+whole. Without `value` the badge looks as usual.
+
+:::example {label="Badge with a name and a value"}
+```markdown
+:badge[@simai-studio/view]{value=1.19.1 variant=outline scheme=neutral size=1}
+:badge[docara]{value=3.20.0 variant=outline scheme=primary size=1}
+:badge[Build status]{value=Ready scheme=success size=1}
+```
+:::
+
+Write a value with spaces in quotes: `value="1.19.1 beta"`. An empty value
+is a build error. The badge is static: it copies nothing when clicked.
+
 ## Accessibility
 
 - A badge is plain text: screen readers read it together with the line.
@@ -93,6 +112,7 @@ small so that it does not stand out of the line of text.
 | `variant` | `main`, `tonal`, `outline` | `tonal` | The look: `main` is filled with the main colour, `tonal` has a soft background, `outline` has only a border. The old name `type` is accepted with a warning. |
 | `scheme` | `primary`, `secondary`, `tertiary`, `neutral`, `info`, `success`, `warning`, `danger`, `on-surface` | `primary` | A colour from the SIMAI Framework palette: primary, additional, neutral or a status colour. |
 | `size` | `1/3`, `1/2`, `1` | `1/3` | The size step of the badge. |
+| `value` | string | — | The value after the name: a "name │ value" badge with a thin divider between them, such as a package version. An empty value is an error. |
 
 <!-- docara:component-parameters:end -->
 

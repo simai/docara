@@ -49,6 +49,26 @@ final class PortableSiteHeaderTest extends TestCase
     }
 
     #[Test]
+    public function above_its_collapse_step_the_bar_fits_its_own_row(): void
+    {
+        // sf-header-site 1.17 fit: from the step up the tools that can
+        // shrink give way first, then the sections go under More, and the
+        // menu button only when not even one section fits. Below the step
+        // the printed bar is collapsed, as without fit.
+        $region = '<section data-docara-section="docara.header"><a data-docara-smart="docara.brand" href="/">Brand</a>'
+            . '<nav class="docara-header-navigation">Links</nav></section>';
+
+        $stepped = (new PortableSiteHeader)->render($region, null, '<div class="tools">Search</div>', '', self::COPY, 'lg');
+        self::assertStringContainsString('<sf-header-site class="docara-header" collapse="lg" fit sticky ', $stepped);
+        self::assertStringContainsString('<header class="sf-site-header sf-site-header--collapse-lg ', $stepped);
+
+        // A bar that never collapses has nothing to fit above.
+        $flat = (new PortableSiteHeader)->render($region, null, '<div class="tools">Search</div>', '', self::COPY, 'none');
+        self::assertStringContainsString('<sf-header-site class="docara-header" collapse="none" sticky ', $flat);
+        self::assertStringNotContainsString(' fit ', substr($flat, 0, (int) strpos($flat, '>')));
+    }
+
+    #[Test]
     public function the_language_picker_is_a_tools_element_of_its_own(): void
     {
         // Collapsed, sf-header-site 1.11 moves a slotted tools element that

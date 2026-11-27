@@ -507,7 +507,7 @@ MD);
         self::assertStringContainsString('<html lang="ar" dir="rtl"', $arabic);
         self::assertStringContainsString('position="left"', $arabic);
         // The language picker is a tools element of its own in the header (PortableSiteHeader::splitTools).
-        self::assertStringContainsString('<sf-language slot="tools" data-sf-held data-docara-language mode="menu" size="1" value="ar" label="اللغة"', $arabic);
+        self::assertStringContainsString('<sf-language slot="tools" data-sf-held data-docara-language mode="menu" size="1" shrink="code" value="ar" label="اللغة"', $arabic);
         // The side panel's name is the sf-settings label (its panel look draws the title).
         self::assertStringContainsString('look="panel" size="1" label="إعدادات القراءة"', $arabic);
         self::assertStringContainsString('data-docara-smart="docara.navigation"', $arabic);
@@ -527,7 +527,7 @@ MD);
         ] as $alternate) {
             self::assertStringContainsString($alternate, $arabic);
         }
-        self::assertStringContainsString('<sf-language slot="tools" data-sf-held data-docara-language mode="menu" size="1" value="ar"', $arabic);
+        self::assertStringContainsString('<sf-language slot="tools" data-sf-held data-docara-language mode="menu" size="1" shrink="code" value="ar"', $arabic);
         self::assertStringContainsString('{"code":"ar","label":"العربية","href":"/ar/"}', $arabic);
 
         $search = $this->jsonFile($this->tmpPath('build_local/_docara/search-index.json'));
@@ -1180,7 +1180,7 @@ MD);
         // The header is the Framework sf-header-site: its printed first paint,
         // then the slotted originals it holds until it draws.
         // Without header links the bar collapses where the sidebar hides (lg).
-        self::assertStringContainsString('<sf-header-site class="docara-header" collapse="lg" sticky label="', $guide);
+        self::assertStringContainsString('<sf-header-site class="docara-header" collapse="lg" fit sticky label="', $guide);
         self::assertStringContainsString('<header class="sf-site-header sf-site-header--collapse-lg sf-site-header--size-1 sf-site-header--sticky" data-sf-static>', $guide);
         self::assertStringContainsString('<div slot="sheet" data-sf-held class="docara-site-header-sheet flex flex-col gap-3" data-docara-sheet-content>', $guide);
         self::assertStringContainsString('<div slot="tools" data-sf-held class="docara-header-tools flex items-cross-center gap-1/3">', $guide);
@@ -1210,7 +1210,10 @@ MD);
         // Row height, level steps, borders and the current page fill come from
         // Framework's sf-menu--documentation-tree preset, not from Docara.
         self::assertStringContainsString('<ul class="sf-menu sf-menu--documentation-tree flex flex-col"', $guide);
-        self::assertStringNotContainsString('--sf-menu-element--padding-inline-start', $smartSurface);
+        // Only the header's section links take another inline padding (the
+        // menu panel rows' space-1/2, C30); the tree keeps the preset's.
+        self::assertSame(1, substr_count($smartSurface, '--sf-menu-element--padding-inline-start'));
+        self::assertStringContainsString('.docara-header .sf-site-header-nav .sf-menu--horizontal>.sf-menu-item>.sf-menu-element{--sf-menu-element--padding-inline-start:var(--sf-space-1\/2);', $smartSurface);
         self::assertStringNotContainsString('--sf-menu-element--border-top-width', $smartSurface);
         self::assertStringNotContainsString('--sf-menu-element--background-color', $smartSurface);
         // The header row is the Framework sf-menu (overflow more): its

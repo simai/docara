@@ -249,7 +249,7 @@ final class PortableDocumentationSiteTest extends PHPUnit
         self::assertSame(1, substr_count($catalogIndex, 'data-docara-repository-link'));
         self::assertMatchesRegularExpression('~<a href="https://github.com/simai/docara" rel="noopener" data-docara-repository-link [^>]*aria-label="Репозиторий"[^>]*><svg class="docara-repository-mark" viewBox="0 0 16 16"~', $catalogIndex);
         self::assertStringNotContainsString('>GitHub</', $catalogIndex);
-        self::assertSame(1, substr_count($catalogIndex, '<sf-header-site class="docara-header" collapse="lg" sticky'));
+        self::assertSame(1, substr_count($catalogIndex, '<sf-header-site class="docara-header" collapse="lg" fit sticky'));
         self::assertSame(1, substr_count($catalogIndex, 'data-docara-sheet-content'));
         self::assertStringContainsString(
             ':root{--docara-header-block-size:calc(var(--sf-d0) + var(--sf-space-1) * 2 + var(--sf-a1));'

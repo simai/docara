@@ -57,6 +57,16 @@ All notable changes to Docara are recorded here. The format follows
   `@simai-studio/ui` 5.20261127.1637). The admitted `ui.*` manifests name the
   new release and keep their settings. The lock Docara 3.20.0 shipped
   (`ui-73df5d1b4d4c`) keeps building with the bundled release.
+- **The header fits six sections beside its tools.** Above the narrow layout
+  (60rem) the header bar fits its own row (sf-header-site 1.17 `fit`): when
+  the row is short, the search first gives way to its glyph (keeping its name,
+  ⌘K and tooltip) and the language picker to its code («RU ▾»), and only then
+  do sections move under «More»; the menu button appears only when not even
+  one section fits. Below 60rem the bar is the menu button and its panel, as
+  before. There is no setting for it. The section links take the menu panel
+  rows' inline padding (space-1/2 at both ends, C30) through the sf-menu
+  element's padding variables, so six sections stay in the row from about
+  1254 px.
 
 ## [3.20.0] - 2026-11-26
 

@@ -228,9 +228,11 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
         $portalHome = $this->portalHome($page);
         // The bar collapses where Docara's narrow layout begins: below lg
         // (60rem), where the sidebar moves into the sheet, and never when the
-        // sheet is empty. Above it the header navigation is a Framework
-        // sf-menu with overflow more: sections that do not fit the bar go
-        // under its More item instead of running under the brand or the tools.
+        // sheet is empty. Above it the bar fits its row (sf-header-site fit):
+        // the search and the language picker shrink first, then the header
+        // navigation, a Framework sf-menu with overflow more, moves the
+        // sections that still do not fit under its More item instead of
+        // running under the brand or the tools.
         $chrome['site_header'] = (new PortableSiteHeader)->render(
             $regions['header'],
             $portalHome,

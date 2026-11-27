@@ -22,6 +22,9 @@ final class FrameworkNativeSurfaceTest extends TestCase
         self::assertIsString($css);
         // The Framework's language picker replaces Docara's own globe menu.
         self::assertStringContainsString('<sf-language data-docara-language mode="menu" size="1"', $template);
+        // In a short header row the picker gives way to its code (sf-language
+        // 1.8 shrink code) before a section leaves the row.
+        self::assertStringContainsString('<sf-language data-docara-language mode="menu" size="1" shrink="code"', $template);
         self::assertStringContainsString('<script type="application/json" data-sf-settings>', $template);
         self::assertStringNotContainsString('data-docara-language-menu', $template);
         self::assertStringNotContainsString('<sf-icon icon="language"', $template);
@@ -105,6 +108,9 @@ final class FrameworkNativeSurfaceTest extends TestCase
         // right before the script; the sf-search window opens from it by id.
         self::assertStringContainsString('<sf-button id="docara-search-trigger" data-docara-search-trigger', $template);
         self::assertStringContainsString('shortcut="mod+k"', $template);
+        // In a short header row the search gives way to its glyph first,
+        // keeping its name, keys and tooltip (sf-button shrink icon).
+        self::assertStringContainsString('icon-start="search" shortcut="mod+k" shrink="icon"', $template);
         self::assertStringContainsString(
             '<button type="button" class="sf-button sf-button--size-1 sf-button--outline sf-button--on-surface flex items-cross-center"',
             $template,
@@ -248,6 +254,21 @@ final class FrameworkNativeSurfaceTest extends TestCase
         // between a row and its submenu, so Docara sets neither.
         self::assertStringNotContainsString('.docara-navigation .sf-menu{gap:', $css);
         self::assertStringNotContainsString('--sf-menu-item--gap', $css);
+    }
+
+    #[Test]
+    public function header_section_links_take_the_panel_rows_inline_padding(): void
+    {
+        $css = file_get_contents(dirname(__DIR__, 2) . '/resources/smart/assets/navigation.css');
+
+        self::assertIsString($css);
+        // Six sections stay in the header row from 1254 px: the section links
+        // take space-1/2 at both ends, as the menu panel rows (C30), through
+        // the sf-menu element's own padding variables and nothing else.
+        self::assertStringContainsString(
+            '.docara-header .sf-site-header-nav .sf-menu--horizontal>.sf-menu-item>.sf-menu-element{--sf-menu-element--padding-inline-start:var(--sf-space-1\/2);--sf-menu-element--padding-inline-end:var(--sf-space-1\/2)}',
+            $css,
+        );
     }
 
     #[Test]

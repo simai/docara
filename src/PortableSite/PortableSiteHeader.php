@@ -34,7 +34,7 @@ final readonly class PortableSiteHeader
      * @param  string  $tools  the search, language, reader settings and repository controls in one element; the language picker is split out of it (splitTools)
      * @param  string  $sheet  the navigation sheet content, or ''
      * @param  array<string, string>  $copy  escaped UI copy
-     * @param  string  $collapse  the Framework breakpoint below which the bar collapses: lg or none
+     * @param  string  $collapse  the Framework breakpoint below which the bar collapses: lg or none; with a breakpoint the bar fits its row above it
      * @param  string  $attributes  further host attributes, escaped, each with a leading space
      */
     public function render(
@@ -70,7 +70,15 @@ final readonly class PortableSiteHeader
             . ($tools === [] ? '' : '<div class="sf-site-header-tools">' . $this->copyOf(implode('', $tools)) . '</div>')
             . '</div></header>';
 
-        return '<sf-header-site class="docara-header" collapse="' . $collapse . '" sticky label="' . $copy['navigation.mobile_title'] . '" menu-label="' . $copy['navigation.open'] . '" close-label="' . $copy['navigation.close'] . '" data-docara-region="header"' . $attributes . ' style="display: contents;">'
+        // From its collapse step up the bar fits its own row (sf-header-site
+        // fit, group build 20): first the tools that can shrink give way (the
+        // search to its glyph, the language picker to its code), then the
+        // navigation's sections go under its More item, and the menu button
+        // and the panel only when not even one section fits. Below the step
+        // the bar is collapsed as without fit.
+        $fit = $collapse === 'none' ? '' : ' fit';
+
+        return '<sf-header-site class="docara-header" collapse="' . $collapse . '"' . $fit . ' sticky label="' . $copy['navigation.mobile_title'] . '" menu-label="' . $copy['navigation.open'] . '" close-label="' . $copy['navigation.close'] . '" data-docara-region="header"' . $attributes . ' style="display: contents;">'
             . $picture
             . $this->held($brand, 'brand')
             . $this->held($content, null)

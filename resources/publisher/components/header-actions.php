@@ -1,11 +1,13 @@
 <div class="docara-header-tools flex items-cross-center gap-1/3">
 <?php if ($view->searchEnabled) { ?>
-    <sf-button id="docara-search-trigger" data-docara-search-trigger class="docara-search-trigger" text="<?= $view->copy['search.label'] ?>" aria-label="<?= $view->copy['search.open'] ?>" appearance="outline" scheme="on-surface" icon-start="search" shortcut="mod+k" style="display: contents;"><button type="button" class="sf-button sf-button--size-1 sf-button--outline sf-button--on-surface flex items-cross-center" aria-label="<?= $view->copy['search.open'] ?>" aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Meta+K" data-sf-static><sf-icon root-class="pointer-events-none" weight="400" aria-hidden="true" icon="search" style="display: contents;"><i class="sf-icon sf-icon--weight-regular pointer-events-none" style="--sf-icon--grade:0;--sf-icon--optical-size:24" aria-hidden="true" data-sf-static>search</i></sf-icon><span class="sf-button-text-container text-center pointer-events-none"><?= $view->copy['search.label'] ?></span><kbd class="sf-kbd--group sf-button-shortcut pointer-events-none" aria-hidden="true"><kbd class="sf-button-shortcut-key--chars-4">⌘</kbd><kbd>K</kbd></kbd></button></sf-button>
+    <sf-button id="docara-search-trigger" data-docara-search-trigger class="docara-search-trigger" text="<?= $view->copy['search.label'] ?>" aria-label="<?= $view->copy['search.open'] ?>" appearance="outline" scheme="on-surface" icon-start="search" shortcut="mod+k" shrink="icon" style="display: contents;"><button type="button" class="sf-button sf-button--size-1 sf-button--outline sf-button--on-surface flex items-cross-center" aria-label="<?= $view->copy['search.open'] ?>" aria-haspopup="dialog" aria-expanded="false" aria-keyshortcuts="Meta+K" data-sf-static><sf-icon root-class="pointer-events-none" weight="400" aria-hidden="true" icon="search" style="display: contents;"><i class="sf-icon sf-icon--weight-regular pointer-events-none" style="--sf-icon--grade:0;--sf-icon--optical-size:24" aria-hidden="true" data-sf-static>search</i></sf-icon><span class="sf-button-text-container text-center pointer-events-none"><?= $view->copy['search.label'] ?></span><kbd class="sf-kbd--group sf-button-shortcut pointer-events-none" aria-hidden="true"><kbd class="sf-button-shortcut-key--chars-4">⌘</kbd><kbd>K</kbd></kbd></button></sf-button>
 <?php } ?>
 <?php if (count($view->languageOptions) > 1) {
     // The Framework's language picker: each item carries the address of this
     // page in that language, so a choice follows it. The menu keeps the
-    // header as narrow as the other tool buttons.
+    // header as narrow as the other tool buttons; when the header row is
+    // short, the search gives way to its glyph and the picker to its code
+    // before any section leaves the row.
     $docaraLanguageItems = [];
     $docaraLanguageCurrent = '';
     foreach ($view->languageOptions as $option) {
@@ -23,7 +25,7 @@
         ['items' => $docaraLanguageItems],
         JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP,
     ); ?>
-    <sf-language data-docara-language mode="menu" size="1"<?php if ($docaraLanguageCurrent !== '') { ?> value="<?= htmlspecialchars($docaraLanguageCurrent, ENT_QUOTES | ENT_HTML5, 'UTF-8') ?>"<?php } ?> label="<?= $view->copy['language.label'] ?>"><script type="application/json" data-sf-settings><?= $docaraLanguageJson ?></script></sf-language>
+    <sf-language data-docara-language mode="menu" size="1" shrink="code"<?php if ($docaraLanguageCurrent !== '') { ?> value="<?= htmlspecialchars($docaraLanguageCurrent, ENT_QUOTES | ENT_HTML5, 'UTF-8') ?>"<?php } ?> label="<?= $view->copy['language.label'] ?>"><script type="application/json" data-sf-settings><?= $docaraLanguageJson ?></script></sf-language>
 <?php } ?>
 <?php if ($view->readerPreferencesEnabled) { ?>
 <?php $docaraReaderSettingsPanel = str_contains($view->readerPreferencesHtml, 'data-docara-view="side-panel"'); ?>

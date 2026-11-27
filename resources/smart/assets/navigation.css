@@ -8,3 +8,5 @@
 .docara-navigation [data-docara-disclosure]:focus{box-shadow:none}
 /* The header row is the Framework sf-menu (overflow more): it may shrink in the bar, and the sections that do not fit go under its More item. */
 .docara-header-navigation{min-inline-size:0}
+/* Section links take space-1/2 at both ends, as the menu panel rows do (C30), so six sections stay in the header row from 1254 px. The Framework's own sf-menu element padding variables are set here; group build 21 adds a public padding variable to switch to. */
+.docara-header .sf-site-header-nav .sf-menu--horizontal>.sf-menu-item>.sf-menu-element{--sf-menu-element--padding-inline-start:var(--sf-space-1\/2);--sf-menu-element--padding-inline-end:var(--sf-space-1\/2)}

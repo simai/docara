@@ -508,13 +508,14 @@ MD);
         self::assertStringContainsString('position="left"', $arabic);
         // The language picker is a tools element of its own in the header (PortableSiteHeader::splitTools).
         self::assertStringContainsString('<sf-language slot="tools" data-sf-held data-docara-language mode="menu" size="1" value="ar" label="اللغة"', $arabic);
-        self::assertStringContainsString('>إعدادات القراءة</h2>', $arabic);
+        // The side panel's name is the sf-settings label (its panel look draws the title).
+        self::assertStringContainsString('look="panel" size="1" label="إعدادات القراءة"', $arabic);
         self::assertStringContainsString('data-docara-smart="docara.navigation"', $arabic);
         self::assertStringContainsString('aria-label="الأقسام"', $arabic);
         self::assertStringContainsString('data-docara-smart="docara.toc"', $arabicGuide);
         self::assertStringContainsString('aria-label="المحتويات"', $arabicGuide);
         self::assertStringContainsString('<html lang="zh-Hans" dir="ltr"', $chinese);
-        self::assertStringContainsString('>阅读设置</h2>', $chinese);
+        self::assertStringContainsString('look="panel" size="1" label="阅读设置"', $chinese);
         self::assertStringContainsString('aria-label="章节"', $chinese);
         self::assertStringContainsString('aria-label="目录"', $chineseGuide);
         foreach ([
@@ -791,8 +792,13 @@ MD);
         self::assertStringContainsString('.docara-brand--logo .docara-brand-mark{inline-size:auto}', $smartSurface);
         self::assertStringContainsString('.docara-brand--logo .docara-brand-logo{block-size:var(--docara-brand-mark-size);inline-size:auto;max-inline-size:none}', $smartSurface);
         self::assertStringContainsString("document.addEventListener('docara:preferences-ready',boot)", $smartSurface);
-        self::assertStringContainsString("component.dataset.docaraPreferencesRuntime='ready'", $smartSurface);
-        self::assertStringContainsString("document.addEventListener('change',selectOption,true)", $smartSurface);
+        self::assertStringContainsString("settings.dataset.docaraPreferencesRuntime='ready'", $smartSurface);
+        // Both views are the Framework sf-settings: the page only keeps the
+        // values and applies its changes; it draws and binds no controls.
+        self::assertStringContainsString("settings.addEventListener('sf-settings-changed'", $smartSurface);
+        self::assertStringContainsString("settings.addEventListener('sf-settings-reset'", $smartSurface);
+        self::assertStringNotContainsString('selectOption', $smartSurface);
+        self::assertStringNotContainsString('sf-segmented', $smartSurface);
         self::assertStringContainsString(
             '--sf-modal-surface-shadow:',
             $smartSurface,
@@ -1069,16 +1075,19 @@ MD);
                 $html,
             );
             self::assertStringContainsString('aria-haspopup="dialog"', $html);
+            // The gear opens the Framework window itself (no Docara script).
+            self::assertStringContainsString('data-sf-modal-open="docara-reader-settings-dialog"', $html);
             self::assertStringContainsString('data-docara-reader-settings-dialog', $html);
-            self::assertStringContainsString('data-docara-preference-segmented', $html);
-            self::assertStringContainsString('data-docara-smart="docara.preferences"', $html);
+            // The side panel is the Framework sf-settings panel look in the window.
+            self::assertMatchesRegularExpression('~<sf-settings data-docara-smart="docara\.preferences" data-docara-view="side-panel" data-docara-reader-settings-panel look="panel" size="1" label="[^"]+">~', $html);
+            self::assertStringNotContainsString('sf-segmented class="docara-preferences-options"', $html);
+            self::assertStringNotContainsString('data-docara-reader-settings-reset', $html);
             self::assertStringContainsString('position="right"', $html);
             self::assertStringContainsString('width="min(100vw, var(--sf-g6))"', $html);
-            self::assertStringContainsString('value="system"', $html);
-            // The choices are the sf-segmented items.
-            self::assertStringContainsString('&quot;value&quot;:&quot;light&quot;', $html);
-            self::assertStringContainsString('&quot;value&quot;:&quot;dark&quot;', $html);
-            self::assertStringContainsString('data-docara-reader-settings-reset', $html);
+            // The choices are the sf-settings items, each holding the author's value.
+            self::assertStringContainsString('"id":"appearance.theme","type":"choice"', $html);
+            self::assertStringContainsString('"value":"system","options":[{"id":"system"', $html);
+            self::assertStringContainsString('{"id":"dark","text":', $html);
             self::assertStringNotContainsString('class="sf-theme-button ', $html);
             self::assertStringContainsString('"theme":false', $html);
             self::assertStringContainsString('docara.framework.storage.compatibility', $html);
@@ -1112,7 +1121,7 @@ MD);
             // The Framework sf-header-site opens and closes the navigation panel.
             self::assertStringNotContainsString('function bindSheet(dialog)', $surface);
             self::assertStringNotContainsString('function trapDialogTab(dialog,event)', $surface);
-            self::assertStringContainsString("customElements.whenDefined('sf-modal')", $surface);
+            self::assertStringContainsString("customElements.whenDefined('sf-settings')", $surface);
             self::assertStringNotContainsString('[data-docara-reader-settings-trigger]:focus-visible', $surface);
             self::assertStringContainsString('data-docara-reader-settings-close', $html);
             self::assertStringNotContainsString('[data-docara-reader-settings-close]:focus-visible', $surface);
@@ -1239,8 +1248,8 @@ MD);
         self::assertStringNotContainsString('.sf-breadcrumbs-item[hidden]{display:none}', $shellCss);
         self::assertStringNotContainsString('.sf-breadcrumbs{overscroll-behavior-inline:contain}', $shellCss);
 
-        // Theme, font size, page width and density, each a Framework sf-segmented; blur and radius are no longer reader options.
-        self::assertSame(4, substr_count($index, '<sf-segmented class="docara-preferences-options" data-docara-preference-segmented'));
+        // Theme, font size, page width and density, each a choice of the Framework sf-settings; blur and radius are no longer reader options.
+        self::assertSame(4, substr_count($index, '"type":"choice"'));
         self::assertStringNotContainsString('data-docara-preference-option', $index);
         self::assertMatchesRegularExpression('/docara\\.preferences\\.[a-f0-9]{16}\\.v1/', $index);
         self::assertStringContainsString("matchMedia('(prefers-color-scheme: dark)')", $index);
@@ -1571,10 +1580,9 @@ MD);
         self::assertMatchesRegularExpression('~<html [^>]*class="theme-light" data-sf-density="compact"~', $html);
         self::assertStringContainsString("root.setAttribute('data-sf-density',mode)", $html);
         self::assertStringContainsString(',site={"modal_blur":"small","ui_radius":"large"}', $html);
-        self::assertMatchesRegularExpression(
-            '~data-docara-preference-segmented data-preference-id="appearance\\.theme" [^>]*value="dark"~',
-            $html,
-        );
+        // The inherited theme is the side panel's declared value: its reset goes back to it.
+        self::assertStringContainsString('"id":"appearance.theme","type":"choice","text":', $html);
+        self::assertMatchesRegularExpression('~"id":"appearance\\.theme","type":"choice","text":"[^"]+","icon":"contrast","value":"dark"~', $html);
         // Modal blur and control radius remain author settings; readers no longer get controls for them.
         self::assertStringNotContainsString('docara-preference-appearance.modal_blur', $html);
         self::assertStringNotContainsString('docara-preference-appearance.ui_radius', $html);
@@ -2984,8 +2992,9 @@ MD;
             // tooltip, list and header-site sheets join the order), so the
             // shared bundles split finer: 56 bundles instead of 46, the
             // project demo page links 20 of its 69 segments, getting-started
-            // 15.
-            self::assertLessThanOrEqual(20, count($links), $page);
+            // 15. The side panel drawn by sf-settings (its panel look and
+            // the menu sheets it composes) brings the project demo page to 21.
+            self::assertLessThanOrEqual(21, count($links), $page);
             self::assertLessThan(count($closure), count($links), $page);
             $linked = array_merge(...array_map(
                 static fn (string $filename): array => array_column($stylesheets['bundles'][$filename]['inputs'], 'sha256'),
@@ -3031,8 +3040,9 @@ MD;
         // site (53 bundles); the documentation site's pages link 10.9 shell
         // stylesheets (at most 23) and 12.0 stylesheets in all instead of
         // 18.4 (at most 25 instead of 29).
+        // The side panel drawn by sf-settings adds its sheets: 8.26.
         self::assertLessThanOrEqual(
-            ShellStylesheetBundler::TARGET_REQUESTS + 2.25,
+            ShellStylesheetBundler::TARGET_REQUESTS + 2.3,
             array_sum(array_map('count', $pageFiles)) / count($pageFiles),
         );
         self::assertLessThanOrEqual(

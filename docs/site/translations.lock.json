@@ -2610,10 +2610,10 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/settings/reader-preferences.md",
-            "source_sha256": "9f1e0a865a3d05513437d7e60ad502617322449e43f16c94daa58751dc4c8f3b",
+            "source_sha256": "4cf40c35a67026abfb428bfa94773e0d6b4863b8a89c7c43fd7ecb89ff33734a",
             "source_structure_sha256": "9e1fc6142e25f63f23be3a2953383a38f2be229aa941c43499c2f0dbc13a325e",
             "target_path": "content/en/settings/reader-preferences.md",
-            "target_sha256": "4739bca768b808b9a92c53edce2a1b70aaee5c7078ca67a9685b7fda131843c1",
+            "target_sha256": "02647c70428b3191ac15cc5565872f29805d197285f6bd40d43cefc2090d0552",
             "target_structure_sha256": "9e1fc6142e25f63f23be3a2953383a38f2be229aa941c43499c2f0dbc13a325e"
         },
         {

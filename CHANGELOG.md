@@ -34,6 +34,22 @@ All notable changes to Docara are recorded here. The format follows
   page through `:::tabs`; a `:::ui.*` directive still takes only scalar JSON
   settings and no Markdown, so it has no place for the tabs' panels. The
   catalogue's gap record says so.
+- **The reading settings side panel is the Framework `sf-settings` panel.**
+  With `reader_preferences.view: "side-panel"` the `sf-modal` sheet now holds
+  `sf-settings look="panel"`: each setting is its name over its values as
+  radio rows (the selected one filled), and the panel's own "Reset" button
+  sits at the bottom. The Framework draws the rows, their roles and keys (the
+  arrows pick a value, `Tab` goes to the next setting) and the reset; the gear
+  opens the window with `data-sf-modal-open`. The per-setting `sf-segmented`
+  rows, Docara's header with the reset icon and the `data-docara-preference-*`
+  hooks are gone. `preferences.js` keeps only what the page owns: it puts the
+  reader's stored values into `sf-settings` and applies its
+  `sf-settings-changed` and `sf-settings-reset`; the same file now serves both
+  views. Stored choices keep their key (`docara.preferences.<site>.v1`), so
+  readers keep what they chose. The reset button's text is now the
+  Framework's word ("Reset"), not `reset_label`; sf-settings has no setting
+  for it. sf-settings has no close button when it stands in a page's window,
+  so the sheet keeps its own close button over the end of the panel's head.
 
 ## [3.20.0] - 2026-11-26
 

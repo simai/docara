@@ -32,9 +32,11 @@ button. Another press on the gear or a click outside the menu also close it.
 | `menu` | The SIMAI Framework settings menu (`sf-settings`) under the gear button: a setting's row shows its current value and opens the options in the same menu · **Default** |
 | `side-panel` | A full-height "Settings" side panel on the right, with the page dimmed |
 
-In the side panel each setting is a label and a segmented switch from a
-SIMAI Framework button group, and `sf-modal` provides the window behaviour,
-focus and closing with `Escape`.
+The side panel is the same SIMAI Framework settings element (`sf-settings`)
+in its panel look: each setting is its name and all its values as rows, the
+selected one filled, with a "Reset" button at the bottom. The arrow keys pick
+a value within a setting, `Tab` moves to the next one. `sf-modal` provides the
+window behaviour, focus and closing with `Escape`.
 
 ## Theme
 
@@ -115,7 +117,7 @@ The author sets the site theme with the `settings.theme` field, which is
 inherited and can be overridden in `section.json` and `<page>.page.json`
 (see
 [Brand and theme](/en/settings/branding-and-theme/#light-and-dark-scheme-density-blur-and-rounding)).
-The reader's local choice wins. In the side panel the "Reset settings"
+The reader's local choice wins. In the side panel the "Reset"
 button removes all of the reader's overrides and applies the current page's values again. For font
 size and width the site value is "Normal", for density the value of
 `settings.density`.

@@ -8,11 +8,15 @@
   max-block-size:100dvh;
 }
 .docara-preferences-body,.docara-preferences-content{min-block-size:0}
-/* A setting is its label above a full-width Framework sf-segmented: the component
-   draws the radio group, its keys and the selected plate. */
-.docara-preferences-field{display:flex;flex-direction:column;align-items:stretch;gap:var(--sf-space-1\/3);min-inline-size:0;padding-block:var(--sf-space-1)}
-.docara-preferences-field:first-child{padding-block-start:0}
-.docara-preferences-label{color:var(--sf-on-surface);font-weight:var(--sf-font-weight-medium)}
+/* The side panel is the Framework sf-settings panel look standing in the
+   sf-modal sheet: it takes the sheet's width (the popup panel width core
+   gives it) and height, and only its body scrolls. */
+.docara-preferences-sheet{position:relative;display:flex;flex-direction:column;block-size:100%;min-block-size:0}
+.docara-preferences-sheet>sf-settings{display:flex;flex-direction:column;flex:1 1 auto;min-block-size:0;--sf-popup-panel-width:100%}
+.docara-preferences-sheet .sf-settings-panel{flex:1 1 auto}
+/* sf-settings draws its close button only as a popup; standing in the page's
+   window, the window's close button takes the end of the panel's head. */
+.docara-preferences-close{position:absolute;z-index:1;inset-block-start:var(--sf-space-1\/4);inset-inline-end:var(--sf-space-1\/4)}
 @media(max-width:40rem){
   .docara-preferences-panel{inline-size:100vw}
 }

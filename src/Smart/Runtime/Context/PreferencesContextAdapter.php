@@ -38,8 +38,10 @@ final class PreferencesContextAdapter implements SmartContextAdapter
                         'selected' => (string) $option['value'] === (string) $field['configured'],
                     ];
                 }
-                // One setting of the Framework sf-settings menu: a choice whose
-                // options open a level down, its value under the name.
+                // One setting of the Framework sf-settings element, for both
+                // views: a choice whose value is the chosen option's id. The
+                // menu opens its options a level down; the side panel's panel
+                // look lists them under its name.
                 $items[] = [
                     'id' => (string) $field['id'],
                     'type' => 'choice',
@@ -57,20 +59,7 @@ final class PreferencesContextAdapter implements SmartContextAdapter
                     'description' => $this->escape((string) $field['description']),
                     'control' => $this->escape((string) $field['control']),
                     'configured' => $this->escape((string) $field['configured']),
-                    // Options without descriptions are short labels and sit on one row.
-                    'layout' => array_filter($options, static fn (array $option): bool => $option['description'] !== '') === []
-                        ? 'inline'
-                        : 'list',
                     'options' => $options,
-                    // The side panel's choice: a Framework sf-segmented, its
-                    // items as the attribute value (escaped for the attribute).
-                    'segmented_items' => $this->escape(json_encode(
-                        array_map(static fn (array $option): array => [
-                            'value' => (string) $option['value'],
-                            'label' => (string) $option['title'],
-                        ], $field['options']),
-                        JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR,
-                    )),
                 ];
             }
             $groups[] = [

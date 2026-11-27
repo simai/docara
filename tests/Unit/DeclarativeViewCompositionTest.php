@@ -38,7 +38,7 @@ final class DeclarativeViewCompositionTest extends TestCase
         self::assertSame('docara.brand', $resolved['regions']['header'][0]['blocks'][0]['smart']['smart']);
         self::assertSame('SAFE_VIEW_TREE_VALIDATED', $resolved['diagnostics'][1]['code']);
         self::assertSame(
-            'ui-73df5d1b4d4c',
+            'ui-4f5678e8c0ed',
             $resolved['provenance']['view_runtime']['compatibility_id'],
         );
         self::assertSame($plan->canonicalHash(), DeclarativePageCompiler::bundled($this->frameworkLock())->compile(
@@ -417,9 +417,9 @@ final class DeclarativeViewCompositionTest extends TestCase
     {
         $provenance = (new FrameworkUtilityRegistry)->provenance();
 
-        self::assertSame('ui-73df5d1b4d4c', $provenance['compatibility_id']);
+        self::assertSame('ui-4f5678e8c0ed', $provenance['compatibility_id']);
         self::assertSame(
-            'b6d0855bbddbc48bc2ab87e9ee5e273fc161f16d0ca735d44b2d4f4d0cfa60c8',
+            'a1b4674471ccb06cb2ddfd141bc40616a90998b6fb7558fc42e4b2a7fcab68ff',
             $provenance['registry_sha256'],
         );
     }

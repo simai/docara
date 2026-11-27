@@ -270,7 +270,7 @@
         "source": "larena/ui",
         "runtime_lock": "resources/sf/runtime-lock.json",
         "upstream_component": "simai/ui:distr/smart/alert",
-        "upstream_revision": "73df5d1b4d4c82d674dfa2c7fb4e41f49a6b47eb",
+        "upstream_revision": "4f5678e8c0ed77938a4bb880d44086e786ee36ac",
         "reference_status": "source_backed",
         "evidence": "resources/sf/runtime-lock.json"
     }

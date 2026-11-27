@@ -22,7 +22,7 @@ All notable changes to Docara are recorded here. The format follows
 
 - **`:::tabs` renders the Framework Smart tabs.** The block is now `sf-tabs`
   with its `items` setting and one `<div role="tabpanel" data-entry="<tab
-  name>">` per tab, the panel route of the sf-tabs manifest (sf-tabs 1.5.6):
+  name>">` per tab, the panel route of the sf-tabs manifest (sf-tabs 1.6.2):
   the Framework draws the tab row, moves the panels into place, links tabs and
   panels and handles the keyboard. Authors write `:::tabs` as before; `sync`,
   `default` and `variant` keep their meaning (`variant` is the sf-tabs
@@ -50,6 +50,13 @@ All notable changes to Docara are recorded here. The format follows
   Framework's word ("Reset"), not `reset_label`; sf-settings has no setting
   for it. sf-settings has no close button when it stands in a page's window,
   so the sheet keeps its own close button over the end of the panel's head.
+
+- **SIMAI Framework pair `ui-4f5678e8c0ed`.** Docara pins Framework group
+  build 20 (core.runtime 1.70.0, core.styles 1.26.0; runtime projection of
+  2,918 files; contract registry bound at `0c90f0078`; npm
+  `@simai-studio/ui` 5.20261127.1637). The admitted `ui.*` manifests name the
+  new release and keep their settings. The lock Docara 3.20.0 shipped
+  (`ui-73df5d1b4d4c`) keeps building with the bundled release.
 
 ## [3.20.0] - 2026-11-26
 

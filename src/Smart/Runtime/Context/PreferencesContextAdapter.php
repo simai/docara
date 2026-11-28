@@ -17,6 +17,11 @@ final class PreferencesContextAdapter implements SmartContextAdapter
         'appearance.color' => 'palette',
     ];
 
+    /** Glyphs of the theme options, the ones the sf-settings documentation shows for a theme choice. */
+    private const OPTION_ICONS = [
+        'appearance.theme' => ['system' => 'computer', 'light' => 'light_mode', 'dark' => 'dark_mode'],
+    ];
+
     public function id(): string
     {
         return 'docara.preferences';
@@ -51,7 +56,9 @@ final class PreferencesContextAdapter implements SmartContextAdapter
                     'options' => array_map(static fn (array $option): array => [
                         'id' => (string) $option['value'],
                         'text' => (string) $option['title'],
-                    ], $field['options']),
+                    ] + (isset(self::OPTION_ICONS[(string) $field['id']][(string) $option['value']])
+                        ? ['icon' => self::OPTION_ICONS[(string) $field['id']][(string) $option['value']]]
+                        : []), $field['options']),
                 ];
                 $fields[] = [
                     'id' => $this->escape((string) $field['id']),

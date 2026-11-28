@@ -20,6 +20,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Changed
 
+- **Theme options in the reader settings show their glyphs.** The theme
+  choice of the sf-settings panel lists System, Light and Dark with the
+  computer, sun and moon icons, the option icons the sf-settings
+  documentation shows for a theme choice.
 - **The narrow layout follows the header.** The lg step (sidebar, header
   links, one-column grid) reads the page body width instead of the window:
   the Framework header collapses at its own width, the window minus a

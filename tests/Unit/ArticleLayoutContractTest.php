@@ -42,7 +42,11 @@ final class ArticleLayoutContractTest extends TestCase
         // descendants where a browser gives it layout containment, so a
         // Framework popup in an inline example would open far from its field.
         self::assertStringNotContainsString('container-type', $css);
-        self::assertDoesNotMatchRegularExpression('/[{;]\s*container\s*:/', $css);
+        // The one container is the page body, for the lg step (Framework
+        // C437): inline-size containment only, which gives no layout
+        // containment, so fixed popups keep the viewport as their box.
+        self::assertSame(1, preg_match_all('/[{;]\s*container\s*:/', $css));
+        self::assertStringContainsString('body[data-docara-shell]{container:docara-page/inline-size}', $css);
         self::assertStringNotContainsString('container-type', $template);
         // Nothing reads container units or queries the main region. The one
         // query the shell has is the width block's start track, and it reads
@@ -50,7 +54,7 @@ final class ArticleLayoutContractTest extends TestCase
         // never holds an inline example), not anything around the article.
         self::assertDoesNotMatchRegularExpression('/\d(?:cqw|cqi|cqh|cqb|cqmin|cqmax)\b/', $css);
         preg_match_all('/@container\s*\([^)]*\)\{((?:[^{}]*\{[^}]*\})*)\}/', $css, $queries);
-        self::assertSame(substr_count($css, '@container'), count($queries[0]));
+        self::assertSame(substr_count($css, '@container') - substr_count($css, '@container docara-page (width<60rem){'), count($queries[0]));
         foreach ($queries[1] as $rules) {
             preg_match_all('/([^{}]+)\{/', $rules, $selectors);
             foreach ($selectors[1] as $selector) {

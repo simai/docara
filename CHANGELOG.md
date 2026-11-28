@@ -20,6 +20,12 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Changed
 
+- **The narrow layout follows the header.** The lg step (sidebar, header
+  links, one-column grid) reads the page body width instead of the window:
+  the Framework header collapses at its own width, the window minus a
+  visible scrollbar (decision C437), so a window of 960-973 px no longer
+  drew the sidebar beside a collapsed header. The body is an inline-size
+  container only; fixed popups still open against the window.
 - **`:::tabs` renders the Framework Smart tabs.** The block is now `sf-tabs`
   with its `items` setting and one `<div role="tabpanel" data-entry="<tab
   name>">` per tab, the panel route of the sf-tabs manifest (sf-tabs 1.6.2):

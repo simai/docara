@@ -108,7 +108,7 @@ final class HeroPaddingTest extends TestCase
         // a phone, and the step used to cut it to --sf-space-2. The shell has
         // more than one narrow-screen block (the steps' own gap comes first),
         // so the test opens the one that holds the landing step.
-        $narrow = $this->mediaBlock($css, '@media not all and (min-width:60rem){', '.docara-landing [data-docara-container]:not(.docara-padding-2xl){padding-block:');
+        $narrow = $this->mediaBlock($css, '@container docara-page (width<60rem){', '.docara-landing [data-docara-container]:not(.docara-padding-2xl){padding-block:');
         self::assertStringContainsString(
             '.docara-landing [data-docara-container]:not(.docara-padding-2xl){padding-block:var(--sf-space-2)}',
             $narrow,

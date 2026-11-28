@@ -375,7 +375,9 @@ body[data-docara-shell] sf-button:not(:where(.docara-example-inline *)){display:
   .docara-outline-rail{display:none}
   .docara-outline-mobile{display:block}
 }
-@media not all and (min-width:60rem){
+/* The lg step reads the page body, not the window: the Framework sf-site-header collapses at its own width (C437), which is the window minus a visible scrollbar, so a window media query drew the sidebar beside a collapsed header at 960-973 px. Inline-size containment adds no layout containment, so position:fixed popups still take the viewport. */
+body[data-docara-shell]{container:docara-page/inline-size}
+@container docara-page (width<60rem){
   .docara-header-navigation{display:none}
   /* In the open panel the sheet lists the header links as a column, so the horizontal menu with its dropdowns stays out of it. */
   .docara-header .sf-site-header-nav:not(:has(.docara-header-content>:not(.docara-header-navigation))){display:none}

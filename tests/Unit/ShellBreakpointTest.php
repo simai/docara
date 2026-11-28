@@ -44,7 +44,7 @@ final class ShellBreakpointTest extends TestCase
         $root = dirname(__DIR__, 2);
         $css = (string) file_get_contents($root . '/resources/portable/declarative-shell.css');
 
-        self::assertStringContainsString("@media not all and (min-width:60rem){\n  .docara-header-navigation{display:none}", $css);
+        self::assertStringContainsString("@container docara-page (width<60rem){\n  .docara-header-navigation{display:none}", $css);
         self::assertStringNotContainsString("@media not all and (min-width:72rem){\n  .docara-header-navigation{display:none}", $css);
         // The header's panel is the Framework sf-site-header's own: it closes
         // itself above its collapse step, which the publisher sets to lg (the

@@ -222,7 +222,7 @@
         },
         {
             "source_ref": "docs/site/content/ru/components/layout/hero.md",
-            "source_sha256": "77340fe62b2ef6b4a3653c957546941e2af4edb6b039c42588a3d10d39c67cc0",
+            "source_sha256": "d0cba27f1b781a05c299d43d3995b77003e33af5f04366e0385e1357d89db7d6",
             "release": "3.20.0",
             "source_url": "https://github.com/simai/docara/blob/v3.20.0/docs/site/content/ru/components/layout/hero.md",
             "history_url": "https://github.com/simai/docara/commits/v3.20.0/docs/site/content/ru/components/layout/hero.md",
@@ -462,7 +462,7 @@
         },
         {
             "source_ref": "resources/component-catalog/typed/docara.hero.json",
-            "source_sha256": "eb169a0940a4fd85232af0bc77bf0a71e84578a727f942e5d4124739e932cb6b",
+            "source_sha256": "1e667fbe3169b72268f3f509024e611d7e8227d981e9bbc44b698ffbd7a7c902",
             "release": "3.20.0",
             "source_url": "https://github.com/simai/docara/blob/v3.20.0/resources/component-catalog/typed/docara.hero.json",
             "history_url": "https://github.com/simai/docara/commits/v3.20.0/resources/component-catalog/typed/docara.hero.json",
@@ -637,5 +637,5 @@
             "history_exact": false
         }
     ],
-    "content_sha256": "1a37ee9f1aa8da5db09ee59a9fe6a1ea8faf6703c2a53bbd277d784af2cd9d8d"
+    "content_sha256": "28891b1b9e6db14be76b088a027564cbe0f6f99cb36e9c7d91711a71b00de4e5"
 }

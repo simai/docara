@@ -223,6 +223,7 @@ motion is turned on in the system, the effect shows a still frame.
 | `effect` | string | — | The name of a SIMAI Framework background effect. |
 | `effect_theme` | `auto`, `dark`, `light` | `auto` | The effect theme: follows the page theme, always dark or always light. |
 | `effect_settings` | string | — | The effect settings as JSON. |
+| `effect_data` | string | — | A path from the site folder to a JSON file with the effect's data. |
 | `side` | `left`, `right` | `right` | Which side the image or the effect scene is on with `layout=split` on a wide screen. In the markup the text always comes first; on a phone the image is below the text. |
 
 <!-- docara:component-parameters:end -->

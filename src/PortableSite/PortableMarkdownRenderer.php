@@ -3337,6 +3337,10 @@ HTML;
             ) ?? $content;
         }
 
+        // The effect's data goes after the actions in the text column, so it
+        // is never inside the aria-hidden scene and the page reads it by id.
+        $content .= $this->heroEffectData($attributes, $sourceRoot);
+
         $side = $this->catalogueChoice($attributes['side'] ?? 'right', 'hero', 'side');
         if (isset($attributes['side']) && $variant !== 'split') {
             throw new PortableConfigurationException(
@@ -3416,10 +3420,10 @@ HTML;
     private function heroEffect(array $attributes): string
     {
         if (! isset($attributes['effect'])) {
-            if (isset($attributes['effect_theme']) || isset($attributes['effect_settings'])) {
+            if (isset($attributes['effect_theme']) || isset($attributes['effect_settings']) || isset($attributes['effect_data'])) {
                 throw new PortableConfigurationException(
                     'MARKDOWN_HERO_EFFECT_REQUIRED',
-                    'Hero effect_theme and effect_settings require effect.',
+                    'Hero effect_theme, effect_settings and effect_data require effect.',
                 );
             }
 
@@ -3464,6 +3468,81 @@ HTML;
         }
 
         return $html;
+    }
+
+    /**
+     * `effect_data` names a JSON file in the site folder that the hero's
+     * effect reads from the page: Docara embeds it, re-encoded, as
+     * `<script type="application/json" id="<effect name>">`, and does not
+     * read its format. The name is the catalogue id, or the folder that
+     * holds an effect.json address. Returns the script, or ''.
+     *
+     * @param  array<string,string>  $attributes
+     */
+    private function heroEffectData(array $attributes, ?string $sourceRoot): string
+    {
+        if (! isset($attributes['effect_data'])) {
+            return '';
+        }
+        $reference = (string) $attributes['effect'];
+        $name = str_ends_with($reference, '/effect.json') ? basename(dirname((string) parse_url($reference, PHP_URL_PATH))) : $reference;
+        if (preg_match('/\A[a-z][a-z0-9-]{1,40}\z/D', $name) !== 1) {
+            throw new PortableConfigurationException(
+                'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+                "Hero effect_data needs an effect name for the script id; the effect address gives [$name].",
+            );
+        }
+        $data = trim($attributes['effect_data']);
+        if ($sourceRoot === null || $data === '' || str_contains($data, "\0") || str_contains($data, '\\')
+            || str_starts_with($data, '/') || preg_match('/\A[A-Za-z]:/D', $data) === 1
+            || in_array('..', explode('/', $data), true)
+            || strtolower(pathinfo($data, PATHINFO_EXTENSION)) !== 'json'
+        ) {
+            throw new PortableConfigurationException(
+                'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+                "Hero effect_data [$data] must be a .json path inside the site folder, relative to it.",
+            );
+        }
+        $root = realpath($sourceRoot);
+        $lexical = $root === false ? false : $root . '/' . $data;
+        if ($lexical === false || ! file_exists($lexical)) {
+            throw new PortableConfigurationException(
+                'MARKDOWN_HERO_EFFECT_DATA_MISSING',
+                "Hero effect_data [$data] is not a file in the site folder.",
+            );
+        }
+        $path = realpath($lexical);
+        if ($path === false || is_link($lexical) || ! is_file($path)
+            || ! str_starts_with($path, $root . DIRECTORY_SEPARATOR)
+        ) {
+            throw new PortableConfigurationException(
+                'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+                "Hero effect_data [$data] is a link or lies outside the site folder.",
+            );
+        }
+        $source = file_get_contents($path);
+        if (! is_string($source) || strlen($source) > 1048576) {
+            throw new PortableConfigurationException(
+                'MARKDOWN_HERO_EFFECT_DATA_INVALID',
+                "Hero effect_data [$data] is unreadable or larger than 1 MiB.",
+            );
+        }
+        try {
+            $value = json_decode($source, false, 512, JSON_THROW_ON_ERROR);
+        } catch (\JsonException $exception) {
+            throw new PortableConfigurationException(
+                'MARKDOWN_HERO_EFFECT_DATA_INVALID',
+                "Hero effect_data [$data] is not valid JSON.",
+                $exception,
+            );
+        }
+
+        // Re-encoded so no "</script", "<!--" or "&" sequence can end the
+        // script or change how the page reads it.
+        return '<script type="application/json" id="' . $name . '">' . json_encode(
+            $value,
+            JSON_THROW_ON_ERROR | JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION,
+        ) . '</script>';
     }
 
     /** @param array<string,string> $attributes */

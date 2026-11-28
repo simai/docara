@@ -24,6 +24,7 @@
       {"name": "effect", "type": "string", "required": false},
       {"name": "effect_theme", "type": "enum", "required": false, "default": "auto", "values": ["auto", "dark", "light"]},
       {"name": "effect_settings", "type": "string", "required": false},
+      {"name": "effect_data", "type": "string", "required": false},
       {"name": "side", "type": "enum", "required": false, "default": "right", "values": ["left", "right"]},
       {"name": "space", "type": "enum", "required": false, "default": "1", "values": ["0", "1", "2", "3", "4", "5", "6", "7", "8"]}
     ]

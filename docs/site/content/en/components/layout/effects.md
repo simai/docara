@@ -74,6 +74,7 @@ or `media=background`.
 | `effect` | An effect identifier from the catalogue, 2 to 41 characters, or the `https` address of its `effect.json` file inside the catalogue. |
 | `effect_theme` | The light or dark version of the effect: `auto` follows the page (the default), `dark` or `light`. |
 | `effect_settings` | The effect settings — a JSON object in single quotes, for example `'{"speed": 80}'`. effects.simai.io shows which settings an effect has. |
+| `effect_data` | A path from the site folder to a `.json` file with data the effect reads from the page, for example `data/registry-graph.json`. |
 
 ```markdown
 :::hero {layout=centered effect=aurora-curtain effect_theme=dark effect_settings='{"speed": 80}'}
@@ -94,6 +95,28 @@ that theme, so the text is readable at once.
 If the effect lacks the needed version, for example it only has a dark one
 and the page is light, the effect is not shown, and the Hero looks as it
 would without an effect.
+
+### Effect data
+
+Some effects draw the site's data, for example the graph of SIMAI Framework
+parts. Such an effect reads it from the page, from a
+`<script type="application/json">` whose `id` matches the effect name. Put
+the JSON file in the site folder and give its path in `effect_data`:
+
+```markdown
+:::hero {layout=stage effect=registry-graph effect_theme=dark effect_data="data/registry-graph.json"}
+# Framework parts and their links
+
+Each dot is a component, each line shows where it is used.
+:::
+```
+
+Docara checks that the file lies in the site folder and holds JSON, and
+inserts it after the Hero buttons as
+`<script type="application/json" id="registry-graph">`. Docara does not read
+the data format: the effect defines it. If the effect is given by an
+`effect.json` address, the name comes from the effect's folder. The file is
+up to 1 MiB; every build reads it again.
 
 ## More effects
 
@@ -246,8 +269,11 @@ each error are in the reference:
 | Code | When it occurs |
 | --- | --- |
 | `MARKDOWN_HERO_EFFECT_INVALID` | `effect` is neither an effect identifier nor an `effect.json` address. |
-| `MARKDOWN_HERO_EFFECT_REQUIRED` | `effect_theme` or `effect_settings` are set without `effect`. |
+| `MARKDOWN_HERO_EFFECT_REQUIRED` | `effect_theme`, `effect_settings` or `effect_data` are set without `effect`. |
 | `MARKDOWN_HERO_EFFECT_SETTINGS_INVALID` | `effect_settings` is not a JSON object. |
+| `MARKDOWN_HERO_EFFECT_DATA_MISSING` | The `effect_data` file is not in the site folder. |
+| `MARKDOWN_HERO_EFFECT_DATA_INVALID` | The `effect_data` file is not JSON or is larger than 1 MiB. |
+| `MARKDOWN_HERO_EFFECT_DATA_UNSAFE` | `effect_data` is not a path to a `.json` file inside the site folder, is a link or leaves the folder with `..`. |
 | `MARKDOWN_HERO_EFFECT_MEDIA_CONFLICT` | One Hero has both an effect and a background image. |
 | `MARKDOWN_COMPONENT_ATTRIBUTE_VALUE_INVALID` | `effect_theme` has a value other than `auto`, `dark` or `light`. |
 | `EFFECTS_CATALOGUE_REQUIRED` | A page uses an effect, but `docara.json` has no `effects.catalogue`. |

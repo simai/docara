@@ -17,6 +17,16 @@ All notable changes to Docara are recorded here. The format follows
   `value` renders exactly as before, and a blank value is an error
   (`CONTENT_COMPONENT_PROP_INVALID`). The badge stays static: it copies
   nothing on click.
+- **A hero effect can read data from a site file.** `:::hero {effect=…
+  effect_data="data/graph.json"}` embeds that JSON file from the site folder
+  after the hero's buttons as `<script type="application/json"
+  id="<effect name>">`, re-encoded so it cannot end the script; the effect
+  reads it from the page, and Docara does not read its format. The name is
+  the catalogue id, or the effect's folder for an `effect.json` address. A
+  missing file, invalid JSON or a file over 1 MiB, a path outside the site
+  folder or a link, and `effect_data` without `effect` stop the build with
+  `MARKDOWN_HERO_EFFECT_DATA_MISSING`, `MARKDOWN_HERO_EFFECT_DATA_INVALID`,
+  `MARKDOWN_HERO_EFFECT_DATA_UNSAFE` and `MARKDOWN_HERO_EFFECT_REQUIRED`.
 
 ### Changed
 

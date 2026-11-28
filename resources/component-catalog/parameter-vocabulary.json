@@ -222,6 +222,10 @@
             "components": ["hero"],
             "reason": "JSON settings passed to the background effect."
         },
+        "effect_data": {
+            "components": ["hero"],
+            "reason": "A site JSON file the background effect reads from the page."
+        },
         "display": {
             "components": ["math"],
             "reason": "Inline or block formula, the TeX term for the same choice."

@@ -194,6 +194,70 @@ final class HeroEffectTest extends TestCase
     }
 
     #[Test]
+    public function effect_data_embeds_a_site_json_file_after_the_actions(): void
+    {
+        $site = $this->dataSite(['data/graph.json' => '{"nodes": [{"n": "</script><!-- & \u2028 \u00e9", "w": 1.0}], "links": []}']);
+        try {
+            $html = $this->renderIn($site, ":::hero {layout=stage effect=registry-graph effect_theme=dark effect_data=\"data/graph.json\"}\n# Hero\n\nDescription.\n\n[Start](/start/)\n:::");
+            $script = '<script type="application/json" id="registry-graph">'
+                . '{"nodes":[{"n":"\u003C/script\u003E\u003C!-- \u0026 \u2028 ' . "\u{e9}" . '","w":1.0}],"links":[]}</script>';
+            self::assertSame(1, substr_count($html, $script));
+            self::assertStringNotContainsString('</script><!--', $html);
+            // After the hero's actions, in the text column: outside any
+            // aria-hidden element and before the section ends.
+            self::assertGreaterThan((int) strrpos($html, 'data-docara-hero-actions'), (int) strpos($html, $script));
+            self::assertMatchesRegularExpression('~</a></div>' . preg_quote($script, '~') . '</div>~', $html);
+            self::assertStringStartsWith('<section data-docara-block="hero" data-sf-effect="registry-graph"', $html);
+
+            // An effect.json address gives the script the effect's folder name;
+            // a split scene keeps the script out of its aria-hidden layer.
+            $address = self::CATALOGUE . 'effects/registry-graph/effect.json';
+            $split = $this->renderIn($site, ":::hero {layout=split effect=\"$address\" effect_data=data/graph.json}\n# Hero\n\nDescription.\n:::");
+            self::assertStringContainsString('<script type="application/json" id="registry-graph">', $split);
+            self::assertDoesNotMatchRegularExpression('~aria-hidden="true"[^>]*>[^<]*<script~', $split);
+        } finally {
+            (new Filesystem)->deleteDirectory($site);
+        }
+    }
+
+    #[Test]
+    public function invalid_effect_data_is_refused(): void
+    {
+        $outside = sys_get_temp_dir() . '/docara-effect-data-outside-' . bin2hex(random_bytes(6)) . '.json';
+        file_put_contents($outside, '{}');
+        $site = $this->dataSite([
+            'data/broken.json' => '{"nodes": [',
+            'data/graph.txt' => '{}',
+            'data/large.json' => '"' . str_repeat('a', 1048576) . '"',
+        ]);
+        symlink($outside, $site . '/data/link.json');
+        try {
+            foreach ([
+                'effect_data=data/graph.json' => 'MARKDOWN_HERO_EFFECT_REQUIRED',
+                'effect=registry-graph effect_data=data/missing.json' => 'MARKDOWN_HERO_EFFECT_DATA_MISSING',
+                'effect=registry-graph effect_data=data/broken.json' => 'MARKDOWN_HERO_EFFECT_DATA_INVALID',
+                'effect=registry-graph effect_data=data/large.json' => 'MARKDOWN_HERO_EFFECT_DATA_INVALID',
+                'effect=registry-graph effect_data=../outside.json' => 'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+                'effect=registry-graph effect_data=data/../../outside.json' => 'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+                'effect=registry-graph effect_data="' . $outside . '"' => 'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+                'effect=registry-graph effect_data=data/link.json' => 'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+                'effect=registry-graph effect_data=data/graph.txt' => 'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+                'effect="https://cdn.example/effect.json" effect_data=data/graph.json' => 'MARKDOWN_HERO_EFFECT_DATA_UNSAFE',
+            ] as $attributes => $code) {
+                try {
+                    $this->renderIn($site, ":::hero {media=none $attributes}\n# Hero\n\nDescription.\n:::");
+                    self::fail("[$attributes] was accepted.");
+                } catch (PortableConfigurationException $exception) {
+                    self::assertSame($code, $exception->errorCode, $attributes);
+                }
+            }
+        } finally {
+            (new Filesystem)->deleteDirectory($site);
+            @unlink($outside);
+        }
+    }
+
+    #[Test]
     public function the_site_catalogue_is_validated_and_written_to_the_boot_config(): void
     {
         self::assertNull(EffectsCatalogue::fromSite([]));
@@ -247,8 +311,10 @@ final class HeroEffectTest extends TestCase
         $root = (string) realpath($root);
         file_put_contents(
             $root . '/content/ru/components/hero.md',
-            "# Hero contract\n\n:::hero {effect=aurora-curtain effect_theme=auto effect_settings='{\"speed\":80}'}\n# Effect\n\nDescription.\n:::\n",
+            "# Hero contract\n\n:::hero {effect=aurora-curtain effect_theme=auto effect_settings='{\"speed\":80}' effect_data=data/graph.json}\n# Effect\n\nDescription.\n:::\n",
         );
+        mkdir($root . '/data');
+        file_put_contents($root . '/data/graph.json', '{"nodes": ["</script>"]}');
 
         try {
             try {
@@ -269,6 +335,8 @@ final class HeroEffectTest extends TestCase
                 '<section data-docara-block="hero" data-sf-effect="aurora-curtain" data-sf-effect-theme="auto" data-sf-effect-settings="{&quot;speed&quot;:80}"',
                 $html,
             );
+            // The page pipeline keeps the data script as written.
+            self::assertStringContainsString('</p><script type="application/json" id="aurora-curtain">{"nodes":["\\u003C/script\\u003E"]}</script></div>', $html);
             $boot = strpos($html, '<script data-docara-effects>window.SF_BOOT_CONFIG=window.SF_BOOT_CONFIG||{};window.SF_BOOT_CONFIG.effects={"catalogue":"' . self::CATALOGUE . '"};</script>');
             self::assertIsInt($boot);
             // After the Framework boot configuration, which assigns over it.
@@ -280,6 +348,25 @@ final class HeroEffectTest extends TestCase
         } finally {
             $files->deleteDirectory($root);
         }
+    }
+
+    /** @param array<string,string> $files */
+    private function dataSite(array $files): string
+    {
+        $root = sys_get_temp_dir() . '/docara-effect-data-' . bin2hex(random_bytes(8));
+        mkdir($root . '/content/ru', 0777, true);
+        mkdir($root . '/data', 0777, true);
+        file_put_contents($root . '/data/graph.json', '{"nodes":[]}');
+        foreach ($files as $path => $text) {
+            file_put_contents($root . '/' . $path, $text);
+        }
+
+        return (string) realpath($root);
+    }
+
+    private function renderIn(string $site, string $source): string
+    {
+        return (new PortableMarkdownRenderer)->render($source, $site, $site . '/content/ru/index.md');
     }
 
     private function render(string $source): string

@@ -1,7 +1,7 @@
 {
     "schema": "docara.framework_view_utilities.v1",
-    "compatibility_id": "ui-4f5678e8c0ed",
-    "registry_sha256": "a1b4674471ccb06cb2ddfd141bc40616a90998b6fb7558fc42e4b2a7fcab68ff",
+    "compatibility_id": "ui-da57c86bfa12",
+    "registry_sha256": "2052817658f4a5eb1d25a2ec9673fcea2ccf42fcb19572be304e4c50039626e8",
     "utilities": [
         "bg-surface-page",
         "border-bottom-1",

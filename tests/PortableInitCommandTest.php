@@ -189,13 +189,13 @@ class PortableInitCommandTest extends TestCase
 
         $this->assertSame('docara.framework_lock.v1', $lock['schema']);
         $this->assertSame('larena.ui.frontend_runtime_lock.v3', $lock['runtime']['schema']);
-        $this->assertSame('ui-4f5678e8c0ed', $lock['runtime']['pair_id']);
-        $this->assertSame('4f5678e8c0ed77938a4bb880d44086e786ee36ac', $lock['runtime']['ui']['commit']);
-        $this->assertSame('4f5678e8c0ed77938a4bb880d44086e786ee36ac', $lock['runtime']['ui_smart']['commit']);
-        $this->assertSame('0c90f0078eb901ed7f8d79a5cc8282e032bc62da', $lock['runtime']['framework_registry']['source']['commit']);
+        $this->assertSame('ui-da57c86bfa12', $lock['runtime']['pair_id']);
+        $this->assertSame('da57c86bfa12fe4449c50b5a412028220d5beb3b', $lock['runtime']['ui']['commit']);
+        $this->assertSame('da57c86bfa12fe4449c50b5a412028220d5beb3b', $lock['runtime']['ui_smart']['commit']);
+        $this->assertSame('cd0a3bce4da73a3abcaa319add5a94bb8c5c3e11', $lock['runtime']['framework_registry']['source']['commit']);
         $this->assertSame('4b055d09926fec4c32f2ae43b2e7e0a6f64d7663', $lock['manifests']['ui.button']['provider_revision']);
-        $this->assertSame('0604d8998e0d5555d093df7461190a54debad2a1d35de8b470471c8f586cc4fa', $lock['manifests']['ui.button']['sha256']);
-        $this->assertSame('02ad954eeeec50d0b3325198e2e2043849995204f7c3326dc81c8bdca781d983', $lock['manifests']['ui.alert']['sha256']);
+        $this->assertSame('f637f1fd8c8e78f1888d35cb4c60ccf336023539868e96e13b32c8b23a25f6b1', $lock['manifests']['ui.button']['sha256']);
+        $this->assertSame('748a0b96c73def03e59bd710f8b8a53c797478e3f658a29a4a317ae041f3930b', $lock['manifests']['ui.alert']['sha256']);
         $this->assertSame('docara.framework_asset_projection.v1', $lock['asset_projection']['schema']);
         $this->assertSame('_docara/framework-runtime', $lock['asset_projection']['mount']);
         $this->assertSame('simai/ui', $lock['asset_projection']['source']['provider']);
@@ -222,8 +222,8 @@ class PortableInitCommandTest extends TestCase
             'smart/button-icon/css/button-icon.min.css' => 'a8e4966b896823f60e67c061348ecb4567ee7544abb1626002b0eafbaae03835',
             'smart/button-icon/js/button-icon.js' => 'bb783a03ecd342b10db63566555aaab585a1003f03c5e1d0df8e10e6b863640f',
             'smart/button-icon/js/button-icon.min.js' => 'ac29e4424a3c4d59af50f27b8c57d466548f7e73d71dd2e8d485c6481885dc8b',
-            'smart/button/js/button.js' => 'c47017fc31c76b495bda5fc1af7c761e7742c6edb4ee783c2217f5dd2c404015',
-            'smart/button/js/button.min.js' => '3ee9fdc6f92203369ccd5a896ea4d63cc1ef9d091c828053c2a052c1d998db41',
+            'smart/button/js/button.js' => '2709fd500c7414876a5de04b8541fb6cc3d31242ddfb1bea3be7a9cfec760b2f',
+            'smart/button/js/button.min.js' => '48a3b9d91896238e200e0bda41dfca80427aff1209049962fe199846e6bc9bcd',
             'smart/icon/js/icon.js' => '3a21cbb64334889f30ff529eb1596330ca09a7859ec3078bc98d3c0b8f755c6a',
             'smart/icon/js/icon.min.js' => 'f8dfa7c0d442519a3b4cf3bdcf819f1e97f392eba244019b469d21edcaf9a57e',
             'smart/modal/js/modal.js' => 'b563b140b1c617e0ac24cc0b7e36a3e9e6e6e3a9db7930dab334bbdf0bd12f35',

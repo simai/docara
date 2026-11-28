@@ -71,12 +71,14 @@ All notable changes to Docara are recorded here. The format follows
   for it. sf-settings has no close button when it stands in a page's window,
   so the sheet keeps its own close button over the end of the panel's head.
 
-- **SIMAI Framework pair `ui-4f5678e8c0ed`.** Docara pins Framework group
-  build 20 (core.runtime 1.70.0, core.styles 1.26.0; runtime projection of
-  2,918 files; contract registry bound at `0c90f0078`; npm
-  `@simai-studio/ui` 5.20261127.1637). The admitted `ui.*` manifests name the
-  new release and keep their settings. The lock Docara 3.20.0 shipped
-  (`ui-73df5d1b4d4c`) keeps building with the bundled release.
+- **SIMAI Framework pair `ui-da57c86bfa12`.** Docara pins Framework group
+  build 21 (core.runtime 1.71.0; runtime projection of 2,918 files; contract
+  registry bound at `cd0a3bce4`; npm `@simai-studio/ui` 5.20261128.1600). Its
+  sf-header-site 1.17.1 counts the section links' margins when it fits the
+  row, so the header keeps six sections from about 1254 px and collapses at
+  its own width (C437). The admitted `ui.*` manifests name the new release and
+  keep their settings. The lock Docara 3.20.0 shipped (`ui-73df5d1b4d4c`)
+  keeps building with the bundled release.
 - **The header fits six sections beside its tools.** Above the narrow layout
   (60rem) the header bar fits its own row (sf-header-site 1.17 `fit`): when
   the row is short, the search first gives way to its glyph (keeping its name,

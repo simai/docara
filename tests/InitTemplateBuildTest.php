@@ -153,7 +153,7 @@ final class InitTemplateBuildTest extends TestCase
 
         self::assertSame([], $verification['broken']);
         $catalog = json_decode((string) file_get_contents($site . '/build_production/_docara/component-catalog.json'), true, 512, JSON_THROW_ON_ERROR);
-        self::assertSame('ui-4f5678e8c0ed', $catalog['framework_pair'], 'The site is served the bundled release.');
+        self::assertSame('ui-da57c86bfa12', $catalog['framework_pair'], 'The site is served the bundled release.');
     }
 
     /** @param list<string> $arguments */

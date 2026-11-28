@@ -133,7 +133,7 @@ Docara 3.0 содержит закреплённый релиз SIMAI Framework 
 `ui-141822273efe` в версиях 3.15.0–3.17.0,
 `ui-dc9fc39aeb26` в версиях 3.18.0–3.19.0,
 `ui-73df5d1b4d4c` в версии 3.20.0,
-`ui-4f5678e8c0ed` в более поздних версиях. Для сборки
+`ui-da57c86bfa12` в более поздних версиях. Для сборки
 больше не нужны отдельная копия Framework и переменные окружения:
 `DOCARA_SIMAI_UI_ROOT` и `SIMAI_UI_ROOT` можно убрать из окружения сборки и
 CI. Эти переменные остаются необязательными и нужны только для сборки с другой
@@ -232,7 +232,7 @@ php vendor/bin/docara update --apply
 php -r 'echo json_decode(file_get_contents("simai-framework.lock.json"), true)["runtime"]["pair_id"], PHP_EOL;'
 ```
 
-Значения `ui-4f5678e8c0ed` (текущий релиз), `ui-73df5d1b4d4c` (Docara
+Значения `ui-da57c86bfa12` (текущий релиз), `ui-73df5d1b4d4c` (Docara
 3.20.0), `ui-dc9fc39aeb26` (Docara
 3.18.0–3.19.0), `ui-141822273efe` (Docara
 3.15.0–3.17.0), `ui-7fb26d395af2` (Docara 3.14.3), `ui-b4a77681f0a7` (Docara 3.14.0–3.14.2), `ui-2a671352d67b` (Docara

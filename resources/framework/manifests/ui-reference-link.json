@@ -224,7 +224,7 @@
         "runtime_lock": "resources/framework/runtime-lock.json",
         "upstream_component": "simai/ui:distr/smart/reference-link",
         "upstream_contract": "simai/ui:distr/smart/reference-link/component.json",
-        "upstream_revision": "4f5678e8c0ed77938a4bb880d44086e786ee36ac",
+        "upstream_revision": "da57c86bfa12fe4449c50b5a412028220d5beb3b",
         "reference_status": "source_backed"
     }
 }

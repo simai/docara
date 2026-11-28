@@ -64,7 +64,7 @@ final class FrameworkComponentRuntimeTest extends TestCase
         $candidate = $this->lock();
         self::assertNull($candidate['runtime']['tag']);
         self::assertSame(
-            'ui-4f5678e8c0ed',
+            'ui-da57c86bfa12',
             FrameworkLock::fromArray($candidate)->pairId(),
         );
 

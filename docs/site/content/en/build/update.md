@@ -134,7 +134,7 @@ in versions 3.0.0–3.0.5, `ui-25beeb814ae8` in versions 3.1.0–3.5.0,
 `ui-141822273efe` in versions 3.15.0–3.17.0,
 `ui-dc9fc39aeb26` in versions 3.18.0–3.19.0,
 `ui-73df5d1b4d4c` in version 3.20.0,
-`ui-4f5678e8c0ed` in later versions. A build no longer needs
+`ui-da57c86bfa12` in later versions. A build no longer needs
 a separate Framework copy or environment variables: you can remove
 `DOCARA_SIMAI_UI_ROOT` and `SIMAI_UI_ROOT` from the build environment and from
 CI. These variables stay optional and are needed only to build with another
@@ -236,7 +236,7 @@ Look at the `runtime.pair_id` value in `simai-framework.lock.json`:
 php -r 'echo json_decode(file_get_contents("simai-framework.lock.json"), true)["runtime"]["pair_id"], PHP_EOL;'
 ```
 
-The values `ui-4f5678e8c0ed` (the current release), `ui-73df5d1b4d4c` (Docara
+The values `ui-da57c86bfa12` (the current release), `ui-73df5d1b4d4c` (Docara
 3.20.0), `ui-dc9fc39aeb26` (Docara
 3.18.0–3.19.0), `ui-141822273efe` (Docara
 3.15.0–3.17.0), `ui-7fb26d395af2` (Docara 3.14.3), `ui-b4a77681f0a7` (Docara 3.14.0–3.14.2), `ui-2a671352d67b` (Docara

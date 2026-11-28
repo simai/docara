@@ -30,10 +30,11 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Changed
 
-- **Theme options in the reader settings show their glyphs.** The theme
-  choice of the sf-settings panel lists System, Light and Dark with the
-  computer, sun and moon icons, the option icons the sf-settings
-  documentation shows for a theme choice.
+- **Theme options in the reader settings carry their glyphs.** The theme
+  choice passes the computer, sun and moon icons to sf-settings for System,
+  Light and Dark, the option icons the sf-settings documentation shows for a
+  theme choice; the menu draws them, the panel look of this Framework pair
+  does not yet.
 - **The narrow layout follows the header.** The lg step (sidebar, header
   links, one-column grid) reads the page body width instead of the window:
   the Framework header collapses at its own width, the window minus a
@@ -66,10 +67,10 @@ All notable changes to Docara are recorded here. The format follows
   reader's stored values into `sf-settings` and applies its
   `sf-settings-changed` and `sf-settings-reset`; the same file now serves both
   views. Stored choices keep their key (`docara.preferences.<site>.v1`), so
-  readers keep what they chose. The reset button's text is now the
-  Framework's word ("Reset"), not `reset_label`; sf-settings has no setting
-  for it. sf-settings has no close button when it stands in a page's window,
-  so the sheet keeps its own close button over the end of the panel's head.
+  readers keep what they chose. The panel's head draws its own close button
+  (sf-settings in a window that draws none of its own), named by
+  `close_label`, and the reset button keeps `reset_label`; Docara draws no
+  close button of its own.
 
 - **SIMAI Framework pair `ui-da57c86bfa12`.** Docara pins Framework group
   build 21 (core.runtime 1.71.0; runtime projection of 2,918 files; contract

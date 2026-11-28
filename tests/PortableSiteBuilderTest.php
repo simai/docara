@@ -1079,7 +1079,7 @@ MD);
             self::assertStringContainsString('data-sf-modal-open="docara-reader-settings-dialog"', $html);
             self::assertStringContainsString('data-docara-reader-settings-dialog', $html);
             // The side panel is the Framework sf-settings panel look in the window.
-            self::assertMatchesRegularExpression('~<sf-settings data-docara-smart="docara\.preferences" data-docara-view="side-panel" data-docara-reader-settings-panel look="panel" size="1" label="[^"]+">~', $html);
+            self::assertMatchesRegularExpression('~<sf-settings data-docara-smart="docara\.preferences" data-docara-view="side-panel" data-docara-reader-settings-panel look="panel" size="1" label="[^"]+" close-label="[^"]+" reset-label="[^"]+">~', $html);
             self::assertStringNotContainsString('sf-segmented class="docara-preferences-options"', $html);
             self::assertStringNotContainsString('data-docara-reader-settings-reset', $html);
             self::assertStringContainsString('position="right"', $html);
@@ -1123,7 +1123,8 @@ MD);
             self::assertStringNotContainsString('function trapDialogTab(dialog,event)', $surface);
             self::assertStringContainsString("customElements.whenDefined('sf-settings')", $surface);
             self::assertStringNotContainsString('[data-docara-reader-settings-trigger]:focus-visible', $surface);
-            self::assertStringContainsString('data-docara-reader-settings-close', $html);
+            // The panel's own close (sf-settings in a window that draws none) closes it; Docara draws no second one.
+            self::assertStringNotContainsString('data-docara-reader-settings-close', $html);
             self::assertStringNotContainsString('[data-docara-reader-settings-close]:focus-visible', $surface);
             self::assertStringContainsString('[data-docara-component-details-summary]:focus-visible', $surface);
             self::assertStringNotContainsString('sf-button>button:focus-visible', $surface);

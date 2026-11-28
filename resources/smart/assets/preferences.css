@@ -14,9 +14,6 @@
 .docara-preferences-sheet{position:relative;display:flex;flex-direction:column;block-size:100%;min-block-size:0}
 .docara-preferences-sheet>sf-settings{display:flex;flex-direction:column;flex:1 1 auto;min-block-size:0;--sf-popup-panel-width:100%}
 .docara-preferences-sheet .sf-settings-panel{flex:1 1 auto}
-/* sf-settings draws its close button only as a popup; standing in the page's
-   window, the window's close button takes the end of the panel's head. */
-.docara-preferences-close{position:absolute;z-index:1;inset-block-start:var(--sf-space-1\/4);inset-inline-end:var(--sf-space-1\/4)}
 @media(max-width:40rem){
   .docara-preferences-panel{inline-size:100vw}
 }

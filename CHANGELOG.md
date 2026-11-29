@@ -100,6 +100,20 @@ All notable changes to Docara are recorded here. The format follows
   element's padding variables, so six sections stay in the row from about
   1254 px.
 
+### Fixed
+
+- **A phone sheet opened in a sandbox example shows whole.** On a narrow
+  screen a SIMAI Framework menu or settings sheet docks to the bottom of the
+  example frame, and the Framework caps the sheet and the list inside it at
+  the frame's height less 24 px. The frame measured the sheet with only the
+  sheet's own cap lifted, so it did not grow and a 66 px example showed a
+  sliver of the sheet. The frame now lifts the caps of the sheet's scrolling
+  lists as well and keeps the sheet's top gap, so it grows to the whole sheet
+  while it is open (up to the page's screen height, beyond which the sheet
+  scrolls inside as on a phone) and goes back when it closes. A toast area
+  pinned to the frame's bottom takes the same rule: the gap above it is the
+  one its cap leaves, at least 12 px as before.
+
 ## [3.20.0] - 2026-11-26
 
 ### Added

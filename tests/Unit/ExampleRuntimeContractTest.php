@@ -440,6 +440,51 @@ JS;
         self::assertStringNotContainsString('Math.min(4096', $shell);
     }
 
+    public function test_a_sheet_docked_to_the_frame_bottom_reports_the_height_of_its_capped_list(): void
+    {
+        $renderer = (string) file_get_contents(dirname(__DIR__, 2) . '/src/PortableSite/PortableMarkdownRenderer.php');
+        self::assertSame(1, preg_match('/\nfunction naturalBlockSize\(layer\)\{.*?return size\}\n/s', $renderer, $match));
+        $node = (new ExecutableFinder)->find('node');
+        self::assertIsString($node, 'The sheet check runs the function in Node.js.');
+
+        // A Framework phone sheet in a 146 px frame: the sheet is capped at the
+        // frame less 24 (122), its list at 94 and scrolls 190; a handle row
+        // takes 28. Lifting only the sheet's cap still reads 122.
+        $script = <<<'JS'
+function element(name,cap,overflow,content){
+  const values={},priorities={};
+  return{name,overflow,
+    style:{getPropertyValue(key){return values[key]||''},getPropertyPriority(key){return priorities[key]||''},setProperty(key,value,priority){values[key]=value;priorities[key]=priority||''},removeProperty(key){delete values[key];delete priorities[key]}},
+    capped(){return values['max-block-size']==='none'?Infinity:(values['max-block-size']?parseFloat(values['max-block-size']):cap)},
+    content};
+}
+const list=element('list',94,'auto',()=>190),icon=element('icon',Infinity,'clip',()=>22);
+const listHeight=()=>Math.min(list.capped(),list.content());
+const sheet=element('sheet',122,'hidden',()=>28+listHeight());
+const height=(item)=>item===sheet?Math.min(sheet.capped(),sheet.content()):item===list?listHeight():20;
+for(const item of [sheet,list,icon]){
+  item.getBoundingClientRect=()=>({height:height(item)});
+  Object.defineProperty(item,'clientHeight',{get:()=>height(item)});
+  Object.defineProperty(item,'scrollHeight',{get:()=>Math.max(height(item),item.content())});
+}
+sheet.querySelectorAll=()=>[list,icon];
+globalThis.getComputedStyle=(item)=>({overflowY:item.overflow});
+let bodyObserver=null;
+JS;
+        $script .= $match[0] . <<<'JS'
+const size=naturalBlockSize(sheet);
+process.stdout.write(JSON.stringify({size,after:height(sheet),listCap:list.style.getPropertyValue('max-block-size'),sheetCap:sheet.style.getPropertyValue('max-block-size')}));
+JS;
+        $process = new Process([$node, '-e', $script]);
+        $process->mustRun();
+        $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+
+        self::assertSame(218, $result['size'], 'The sheet reports its handle row and its whole list.');
+        self::assertSame(122, $result['after'], 'The caps come back after the measure.');
+        self::assertSame('', $result['listCap']);
+        self::assertSame('', $result['sheetCap']);
+    }
+
     public function test_example_controls_keep_responsive_viewer_and_soft_wrap_scopes_separate(): void
     {
         $root = dirname(__DIR__, 2);

@@ -518,7 +518,13 @@ MD);
         self::assertStringContainsString('function bottomPinned(layer)', $web);
         self::assertStringContainsString('map.get(&apos;top&apos;).toString()===&apos;auto&apos;', $web);
         self::assertStringContainsString('function naturalBlockSize(layer)', $web);
-        self::assertStringContainsString('layer.style.setProperty(&apos;max-block-size&apos;,&apos;none&apos;,&apos;important&apos;)', $web);
+        self::assertStringContainsString('part.style.setProperty(&apos;max-block-size&apos;,&apos;none&apos;,&apos;important&apos;)', $web);
+        // A phone sheet docked to the frame's bottom is capped at the frame's
+        // height less its top gap, and so is its scrolling list: both caps are
+        // lifted, the top gap counts, and the page's screen bounds the sheet.
+        self::assertStringContainsString('/^(auto|scroll)$/.test(getComputedStyle(part).overflowY)', $web);
+        self::assertStringContainsString('gap=Math.max(12,Number.isFinite(cap)&amp;&amp;cap&lt;viewport?viewport-cap-below:0)', $web);
+        self::assertStringContainsString('if(pageHeight&gt;0)need=Math.min(need,Math.max(pageHeight-below,layerRect.height+gap));', $web);
         self::assertStringContainsString('if(bodyObserver)bodyObserver.takeRecords()', $web);
         self::assertStringContainsString('if(childStyle.position===&apos;fixed&apos;&amp;&amp;bottomPinned(child))', $web);
         self::assertStringContainsString('pinnedExtent=Math.max(pinnedExtent,Math.max(0,innerHeight-childRect.bottom)+naturalBlockSize(child))', $web);

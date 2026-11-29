@@ -127,12 +127,12 @@ final class SiteThemeTest extends TestCase
         self::assertStringContainsString('  --sf-tertiary-40: #00677d;', $css);
         self::assertStringContainsString('  --sf-neutral-98: #f7faf5;', $css);
         self::assertStringNotContainsString('--sf-error-', $css, 'No theme moves the status hues.');
-        self::assertSame('/* docara-theme: #0a7d4f (hue 161, chroma 85), SIMAI Framework ui-da57c86bfa12 SF.ThemePalette.themeToCss */', $comment);
+        self::assertSame('/* docara-theme: #0a7d4f (hue 161, chroma 85), SIMAI Framework ui-23a7f858ed53 SF.ThemePalette.themeToCss */', $comment);
 
         $receipt = $result['receipt'];
         self::assertSame('docara.site_theme.v1', $receipt['schema']);
         self::assertSame(['hue' => 161, 'chroma' => 85], $receipt['palette']);
-        self::assertSame('ui-da57c86bfa12', $receipt['framework']['pair_id']);
+        self::assertSame('ui-23a7f858ed53', $receipt['framework']['pair_id']);
         self::assertSame(146, $receipt['stylesheet']['variables']);
         self::assertSame('docara-theme.' . hash('sha256', $result['content']) . '.css', $receipt['stylesheet']['filename']);
 
@@ -162,6 +162,15 @@ final class SiteThemeTest extends TestCase
         self::assertSame('Tuned', SiteTheme::choiceTitle($theme->choices[1], 'en'));
         self::assertArrayNotHasKey('choices', $alone['receipt'], 'A theme without choices keeps its receipt.');
         self::assertArrayNotHasKey('choices', $alone['receipt']['input']);
+        // The colour each option of the reader's colour field stands for:
+        // tones 40 and 80, the ones --sf-primary reads in each theme.
+        self::assertSame(['site', 'brick', 'tuned'], array_keys($result['swatches']));
+        self::assertSame('#00696c', $result['swatches']['tuned']['light']);
+        foreach (['site' => ':root {', 'brick' => ':root[data-docara-color="brick"] {'] as $id => $selector) {
+            $rule = substr($result['content'], (int) strpos($result['content'], $selector));
+            self::assertStringContainsString('  --sf-primary-40: ' . $result['swatches'][$id]['light'] . ';', $rule);
+            self::assertStringContainsString('  --sf-primary-80: ' . $result['swatches'][$id]['dark'] . ';', $rule);
+        }
     }
 
     #[Test]
@@ -175,6 +184,9 @@ final class SiteThemeTest extends TestCase
         self::assertStringNotContainsString("\n:root {", $result['content']);
         self::assertNull($result['receipt']['palette']);
         self::assertSame(146, $result['receipt']['stylesheet']['variables']);
+        // The site's own colour is the Framework's default primary.
+        self::assertSame(['light' => '#005bbe', 'dark' => '#acc7ff'], $result['swatches']['site']);
+        self::assertSame(['site', 'forest'], array_keys($result['swatches']));
     }
 
     #[Test]

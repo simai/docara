@@ -508,11 +508,18 @@ final readonly class PortableSiteBuilder
                     'theme_stylesheet_url' => rtrim($localeUrls->deploymentBase(), '/') . '/_docara/'
                         . $themeStylesheet['receipt']['stylesheet']['filename'],
                 ]),
-                // The reader's colour choices, titled in the page's language.
+                // The reader's colour choices, titled in the page's language,
+                // with the colour each stands for (and the site's own).
                 'theme_choices' => array_map(static fn (array $choice): array => [
                     'id' => $choice['id'],
                     'title' => SiteTheme::choiceTitle($choice, $pageLocale),
+                    ...(isset($themeStylesheet['swatches'][$choice['id']])
+                        ? ['swatch' => $themeStylesheet['swatches'][$choice['id']]]
+                        : []),
                 ], $siteTheme?->choices ?? []),
+                ...(isset($themeStylesheet['swatches']['site'])
+                    ? ['theme_site_swatch' => $themeStylesheet['swatches']['site']]
+                    : []),
                 'content_html' => $contentHtml,
                 'document_artifact' => $pageResult->documentArtifact,
                 'document_ir' => $pageResult->document,

@@ -157,6 +157,12 @@
                 "runtime_projection_packet_sha256": "d0e715eb008f322afdb06514a36ebc896dd26d46ea4ca4dfd1db0650bc67d494",
                 "runtime_projection_files": 2918,
                 "runtime_projection_manifest_sha256": "df672c5bd9f4909053b0f128020470e26233b8ed09322af6dba26c1c1933709e"
+            },
+            {
+                "runtime_sha256": "3f6c8fcd5b6097e762483961837f8c59a151885b9c22ae4ce84e52a41614805b",
+                "runtime_projection_packet_sha256": "7a066ada1f9f990514a254d8b0baab7d6c9e04aceaee0b7a336d74672a40d025",
+                "runtime_projection_files": 2918,
+                "runtime_projection_manifest_sha256": "c02168d2c8b7b9830a521310e264f588f9331532d028f4a80dd9952f7783ec38"
             }
         ],
         "superseded_typography_projections": [
@@ -171,44 +177,44 @@
         ]
     },
     "runtime": "simai-framework",
-    "pair_id": "ui-da57c86bfa12",
-    "bundle_id": "ui-da57c86bfa12-registry-20528176-verified-commit-candidate-v1",
+    "pair_id": "ui-23a7f858ed53",
+    "bundle_id": "ui-23a7f858ed53-registry-389757e7-verified-commit-candidate-v1",
     "publication_profile": "verified-commit-candidate-v1",
     "tag": null,
     "ui": {
         "tag": null,
-        "commit": "da57c86bfa12fe4449c50b5a412028220d5beb3b",
+        "commit": "23a7f858ed53bfdbf42a7a187dc97ccd15d61de0",
         "tree": "distr",
         "mount": "ui",
-        "sha256": "c4ed977806ccea110495beae444ade89819fd274994d28661d59debab6927cb6",
-        "files": 18439
+        "sha256": "eb118f019bef3350a63c7c5b186fae2a8db8979fbe0ac9448ca9f7ef3859da3c",
+        "files": 18455
     },
     "ui_smart": {
         "tag": null,
-        "commit": "da57c86bfa12fe4449c50b5a412028220d5beb3b",
+        "commit": "23a7f858ed53bfdbf42a7a187dc97ccd15d61de0",
         "tree": "distr/smart",
         "mount": "ui",
-        "sha256": "9eb5ee64865e95a7894ba23cf86d5d9c586495f67fdb84b24ce136b31ba41035",
-        "files": 5664
+        "sha256": "ee3e819352059ffbb9a8b1d0a3461868982cdbaa98ba6a682ef3a868f6473849",
+        "files": 5680
     },
     "framework_registry": {
         "schema_id": "simai.framework.contract-registry",
-        "compatibility_id": "ui-da57c86bfa12",
+        "compatibility_id": "ui-23a7f858ed53",
         "profile": "plain-assets-v1",
         "relative_path": "contracts/generated/framework-contract-registry.json",
-        "file_sha256": "2052817658f4a5eb1d25a2ec9673fcea2ccf42fcb19572be304e4c50039626e8",
+        "file_sha256": "389757e7732d3aa1f13b3552489172080f6021642ab075dff34daa925bbec14a",
         "source": {
-            "commit": "cd0a3bce4da73a3abcaa319add5a94bb8c5c3e11",
+            "commit": "7a9e9a4ce64769cd1ccce8e357149c14f18966d2",
             "tree": "contracts/generated",
-            "tree_oid": "d4a3b97fc106babcdf371cbf6dc079d45d38635a",
+            "tree_oid": "95ab791ee7046458c4b3f6da3b6a254875afd242",
             "mount": "contract",
-            "sha256": "838f342103e678811077f8a334d14f4fad91184db7d6396ae3674a8ffd576179",
+            "sha256": "90854fd81194d4721f60d85a91374316f7b4410cbe707e46c5f99e8245212028",
             "files": 2
         },
         "documentation_source": {
             "schema": "docara.documentation_source.v1",
             "relative_path": "contracts/generated/documentation-source.json",
-            "file_sha256": "24405ed71931fbfda49a8ec445762ef9af670fef9fb739226454b6f3797992b6"
+            "file_sha256": "baf4c50c2aae7a6c83ca97261492e5bc19cba06c200bbf5104915c207c9591a5"
         }
     },
     "boot": {
@@ -2270,12 +2276,15 @@
             "javascript": "smart/smart/menu/js/menu.js",
             "css": "smart/smart/menu/css/menu.css",
             "attributes": [
+                "adapt",
                 "appearance",
                 "aria-label",
                 "bordered",
+                "branches",
                 "collapse",
                 "current",
                 "current-from-location",
+                "first-level",
                 "indicator",
                 "items",
                 "keep-current",
@@ -2284,10 +2293,13 @@
                 "open-on",
                 "orientation",
                 "overflow",
+                "panels",
+                "remember",
                 "root-class",
                 "root-style",
                 "search",
                 "search-placeholder",
+                "side",
                 "sticky",
                 "template",
                 "toggle-label"

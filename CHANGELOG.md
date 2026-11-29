@@ -89,6 +89,20 @@ All notable changes to Docara are recorded here. The format follows
   its own width (C437). The admitted `ui.*` manifests name the new release and
   keep their settings. The lock Docara 3.20.0 shipped (`ui-73df5d1b4d4c`)
   keeps building with the bundled release.
+- **SIMAI Framework pair `ui-23a7f858ed53`.** Docara pins Framework group
+  build 22 (core.runtime 1.72.0; runtime projection of 2,918 files; contract
+  registry bound at `7a9e9a4ce`; npm `@simai-studio/ui` 5.20261129.1334). In
+  the reader settings each option of the colour field («Цвет») shows the
+  colour it stands for as a swatch (sf-settings 1.13.1 `swatch`): the primary
+  colour of the choice's palette in the light and the dark theme (tones 40 and
+  80), and for «Site» the site's own palette, or the Framework's default one
+  when `theme` sets no colour. The settings panel now draws the option and
+  setting glyphs. The universal menu of sf-menu 1.17.1 (C436) leaves the
+  documentation tree and the header row as they were: the tree is a static
+  menu list and the header row keeps `collapse="none"`, so a phone opens one
+  header drawer. The admitted `ui.*` manifests name the new release and keep
+  their settings. The lock Docara 3.21.0 shipped (`ui-da57c86bfa12`) keeps
+  building with the bundled release.
 - **The header fits six sections beside its tools.** Above the narrow layout
   (60rem) the header bar fits its own row (sf-header-site 1.17 `fit`): when
   the row is short, the search first gives way to its glyph (keeping its name,

@@ -221,6 +221,25 @@
         "header_navigation": {
             "$ref": "presentation.schema.json#/$defs/header_navigation"
         },
+        "header": {
+            "description": "How the site header draws its own controls.",
+            "type": "object",
+            "properties": {
+                "language": {
+                    "description": "The language picker in the header and in the phone side panel.",
+                    "type": "object",
+                    "properties": {
+                        "trigger": {
+                            "description": "What the picker's button shows: code (the default) the language icon, the code of the current language and an arrow; icon the language icon alone, a square button like the other header icons; name the language icon and the current language's own name, as a link. code and icon keep a fixed width; name is as wide as the language's name.",
+                            "type": "string",
+                            "enum": ["code", "icon", "name"]
+                        }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        },
         "search": {
             "$ref": "presentation.schema.json#/$defs/search"
         },

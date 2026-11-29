@@ -224,6 +224,9 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
                     'github' => strtolower((string) parse_url((string) $page['header_repository'], PHP_URL_HOST)) === 'github.com',
                 ]
                 : null,
+            in_array($page['header_language_trigger'] ?? null, ['icon', 'name'], true)
+                ? (string) $page['header_language_trigger']
+                : 'code',
         ));
         $portalHome = $this->portalHome($page);
         // The bar collapses where Docara's narrow layout begins: below lg

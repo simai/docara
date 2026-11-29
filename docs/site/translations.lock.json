@@ -2334,11 +2334,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/docara-json.md",
-            "source_sha256": "5e627af429bf45636d837ee693d3bb5506a1ae6cf74f65a920678c41a2c4447d",
-            "source_structure_sha256": "856b18d4c4ecbbccc4b821319a84f0bbcb6781afa5cb6cb1bc3f8b391188fd5d",
+            "source_sha256": "57400af73d44f4ad275e2a5401b3f3f5c0f896359fff76fbc5116066f6f9a333",
+            "source_structure_sha256": "d660bc51eef578b065a58b4f20f6301687f5689918cbb4353a68306c022f7eb5",
             "target_path": "content/en/reference/docara-json.md",
-            "target_sha256": "b8aca0605c988f14dd36f15961058107c85804d156d4a59d1e2e08d80c51dad3",
-            "target_structure_sha256": "856b18d4c4ecbbccc4b821319a84f0bbcb6781afa5cb6cb1bc3f8b391188fd5d"
+            "target_sha256": "24d4559643a9bd9113882c8ebbd0d1bd25173523a9a34387ca0fe459e10bb70e",
+            "target_structure_sha256": "d660bc51eef578b065a58b4f20f6301687f5689918cbb4353a68306c022f7eb5"
         },
         {
             "key": "reference/errors.md",
@@ -2574,11 +2574,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/settings/branding-and-theme.md",
-            "source_sha256": "1270993ca2e608179f88236e9ae46cfa0bc6f51f2527f8c77ef0b09778f6f270",
-            "source_structure_sha256": "5ebe6c03fab4b82ddde34b351ab8531a23b3f1366f438321a96bec95f4b52779",
+            "source_sha256": "b7b6165e26fe156a4e4cca6182473835b065eb116417d5043b8408330dd3dccc",
+            "source_structure_sha256": "1e0cf323ee4e2a1e763b031aeb16b8715ddca63cfbf3f6cf401f1734e08cf8ee",
             "target_path": "content/en/settings/branding-and-theme.md",
-            "target_sha256": "09e0e56b9c0e568e6ce4046e8528cbbaa51b26c05e3f3fce8a2a83f923c51404",
-            "target_structure_sha256": "5ebe6c03fab4b82ddde34b351ab8531a23b3f1366f438321a96bec95f4b52779"
+            "target_sha256": "ed67d9d229ffa9ffcb41783e2137433546190c642e1043beec6592ed7b1ecc0e",
+            "target_structure_sha256": "1e0cf323ee4e2a1e763b031aeb16b8715ddca63cfbf3f6cf401f1734e08cf8ee"
         },
         {
             "key": "settings/layout-and-regions.md",

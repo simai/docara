@@ -23,8 +23,9 @@ final class FrameworkNativeSurfaceTest extends TestCase
         // The Framework's language picker replaces Docara's own globe menu.
         self::assertStringContainsString('<sf-language data-docara-language mode="menu" size="1"', $template);
         // In a short header row the picker gives way to its code (sf-language
-        // 1.8 shrink code) before a section leaves the row.
-        self::assertStringContainsString('<sf-language data-docara-language mode="menu" size="1" shrink="code"', $template);
+        // 1.8 shrink code) before a section leaves the row; the icon and name
+        // triggers (header.language.trigger) keep their form.
+        self::assertStringContainsString('<sf-language data-docara-language mode="menu" size="1"<?php if ($view->languageTrigger === \'code\') { ?> shrink="code"<?php } else { ?> trigger="<?= $view->languageTrigger ?>"<?php } ?>', $template);
         self::assertStringContainsString('<script type="application/json" data-sf-settings>', $template);
         self::assertStringNotContainsString('data-docara-language-menu', $template);
         self::assertStringNotContainsString('<sf-icon icon="language"', $template);

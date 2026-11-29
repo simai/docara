@@ -59,6 +59,7 @@ final class ConfigurationDefaults
         'navigation.hidden' => false,
         'navigation.scope' => 'site',
         'header_navigation.enabled' => false,
+        'header.language.trigger' => 'code',
         'not_found.enabled' => true,
         'locales.missing_page_policy' => LocaleMissingPagePolicy::SKIP,
         'locales.*.fallbacks' => [],

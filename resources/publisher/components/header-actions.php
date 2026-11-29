@@ -7,7 +7,9 @@
     // page in that language, so a choice follows it. The menu keeps the
     // header as narrow as the other tool buttons; when the header row is
     // short, the search gives way to its glyph and the picker to its code
-    // before any section leaves the row.
+    // before any section leaves the row. header.language.trigger icon or
+    // name draws the Framework's icon or name trigger instead; those keep
+    // their form, so they carry no shrink.
     $docaraLanguageItems = [];
     $docaraLanguageCurrent = '';
     foreach ($view->languageOptions as $option) {
@@ -25,7 +27,7 @@
         ['items' => $docaraLanguageItems],
         JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP,
     ); ?>
-    <sf-language data-docara-language mode="menu" size="1" shrink="code"<?php if ($docaraLanguageCurrent !== '') { ?> value="<?= htmlspecialchars($docaraLanguageCurrent, ENT_QUOTES | ENT_HTML5, 'UTF-8') ?>"<?php } ?> label="<?= $view->copy['language.label'] ?>"><script type="application/json" data-sf-settings><?= $docaraLanguageJson ?></script></sf-language>
+    <sf-language data-docara-language mode="menu" size="1"<?php if ($view->languageTrigger === 'code') { ?> shrink="code"<?php } else { ?> trigger="<?= $view->languageTrigger ?>"<?php } ?><?php if ($docaraLanguageCurrent !== '') { ?> value="<?= htmlspecialchars($docaraLanguageCurrent, ENT_QUOTES | ENT_HTML5, 'UTF-8') ?>"<?php } ?> label="<?= $view->copy['language.label'] ?>"><script type="application/json" data-sf-settings><?= $docaraLanguageJson ?></script></sf-language>
 <?php } ?>
 <?php if ($view->readerPreferencesEnabled) { ?>
 <?php $docaraReaderSettingsPanel = str_contains($view->readerPreferencesHtml, 'data-docara-view="side-panel"'); ?>

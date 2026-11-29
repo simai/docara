@@ -59,7 +59,7 @@ More in [Menu and sections](/en/authoring/navigation/),
 [Reading context](/en/settings/reading/), [Search](/en/settings/search/) and
 [Reader panel](/en/settings/reader-preferences/).
 
-:::schema_reference {schema=site scope=site fields=navigation,header_navigation,reading,search,reader_preferences}
+:::schema_reference {schema=site scope=site fields=navigation,header_navigation,header,reading,search,reader_preferences}
 :::
 
 ## Examples, code and extensions

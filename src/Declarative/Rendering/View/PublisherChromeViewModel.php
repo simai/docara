@@ -46,5 +46,11 @@ final readonly class PublisherChromeViewModel
          * @var array{url:string,github:bool}|null
          */
         public ?array $repository = null,
+        /**
+         * docara.json header.language.trigger: what the language picker's
+         * button shows, code (the default), icon or name (sf-language
+         * trigger). Only code gives way to its code in a short header row.
+         */
+        public string $languageTrigger = 'code',
     ) {}
 }

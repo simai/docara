@@ -963,6 +963,9 @@ final readonly class PortableSiteBuilder
         // docara.json branding.credit: the "Made with Docara" line under the
         // sidebar navigation, on unless the site turns it off.
         $sidebarCredit = ($site['branding']['credit'] ?? ConfigurationDefaults::value('branding.credit')) !== false;
+        // docara.json header.language.trigger: what the header's language
+        // picker shows on its button (sf-language trigger).
+        $languageTrigger = (string) ($site['header']['language']['trigger'] ?? ConfigurationDefaults::value('header.language.trigger'));
         // A generated share picture shows the description of its language's
         // home page; the default language prefers discovery.description.
         $shareDescriptions = [];
@@ -1184,6 +1187,7 @@ final readonly class PortableSiteBuilder
                 $pageLocale = (string) $page['locale'];
                 $page['branding'] = $brandPlan['pages'][$pageIndex];
                 $page['sidebar_credit'] = $sidebarCredit;
+                $page['header_language_trigger'] = $languageTrigger;
                 $pageTopology = $topologies[(string) $page['locale']] ?? [];
                 $pageNavigation = $navigations[(string) $page['locale']] ?? [];
                 $readingContext = $navigationBuilder->readingContextForUrl($pageTopology, (string) $page['url']);

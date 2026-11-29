@@ -58,7 +58,7 @@ tags: [docara-json, настройки, поля, схема]
 [«Контекст чтения»](/ru/settings/reading/), [«Поиск»](/ru/settings/search/) и
 [«Панель читателя»](/ru/settings/reader-preferences/).
 
-:::schema_reference {schema=site scope=site fields=navigation,header_navigation,reading,search,reader_preferences}
+:::schema_reference {schema=site scope=site fields=navigation,header_navigation,header,reading,search,reader_preferences}
 :::
 
 ## Примеры, код и расширения

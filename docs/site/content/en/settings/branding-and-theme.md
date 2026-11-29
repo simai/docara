@@ -104,6 +104,32 @@ section `docara.header`, which calls the `docara.brand` Smart component. The
 component gets an already checked `branding` object; there is no need to put
 logo HTML or a template path into the author's JSON.
 
+## The language button
+
+On a multilingual site the header, and on a phone the side panel, holds the
+language button. What it shows is set by the `header.language.trigger` field
+in `docara.json`:
+
+| Value | What the button shows |
+| --- | --- |
+| `code` | the language icon, the code of the current language and an arrow; the default |
+| `icon` | the language icon alone, a square button like the settings beside it |
+| `name` | the icon and the name of the current language in that language, for example "Русский" or "English", as a link |
+
+```json
+{
+  "schema": "docara.site.v1",
+  "header": {
+    "language": {"trigger": "icon"}
+  }
+}
+```
+
+The `code` and `icon` buttons have a fixed width, so the header does not
+shift while the button loads; `name` is as wide as the language's name.
+Only `code` shrinks to its code in a crowded header; `icon` and `name` keep
+what they show.
+
 ## A section's brand
 
 In `content/api/section.json` you can change the label for the folder and its

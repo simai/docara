@@ -27,6 +27,15 @@ All notable changes to Docara are recorded here. The format follows
   folder or a link, and `effect_data` without `effect` stop the build with
   `MARKDOWN_HERO_EFFECT_DATA_MISSING`, `MARKDOWN_HERO_EFFECT_DATA_INVALID`,
   `MARKDOWN_HERO_EFFECT_DATA_UNSAFE` and `MARKDOWN_HERO_EFFECT_REQUIRED`.
+- **The header language button can show an icon or a name.** The
+  docara.json option `header.language.trigger` takes `code` (the default,
+  the button as before), `icon` (the language glyph alone, a square size-1
+  icon button) or `name` (the glyph and the current language's own name as
+  a link), the sf-language `trigger` setting; the phone side panel shows the
+  same button. `icon` and `name` keep their form, so they carry no
+  `shrink="code"`. Until the script draws it, an `icon` button holds the
+  header control size; `name` holds the code button's place. Any other
+  value stops the build with `SCHEMA_VALIDATION_FAILED`.
 
 ### Changed
 

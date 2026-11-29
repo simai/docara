@@ -12,6 +12,19 @@
     "sources": {"type": "array", "items": {"$ref": "#/$defs/source"}},
     "diagnostics": {"type": "array", "items": {"$ref": "#/$defs/diagnostic"}},
     "items": {"type": "array", "items": {"$ref": "#/$defs/item"}},
+    "strict_sections": {
+      "type": "object", "additionalProperties": false,
+      "required": ["prefixes", "statuses", "blocking"],
+      "properties": {
+        "prefixes": {"type": "array", "items": {"type": "string"}},
+        "statuses": {"type": "array", "items": {"type": "string"}},
+        "blocking": {"type": "array", "items": {
+          "type": "object", "additionalProperties": false,
+          "required": ["source", "key", "route", "status"],
+          "properties": {"source": {"type": "string"}, "key": {"type": "string"}, "route": {"type": "string"}, "status": {"type": "string"}}
+        }}
+      }
+    },
     "summary": {
       "type": "object",
       "required": ["total", "current", "new", "changed", "missing", "missing_example", "unverified", "orphan", "excluded"],
@@ -21,7 +34,7 @@
         "new": {"type": "integer", "minimum": 0}, "changed": {"type": "integer", "minimum": 0},
         "missing": {"type": "integer", "minimum": 0}, "missing_example": {"type": "integer", "minimum": 0},
         "unverified": {"type": "integer", "minimum": 0}, "orphan": {"type": "integer", "minimum": 0},
-        "excluded": {"type": "integer", "minimum": 0}
+        "excluded": {"type": "integer", "minimum": 0}, "unbound": {"type": "integer", "minimum": 0}
       }
     },
     "content_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
@@ -49,14 +62,16 @@
       "properties": {
         "source": {"type": "string"}, "key": {"type": "string"}, "kind": {"type": "string"},
         "title": {"type": ["string", "null"]},
-        "status": {"enum": ["current", "new", "changed", "missing", "missing_example", "unverified", "orphan", "excluded"]},
+        "status": {"enum": ["current", "new", "changed", "missing", "missing_example", "unverified", "orphan", "excluded", "unbound"]},
         "route": {"type": ["string", "null"]}, "page_path": {"type": ["string", "null"]},
         "source_revision": {"type": ["string", "null"]}, "source_sha256": {"type": ["string", "null"]},
         "accepted_source_sha256": {"type": ["string", "null"]}, "page_sha256": {"type": ["string", "null"]},
         "examples_sha256": {"type": ["string", "null"]}, "review": {"type": ["string", "null"]},
         "reason": {"type": ["string", "null"]},
         "missing_example_cases": {"type": "array", "items": {"type": "string"}},
-        "provenance": {"type": "array", "items": {"type": "string"}}
+        "provenance": {"type": "array", "items": {"type": "string"}},
+        "changed_sources": {"type": "array", "items": {"type": "string"}},
+        "missing_sources": {"type": "array", "items": {"type": "string"}}
       }
     }
   }

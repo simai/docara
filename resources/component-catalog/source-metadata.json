@@ -6,7 +6,7 @@
     "entries": [
         {
             "source_ref": "docs/site/content/ru/authoring/markdown.md",
-            "source_sha256": "e10f1cdd7bbf05ab0a8c3495829b1a0016b8d9dcc69bda601b1b3a39cadfbb55",
+            "source_sha256": "45fde8a7bde1127880ef0153a3ae229ceec0ee7a71e04ec4c104bd946484f493",
             "release": "3.20.0",
             "source_url": "https://github.com/simai/docara/blob/v3.20.0/docs/site/content/ru/authoring/markdown.md",
             "history_url": "https://github.com/simai/docara/commits/v3.20.0/docs/site/content/ru/authoring/markdown.md",
@@ -637,5 +637,5 @@
             "history_exact": false
         }
     ],
-    "content_sha256": "7898fc034296062744ef1daaf46925721842198d6984fa5ff5941b73ecad1a73"
+    "content_sha256": "778fbfd3c40fb7019942bdea2c59be1239ceaf80a39c87d030edb2da90e8657a"
 }

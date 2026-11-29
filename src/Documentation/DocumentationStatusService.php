@@ -8,6 +8,7 @@ use JsonException;
 use Simai\Docara\Application\PageInspectionService;
 use Simai\Docara\Application\ProjectRuntime;
 use Simai\Docara\File\ProjectFilesystemGuard;
+use Simai\Docara\I18n\LocaleRegistry;
 use Simai\Docara\Portable\CanonicalJson;
 use Simai\Docara\Portable\FilesystemPath;
 use Simai\Docara\Portable\PortableConfigurationException;
@@ -16,6 +17,11 @@ use Simai\Docara\PortableSite\ProjectExampleRepository;
 
 final class DocumentationStatusService
 {
+    public const STATUSES = ['current', 'new', 'changed', 'missing', 'missing_example', 'unverified', 'orphan', 'excluded', 'unbound'];
+
+    /** Statuses that fail the build for a page under documentation_tracking.strict_sections. */
+    public const STRICT_STATUSES = ['changed', 'missing'];
+
     /** @var array<string,list<array<string,mixed>>> */
     private array $pageCache = [];
 
@@ -58,6 +64,7 @@ final class DocumentationStatusService
                 'id' => $source['id'], 'provider' => $source['provider'], 'revision' => $source['revision'],
                 'contract_sha256' => $source['contract_sha256'], 'compatibility_adapter' => $source['compatibility_adapter'],
             ];
+            array_push($diagnostics, ...($source['diagnostics'] ?? []));
             if ($source['compatibility_adapter']) {
                 $diagnostics[] = [
                     'code' => 'DOCUMENTATION_SOURCE_COMPATIBILITY_ADAPTER',
@@ -81,6 +88,16 @@ final class DocumentationStatusService
                     continue;
                 }
                 $entry = $accepted[$identity] ?? null;
+                if (($entity['declared'] ?? true) === false) {
+                    $items[] = $this->item($source, $entity, 'unbound', $entry);
+
+                    continue;
+                }
+                if (($entity['missing_sources'] ?? []) !== []) {
+                    $items[] = $this->item($source, $entity, 'missing', $entry);
+
+                    continue;
+                }
                 if ($entry === null) {
                     $items[] = $this->item($source, $entity, 'new');
 
@@ -132,12 +149,14 @@ final class DocumentationStatusService
                 'status' => 'orphan', 'route' => $entry['route'], 'page_path' => $entry['page_path'], 'source_revision' => null,
                 'source_sha256' => null, 'accepted_source_sha256' => $entry['source_sha256'], 'page_sha256' => null,
                 'examples_sha256' => null, 'review' => $entry['review'], 'reason' => null, 'missing_example_cases' => [], 'provenance' => [],
+                'changed_sources' => [], 'missing_sources' => [],
             ];
         }
-        $allowed = ['current', 'new', 'changed', 'missing', 'missing_example', 'unverified', 'orphan', 'excluded'];
+        $allowed = self::STATUSES;
         if ($statusFilter !== null && ! in_array($statusFilter, $allowed, true)) {
             throw new PortableConfigurationException('DOCUMENTATION_STATUS_FILTER_INVALID', "Unknown documentation status [$statusFilter].");
         }
+        $strict = $this->strictSections($runtime, $tracking, $items);
         if ($statusFilter !== null) {
             $items = array_values(array_filter($items, static fn (array $item): bool => $item['status'] === $statusFilter));
         }
@@ -146,7 +165,71 @@ final class DocumentationStatusService
         return $this->finalize([
             'schema' => 'docara.documentation_status.v1', 'enabled' => true, 'source_locale' => $tracking['source_locale'],
             'mode' => $tracking['mode'], 'sources' => $sourceSummaries, 'diagnostics' => $diagnostics, 'items' => $items,
-        ]);
+        ] + ($strict === null ? [] : ['strict_sections' => $strict]));
+    }
+
+    /**
+     * Fail when a strict section holds a changed or missing page; the build
+     * and `docara documentation status` call this after the report.
+     *
+     * @param  array<string,mixed>  $report
+     */
+    public static function assertStrictSections(array $report): void
+    {
+        $blocking = $report['strict_sections']['blocking'] ?? [];
+        if ($blocking === []) {
+            return;
+        }
+        $lines = array_map(static fn (array $item): string => "{$item['route']} ({$item['status']}, {$item['source']}:{$item['key']})", array_slice($blocking, 0, 20));
+        throw new PortableConfigurationException(
+            'DOCUMENTATION_STRICT_SECTION_BLOCKED',
+            count($blocking) . ' page(s) under documentation_tracking.strict_sections are changed or missing: ' . implode('; ', $lines)
+            . '. Update the pages and accept them with docara documentation accept.',
+        );
+    }
+
+    /**
+     * The items under documentation_tracking.strict_sections whose status
+     * blocks the build (changed or missing), or null when no strict section
+     * is configured. Prefixes are locale-free route paths such as /guide/.
+     *
+     * @param  array<string,mixed>  $tracking
+     * @param  list<array<string,mixed>>  $items
+     * @return array{prefixes:list<string>,statuses:list<string>,blocking:list<array<string,string>>}|null
+     */
+    private function strictSections(ProjectRuntime $runtime, array $tracking, array $items): ?array
+    {
+        $prefixes = array_values(array_map('strval', is_array($tracking['strict_sections'] ?? null) ? $tracking['strict_sections'] : []));
+        if ($prefixes === []) {
+            return null;
+        }
+        $blocking = [];
+        foreach ($items as $item) {
+            if (! in_array($item['status'], self::STRICT_STATUSES, true) || ! is_string($item['route'] ?? null)) {
+                continue;
+            }
+            if (PageSourcesProvider::inSections($this->sectionPath($runtime, (string) $tracking['source_locale'], $item['route']), $prefixes)) {
+                $blocking[] = ['source' => $item['source'], 'key' => $item['key'], 'route' => $item['route'], 'status' => $item['status']];
+            }
+        }
+        usort($blocking, static fn (array $a, array $b): int => [$a['route'], $a['source'], $a['key']] <=> [$b['route'], $b['source'], $b['key']]);
+
+        return ['prefixes' => $prefixes, 'statuses' => self::STRICT_STATUSES, 'blocking' => $blocking];
+    }
+
+    /** The route without base_url and the source locale's public prefix: /ru/guide/x/ -> /guide/x/. */
+    private function sectionPath(ProjectRuntime $runtime, string $sourceLocale, string $route): string
+    {
+        $base = rtrim((string) ($runtime->site['base_url'] ?? '/'), '/');
+        if ($base !== '' && str_starts_with($route, $base . '/')) {
+            $route = substr($route, strlen($base));
+        }
+        $prefix = trim(LocaleRegistry::fromSite($runtime->site)->get($sourceLocale)->publicPrefix, '/');
+        if ($prefix !== '' && str_starts_with($route, '/' . $prefix . '/')) {
+            $route = substr($route, strlen($prefix) + 1);
+        }
+
+        return $route;
     }
 
     /** @param array<string,string> $examples @return array<string,mixed> */
@@ -160,6 +243,19 @@ final class DocumentationStatusService
             throw new PortableConfigurationException('DOCUMENTATION_REVIEW_INVALID', 'Review must be ai_verified or human_reviewed.');
         }
         $entity = $this->sources->entity($runtime->root, $sourceId, $key);
+        $pageSources = array_key_exists('declared', $entity);
+        if ($pageSources && $excludeReason === null) {
+            if (trim($route, '/') !== '' && trim($route, '/') !== trim($key, '/')) {
+                throw new PortableConfigurationException('DOCUMENTATION_ROUTE_INVALID', "A page_sources entity is accepted on its own page [$key]; omit --route or pass the same route.");
+            }
+            $route = $key;
+            if ($entity['declared'] !== true) {
+                throw new PortableConfigurationException('DOCUMENTATION_PAGE_SOURCES_UNBOUND', "Page [$key] declares no sources; add front matter sources or exclude it with --exclude-reason.");
+            }
+            if ($entity['missing_sources'] !== []) {
+                throw new PortableConfigurationException('DOCUMENTATION_PAGE_SOURCES_MISSING', "Page [$key] declares sources that match no file: " . implode(', ', $entity['missing_sources']) . '.');
+            }
+        }
         if ($excludeReason !== null && trim($excludeReason) === '') {
             throw new PortableConfigurationException('DOCUMENTATION_EXCLUSION_REASON_REQUIRED', 'An exclusion requires a visible reason.');
         }
@@ -196,7 +292,7 @@ final class DocumentationStatusService
                 'examples' => $examples, 'source_sha256' => $entity['source_sha256'],
                 'page_sha256' => $this->normalizedFileHash($runtime->root, $pagePath), 'examples_sha256' => $this->examplesHash($runtime->root, $examples),
                 'review' => $review,
-            ];
+            ] + ($pageSources ? ['source_files' => $entity['source_files']] : []);
         }
         usort($lock['entries'], static fn (array $a, array $b): int => [$a['source'], $a['kind'], $a['key']] <=> [$b['source'], $b['kind'], $b['key']]);
         usort($lock['exclusions'], static fn (array $a, array $b): int => [$a['source'], $a['kind'], $a['key']] <=> [$b['source'], $b['kind'], $b['key']]);
@@ -309,18 +405,45 @@ final class DocumentationStatusService
     {
         return [
             'source' => $source['id'], 'key' => $entity['key'], 'kind' => $entity['kind'], 'title' => $entity['title'], 'status' => $status,
-            'route' => $entry['route'] ?? null, 'page_path' => $entry['page_path'] ?? null, 'source_revision' => $source['revision'],
+            'route' => $entry['route'] ?? $entity['route'] ?? null, 'page_path' => $entry['page_path'] ?? $entity['page_path'] ?? null, 'source_revision' => $source['revision'],
             'source_sha256' => $entity['source_sha256'], 'accepted_source_sha256' => $entry['source_sha256'] ?? null,
             'page_sha256' => $entry['page_sha256'] ?? null, 'examples_sha256' => $entry['examples_sha256'] ?? null,
             'review' => $entry['review'] ?? null, 'reason' => $reason, 'missing_example_cases' => $missing, 'provenance' => $entity['provenance'],
+            'changed_sources' => $status === 'changed' ? $this->changedSources($entity['source_files'] ?? null, $entry['source_files'] ?? null) : [],
+            'missing_sources' => $entity['missing_sources'] ?? [],
         ];
+    }
+
+    /**
+     * Declared files whose digest differs from the accepted one, including
+     * files added to or gone from the declaration since the accept.
+     *
+     * @param  array<string,string>|null  $current
+     * @param  array<string,string>|null  $accepted
+     * @return list<string>
+     */
+    private function changedSources(?array $current, ?array $accepted): array
+    {
+        if ($current === null) {
+            return [];
+        }
+        $accepted ??= [];
+        $changed = [];
+        foreach (array_unique([...array_keys($current), ...array_keys($accepted)]) as $path) {
+            if (($current[$path] ?? null) !== ($accepted[$path] ?? null)) {
+                $changed[] = (string) $path;
+            }
+        }
+        sort($changed, SORT_STRING);
+
+        return $changed;
     }
 
     /** @param array<string,mixed> $report @return array<string,mixed> */
     private function finalize(array $report): array
     {
         $summary = ['total' => count($report['items'])];
-        foreach (['current', 'new', 'changed', 'missing', 'missing_example', 'unverified', 'orphan', 'excluded'] as $status) {
+        foreach (self::STATUSES as $status) {
             $summary[$status] = count(array_filter($report['items'], static fn (array $item): bool => $item['status'] === $status));
         }
         $report['summary'] = $summary;

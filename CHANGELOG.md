@@ -8,6 +8,24 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Added
 
+- **A page can name the code files it describes, and the documentation report
+  says when they change.** The new `documentation_tracking` provider
+  `page_sources` (docs freshness Level 1) reads the front matter key
+  `sources: [ui-source:src/smart/settings/index.js, docara.json]` on
+  source-locale pages: `root:path` items start from a folder named in the
+  provider's `roots` (`{"ui-source": "../ui-source"}`), plain paths from the
+  site, and `*`/`?` may stand in the last segment. Status and build hash the
+  raw bytes (SHA-256) and compare them with the digests `docara documentation
+  accept --source=pages --key=/ru/guide/settings/ --dry-run` / `--apply`
+  recorded in the same `documentation.lock.json`: `current`, `changed` with
+  `changed_sources`, `missing` with `missing_sources`, and the new `unbound`
+  for a page in the provider's `routes` without `sources`. The new
+  `documentation_tracking.strict_sections` (for example `["/guide/"]`) stops
+  the build and makes `docara documentation status` exit 1 when a page under
+  it is `changed` or `missing` (`DOCUMENTATION_STRICT_SECTION_BLOCKED`);
+  without it everything stays a report. No AI and no network at build time;
+  absolute paths, `..` and links leading out of a root are refused
+  (`FRONT_MATTER_SOURCE_PATH_INVALID`, `DOCUMENTATION_PAGE_SOURCE_UNSAFE`).
 - **A badge can carry a value: `:badge[@simai-studio/view]{value=1.19.1}`.**
   The badge draws the SIMAI Framework name and value badge (sf-badge,
   decisions C317-C319): after the name a `.sf-badge-divider` as high as the

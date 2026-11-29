@@ -273,6 +273,12 @@
                     "type": "array",
                     "minItems": 1,
                     "items": {"$ref": "#/$defs/documentationSource"}
+                },
+                "strict_sections": {
+                    "description": "Locale-free route prefixes such as /guide/ whose changed or missing pages fail the build and docara documentation status. Empty or absent: report only.",
+                    "type": "array",
+                    "uniqueItems": true,
+                    "items": {"type": "string", "pattern": "^/(?:[^/\\s]+/)*$", "description": "A locale-free route prefix such as /guide/."}
                 }
             },
             "additionalProperties": false
@@ -298,6 +304,27 @@
                         "provider": {"const": "contract_json"},
                         "file": {"type": "string", "format": "docara-relative-path"},
                         "linkage": {"$ref": "#/$defs/documentationLinkage"}
+                    },
+                    "additionalProperties": false
+                },
+                {
+                    "type": "object",
+                    "required": ["id", "provider"],
+                    "properties": {
+                        "id": {"type": "string", "pattern": "^[a-z][a-z0-9-]*$", "description": "Unique source name, also passed to docara documentation accept --source."},
+                        "provider": {"const": "page_sources", "description": "page_sources: a page lists the source files it documents in its front matter key sources; Docara compares their SHA-256 with the accepted digests."},
+                        "roots": {
+                            "description": "Named source roots for front matter sources written as root:path. A value is a directory relative to the site or absolute. A path without a root name is relative to the site.",
+                            "type": "object",
+                            "propertyNames": {"pattern": "^[a-z][a-z0-9-]*$"},
+                            "additionalProperties": {"type": "string", "minLength": 1, "description": "The root directory, relative to the site (../ui-source) or absolute."}
+                        },
+                        "routes": {
+                            "description": "Locale-free route prefixes such as /guide/ this provider covers; source-locale pages under them without sources are unbound. Absent: every source-locale page.",
+                            "type": "array",
+                            "uniqueItems": true,
+                            "items": {"type": "string", "pattern": "^/(?:[^/\\s]+/)*$", "description": "A locale-free route prefix such as /guide/."}
+                        }
                     },
                     "additionalProperties": false
                 }

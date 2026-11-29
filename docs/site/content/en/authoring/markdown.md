@@ -64,7 +64,11 @@ The block accepts only these keys; any other one stops the build with
   one-line list such as `template_omit: [classes]`;
 - `composition_recipe` — the path to a Composition Recipe JSON descriptor
   relative to the project; see the example page
-  [Composition Recipe: expanded header](/en/demonstrator-recipes/expanded/).
+  [Composition Recipe: expanded header](/en/demonstrator-recipes/expanded/);
+- `sources` — the code files the page describes, as a one-line list such as
+  `sources: [ui-source:src/smart/settings/index.js]`; used by the
+  `page_sources` source, see
+  [Documentation freshness](/en/authoring/documentation-tracking/#files-a-page-describes).
 
 Layout, HTML and arbitrary fields in the metadata are not allowed. An error
 in the block names the source file, line and column. Other page settings go

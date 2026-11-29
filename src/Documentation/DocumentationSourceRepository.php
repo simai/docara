@@ -32,6 +32,7 @@ final class DocumentationSourceRepository
             $source = match ($configuration['provider']) {
                 'contract_json' => $this->jsonContract($runtime->root, $configuration),
                 'simai_framework' => $this->frameworkContract($runtime->root, $configuration),
+                PageSourcesProvider::PROVIDER => $this->pageSources($runtime, $configuration, $sources),
                 default => throw new PortableConfigurationException('DOCUMENTATION_PROVIDER_UNKNOWN', "Unknown documentation provider [{$configuration['provider']}]."),
             };
             $this->assertUniqueEntities($source);
@@ -74,6 +75,22 @@ final class DocumentationSourceRepository
         }
 
         return $this->finalize($contract, (string) $configuration['file'], false);
+    }
+
+    /**
+     * @param  array<string,mixed>  $configuration
+     * @param  list<array<string,mixed>>  $previous
+     * @return array<string,mixed>
+     */
+    private function pageSources(ProjectRuntime $runtime, array $configuration, array $previous): array
+    {
+        foreach ($previous as $source) {
+            if ($source['provider'] === PageSourcesProvider::PROVIDER) {
+                throw new PortableConfigurationException('DOCUMENTATION_PAGE_SOURCES_DUPLICATE', 'Only one documentation source may use provider page_sources.');
+            }
+        }
+
+        return $this->finalize((new PageSourcesProvider)->source($runtime, $configuration), 'docara.json', false);
     }
 
     /** @param array<string,mixed> $configuration @return array<string,mixed> */

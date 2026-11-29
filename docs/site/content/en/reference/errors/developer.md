@@ -95,7 +95,7 @@ SIMAI Framework components. The setup is described in
 | Code | Cause and what to do |
 | --- | --- |
 | `DOCUMENTATION_TRACKING_DISABLED` | Tracking is off. **What to do:** Turn on `documentation_tracking` in `docara.json`. |
-| `DOCUMENTATION_PROVIDER_UNKNOWN` | An unknown source provider. **What to do:** Give `simai_framework` or `contract_json`. |
+| `DOCUMENTATION_PROVIDER_UNKNOWN` | An unknown source provider. **What to do:** Give `simai_framework`, `contract_json` or `page_sources`. |
 | `DOCUMENTATION_SOURCE_UNKNOWN`, `DOCUMENTATION_SOURCE_DUPLICATE`, `DOCUMENTATION_SOURCE_ID_MISMATCH` | The source is not configured, is given twice, or its `id` in the settings does not match the `id` in the source file. **What to do:** Keep one source with the same `id` in both places. |
 | `DOCUMENTATION_SOURCE_CONTRACT_INVALID`, `DOCUMENTATION_SOURCE_HASH_MISMATCH` | The source file is damaged or does not match the pinned version. **What to do:** Restore the source file from the same version as in `simai-framework.lock.json`. |
 | `DOCUMENTATION_FRAMEWORK_LOCK_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_MISSING` | The pinned SIMAI Framework version does not suit this Docara version. **What to do:** Update Docara or restore the lock that it ships. |
@@ -110,6 +110,15 @@ SIMAI Framework components. The setup is described in
 | `DOCUMENTATION_LINKAGE_INVENTORY_INVALID`, `DOCUMENTATION_LINKAGE_CHANGES_INVALID`, `DOCUMENTATION_LINKAGE_JOURNAL_INVALID` | A SIMAI Framework unit inventory, change report or change journal has the wrong format, is damaged or lies outside the project. **What to do:** Copy the release's file unchanged: `simai.framework.unit-inventory`, `simai.framework.unit-change-report` or `simai.change-journal`. |
 | `DOCUMENTATION_LINKAGE_USAGE_INVALID` | The usage record in `linkage.usage` does not match `simai.framework.unit-usage` version 1; the message lists the fields. **What to do:** Fix the fields it names. |
 | `DOCUMENTATION_LINKAGE_BASELINE_REQUIRED` | It is unknown which release the pages were last brought up to. **What to do:** Set `linkage.since` to that release's unit inventory, or set `linkage.usage`. |
+| `DOCUMENTATION_PAGE_SOURCES_DUPLICATE` | The `page_sources` provider appears in `documentation_tracking.sources` more than once. **What to do:** Keep one `page_sources` source; set its sections with its `routes` field. |
+| `DOCUMENTATION_PAGE_SOURCE_ROOT_UNKNOWN` | A path in a page's `sources` starts with a root name that the `roots` of the `page_sources` source does not define. **What to do:** Fix the root name on the page or add the root to `roots`. |
+| `DOCUMENTATION_PAGE_SOURCE_UNSAFE` | A file from `sources` leads outside its root through a symbolic link, or the link is broken. **What to do:** Name a real file inside the root. |
+| `DOCUMENTATION_PAGE_SOURCE_NOT_A_FILE` | A path from `sources` names a folder. **What to do:** List the files or use a pattern such as `folder/*.js`. |
+| `DOCUMENTATION_PAGE_SOURCES_ROOT_MISSING` | Warning: a root folder from `roots` does not exist, so every file under it gets the status `missing`. **What to do:** Put the sources next to the site (for example, clone the repository) or fix the root path. |
+| `DOCUMENTATION_PAGE_SOURCES_TRANSLATION_IGNORED` | Warning: `sources` is set on a translation page. Only the source-locale page declares sources; translations follow it through translation tracking. **What to do:** Move `sources` to the `source_locale` page. |
+| `DOCUMENTATION_PAGE_SOURCES_UNBOUND` | A page without `sources` is being accepted. **What to do:** Add `sources` to the front matter or exclude the page: `--exclude-reason "…"`. |
+| `DOCUMENTATION_PAGE_SOURCES_MISSING` | A page is being accepted while a path from its `sources` matches no file. **What to do:** Fix the path or restore the file, then repeat `accept --dry-run`. |
+| `DOCUMENTATION_STRICT_SECTION_BLOCKED` | A section from `documentation_tracking.strict_sections` holds a page with the status `changed` or `missing`; the build and `docara documentation status` stop. **What to do:** Update the named pages and accept them with `docara documentation accept`, or remove the section from `strict_sections`. |
 | `DOCUMENTATION_LINKAGE_RELEASE_MISMATCH` | Warning: the inventory in `linkage.inventory` is not from the release `simai-framework.lock.json` pins. **What to do:** Use the pinned release's inventory. |
 | `DOCUMENTATION_PLAN_ID_INVALID`, `DOCUMENTATION_PLAN_INVALID`, `DOCUMENTATION_PLAN_HASH_MISMATCH`, `DOCUMENTATION_PLAN_COLLISION` | The plan in `.docara/documentation-plans/` does not match its hash, is damaged or already exists. **What to do:** Pass the exact `plan_id` from the `--dry-run` answer or make the plan again. |
 | `DOCUMENTATION_PLAN_STALE` | A page or the source changed after `--dry-run`. **What to do:** Run `--dry-run` again and apply the new plan. |

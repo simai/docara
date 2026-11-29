@@ -182,6 +182,13 @@ final readonly class PortableSiteBuilder
         // translation_tracking mode publish-current: held-back translations
         // show the source text. Other modes build exactly as before.
         $translationGate = TranslationPublicationGate::fromSite($root, $site);
+        // documentation_tracking.strict_sections: a changed or missing page
+        // under a strict section stops the build before anything is written.
+        $documentationStatus = null;
+        if (($site['documentation_tracking']['enabled'] ?? false) === true && ($site['documentation_tracking']['strict_sections'] ?? []) !== []) {
+            $documentationStatus = (new DocumentationStatusService)->report($root);
+            DocumentationStatusService::assertStrictSections($documentationStatus);
+        }
         if ($translationGate !== null) {
             $contentLanguages->withSourceStrings(
                 $localeRegistry->get($translationGate->sourceLocale),
@@ -1132,7 +1139,7 @@ final readonly class PortableSiteBuilder
             if (($site['documentation_tracking']['enabled'] ?? false) === true) {
                 $this->files->put(
                     rtrim($destination, '/\\') . '/.docara/documentation-status.json',
-                    $this->prettyCanonicalJson((new DocumentationStatusService)->report($root)),
+                    $this->prettyCanonicalJson($documentationStatus ?? (new DocumentationStatusService)->report($root)),
                 );
             }
             // Framework linkage (standard simai.linkage): which pages describe

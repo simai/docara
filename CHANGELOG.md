@@ -8,9 +8,9 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Added
 
-- **Portuguese field descriptions in the settings references.** A
-  Portuguese site (`pt`, `pt-BR`) shows the `docara.json`, page and lock field
-  descriptions in Portuguese instead of English.
+- **Portuguese, Spanish and Chinese field descriptions in the settings
+  references.** A site in one of these languages shows the `docara.json`, page
+  and lock field descriptions in its own language instead of English.
 - **Schema tables and the footer credit in nine more languages.** A site in
   Chinese, Spanish, Portuguese, Japanese, German, French, Italian, Korean or
   Arabic gets the schema table labels and the “Made with Docara” credit in its

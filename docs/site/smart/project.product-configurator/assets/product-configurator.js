@@ -58,7 +58,7 @@
         enableDropdownKeyboard(dropdown);
         const selectedKey = () => {
             const options = Array.isArray(dropdown.options) ? dropdown.options : [];
-            const index = options.indexOf(dropdown.selectedOptions?.[0]);
+            const index = options.findIndex((option) => option.selected);
             return index >= 0 ? orderedKeys[index] : undefined;
         };
         let selectedVariant = root.dataset.defaultVariant || '';

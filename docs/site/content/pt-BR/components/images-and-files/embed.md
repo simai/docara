@@ -81,9 +81,9 @@ endereços do próprio site. Vídeos, mapas e widgets externos sempre aguardam a
 | Parâmetro | Valores | Padrão | Função |
 | --- | --- | --- | --- |
 | `provider` | `generic`, `video`, `map`, `external` | `generic` | Recurso incorporado. `generic` para página, `video` para vídeo, `map` para mapa e `external` para serviço externo. |
-| `id` | Cadeia | — | Âncora do bloco. Você pode criar um link para ela com `#id`. Use letras latinas, números, pontos, hífens e sublinhados. |
+| `id` | String | — | Âncora do bloco. Você pode criar um link para ela com `#id`. Use letras latinas, números, pontos, hífens e sublinhados. |
 | `ratio` | `1/1`, `4/3`, `3/2`, `16/9`, `21/9` | `16/9` | Proporção do quadro. |
-| `label` | Cadeia | `Embedded content` | Nome acessível do recurso. O nome antigo `title` continua aceito com um aviso. |
+| `label` | String | `Embedded content` | Nome acessível do recurso. O nome antigo `title` continua aceito com um aviso. |
 | `consent` | `required`, `none` | `required` | `required` aguarda o consentimento do leitor para carregar o recurso. `none` carrega imediatamente. |
 
 <!-- docara:component-parameters:end -->
@@ -91,5 +91,5 @@ endereços do próprio site. Vídeos, mapas e widgets externos sempre aguardam a
 ## Veja também
 
 - [HTML isolado](../../code-and-data/html/)
-- [Figura](../figure/)
+- [Ilustração](../figure/)
 - [Segurança](/pt-br/reference/security-and-errors/)

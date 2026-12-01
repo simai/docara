@@ -78,11 +78,11 @@ nome.
 
 | Parâmetro | Valores | Padrão | Função |
 | --- | --- | --- | --- |
-| `href` (obligatorio) | Cadeia | — | Destino do botão. Pode ser um caminho do site, uma âncora ou um endereço `https://`. |
+| `href` (obrigatório) | String | — | Destino do botão. Pode ser um caminho do site, uma âncora ou um endereço `https://`. |
 | `variant` | `default`, `tonal`, `outline`, `link` | `default` | Aparência. `default` aplica preenchimento, `tonal` usa fundo suave, `outline` adiciona uma borda e `link` mostra um link. O nome antigo `type` continua aceito com um aviso. |
 | `scheme` | `primary`, `secondary`, `on-surface` | `primary` | Cor do botão, que pode ser primária, secundária ou a cor do texto da página. |
 | `size` | `1/2`, `1`, `2` | `1` | Nível de tamanho do botão. |
-| `icon` | Cadeia | — | Nome do ícone do Material Symbols exibido após o texto do botão. |
+| `icon` | String | — | Nome do ícone do Material Symbols exibido após o texto do botão. |
 
 <!-- docara:component-parameters:end -->
 

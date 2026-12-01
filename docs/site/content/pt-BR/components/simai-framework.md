@@ -6,7 +6,7 @@ description: Componentes do SIMAI Framework que você pode inserir diretamente e
 
 Componentes do SIMAI Framework que você pode inserir diretamente em Markdown.
 
-| Componente | Utilização |
+| Componente | Uso |
 | --- | --- |
 | [Componentes ui.* do SIMAI Framework](/pt-br/components/simai-framework/smart-ui/) | Botão `ui.button`, aviso `ui.alert` e outros elementos do Framework com validação de parâmetros |
 

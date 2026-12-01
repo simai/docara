@@ -90,6 +90,6 @@ Adequado para símbolos e retratos.
 
 ## Veja também
 
-- [Figura](../figure/)
+- [Ilustração](../figure/)
 - [Blocos de landing page](../../layout/landing-blocks/)
 - [Área de destaque](../../layout/hero/)

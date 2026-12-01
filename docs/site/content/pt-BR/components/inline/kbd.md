@@ -45,7 +45,7 @@ Abra a busca com :kbd[⌘] + :kbd[K] e depois pressione :kbd[Enter].
 
 <!-- docara:component-parameters:start -->
 
-No admite parámetros.
+Não aceita parâmetros.
 
 <!-- docara:component-parameters:end -->
 

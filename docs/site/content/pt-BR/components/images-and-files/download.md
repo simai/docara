@@ -68,10 +68,10 @@ navegador, uma opção útil para PDFs e imagens.
 
 | Parâmetro | Valores | Padrão | Função |
 | --- | --- | --- | --- |
-| `title` | Cadeia | — | Nome do arquivo exibido ao leitor. O nome antigo `name` continua aceito com um aviso. |
-| `format` | Cadeia | — | Formato do arquivo, por exemplo `PDF` ou `ZIP`. |
-| `file_size` | Cadeia | — | Tamanho do arquivo, por exemplo `2 MB`. O nome antigo `size` continua aceito com um aviso. |
-| `checksum` | Cadeia | — | Soma de verificação para conferir o arquivo. |
+| `title` | String | — | Nome do arquivo exibido ao leitor. O nome antigo `name` continua aceito com um aviso. |
+| `format` | String | — | Formato do arquivo, por exemplo `PDF` ou `ZIP`. |
+| `file_size` | String | — | Tamanho do arquivo, por exemplo `2 MB`. O nome antigo `size` continua aceito com um aviso. |
+| `checksum` | String | — | Soma de verificação para conferir o arquivo. |
 | `action` | `download`, `open` | `download` | `download` baixa o arquivo e `open` o abre no navegador. |
 
 <!-- docara:component-parameters:end -->
@@ -79,5 +79,5 @@ navegador, uma opção útil para PDFs e imagens.
 ## Veja também
 
 - [Link com aparência de botão](../../inline/button/) para navegar sem exibir informações de um arquivo
-- [Figura](../figure/)
+- [Ilustração](../figure/)
 - [Links e imagens](/pt-br/authoring/markdown/#links-e-imagens)

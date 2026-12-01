@@ -6,7 +6,7 @@ description: Elementos dentro de uma linha de texto, como distintivos, links com
 
 Elementos dentro de uma linha de texto, como distintivos, links com aparência de botão, ícones e teclas.
 
-| Componente | Utilização |
+| Componente | Uso |
 | --- | --- |
 | [Distintivo](/pt-br/components/inline/badge/) | Rótulo curto de estado ou versão dentro do texto |
 | [Link com aparência de botão](/pt-br/components/inline/button/) | Link com aparência de botão |

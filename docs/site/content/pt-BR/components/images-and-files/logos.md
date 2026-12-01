@@ -73,4 +73,4 @@ O número de colunas se ajusta automaticamente. São duas no celular, três no t
 
 - [Blocos de landing page](../../layout/landing-blocks/)
 - [Área de destaque](../../layout/hero/)
-- [Figura](../figure/)
+- [Ilustração](../figure/)

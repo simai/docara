@@ -171,7 +171,7 @@ A fonte completa acrescenta vários megabytes. Prefira as opções do catálogo 
 | `container` | `none`, `square`, `circle` | `none` | Fundo do ícone. As opções são sem fundo, quadrado e circular. |
 | `variant` | `auto`, `plain`, `main`, `tonal`, `outline` | `auto` | Estilo do fundo. `auto` segue o contexto, `plain` remove o fundo, `main` usa preenchimento, `tonal` usa fundo suave e `outline` adiciona uma borda. |
 | `scheme` | `primary`, `secondary`, `tertiary`, `neutral`, `info`, `success`, `warning`, `danger`, `on-surface` | `primary` | Cor do ícone e do fundo na paleta do SIMAI Framework. |
-| `label` | Cadeia | — | Nome acessível do ícone. Sem ele, o ícone é tratado como decorativo. |
+| `label` | String | — | Nome acessível do ícone. Sem ele, o ícone é tratado como decorativo. |
 
 <!-- docara:component-parameters:end -->
 

@@ -6,11 +6,11 @@ description: Recursos de mídia, como imagens, vídeos, downloads e logotipos.
 
 Imagens, vídeos, arquivos para download e logotipos.
 
-| Componente | Utilização |
+| Componente | Uso |
 | --- | --- |
-| [Figura](/pt-br/components/images-and-files/figure/) | Imagem com legenda e proporção fixa |
+| [Ilustração](/pt-br/components/images-and-files/figure/) | Imagem com legenda e proporção fixa |
 | [Texto com imagem](/pt-br/components/images-and-files/media/) | Uma breve explicação ao lado de uma imagem |
-| [Contidos embutidos](/pt-br/components/images-and-files/embed/) | Vídeo, mapa ou página externa que carrega com o consentimento do leitor |
+| [Conteúdo incorporado](/pt-br/components/images-and-files/embed/) | Vídeo, mapa ou página externa que carrega com o consentimento do leitor |
 | [Download](/pt-br/components/images-and-files/download/) | Arquivo para download com formato, tamanho e soma de verificação |
 | [Logotipos e participantes](/pt-br/components/images-and-files/logos/) | Fileira de logotipos de parceiros, produtos ou participantes |
 

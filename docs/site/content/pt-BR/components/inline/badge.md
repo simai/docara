@@ -102,7 +102,7 @@ Coloque entre aspas um valor que contenha espaços, como `value="1.19.1 beta"`. 
 | `variant` | `main`, `tonal`, `outline` | `tonal` | Aparência. `main` aplica o preenchimento principal, `tonal` usa um fundo suave e `outline` adiciona uma borda. O nome antigo `type` continua aceito com um aviso. |
 | `scheme` | `primary`, `secondary`, `tertiary`, `neutral`, `info`, `success`, `warning`, `danger`, `on-surface` | `primary` | Cor da paleta do SIMAI Framework. Pode ser primária, secundária, neutra ou de estado. |
 | `size` | `1/3`, `1/2`, `1` | `1/3` | Nível de tamanho do distintivo. |
-| `value` | Cadeia | — | Valor exibido depois do nome e separado por uma linha fina, como em “nome │ valor”. Use-o, por exemplo, para a versão de um pacote. Um valor vazio causa erro. |
+| `value` | String | — | Valor exibido depois do nome e separado por uma linha fina, como em “nome │ valor”. Use-o, por exemplo, para a versão de um pacote. Um valor vazio causa erro. |
 
 <!-- docara:component-parameters:end -->
 

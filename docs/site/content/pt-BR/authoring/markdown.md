@@ -1,6 +1,6 @@
 ---
 description: "Escreva páginas do Docara em Markdown com metadados, títulos, destaques, listas, citações, links, imagens, tabelas, código e notas de rodapé."
-tags: [markdown, marcação, front-matter, tabela, links, notas de rodapé]
+tags: [markdown, marcação, front-matter, tabela, links, notas-de-rodapé]
 ---
 
 # Markdown

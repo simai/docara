@@ -52,7 +52,7 @@ El marco solo se carga cuando se acerca al área visible.
 
 ## Accesibilidad
 
-- En páginas que no están en ruso, el marco recibe el nombre «HTML example»; en ruso se usa su traducción. Si el fragmento es necesario para comprender el tema, descríbelo en el texto.
+- El lector de pantalla anuncia el marco con el nombre «Ejemplo de HTML», definido por la clave `blocks.html` en `lang.json`. Si el fragmento es necesario para entender el tema, descríbelo también en el texto.
 - Dentro del marco se aplican las reglas habituales de HTML. Incluye títulos, textos alternativos de imágenes y etiquetas de campos en el propio fragmento.
 - Usa Markdown para el texto, los enlaces, las imágenes y los componentes, de modo que estén disponibles para la búsqueda, el índice y los lectores de pantalla.
 

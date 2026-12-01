@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "PHP SDK のインストール",
+  "description": "メニューの下にヒントを表示するページのデモ。",
+  "layout": {
+    "regions": {
+      "sidebar": {
+        "enabled": true,
+        "sections": [
+          {"id": "docs-navigation", "section": "docara.navigation"},
+          {
+            "id": "sidebar-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "hint",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "テストキーをお持ちでない場合は、クイックスタートを参照してください。", "utilities": ["m-0"]}
+              },
+              {
+                "id": "start-link",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "クイックスタート", "href": "/ja/demonstrator-results/preset-docs/", "aria_label": "Acme Pay のクイックスタートを開く"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 90}
+}

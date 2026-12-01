@@ -1,0 +1,38 @@
+{
+  "schema": "docara.page.v1",
+  "title": "決済通知",
+  "description": "目次の隣に注意事項を表示するページのデモ。",
+  "layout": {
+    "regions": {
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "aside-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "signature",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.alert",
+                "view": "default",
+                "props": {
+                  "type": "warning",
+                  "variant": "outlined",
+                  "title": "署名を確認してください",
+                  "supporting-text": "署名を確認しないと、第三者が通知を偽造できます。",
+                  "closable": false,
+                  "aria-label": "通知の署名を確認する"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 60}
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Payment オブジェクト",
+  "description": "セクションでは細いカラムを指定し、表のあるページだけ幅を広げるデモ。",
+  "layout": {
+    "container": {"max": 7}
+  }
+}

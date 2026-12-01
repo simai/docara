@@ -1,0 +1,34 @@
+{
+  "schema": "docara.page.v1",
+  "title": "API のエラーコード",
+  "description": "テキストとリンクで構成したフッターを表示するページのデモ。",
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "© 2026 Acme Pay。サポートは 24 時間対応しています。", "utilities": ["m-0"]}
+              },
+              {
+                "id": "status",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "クイックスタート", "href": "/ja/demonstrator-results/preset-docs/", "aria_label": "Acme Pay のクイックスタートを開く"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 80}
+}

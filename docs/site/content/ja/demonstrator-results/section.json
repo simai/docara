@@ -1,0 +1,23 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Acme Pay デモ",
+  "branding": {"title": "Acme Pay", "label": "API ドキュメント", "mode": "text"},
+  "header_navigation": {
+    "items": [
+      {"id": "guide", "label": "ガイド", "href": "/ja/demonstrator-results/preset-docs/"},
+      {"id": "api", "label": "API", "href": "/ja/demonstrator-results/inheritance/page/"},
+      {"id": "sdk", "label": "SDK", "href": "/ja/demonstrator-results/region-sidebar/"}
+    ]
+  },
+  "navigation": {
+    "hidden": true,
+    "scope": "section"
+  },
+  "search": {
+    "indexed": false
+  },
+  "reading": {
+    "breadcrumbs": false,
+    "previous_next": false
+  }
+}

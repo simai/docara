@@ -1,0 +1,41 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Docara 文档",
+  "preset": "docs",
+  "layout": {
+    "container": {
+      "max": 7
+    }
+  },
+  "header_navigation": {
+    "enabled": true,
+    "repository": "https://github.com/simai/docara",
+    "items": [
+      {
+        "id": "home",
+        "label": "首页",
+        "href": "/zh-Hans/"
+      },
+      {
+        "id": "guide",
+        "label": "指南",
+        "href": "/zh-Hans/start/",
+        "sections": [
+          "/zh-Hans/start/",
+          "/zh-Hans/authoring/",
+          "/zh-Hans/settings/",
+          "/zh-Hans/build/",
+          "/zh-Hans/reference/",
+          "/zh-Hans/troubleshooting/",
+          "/zh-Hans/migration/",
+          "/zh-Hans/development/"
+        ]
+      },
+      {
+        "id": "components",
+        "label": "组件",
+        "href": "/zh-Hans/components/"
+      }
+    ]
+  }
+}

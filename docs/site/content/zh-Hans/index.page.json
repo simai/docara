@@ -1,0 +1,62 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Docara",
+  "description": "Docara 将 Markdown 和 JSON 构建为静态文档网站。它通过 Composer 安装，基于 PHP 和 SIMAI Framework，可部署到任意静态托管平台。",
+  "preset": "landing",
+  "layout": {
+    "container": {
+      "max": 7
+    },
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-wrap",
+              "items-center",
+              "content-main-between",
+              "gap-2"
+            ],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "p",
+                  "text": "Docara © 2026 Rim Zabarov",
+                  "utilities": [
+                    "m-0"
+                  ]
+                }
+              },
+              {
+                "id": "made-with",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "a",
+                  "text": "使用 Docara 构建",
+                  "href": "/zh-Hans/start/what-is-docara/",
+                  "aria_label": "什么是 Docara"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "hidden": true,
+    "order": 0
+  },
+  "search": {
+    "enabled": true,
+    "indexed": true
+  }
+}

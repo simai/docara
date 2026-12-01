@@ -1,0 +1,18 @@
+{
+  "schema": "docara.component_reference.v1",
+  "$comment": "组件参考区块在简体中文页面中显示的清单文本（components/code-and-data/component-reference.md）。",
+  "strings": {
+    "A number field with minus and plus buttons that keeps its value within the limits.": "带减号和加号按钮的数值输入框，输入值限制在给定范围内。",
+    "The field's name for assistive technology.": "辅助技术使用的字段名称。",
+    "The current value.": "当前值。",
+    "How much one press of a button changes the value.": "每次按下按钮时数值的变化量。",
+    "A step of the Framework size scale.": "Framework 尺寸刻度中的一级。",
+    "Text shown while the field is empty.": "输入框为空时显示的文本。",
+    "The value changed after a press, a key or typing.": "按下按钮、按键或输入后，数值发生了变化。",
+    "Adds the step, or the given amount, and returns the new value.": "增加一个步长或指定数值，并返回新值。",
+    "Home sets the value to zero": "Home 键将值重置为零",
+    "The field takes focus; Tab skips the buttons.": "输入框接收焦点，Tab 键跳过按钮。",
+    "css:--demo-counter-gap": "输入框与按钮之间的间距。",
+    "css:--demo-counter-accent": "指针悬停时按钮的颜色。"
+  }
+}

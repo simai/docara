@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Como os componentes funcionam",
+  "description": "Quando usar Markdown simples, um componente do Docara, um contêiner, um componente do SIMAI Framework ou um componente próprio do projeto.",
+  "navigation": {
+    "order": 50
+  }
+}

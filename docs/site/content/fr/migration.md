@@ -2,7 +2,7 @@
 
 Pour migrer un site créé avec un autre générateur, créez un répertoire, puis transférez les contenus pris en charge par Docara. Comparez les deux sites avant de publier le nouveau. La conversion du site d’origine n’est pas automatique.
 
-Si le projet utilise déjà Docara 2.x, vous pouvez conserver son répertoire. Suivez les instructions pour [passer de la version 2.x à la version 3.0](/fr/build/update/#passer-de-la-version-2-x-a-la-version-3-0).
+Si le projet utilise déjà Docara 2.x, vous pouvez conserver son répertoire. Suivez les instructions pour [passer de la version 2.x à la version 3.0](/fr/build/update/#passer-de-la-version-2-x-à-la-version-3-0).
 
 ## Étapes de migration
 

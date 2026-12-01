@@ -11,13 +11,13 @@ O Docara mantém alguns termos em inglês para que você possa reconhecê-los no
 
 - **Modelo inicial (template).** Conjunto de arquivos, `minimal` ou `showcase`, a partir do qual `docara init` cria o projeto. Consulte [Modelos e ambiente](/pt-br/start/templates/).
 
-- **Metadados da página (front matter).** Bloco delimitado por linhas `---` no início do arquivo Markdown. Contém título, descrição, tags e algumas outras chaves. Consulte [Markdown](/pt-br/authoring/markdown/#метаданные-страницы).
+- **Metadados da página (front matter).** Bloco delimitado por linhas `---` no início do arquivo Markdown. Contém título, descrição, tags e algumas outras chaves. Consulte [Markdown](/pt-br/authoring/markdown/#metadados-da-página).
 
 - **Arquivo auxiliar da página (sidecar, `<page>.page.json`).** Arquivo JSON opcional junto ao Markdown, com configurações específicas daquela página. Consulte [Site, seção e página](/pt-br/settings/levels-and-inheritance/).
 
-- **Tipo de página (preset).** Use `docs` para documentação com menu e sumário ou `landing` para uma página de apresentação sem esses elementos. Consulte [Regiões do layout](/pt-br/settings/layout-and-regions/#два-вида-страниц).
+- **Tipo de página (preset).** Use `docs` para documentação com menu e sumário ou `landing` para uma página de apresentação sem esses elementos. Consulte [Regiões do layout](/pt-br/settings/layout-and-regions/#dois-tipos-de-página).
 
-- **Redefinição (`$reset`).** Chave que limpa os valores herdados de um grupo de configurações. Consulte os [exemplos de herança e redefinição](/pt-br/settings/levels-and-inheritance/#примеры-наследования-и-сброса).
+- **Redefinição (`$reset`).** Chave que limpa os valores herdados de um grupo de configurações. Consulte os [exemplos de herança e redefinição](/pt-br/settings/levels-and-inheritance/#exemplos-de-herança-e-redefinição).
 
 - **Esquema (schema).** JSON Schema que define o formato de um arquivo de configuração. O campo `schema` identifica esse esquema. Consulte [Esquemas JSON](/pt-br/reference/schemas/).
 
@@ -61,7 +61,7 @@ O Docara mantém alguns termos em inglês para que você possa reconhecê-los no
 
 - **Visualização (view).** Variante registrada de exibição de um componente ou seção, definida por um modelo ou uma árvore de marcação. Por exemplo, `docara.navigation` tem as visualizações `header`, `tree` e `compact`. Consulte [Composição da interface](/pt-br/development/composition/).
 
-- **Estrutura compartilhada do site (shell).** Elementos que envolvem o texto da página: cabeçalho, menu, sumário, busca e rodapé. O projeto pode substituí-los por meio de vinculações. Consulte [Composição da interface](/pt-br/development/composition/#части-оболочки).
+- **Estrutura compartilhada do site (shell).** Elementos que envolvem o texto da página: cabeçalho, menu, sumário, busca e rodapé. O projeto pode substituí-los por meio de vinculações. Consulte [Composição da interface](/pt-br/development/composition/#partes-da-estrutura-da-página).
 
 - **Vinculação de dados (binding).** Fonte de dados de um componente Smart da estrutura do site, como a árvore do menu fornecida a `docara.navigation`.
 
@@ -87,7 +87,7 @@ O Docara mantém alguns termos em inglês para que você possa reconhecê-los no
 
 - **Plano de página resolvido (resolved page plan).** Configurações finais da página após a herança, com a origem de cada valor. Consulte [Esquemas JSON](/pt-br/reference/schemas/#plano-final-da-página).
 
-- **Procedência do valor (provenance).** Registro do arquivo que definiu cada valor de configuração. Consulte [Origem de um valor](/pt-br/settings/levels-and-inheritance/#откуда-пришло-значение).
+- **Procedência do valor (provenance).** Registro do arquivo que definiu cada valor de configuração. Consulte [Origem de um valor](/pt-br/settings/levels-and-inheritance/#origem-do-valor).
 
 - **Composition Recipe e Composition Document.** A receita descreve a página que o Docara envia ao gerador do SIMAI Framework. O documento contém a árvore de página que o gerador devolve. Consulte [Arquitetura](/pt-br/development/architecture/).
 
@@ -101,7 +101,7 @@ O Docara mantém alguns termos em inglês para que você possa reconhecê-los no
 
 - **Simulação e aplicação por hash (dry-run, hash-bound apply).** Primeiro o comando apresenta o plano de alterações e seu identificador; em seguida, aplica exatamente esse plano. Se as entradas mudarem, a aplicação é rejeitada. Consulte [SDK para desenvolvedores e agentes de IA](/pt-br/development/developer-sdk/).
 
-- **Prévia (preview).** Compilação de uma página, região ou componente em `.docara-preview/` para revisão. Esse resultado não entra no site publicado: `verify-static` o rejeita. Consulte [Composição da interface](/pt-br/development/composition/#предпросмотр).
+- **Prévia (preview).** Compilação de uma página, região ou componente em `.docara-preview/` para revisão. Esse resultado não entra no site publicado: `verify-static` o rejeita. Consulte [Composição da interface](/pt-br/development/composition/#prévia).
 
 - **Exemplo de referência (fixture).** Exemplo verificável de uma chamada de componente, usado nos testes para comparar o resultado com o esperado.
 

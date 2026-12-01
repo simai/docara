@@ -179,7 +179,7 @@ php vendor/bin/docara scaffold <kind> <id> [--locale=pt-BR] [--title="..."] \
 php vendor/bin/docara scaffold --apply=<plan-sha256> [--json]
 ```
 
-Gera um plano de criação vinculado ao hash, que pode ser aplicado de forma explícita. Tipos: `smart`, `design` ou `page`. O `id` identifica o artefato ou a rota da página relativa ao idioma. Para páginas, sem `--dry-run`, o comando cria o Markdown imediatamente usando o modelo do tipo informado. Sem `<route>`, a rota é derivada do tipo e do título, por exemplo, `how-to/rotate-the-keys`. Consulte [Perfis de página](/pt-br/authoring/page-profiles/#новая-страница-по-типу).
+Gera um plano de criação vinculado ao hash, que pode ser aplicado de forma explícita. Tipos: `smart`, `design` ou `page`. O `id` identifica o artefato ou a rota da página relativa ao idioma. Para páginas, sem `--dry-run`, o comando cria o Markdown imediatamente usando o modelo do tipo informado. Sem `<route>`, a rota é derivada do tipo e do título, por exemplo, `how-to/rotate-the-keys`. Consulte [Perfis de página](/pt-br/authoring/page-profiles/#nova-página-por-tipo).
 
 - `--locale`: idioma configurado da página. O padrão é o idioma principal do site.
 - `--title`: título da página.

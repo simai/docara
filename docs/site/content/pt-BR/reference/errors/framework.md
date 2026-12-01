@@ -19,7 +19,7 @@ Quase todos os códigos desta página indicam que o arquivo de bloqueio diverge 
    ```
 
 3. Restaure os arquivos do pacote a partir de `composer.lock`: remova o diretório `vendor/simai/docara` e execute `composer install`.
-4. Execute uma compilação completa. Se o erro persistir, informe-o conforme as orientações em [Erros internos](/pt-br/reference/errors/internal/#что-делать).
+4. Execute uma compilação completa. Se o erro persistir, informe-o conforme as orientações em [Erros internos](/pt-br/reference/errors/internal/#o-que-fazer).
 
 ## Arquivo de bloqueio
 

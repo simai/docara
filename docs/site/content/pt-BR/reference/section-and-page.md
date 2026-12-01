@@ -64,4 +64,4 @@ Esses grupos são iguais nos três níveis. A tabela é gerada a partir de `pres
 
 ## Metadados do Markdown
 
-O bloco de metadados (front matter) no início da página Markdown aceita apenas as chaves `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile` e `composition_recipe`. Consulte a função de cada chave em [Markdown](/pt-br/authoring/markdown/#метаданные-страницы).
+O bloco de metadados (front matter) no início da página Markdown aceita apenas as chaves `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile` e `composition_recipe`. Consulte a função de cada chave em [Markdown](/pt-br/authoring/markdown/#metadados-da-página).

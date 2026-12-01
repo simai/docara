@@ -274,5 +274,5 @@ Os modelos de `docara init` gravam `reader.appearance`, `reader.appearance_descr
 ## Veja também
 
 - [Site multilíngue](/pt-br/authoring/multilingual-site/): idiomas e idiomas alternativos.
-- [Códigos de erro de lang.json](/pt-br/reference/errors/site/#строки-интерфейса-lang-json).
+- [Códigos de erro de lang.json](/pt-br/reference/errors/site/#textos-da-interface-lang-json).
 - [Efeitos de fundo](/pt-br/components/layout/effects/): rótulos do botão de pausa.

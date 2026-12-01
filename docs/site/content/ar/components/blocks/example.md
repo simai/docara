@@ -8,7 +8,7 @@ description: "عرض نتيجة تفاعلية بجانب شيفرتها، وت�
 
 ## مثال
 
-:::example
+:::example {label="معاينة المثال التفاعلي"}
 ```markdown
 :badge[اكتملت العملية]{variant=main scheme=success size=1/2}
 ```

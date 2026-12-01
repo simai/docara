@@ -92,7 +92,7 @@ git push
 :::::tabs
 ### خطوات
 
-::::example
+::::example {label="خطوات إنشاء المشروع"}
 ```markdown
 :::steps {current=2}
 1. أنشئ المشروع.
@@ -104,7 +104,7 @@ git push
 
 ### بطاقات
 
-::::example
+::::example {label="بطاقات Markdown وJSON وPHP"}
 ```markdown
 ::::grid {columns=3}
 :::card
@@ -130,7 +130,7 @@ git push
 
 ### علامات تبويب
 
-::::example
+::::example {label="طرق تثبيت الحزمة"}
 ````markdown
 :::tabs
 ### Composer
@@ -147,7 +147,7 @@ composer require simai/docara:^3.0
 
 ### الشيفرة
 
-::::example
+::::example {label="ملف إعداد الموقع"}
 `````markdown
 ````php {title="config/site.php" highlight=3 numbers}
 return [
@@ -160,7 +160,7 @@ return [
 
 ### الطرفية
 
-::::example
+::::example {label="أوامر التثبيت والبناء"}
 `````markdown
 ````bash {layout=terminal}
 composer require simai/docara:^3.0
@@ -172,7 +172,7 @@ php vendor/bin/docara build production
 
 ### شجرة الملفات
 
-::::example
+::::example {label="بنية ملفات الموقع"}
 ```markdown
 :::tree
 - content
@@ -188,7 +188,7 @@ php vendor/bin/docara build production
 
 ### مخطط
 
-::::example
+::::example {label="مراحل نشر الصفحة"}
 ```markdown
 :::diagram {title="نشر صفحة توثيق" label="يبدأ البناء من مسودة Markdown. إذا نجحت الفحوص تُنشَر الصفحة، وإذا فشلت تُصحّح الأخطاء ويُعاد البناء."}
 flowchart RL
@@ -203,7 +203,7 @@ flowchart RL
 
 ### كتلة قابلة للتوسيع
 
-::::example
+::::example {label="سؤال حول تعطل البناء"}
 ```markdown
 :::details
 #### ماذا أفعل إذا توقف البناء؟
@@ -215,7 +215,7 @@ flowchart RL
 
 ### تنبيه
 
-::::example
+::::example {label="تنبيه معلوماتي"}
 ```markdown
 :::alert {type=info}
 #### معلومات مفيدة

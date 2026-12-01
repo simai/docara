@@ -17,9 +17,9 @@ description: "在网站的 smart/ 目录中添加描述文件、模板、脚本�
 :::code {src="../../../smart/project.install-builder/manifest.json" lang=json highlight="18-32"}
 :::
 
-### view/zh-hans.json
+### 基础视图（view/default.json）
 
-:::code {src="../../../smart/project.install-builder/view/zh-hans.json" lang=json}
+:::code {src="../../../smart/project.install-builder/view/default.json" lang=json}
 :::
 
 ### template/default.php
@@ -34,7 +34,7 @@ description: "在网站的 smart/ 目录中添加描述文件、模板、脚本�
 
 1. 每个组件在 `smart/` 下都有独立目录，名称格式为 `project.name`。
 2. `manifest.json` 描述组件的参数（`props`）、可容纳子元素的插槽（`slots`）以及所用的样式和脚本文件。
-3. 视图将 SIMAI Framework 的现成元素组合成组件，包括下拉列表 `ui.dropdown`、输入框 `ui.input` 和复选框 `ui.checkbox`。简体中文标签位于 `view/zh-hans.json`，中文页面通过 `"view":"zh-hans"` 选择该视图。
+3. 视图将 SIMAI Framework 的现成元素组合成组件，包括下拉列表 `ui.dropdown`、输入框 `ui.input` 和复选框 `ui.checkbox`。源码选项卡展示基础视图。实际示例使用的简体中文标签位于 `view/zh-hans.json`，中文页面通过 `"view":"zh-hans"` 选择该视图。
 4. `template/default.php` 提供 Docara 在构建时输出的标记，`assets/` 中的脚本为其添加浏览器交互。
 
 在页面中，项目组件与 SIMAI Framework 组件使用相同的调用方式：

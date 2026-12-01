@@ -9,7 +9,7 @@ description: "在 Markdown 中调用 ui.alert 并传入参数，即可在正文�
 ::::example {src="/zh-hans/demonstrator-results/smart-alert/" label="效果"}
 ### 页面的 Markdown 源码
 
-:::code {src="../demonstrator-results/smart-alert.md" lang=markdown highlight="9-11"}
+:::code {src="../demonstrator-results/smart-alert.md" lang=markdown highlight="10-12"}
 :::
 ::::
 

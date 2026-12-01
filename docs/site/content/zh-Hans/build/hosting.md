@@ -55,7 +55,7 @@ DirectoryIndex index.html
 
 Docara 使用该前缀生成页面链接、资源地址和搜索地址，`verify-static` 也会按此前缀检查目录。作者从站点根目录编写的地址同样会加上前缀，包括 Markdown 链接 `[快速入门](/zh-hans/start/quick-start/)`、`header_navigation` 导航项的 `href`、内部预览地址、图片 `![示意图](/zh-hans/guide/scheme.png)`、`srcset` 和视频 `poster`。因此同一份内容既可部署到域名根目录，也可部署到子目录。将 `build_production/` 的内容上传到服务器提供 `/docs/` 的目录。不要在构建后手动更改链接。GitHub Pages 项目站点通常使用 `https://<owner>.github.io/<repository>/`，因此 `base_url` 为 `"/<repository>/"`。
 
-## Redirects
+## 重定向
 
 `redirects.json` 中的每个条目都会在旧地址生成静态 HTML 页面。`old/route/index.html` 包含 canonical、`noindex`、meta refresh 以及可见的新页面链接。无须在服务器上配置重定向。支持 HTTP 301 的托管平台可以另外添加相应规则，同时保留输出目录中的静态重定向页。文件格式见[重定向](/zh-hans/authoring/redirects/)。
 
@@ -65,15 +65,23 @@ Docara 会在站点根路径（`base_url` 下的 `/`）生成一个页面，重�
 
 - **nginx:**
 
-  ```nginx location = / { return 301 /ru/; } ```
+  ```nginx
+  location = / {
+      return 301 /ru/;
+  }
+  ```
 
 - **Apache**（站点根目录中的 `.htaccess`）：
 
-  ```apache RedirectMatch 301 ^/$ /ru/ ```
+  ```apache
+  RedirectMatch 301 ^/$ /ru/
+  ```
 
 - **Netlify 和 Cloudflare Pages**（输出根目录中的 `_redirects` 文件）：
 
-  ```text /  /ru/  301 ```
+  ```text
+  /  /ru/  301
+  ```
 
 构建仍保留静态重定向页，供不支持服务器规则的平台及本地预览使用。
 
@@ -103,13 +111,23 @@ types {
 
 - **nginx:**
 
-  ```nginx server { root /var/www/docs/current; index index.html; error_page 404 /404.html;
+  ```nginx
+  server {
+      root /var/www/docs/current;
+      index index.html;
+      error_page 404 /404.html;
 
-      location / { try_files $uri $uri/ =404; } } ```
+      location / {
+          try_files $uri $uri/ =404;
+      }
+  }
+  ```
 
 - **Apache**（`.htaccess` 或虚拟主机配置）：
 
-  ```apache ErrorDocument 404 /404.html ```
+  ```apache
+  ErrorDocument 404 /404.html
+  ```
 
 - **GitHub Pages** 自动使用站点根目录的 `404.html`，无须额外配置。Netlify 也如此。
 - **S3 兼容存储**：在静态站点配置中将错误文档设置为 `404.html`。

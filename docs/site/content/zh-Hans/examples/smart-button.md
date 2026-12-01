@@ -9,7 +9,7 @@ description: "在 Markdown 中调用 ui.button 并指定文字和样式，即可
 ::::example {src="/zh-hans/demonstrator-results/smart-button/" label="效果"}
 ### 页面的 Markdown 源码
 
-:::code {src="../demonstrator-results/smart-button.md" lang=markdown highlight="9-11"}
+:::code {src="../demonstrator-results/smart-button.md" lang=markdown highlight="10-12"}
 :::
 ::::
 

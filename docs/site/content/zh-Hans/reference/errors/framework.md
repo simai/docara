@@ -1,5 +1,5 @@
 ---
-description: "SIMAI Framework交付错误代码：锁定文件、预设、加载和文件检查的警告及原因与解决方法：**处理方法：**"
+description: "SIMAI Framework 软件包错误代码，包括锁文件、预设、加载警告和文件验证，以及各项原因和修复方法。"
 tags: [错误, framework, simai-framework, 锁文件, 版本锁定]
 ---
 
@@ -14,7 +14,9 @@ Docara 随附 SIMAI Framework：样式、脚本、图标、字体和组件说明
 1. 不要手动编辑 `simai-framework.lock.json`。
 2. 如果您最近更新了 Docara，请替换项目锁定文件为提供的文件：
 
-```bash cp vendor/simai/docara/stubs/portable/simai-framework.lock.json simai-framework.lock.json ```
+```bash
+cp vendor/simai/docara/stubs/portable/simai-framework.lock.json simai-framework.lock.json
+```
 
 3. 从 `composer.lock` 中恢复包文件：删除 `vendor/simai/docara` 文件夹并执行 `composer install`。
 4. 执行完整构建。如果错误仍然存在，请按照[“内部错误”](/zh-hans/reference/errors/internal/#处理步骤)页面的说明进行报告。

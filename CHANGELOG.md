@@ -8,6 +8,11 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Added
 
+- **Schema tables and the footer credit in nine more languages.** A site in
+  Chinese, Spanish, Portuguese, Japanese, German, French, Italian, Korean or
+  Arabic gets the schema table labels and the “Made with Docara” credit in its
+  own language instead of English; other build strings still fall back to
+  English.
 - **A badge can carry a value: `:badge[@simai-studio/view]{value=1.19.1}`.**
   The badge draws the SIMAI Framework name and value badge (sf-badge,
   decisions C317-C319): after the name a `.sf-badge-divider` as high as the
@@ -102,6 +107,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **Search works on a site with a script or region language tag.** The
+  search script accepted only tags such as `ru` or `en-US`, so one page in
+  `zh-Hans` (or `sr-Latn`) made it reject the whole index and search stopped
+  answering in every language. It now accepts any language tag Docara writes.
 - **A site's `lang.json` can translate the build details.** Docara lets a
   site override the `set` group (version, build, Framework, licence, source
   and history labels), but the `lang.json` schema and the allowed-group list

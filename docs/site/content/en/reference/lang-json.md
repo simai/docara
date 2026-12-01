@@ -267,7 +267,7 @@ You can also set them in `lang.json`, in the groups `error`, `language`, `blocks
 
 ### Built-in strings that do not change
 
-Docara writes these strings at build time in English or Russian. You cannot change them through `lang.json`: the `schema` key in `lang.json` is taken by the schema of the file itself, and the "made with Docara" line belongs to the branding check.
+Docara writes these strings at build time in English or Russian; the schema table labels (`schema.*`) and `branding.credit` are also built in for Chinese, Spanish, Portuguese, Japanese, German, French, Italian, Korean and Arabic. You cannot change them through `lang.json`: the `schema` key in `lang.json` is taken by the schema of the file itself, and the "made with Docara" line belongs to the branding check.
 
 | Key and where it shows | English | Russian |
 | --- | --- | --- |

@@ -1434,11 +1434,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/blocks/example.md",
-            "source_sha256": "4ee68dad02d4d056faaff03b3aa1f8fdf3de931d5ba46fe0dd54939e83e6b7fb",
-            "source_structure_sha256": "3d45e28852cd251c27b3a362015554cfb703273f5862f7b8464d73cd6fd6c5d5",
+            "source_sha256": "cc5958dcff46079d0416715e5d58692af9b3fcdcab1b1c8a077fa0416dcc401a",
+            "source_structure_sha256": "7f57e44aa04b40d1182f70f4b02edcf846e83e1c7ba73b0313445ed90289f5c8",
             "target_path": "content/en/components/blocks/example.md",
-            "target_sha256": "e9fe55ae0ff86d353e266f2f282c6225be45e6484b7586edab1fa921c2f2ca3d",
-            "target_structure_sha256": "3d45e28852cd251c27b3a362015554cfb703273f5862f7b8464d73cd6fd6c5d5"
+            "target_sha256": "917fa8e741b3785239f3b5bdcd66262a8cb3d8481c3bdde7d2851a54018b78cd",
+            "target_structure_sha256": "7f57e44aa04b40d1182f70f4b02edcf846e83e1c7ba73b0313445ed90289f5c8"
         },
         {
             "key": "components/blocks/steps.md",
@@ -1746,11 +1746,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/layout/effects.md",
-            "source_sha256": "0f6899189874e774fd4a572f96cc8c95c226725f6abdaa6754a8960354e7e9d1",
-            "source_structure_sha256": "6a12cc03b89b17ab9ee5f5792bcf7247210fbfcb54f52f5da64945a5b7c53550",
+            "source_sha256": "8d1b6687c437afcf23c35b15985d08b3c2d4ce86a8fc4057c9e835cb4ed3cf56",
+            "source_structure_sha256": "f646ad225e939a32f2286f51a0f8e28af848917e88663525a0ae0b9d7daf245b",
             "target_path": "content/en/components/layout/effects.md",
-            "target_sha256": "8f52b5fad276a9187806200cfdff37d3deca4ec93fe256ddd09fef40fd1b6126",
-            "target_structure_sha256": "6a12cc03b89b17ab9ee5f5792bcf7247210fbfcb54f52f5da64945a5b7c53550"
+            "target_sha256": "acf637c8e9179e5c92c544e5914d1c7cc2c00b3eecdd4cf5d177281358a85c1d",
+            "target_structure_sha256": "f646ad225e939a32f2286f51a0f8e28af848917e88663525a0ae0b9d7daf245b"
         },
         {
             "key": "components/layout/grid.md",
@@ -1770,11 +1770,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/layout/hero.md",
-            "source_sha256": "e536c4d44e1d54df82683bcb50aca55f746262dd9291b36da3b44fd49976c42d",
-            "source_structure_sha256": "4c5ffcd02566be7d3094584085229e4cca09c9e7a62b523619455704454ce587",
+            "source_sha256": "5f5ba80cfcd9e021e7458c9c948b2e3e345befcacd94c281df54d10965d6582b",
+            "source_structure_sha256": "cd815651afe9ea6dde3a0c3defeef7e0542d870a21c98be5fc77957088176bf8",
             "target_path": "content/en/components/layout/hero.md",
-            "target_sha256": "5a4c90edfc3b5a5531dd0ba3b3c00ff3546276ac0a0b0fa987b8faee9eb6d73c",
-            "target_structure_sha256": "4c5ffcd02566be7d3094584085229e4cca09c9e7a62b523619455704454ce587"
+            "target_sha256": "78c4cd0e57e2b3663ff91dd87ef34969ce1892657ef85caba7b6b01fa2d659bc",
+            "target_structure_sha256": "cd815651afe9ea6dde3a0c3defeef7e0542d870a21c98be5fc77957088176bf8"
         },
         {
             "key": "components/layout/landing-blocks.md",
@@ -2370,11 +2370,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/content.md",
-            "source_sha256": "8a457cd77d7b08872bd00bdd8d5b18a8144d208292dd24cd98b47da6deccc3d9",
-            "source_structure_sha256": "92436bc9ba252ef327afd76d4a3e37fc13d756ef49b70fbbbdf74506084d79ce",
+            "source_sha256": "30c891b0f5386658d6dafb5f2dec18464cc52bf8ade1b0250f669827cbb64f25",
+            "source_structure_sha256": "0bc03241437f482565c552d3dc44ec317e0903acead86ceaf57eab86c0ddeac3",
             "target_path": "content/en/reference/errors/content.md",
-            "target_sha256": "d8df2996f0b456b569730806d0f5a92969f27d8db681407af63d3736a4d39e58",
-            "target_structure_sha256": "92436bc9ba252ef327afd76d4a3e37fc13d756ef49b70fbbbdf74506084d79ce"
+            "target_sha256": "e952a7b45192a88953d6a8ba9167bb37dc4ea36153eede77619275c7a0e82f32",
+            "target_structure_sha256": "0bc03241437f482565c552d3dc44ec317e0903acead86ceaf57eab86c0ddeac3"
         },
         {
             "key": "reference/errors/developer.md",
@@ -2502,11 +2502,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/lang-json.md",
-            "source_sha256": "c10a3d41e9c32d368e1393ce18d538888c5de2b8571db96d35b9b43488fff115",
-            "source_structure_sha256": "8fd9ab08f10b618859410a071ba1ea5299759f02f2a6fc025f9f27cdf7784f28",
+            "source_sha256": "0807bd931651195902bd560efaf25acc1dac0b7eb7b42745d81cd57944955023",
+            "source_structure_sha256": "64fc693d29828f26c493e898a1a677b282e4102c0aa62a2d82b99c6f2b5501c8",
             "target_path": "content/en/reference/lang-json.md",
-            "target_sha256": "ad4ac4ba2f49a618a931d0a749e04356a9be552bad63671fc5f8ec3dc91d24d3",
-            "target_structure_sha256": "8fd9ab08f10b618859410a071ba1ea5299759f02f2a6fc025f9f27cdf7784f28"
+            "target_sha256": "ec0697d7d9dff70408b0d4a82b6462ef5bcc2defcc1ed3bc6abd74625149b602",
+            "target_structure_sha256": "64fc693d29828f26c493e898a1a677b282e4102c0aa62a2d82b99c6f2b5501c8"
         },
         {
             "key": "reference/schemas.md",

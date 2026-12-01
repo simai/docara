@@ -659,6 +659,39 @@ MD);
     }
 
     #[Test]
+    public function code_and_example_wrap_controls_use_the_site_copy_before_javascript_runs(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $path = $this->tmpPath('content/ru/lang.json');
+        $lang = $this->jsonFile($path);
+        $lang['code']['wrap'] = 'Перенос «строк» & текста';
+        file_put_contents($path, CanonicalJson::encodePretty($lang));
+        file_put_contents($this->tmpPath('content/ru/wrap.md'), <<<'MD'
+# Перенос
+
+```text
+Wrap source lines
+```
+
+:::example
+```html
+<p>Пример</p>
+```
+:::
+MD);
+
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        $html = (string) file_get_contents($this->tmpPath('build_local/ru/wrap/index.html'));
+        foreach (['code-wrap-toggle', 'example-wrap'] as $control) {
+            self::assertMatchesRegularExpression('/<button[^>]+data-docara-' . $control
+                . ' hidden[^>]+aria-label="Перенос «строк» &amp; текста"/', $html);
+        }
+        self::assertStringNotContainsString('aria-label="Wrap source lines"', $html);
+        self::assertMatchesRegularExpression('/<code\b[^>]*>Wrap source lines\s*<\/code>/', $html);
+    }
+
+    #[Test]
     public function incomplete_locale_ui_copy_borrows_missing_strings_from_its_declared_fallback(): void
     {
         $this->copyPortableFixture($this->tmp, legacyCompatibility: false);

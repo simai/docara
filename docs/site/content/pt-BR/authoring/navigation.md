@@ -60,8 +60,8 @@ Defina os links principais do cabeçalho no `content/<locale>/section.json` da r
       {
         "id": "guide",
         "label": "Guia",
-        "href": "/ru/start/",
-        "sections": ["/ru/start/", "/ru/authoring/", "/ru/settings/", "/ru/build/"]
+        "href": "/pt-br/start/",
+        "sections": ["/pt-br/start/", "/pt-br/authoring/", "/pt-br/settings/", "/pt-br/build/"]
       },
       {"id": "components", "label": "Componentes", "href": "/pt-br/components/"}
     ]

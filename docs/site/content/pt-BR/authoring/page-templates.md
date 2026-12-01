@@ -99,7 +99,7 @@ template_omit: [classes]
 Assim como os avisos do perfil, esses avisos permitem que a compilação continue. O relatório `docara qa report` os agrupa em um único aviso `QUALITY_TEMPLATE_MISMATCH` e reduz a pontuação de completude da página.
 
 ```bash
-php vendor/bin/docara validate page /ru/components/inline/button/ --json
+php vendor/bin/docara validate page /pt-br/components/inline/button/ --json
 ```
 
 ## Nova página a partir de um modelo

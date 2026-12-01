@@ -65,7 +65,7 @@ profile: how_to
 Se faltar uma parte, `docara validate page` retorna um código `PAGE_PROFILE_<PARTE>_MISSING`, por exemplo `PAGE_PROFILE_ORDERED_STEPS_MISSING`. Cada página verificada recebe também `PAGE_EDITORIAL_REVIEW_REQUIRED`, uma lista de questões de conteúdo que dependem da avaliação do editor.
 
 ```bash
-php vendor/bin/docara validate page /ru/start/ --json
+php vendor/bin/docara validate page /pt-br/start/ --json
 ```
 
 Após `docara build`, a compilação exibe uma linha com a pontuação de qualidade da documentação e o número de páginas que exigem atenção, mas continua gerando o site. Para o relatório completo, execute `docara qa report`. Consulte [Qualidade da documentação](/pt-br/authoring/documentation-quality/).

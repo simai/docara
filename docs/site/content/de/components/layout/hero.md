@@ -28,7 +28,7 @@ Docara verwandelt Markdown und geprüfte JSON-Einstellungen in eine schnelle sta
 :::hero
 # Kurze Überschrift
 
-Ein-bis zwei Sätze zum Nutzen der Seite.
+Ein bis zwei Sätze zum Nutzen der Seite.
 
 [Hauptaktion](/de/start/)
 
@@ -112,8 +112,7 @@ Auch für den Hintergrund dient das Markdown-Bild am Blockende. Die Datei muss u
 :::hero {layout=split media=side}
 # Dokumentation, die mit einem Befehl gebaut wird
 
-Text links, ein informatives Bild rechts: mit einer Beschreibung, denn
-es vermittelt Inhalt, und ist mehr als Dekoration.
+Links steht der Text, rechts ein informatives Bild. Sein Alternativtext beschreibt die Aussage des Bildes.
 
 [Schnellstart](/de/start/quick-start/)
 

@@ -78,7 +78,7 @@ Der Block ist zunächst geschlossen. Mit `open=true` öffnet er sich beim Laden 
 :::details {open=true}
 ## Anfangs geöffnet
 
-Der Inhalt ist sofort sichtbar, und lässt sich bei Bedarf einklappen.
+Der Inhalt ist sofort sichtbar und lässt sich bei Bedarf einklappen.
 :::
 ```
 :::

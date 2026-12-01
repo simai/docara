@@ -46,7 +46,7 @@ Kurze Erläuterung zum Zusammenhang zwischen Bild und Text.
 :::media {side=left}
 ## Bild links
 
-Die gespiegelte Variante behält die Reihenfolge im ursprünglichen Markdown.
+Die gespiegelte Variante behält die Reihenfolge im ursprünglichen Markdown bei.
 
 ![Seitenkomponenten rund um das Logo Docara](../../../assets/media-components.webp)
 :::

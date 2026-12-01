@@ -10,7 +10,7 @@ Die Komponente kennzeichnet eine Taste innerhalb einer Anleitung und hebt sie vo
 
 :::example {label="Taste"}
 ```markdown
-Anklicken :kbd[Esc], um das Fenster zu schließen.
+Drücken Sie :kbd[Esc], um das Fenster zu schließen.
 ```
 :::
 

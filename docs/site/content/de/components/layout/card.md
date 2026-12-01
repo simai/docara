@@ -13,7 +13,7 @@ Eine Karte fasst eine Überschrift und den dazugehörigen Inhalt auf einer eigen
 :::card
 ### Portables Projekt
 
-Markdown und JSON lassen sich beim Code ablegen und mit Git.
+Markdown und JSON lassen sich zusammen mit dem Code speichern und in Git prüfen.
 :::
 ```
 :::

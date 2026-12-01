@@ -5,15 +5,15 @@ tags: [landing, landing-page, features, showcase, promo, columns, cta]
 
 # Landingpage-Blöcke
 
-Mit diesen Blöcken gestalten Sie Produktseiten. Die [Startseite](/de//) dieser Website kombiniert sie mit einem Hero-Bereich und ausklappbaren Fragen. Schreiben Sie normales Markdown zwischen `:::name` und `:::`. Der Inhalt bestimmt die Darstellung. SIMAI Framework steuert Breite, Abstände und Theme.
+Mit diesen Blöcken gestalten Sie Produktseiten. Die [Startseite](/de/) dieser Website kombiniert sie mit einem Hero-Bereich und ausklappbaren Fragen. Schreiben Sie normales Markdown zwischen `:::name` und `:::`. Der Inhalt bestimmt die Darstellung. SIMAI Framework steuert Breite, Abstände und Theme.
 
 | Fluss | Einsatz |
 | --- | --- |
-| [`features`](#features-карточки-преимуществ) | Zwei bis sechs Karten mit Symbol oder Bild, Überschrift und kurzem Text |
-| [`showcase`](#showcase-показать-результат) | Überschrift, Erläuterung, Aktion und großes Ergebnisbild |
-| [`promo`](#promo-финальный-призыв) | Abschließender Seitenblock mit einer Aktion |
+| [`features`](#features-vorteilskarten) | Zwei bis sechs Karten mit Symbol oder Bild, Überschrift und kurzem Text |
+| [`showcase`](#showcase-ergebnis-präsentieren) | Überschrift, Erläuterung, Aktion und großes Ergebnisbild |
+| [`promo`](#promo-abschließende-handlungsaufforderung) | Abschließender Seitenblock mit einer Aktion |
 | [`columns`](../columns/) | Zwei bis vier Spalten mit vorgegebenen Breitenanteilen |
-| [`cta`](#cta-кнопка-действия) | Eine hervorgehobene Link-Schaltfläche |
+| [`cta`](#cta-aktionsschaltfläche) | Eine hervorgehobene Link-Schaltfläche |
 
 ## Beispiel
 
@@ -43,9 +43,9 @@ Der Block stellt eine Aufzählung als Kartenraster dar. Verwenden Sie zwei bis s
 :::example {label="Karten mit Symbolen"}
 ```markdown
 :::features
-- :icon[bolt]{size=2 container=square variant=tonal scheme=primary} **Schnell.** Der Build erzeugt fertige HTML, CSS und JavaScript.
+- :icon[bolt]{size=2 container=square variant=tonal scheme=primary} **Schnell.** Der Build erzeugt HTML, CSS und JavaScript.
 - :icon[search]{size=2 container=square variant=tonal scheme=primary} **Suche.** Der Index läuft ohne Server im Browser des Lesers.
-- :icon[translate]{size=2 container=square variant=tonal scheme=primary} **Sprachen.** Jede Sprache — hat ein eigenes Verzeichnis mit Markdown.
+- :icon[translate]{size=2 container=square variant=tonal scheme=primary} **Sprachen.** Jede Sprache hat ein eigenes Verzeichnis mit Markdown.
 :::
 ```
 :::

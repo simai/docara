@@ -50,7 +50,7 @@ Kennzeichnen Sie den Bereich in der Datei durch Kommentare in der jeweiligen Spr
 
 Enthält die Datei keine benannten Bereiche, wählen Sie den Ausschnitt über Text in den angrenzenden Zeilen aus. Die Zeilen mit `start_after` und `end_before` gehören nicht zum Ausschnitt.
 
-:::example {label="Zwischen zwei-Markierungen"}
+:::example {label="Zwischen zwei Markierungen"}
 ```markdown
 :::code {src="../../../../snippets/site-builder.php" start_after="#region read" end_before="#endregion read"}
 :::

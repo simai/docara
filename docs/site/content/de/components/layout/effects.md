@@ -50,7 +50,7 @@ Der Effekt erscheint unter dem Text und hält ihn lesbar.
 ```
 :::
 
-Die [Startseite](/de//) dieser Website verwendet „Chladnische Klangfiguren“ (`chladni`) und einen großen Innenabstand mit `padding=2xl`. Effekte funktionieren mit allen Hero-Varianten. Wählen Sie entweder einen Effekt mit `effect` oder ein Hintergrundbild mit `media=background`.
+Die [Startseite](/de/) dieser Website verwendet „Chladnische Klangfiguren“ (`chladni`) und einen großen Innenabstand mit `padding=2xl`. Effekte funktionieren mit allen Hero-Varianten. Wählen Sie entweder einen Effekt mit `effect` oder ein Hintergrundbild mit `media=background`.
 
 ## Parameter
 
@@ -81,9 +81,9 @@ Manche Effekte visualisieren Website-Daten wie die Beziehungen zwischen Framewor
 
 ```markdown
 :::hero {layout=stage effect=registry-graph effect_theme=dark effect_data="data/registry-graph.json"}
-# Bestandteile von Framework und ihre Beziehungen
+# Framework-Komponenten und ihre Beziehungen
 
-Jeder Punkt steht für eine — Komponente, jede Linie zeigt — wo sie verwendet wird.
+Jeder Punkt steht für eine Komponente. Jede Linie zeigt, wo sie verwendet wird.
 :::
 ```
 
@@ -119,7 +119,7 @@ Hexadezimalzeichen.
 :::hero {layout=compact effect=contour-map}
 # Höhenlinien
 
-Höhenlinien, wie auf einer topografischen Karte.
+Höhenlinien wie auf einer topografischen Karte.
 :::
 ```
 :::

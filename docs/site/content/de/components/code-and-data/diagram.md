@@ -8,9 +8,9 @@ Die Mermaid-Beschreibung liegt im selben Dokument wie der Artikel. Der Browser r
 
 ## Beispiel
 
-:::example {label="Fluss-diagramm"}
+:::example {label="Flussdiagramm"}
 ```markdown
-:::diagram {title="Eine Dokumentationsseite veröffentlichen" label="Entwurf in Markdown geht in den Website-Build; bei erfolgreichen Prüfungen, wird die Seite veröffentlicht, andernfalls werden Fehler behoben und der Build wird wiederholt"}
+:::diagram {title="Eine Dokumentationsseite veröffentlichen" label="Der Build verarbeitet den Markdown-Entwurf. Besteht er die Prüfungen, wird die Seite veröffentlicht. Andernfalls werden die Fehler korrigiert und der Build wird wiederholt."}
 flowchart LR
   draft[Entwurf in Markdown] --> build(Website bauen)
   build --> check{Prüfungen bestanden?}
@@ -121,7 +121,7 @@ Bei deaktiviertem JavaScript erscheint der Diagrammquelltext. Kann Mermaid ihn n
 - Das Diagramm ist ein Bild. Screenreader lesen `label` vor, ohne diese Angabe den Titel aus `title`. Beschreiben Sie in `label` kurz die Aussage der Grafik.
 
 ```markdown
-:::diagram {title="Build-Schritte" label="Aus der Quelle entsteht ein Rezept, aus dem Rezept — ein Kompositionsdokument, aus dem Dokument — wird HTML"}
+:::diagram {title="Build-Schritte" label="Aus der Quelle entsteht ein Rezept, daraus ein Kompositionsdokument und schließlich HTML."}
 graph LR
   Quelle --> Rezept --> Dokument --> HTML
 :::

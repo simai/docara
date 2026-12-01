@@ -78,7 +78,7 @@ Nein, nur für den Build. Die fertige Website ist statisch.
 :::details {layout=lines}
 ### Lässt sich eine Landingpage erstellen?
 
-Ja, preset `landing` blendet das Dokumentationsmenü aus.
+Ja, das Preset `landing` blendet das Dokumentationsmenü aus.
 :::
 
 ---

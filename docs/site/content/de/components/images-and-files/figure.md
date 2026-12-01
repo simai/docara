@@ -13,7 +13,7 @@ Der Block zeigt ein Bild mit Beschriftung und festem Seitenverhältnis. Er eigne
 :::figure {ratio=16/9 fit=cover}
 ![Projektübersicht mit Diagramm und Karte](../../../assets/figure-scene.webp)
 
-Die breite Abbildung füllt den Bereich aus 16:9.
+Die breite Abbildung füllt den Bereich im Format 16:9 aus.
 :::
 ```
 :::
@@ -41,7 +41,7 @@ Bildunterschrift.
 :::example {label="Quadrat und Panorama"}
 ```markdown
 :::figure {ratio=1/1 fit=contain}
-![Logo Docara](../../../assets/docara-mark.svg)
+![Docara-Logo](../../../assets/docara-mark.svg)
 
 Quadratischer Rahmen.
 :::

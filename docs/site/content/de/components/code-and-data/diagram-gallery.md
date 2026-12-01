@@ -317,7 +317,7 @@ C4Context
 architecture-beta
   group site(cloud)["Dokumentationswebsite"]
   service cdn(internet)["CDN"] in site
-  service web(server)["Web-Server"] in site
+  service web(server)["Webserver"] in site
   service search(disk)["Suchindex"] in site
   service builds(database)["Build-Speicher"] in site
   cdn:R --> L:web

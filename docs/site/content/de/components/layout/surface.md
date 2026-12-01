@@ -83,7 +83,7 @@ Eine Projektkomponente ist zulässig, wenn ihre Beschreibung sie als einbettbar 
 ``````markdown
 :::::surface {width=content padding=md}
 :::project.product-configurator
-{"view":"ru","title":"Lokaler Konfigurator","base_price":2500,"team_price":4500,"business_price":8000,"currency":"₽"}
+{"view":"de","title":"Lokaler Konfigurator","base_price":2500,"team_price":4500,"business_price":8000,"currency":"€"}
 :::
 :::::
 ``````

@@ -11,7 +11,7 @@ Der Block stellt die Datei mit einer eindeutigen Download-Aktion bereit. Name, F
 :::example {label="Download"}
 ```markdown
 :::download {title="docara-mark.svg" format="SVG" file_size="1 kB"}
-[Logo herunterladen Docara](../../../assets/docara-mark.svg)
+[Docara-Logo herunterladen](../../../assets/docara-mark.svg)
 :::
 ```
 :::
@@ -49,7 +49,7 @@ Der Block stellt die Datei mit einer eindeutigen Download-Aktion bereit. Name, F
 :::example {label="Im Browser öffnen"}
 ```markdown
 :::download {title="docara-mark.svg" format="SVG" action=open}
-[Logo öffnen Docara](../../../assets/docara-mark.svg)
+[Docara-Logo öffnen](../../../assets/docara-mark.svg)
 :::
 ```
 :::

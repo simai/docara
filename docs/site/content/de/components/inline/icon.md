@@ -21,7 +21,7 @@ Ein Symbol macht Aktionen und Zustände rasch erkennbar. Docara enthält die [Ma
 :icon[search]{label="Suche"}
 ```
 
-- Der Symbolname steht in eckigen Klammern. Verwenden Sie lateinische Kleinbuchstaben, Ziffern und `_` entsprechend der [Namensliste](#все-имена-значков).
+- Der Symbolname steht in eckigen Klammern. Verwenden Sie lateinische Kleinbuchstaben, Ziffern und `_` entsprechend der [Namensliste](#alle-symbolnamen).
 - Docara gleicht den Namen mit der Liste ab. Bei einem unbekannten Namen wie `:icon[setings]` bricht der Build mit `CONTENT_COMPONENT_ICON_UNKNOWN` ab und nennt Datei und Zeile. Andernfalls würde im Browser anstelle des Symbols der Name erscheinen. Siehe [Fehlercode-Referenz](/de/reference/errors/content/).
 - In HTML-Beispielen und Parametern von Smart-Komponenten werden die Namen nicht geprüft. Dort erscheint ein unbekannter Name als Text.
 

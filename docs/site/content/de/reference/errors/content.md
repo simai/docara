@@ -13,7 +13,7 @@ Das Frontmatter steht zwischen zwei `---`-Zeilen am Anfang der Seite. Docara akz
 | Code | Ursache und Abhilfe |
 | --- | --- |
 | `FRONT_MATTER_UNTERMINATED` | Der mit `---` geöffnete Block ist nicht geschlossen. **Abhilfe:** Ergänzen Sie die abschließende Zeile `---`. |
-| `FRONT_MATTER_SYNTAX_INVALID` | Die Zeile entspricht nicht dem Muster `schlüssel: wert`, etwa weil der Schlüssel Großbuchstaben oder der Wert einen Zeilenumbruch enthält. **Abhilfe:** Schreiben Sie pro Zeile ein Paar `schlüssel: wert`. |
+| `FRONT_MATTER_SYNTAX_INVALID` | Der Schlüssel enthält unzulässige Zeichen, der Doppelpunkt fehlt oder der Wert erstreckt sich über mehrere Zeilen. **Abhilfe:** Geben Sie pro Zeile einen unterstützten Schlüssel mit seinem Wert an, zum Beispiel `title: Beispiel`. |
 | `FRONT_MATTER_KEY_UNKNOWN` | Der Schlüssel wird nicht unterstützt. **Abhilfe:** Entfernen Sie ihn oder verschieben Sie die Einstellung nach `<page>.page.json`. |
 | `FRONT_MATTER_KEY_DUPLICATE` | Ein Schlüssel kommt doppelt vor. **Abhilfe:** Behalten Sie einen Eintrag. |
 | `FRONT_MATTER_VALUE_EMPTY` | Der Wert fehlt oder die Zeichenkette in Anführungszeichen ist leer. **Abhilfe:** Geben Sie einen Wert an oder entfernen Sie den Schlüssel. |

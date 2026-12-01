@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "参考文档",
+  "description": "查阅 CLI 命令、docara.json、section.json、page.json 和 lang.json 的字段、JSON 模式、错误代码、限制和术语。",
+  "navigation": {
+    "order": 60
+  }
+}

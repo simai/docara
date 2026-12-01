@@ -1,0 +1,13 @@
+{
+  "schema": "docara.page.v1",
+  "title": "首页的构成",
+  "description": "了解 Docara 产品首页使用的组件及其组合方式。",
+  "navigation": {
+    "hidden": true,
+    "order": 100
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  }
+}

@@ -3,9 +3,9 @@
 
 Docara 将 Markdown 文件构建为静态网站，提供导航菜单、搜索和多语言支持，并在发布前检查链接。网站可以托管在 GitHub Pages 或其他托管平台上。
 
-[开始使用](/zh-Hans/start/quick-start/)
+[开始使用](/zh-hans/start/quick-start/)
 
-[查看文档](/zh-Hans/start/)
+[查看文档](/zh-hans/start/)
 :::
 
 ::::grid {space=7 columns=3 gap=4}
@@ -84,7 +84,7 @@ GitHub Actions 构建并检查网站，然后将其部署到 GitHub Pages。
 
 :::container {width=full space=7}
 可直接使用的 GitHub Actions 工作流文件见
-[在 CI 中构建](/zh-Hans/build/ci/)。
+[在 CI 中构建](/zh-hans/build/ci/)。
 :::
 
 ## 页面区块
@@ -234,7 +234,7 @@ Docara 会显示错误代码、出错的文件和修复方法。修改文件后�
 :::card
 :icon[translate]{size=2 container=square variant=tonal scheme=primary}
 
-#### [多语言](/zh-Hans/authoring/multilingual-site/)
+#### [多语言](/zh-hans/authoring/multilingual-site/)
 
 每种语言都有独立目录。Docara 能识别尚未跟上原文更新的译文，也可以配置为只发布最新译文。
 :::
@@ -242,7 +242,7 @@ Docara 会显示错误代码、出错的文件和修复方法。修改文件后�
 :::card
 :icon[search]{size=2 container=square variant=tonal scheme=primary}
 
-#### [无需服务器的搜索](/zh-Hans/settings/search/)
+#### [无需服务器的搜索](/zh-hans/settings/search/)
 
 搜索索引随网站一起生成。搜索在读者的浏览器中完成，搜索词不会发送到服务器。
 :::
@@ -250,7 +250,7 @@ Docara 会显示错误代码、出错的文件和修复方法。修改文件后�
 :::card
 :icon[dark_mode]{size=2 container=square variant=tonal scheme=primary}
 
-#### [阅读偏好](/zh-Hans/settings/reader-preferences/)
+#### [阅读偏好](/zh-hans/settings/reader-preferences/)
 
 读者可以选择浅色或深色主题，并调整字号和正文宽度。
 :::
@@ -258,7 +258,7 @@ Docara 会显示错误代码、出错的文件和修复方法。修改文件后�
 :::card
 :icon[fact_check]{size=2 container=square variant=tonal scheme=primary}
 
-#### [发布前检查](/zh-Hans/build/verify/)
+#### [发布前检查](/zh-hans/build/verify/)
 
 Docara 会在发布前检查链接、文件和搜索功能。发现问题时，网站不会发布。
 :::
@@ -266,7 +266,7 @@ Docara 会在发布前检查链接、文件和搜索功能。发现问题时，�
 :::card
 :icon[package_2]{size=2 container=square variant=tonal scheme=primary}
 
-#### [通过 Composer 安装](/zh-Hans/build/update/)
+#### [通过 Composer 安装](/zh-hans/build/update/)
 
 `simai/docara` 是一个标准 PHP 包，版本锁定在 `composer.lock` 中。
 运行一条命令即可更新。如果更新失败，系统会自动恢复原版本。
@@ -275,7 +275,7 @@ Docara 会在发布前检查链接、文件和搜索功能。发现问题时，�
 :::card
 :icon[menu_book]{size=2 container=square variant=tonal scheme=primary}
 
-#### [完整文档](/zh-Hans/start/)
+#### [完整文档](/zh-hans/start/)
 
 每个区块都有可交互的示例。文档还介绍了所有设置以及构建和发布流程。
 :::
@@ -312,7 +312,7 @@ Docara 可以独立使用。如果你使用 Claude Code 或 Codex 编写文档�
 ::::
 
 :::container {width=full space=7}
-[了解如何安装技能](/zh-Hans/start/ai-agent/)。智能体负责构建和检查网站，由你决定何时发布。
+[了解如何安装技能](/zh-hans/start/ai-agent/)。智能体负责构建和检查网站，由你决定何时发布。
 :::
 
 ## 常见问题
@@ -353,5 +353,5 @@ Docara 是通过 Composer 安装的 PHP 包，无需用 npm 安装。搜索、�
 
 可以请智能体创建网站，也可以自行安装 Docara。网站既能在本机构建，也能在 GitHub Actions 中构建。
 
-:button[交给智能体]{href=/zh-Hans/start/ai-agent/} :button[快速入门]{href=/zh-Hans/start/quick-start/ variant=outline scheme=on-surface}
+:button[交给智能体]{href=/zh-hans/start/ai-agent/} :button[快速入门]{href=/zh-hans/start/quick-start/ variant=outline scheme=on-surface}
 :::

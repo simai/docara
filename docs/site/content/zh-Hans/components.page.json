@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "组件",
+  "description": "可移植的 Docara 网站支持的 Smart 组件和语义化 Markdown 区块。",
+  "navigation": {
+    "order": 30
+  }
+}

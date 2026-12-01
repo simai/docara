@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "构建与发布",
+  "description": "构建和验证静态网站，发布新版本，并在需要时恢复上一版本。",
+  "navigation": {
+    "order": 50
+  }
+}

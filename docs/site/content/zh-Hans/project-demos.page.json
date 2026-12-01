@@ -1,0 +1,36 @@
+{
+  "schema": "docara.page.v1",
+  "title": "实用项目组件",
+  "description": "网站从自身的 smart/ 目录加载的组件示例：安装命令生成器、产品配置器和页脚链接。",
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "project-footer",
+            "section": "project.footer",
+            "blocks": [
+              {
+                "id": "project-footer-notice",
+                "block": "project.footer-smart",
+                "slot": "content",
+                "smart": "project.footer-links",
+                "view": "default",
+                "props": {
+                  "title": "实用链接"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "开发 Docara",
+  "description": "面向引擎开发者的仓库入门、架构、界面组装、Smart 组件、SDK、测试和示例。",
+  "navigation": {
+    "order": 90
+  }
+}

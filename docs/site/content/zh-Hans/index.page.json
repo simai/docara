@@ -41,7 +41,7 @@
                 "element": {
                   "tag": "a",
                   "text": "使用 Docara 构建",
-                  "href": "/zh-Hans/start/what-is-docara/",
+                  "href": "/zh-hans/start/what-is-docara/",
                   "aria_label": "什么是 Docara"
                 }
               }

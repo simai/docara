@@ -2,6 +2,9 @@
   "schema": "docara.section.v1",
   "title": "Documentação do Docara",
   "preset": "docs",
+  "branding": {
+    "share_image": "auto"
+  },
   "layout": {
     "container": {
       "max": 7

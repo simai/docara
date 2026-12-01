@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Premiers pas",
+  "description": "Découvrez Docara, compilez votre premier site et familiarisez-vous avec les modèles, les fichiers du projet et les composants.",
+  "navigation": {
+    "order": 10
+  }
+}

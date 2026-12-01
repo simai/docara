@@ -102,6 +102,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **A site's `lang.json` can translate the build details.** Docara lets a
+  site override the `set` group (version, build, Framework, licence, source
+  and history labels), but the `lang.json` schema and the allowed-group list
+  rejected that group, so a translated site that used it failed to build.
 - **A phone sheet opened in a sandbox example shows whole.** On a narrow
   screen a SIMAI Framework menu or settings sheet docks to the bottom of the
   example frame, and the Framework caps the sheet and the list inside it at

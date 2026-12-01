@@ -1,0 +1,38 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Notificações de pagamento",
+  "description": "Exemplo de página com um aviso ao lado do sumário.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "aside-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "signature",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.alert",
+                "view": "default",
+                "props": {
+                  "type": "warning",
+                  "variant": "outlined",
+                  "title": "Confira a assinatura",
+                  "supporting-text": "Sem essa verificação, qualquer pessoa pode falsificar uma mensagem.",
+                  "closable": false,
+                  "aria-label": "Confira a assinatura das notificações"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 60}
+}

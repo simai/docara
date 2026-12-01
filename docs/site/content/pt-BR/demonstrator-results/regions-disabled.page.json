@@ -1,0 +1,13 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Termos de uso da API",
+  "description": "Exemplo de página sem menu nem sumário.",
+  "layout": {
+    "container": {"max": 7},
+    "regions": {
+      "sidebar": {"enabled": false},
+      "outline": {"enabled": false}
+    }
+  },
+  "navigation": {"order": 110}
+}

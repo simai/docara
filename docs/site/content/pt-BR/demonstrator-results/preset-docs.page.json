@@ -1,0 +1,7 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Início rápido",
+  "description": "Exemplo de página de documentação com menu e sumário.",
+  "preset": "docs",
+  "navigation": {"order": 10}
+}

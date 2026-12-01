@@ -1,0 +1,18 @@
+{
+  "schema": "docara.component_reference.v1",
+  "$comment": "Traducciones al español de las cadenas de los manifiestos que muestran los bloques :::component_reference en las páginas en español (components/code-and-data/component-reference.md).",
+  "strings": {
+    "A number field with minus and plus buttons that keeps its value within the limits.": "Campo numérico con botones para restar y sumar que mantiene el valor dentro de los límites establecidos.",
+    "The field's name for assistive technology.": "Nombre del campo para las tecnologías de asistencia.",
+    "The current value.": "Valor actual.",
+    "How much one press of a button changes the value.": "Cantidad que se suma o resta cada vez que se pulsa un botón.",
+    "A step of the Framework size scale.": "Un nivel de la escala de tamaños de Framework.",
+    "Text shown while the field is empty.": "Texto que aparece cuando el campo está vacío.",
+    "The value changed after a press, a key or typing.": "El valor ha cambiado al pulsar un botón, usar el teclado o escribir en el campo.",
+    "Adds the step, or the given amount, and returns the new value.": "Suma el incremento predeterminado o la cantidad indicada y devuelve el nuevo valor.",
+    "Home sets the value to zero": "La tecla Inicio pone el valor a cero",
+    "The field takes focus; Tab skips the buttons.": "El campo recibe el foco. La tecla Tab omite los botones.",
+    "css:--demo-counter-gap": "Espacio entre el campo y los botones.",
+    "css:--demo-counter-accent": "Color de los botones al pasar el puntero."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Componentes",
+  "description": "Componentes Smart y bloques semánticos de Markdown disponibles en la versión portátil de Docara.",
+  "navigation": {
+    "order": 30
+  }
+}

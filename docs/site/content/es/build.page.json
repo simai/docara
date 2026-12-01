@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Compilación y publicación",
+  "description": "Cómo compilar, verificar y publicar un sitio estático y volver a una versión anterior.",
+  "navigation": {
+    "order": 50
+  }
+}

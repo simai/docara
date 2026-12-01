@@ -19,5 +19,5 @@ noindex: true
 اختر الخطة الأساسية من القائمة وأضف الخيارات بمربعات الاختيار. يُعاد حساب الإجمالي في المتصفح. لا يرسل المثال أي بيانات ولا ينشئ طلب شراء.
 
 :::project.product-configurator
-{"view":"ar","title":"اضبط خيارات المنتج التجريبي","base_price":2500,"team_price":4500,"business_price":8000,"currency":"RUB"}
+{"view":"ar","title":"اضبط خيارات المنتج التجريبي","base_price":2500,"team_price":4500,"business_price":8000,"currency":"SAR"}
 :::

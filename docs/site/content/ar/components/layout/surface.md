@@ -76,14 +76,14 @@ description: "شريط منسق يحيط بمحتوى Markdown، بعرض الن
 
 :::::surface {width=content padding=md}
 :::project.product-configurator
-{"title":"أداة الإعداد المحلية","base_price":2500,"team_price":4500,"business_price":8000,"currency":"₽"}
+{"view":"ar","title":"أداة الإعداد المحلية","base_price":2500,"team_price":4500,"business_price":8000,"currency":"SAR"}
 :::
 :::::
 
 ``````markdown
 :::::surface {width=content padding=md}
 :::project.product-configurator
-{"title":"أداة الإعداد المحلية","base_price":2500,"team_price":4500,"business_price":8000,"currency":"₽"}
+{"view":"ar","title":"أداة الإعداد المحلية","base_price":2500,"team_price":4500,"business_price":8000,"currency":"SAR"}
 :::
 :::::
 ``````

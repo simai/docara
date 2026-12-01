@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Guida rapida",
+  "description": "Crea il tuo primo sito Docara con PHP, Composer e Node.js. Compilalo e aprilo via HTTP in quattro passaggi.",
+  "navigation": {
+    "order": 20
+  }
+}

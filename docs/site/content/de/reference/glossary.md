@@ -15,9 +15,9 @@ Einige Docara-Begriffe sind auch im Deutschen auf Englisch angegeben, weil sie s
 
 - **Begleitdatei (sidecar, `<page>.page.json`)** – optionale JSON-Datei neben einer Markdown-Seite mit Einstellungen, die nur für diese Seite gelten. Siehe [Website, Abschnitt und Seite](/de/settings/levels-and-inheritance/).
 
-- **Seitentyp (preset)** – `docs` steht für Dokumentationsseiten mit Menü und Inhaltsverzeichnis, `landing` für Landingpages ohne diese Elemente. Siehe [Layoutbereiche](/de/settings/layout-and-regions/#два-вида-страниц).
+- **Seitentyp (preset)** – `docs` steht für Dokumentationsseiten mit Menü und Inhaltsverzeichnis, `landing` für Landingpages ohne diese Elemente. Siehe [Layoutbereiche](/de/settings/layout-and-regions/#zwei-seitenansichten).
 
-- **Zurücksetzen (`$reset`)** – Schlüssel, der die geerbten Werte eines Einstellungszweigs löscht. Siehe [Beispiele zur Vererbung und zum Zurücksetzen](/de/settings/levels-and-inheritance/#примеры-наследования-и-сброса).
+- **Zurücksetzen (`$reset`)** – Schlüssel, der die geerbten Werte eines Einstellungszweigs löscht. Siehe [Beispiele zur Vererbung und zum Zurücksetzen](/de/settings/levels-and-inheritance/#beispiele-für-vererbung-und-zurücksetzen).
 
 - **Schema** – JSON-Schema, dessen Vorgaben eine Konfigurationsdatei erfüllen muss. Das Feld `schema` benennt es. Siehe [JSON-Schemas](/de/reference/schemas/).
 
@@ -87,7 +87,7 @@ Einige Docara-Begriffe sind auch im Deutschen auf Englisch angegeben, weil sie s
 
 - **Aufgelöster Seitenplan (resolved page plan)** – endgültige Seiteneinstellungen nach der Vererbung einschließlich ihrer Herkunft. Siehe [JSON-Schemas](/de/reference/schemas/#seitenplan-nach-dem-build).
 
-- **Herkunft (provenance)** – Aufzeichnung der Datei, aus der jeder einzelne Einstellungswert stammt. Siehe [Herkunft eines Werts](/de/settings/levels-and-inheritance/#откуда-пришло-значение).
+- **Herkunft (provenance)** – Aufzeichnung der Datei, aus der jeder einzelne Einstellungswert stammt. Siehe [Herkunft eines Werts](/de/settings/levels-and-inheritance/#woher-ein-wert-stammt).
 
 - **Composition Recipe und Composition Document** – Seitenbeschreibung, die Docara an den Builder von SIMAI Framework übergibt, und der fertige Seitenbaum, den der Builder zurückgibt. Siehe [Architektur](/de/development/architecture/).
 

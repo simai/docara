@@ -86,8 +86,8 @@ written in `lang.json` as nested objects: `search.placeholder` is
 `{"search": {"placeholder": "..."}}`. Docara replaces curly braces in the
 text, for example `{count}`, with a value; keep them in the translation.
 
-The [Russian reference](/ru/reference/lang-json/) lists the corresponding Russian strings.
-Docara generates its tables from the interface code and starter templates using
+Choose Russian in the language menu to see the corresponding Russian strings.
+Docara generates the tables in that edition from the interface code and starter templates using
 `php scripts/capture-lang-reference.php`.
 
 <!-- docara:lang-reference:start -->
@@ -301,4 +301,4 @@ The `docara init` starters write `reader.appearance`, `reader.appearance_descrip
 
 - [Multilingual site](/en/authoring/multilingual-site/) — how languages and fallback languages work
 - [lang.json error codes](/en/reference/errors/site/#lang-json-interface-strings)
-- [Background effects](/components/layout/effects/) — the labels of the pause button
+- [Background effects](/en/components/layout/effects/) — the labels of the pause button

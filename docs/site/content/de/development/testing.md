@@ -70,7 +70,7 @@ Der maschinenlesbare Komponentenkatalog ist ein abgeleitetes Build-Ergebnis. Er 
 
 ### Seitengröße und Ladeverhalten
 
-Der Nachweis `build_production.docara/performance.json` zeigt je Seite, welche Styles, Schriften und Skripte sofort geladen werden, wie viele Anfragen entstehen, wie groß die Dateien sind und welche gemeinsamen Dateien den größten Anteil haben. `verify-static` berechnet die Angaben neu und meldet veraltete Größen und Hashwerte. Die Grenzwerte prüft `verify-page-weight.php` (siehe [Seitengröße](/de/build/verify/#seitengröße)). Legen Sie sie anhand von Messwerten für Ihr Projekt fest. Für Referenz, Landingpage und einfache Website sind unterschiedliche Grenzen sinnvoll.
+Der Nachweis `build_production.docara/performance.json` zeigt je Seite, welche Styles, Schriften und Skripte sofort geladen werden, wie viele Anfragen entstehen, wie groß die Dateien sind und welche gemeinsamen Dateien den größten Anteil haben. `verify-static` berechnet die Angaben neu und meldet veraltete Größen und Hashwerte. Die Grenzwerte prüft `verify-page-weight.php` (siehe [Seitengröße](/de/build/verify/#übertragungsgröße-der-seiten)). Legen Sie sie anhand von Messwerten für Ihr Projekt fest. Für Referenz, Landingpage und einfache Website sind unterschiedliche Grenzen sinnvoll.
 
 ### Orientierung beim Lesen
 

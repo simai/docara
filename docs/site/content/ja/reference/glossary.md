@@ -11,13 +11,13 @@ Docara のファイル、設定フィールド、エラーメッセージには�
 
 - **テンプレート（template）** — `docara init` がプロジェクトの作成に使うファイル一式。`minimal` と `showcase` があります。[テンプレートと環境](/ja/start/templates/)を参照してください。
 
-- **ページのメタデータ（front matter）** — Markdown ファイルの先頭で `---` の行に挟まれた設定。タイトル、説明、タグなどを指定します。[Markdown](/ja/authoring/markdown/#метаданные-страницы) を参照してください。
+- **ページのメタデータ（front matter）** — Markdown ファイルの先頭で `---` の行に挟まれた設定。タイトル、説明、タグなどを指定します。[Markdown](/ja/authoring/markdown/#ページのメタデータ) を参照してください。
 
 - **ページ設定ファイル（sidecar、`<page>.page.json`）** — Markdown ファイルの隣に置く任意の JSON ファイル。同じページだけに適用する設定を記述します。[サイト、セクション、ページ](/ja/settings/levels-and-inheritance/)を参照してください。
 
-- **ページの種類（preset）** — `docs` はメニューと目次のあるドキュメント、`landing` はメニューと目次のないランディングページを表します。[レイアウトの領域](/ja/settings/layout-and-regions/#два-вида-страниц)を参照してください。
+- **ページの種類（preset）** — `docs` はメニューと目次のあるドキュメント、`landing` はメニューと目次のないランディングページを表します。[レイアウトの領域](/ja/settings/layout-and-regions/#2種類のページ)を参照してください。
 
-- **リセット（`$reset`）** — 継承した設定グループをクリアするキー。[継承とリセットの例](/ja/settings/levels-and-inheritance/#примеры-наследования-и-сброса)を参照してください。
+- **リセット（`$reset`）** — 継承した設定グループをクリアするキー。[継承とリセットの例](/ja/settings/levels-and-inheritance/#継承とリセットの例)を参照してください。
 
 - **スキーマ（schema）** — 設定ファイルが従う JSON Schema。各ファイルの `schema` フィールドで指定します。[JSON スキーマ](/ja/reference/schemas/)を参照してください。
 
@@ -61,7 +61,7 @@ Docara のファイル、設定フィールド、エラーメッセージには�
 
 - **ビュー（view）** — コンポーネントやセクションの表示形式として登録されたテンプレートまたはマークアップツリー。たとえば `docara.navigation` には `header`、`tree`、`compact` があります。[インターフェースの構成](/ja/development/composition/)を参照してください。
 
-- **サイトシェル（shell）** — ヘッダー、メニュー、目次、検索、フッターなど、本文を囲む共通部分。プロジェクトはバインディングを通じてこれらを置き換えられます。[インターフェースの構成](/ja/development/composition/#части-оболочки)を参照してください。
+- **サイトシェル（shell）** — ヘッダー、メニュー、目次、検索、フッターなど、本文を囲む共通部分。プロジェクトはバインディングを通じてこれらを置き換えられます。[インターフェースの構成](/ja/development/composition/#シェルの構成要素)を参照してください。
 
 - **データバインディング（binding）** — シェルの Smart コンポーネントにデータを渡す仕組み。例として `docara.navigation` に渡すメニューツリーがあります。
 
@@ -85,9 +85,9 @@ Docara のファイル、設定フィールド、エラーメッセージには�
 
 - **ビルド記録（receipt）** — 出力ディレクトリと並ぶ `build_<環境>.docara/` にある管理用ファイル。何をどの入力からビルドしたかを記録します。`verify-static`、`build --page`、`inspect` が読み取ります。
 
-- **解決済みページ計画（resolved page plan）** — 継承を適用した最終的なページ設定と、各値の出典。[JSON スキーマ](/ja/reference/schemas/#план-страницы-после-сборки)を参照してください。
+- **解決済みページ計画（resolved page plan）** — 継承を適用した最終的なページ設定と、各値の出典。[JSON スキーマ](/ja/reference/schemas/#ビルド後のページ計画)を参照してください。
 
-- **値の出典（provenance）** — 各設定値をどのファイルが指定したかを示す記録。[設定値の出典](/ja/settings/levels-and-inheritance/#откуда-пришло-значение)を参照してください。
+- **値の出典（provenance）** — 各設定値をどのファイルが指定したかを示す記録。[設定値の出典](/ja/settings/levels-and-inheritance/#設定値の出典)を参照してください。
 
 - **Composition Recipe と Composition Document** — Docara が SIMAI Framework のビルダーに渡すページ定義と、ビルダーが返す完成したページツリー。[アーキテクチャ](/ja/development/architecture/)を参照してください。
 
@@ -101,7 +101,7 @@ Docara のファイル、設定フィールド、エラーメッセージには�
 
 - **ドライランとハッシュで指定する適用（hash-bound apply）** — まずコマンドが変更計画と識別子を表示し、次にその計画だけを適用する方式。入力ファイルが変わった場合は適用を拒否します。[開発者と AI エージェント向け SDK](/ja/development/developer-sdk/) を参照してください。
 
-- **プレビュー（preview）** — 検証用に1つのページ、領域、コンポーネントを `.docara-preview/` にビルドしたもの。`verify-static` が拒否するため、公開サイトには含まれません。[インターフェースの構成](/ja/development/composition/#предпросмотр)を参照してください。
+- **プレビュー（preview）** — 検証用に1つのページ、領域、コンポーネントを `.docara-preview/` にビルドしたもの。`verify-static` が拒否するため、公開サイトには含まれません。[インターフェースの構成](/ja/development/composition/#プレビュー)を参照してください。
 
 - **フィクスチャ（fixture）** — コンポーネントの呼び出しに対して、テストが出力を照合する基準となる例。
 

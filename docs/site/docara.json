@@ -58,9 +58,9 @@
   },
   "theme": {
     "choices": [
-      {"id": "forest", "color": "#2e7d32", "title": {"ru": "Лес", "en": "Forest"}},
-      {"id": "brick", "color": "#c62828", "title": {"ru": "Кирпич", "en": "Brick"}},
-      {"id": "plum", "color": "#6a1b9a", "title": {"ru": "Слива", "en": "Plum"}}
+      {"id": "forest", "color": "#2e7d32", "title": {"ru": "Лес", "en": "Forest", "ar": "غابة", "de": "Wald", "es": "Bosque", "fr": "Forêt", "it": "Foresta", "ja": "森林", "ko": "숲", "pt-BR": "Floresta", "zh-Hans": "森林"}},
+      {"id": "brick", "color": "#c62828", "title": {"ru": "Кирпич", "en": "Brick", "ar": "قرميدي", "de": "Ziegelrot", "es": "Ladrillo", "fr": "Brique", "it": "Mattone", "ja": "レンガ", "ko": "벽돌색", "pt-BR": "Tijolo", "zh-Hans": "砖红"}},
+      {"id": "plum", "color": "#6a1b9a", "title": {"ru": "Слива", "en": "Plum", "ar": "برقوقي", "de": "Pflaume", "es": "Ciruela", "fr": "Prune", "it": "Prugna", "ja": "プラム", "ko": "자두색", "pt-BR": "Ameixa", "zh-Hans": "李紫"}}
     ]
   },
   "settings": {

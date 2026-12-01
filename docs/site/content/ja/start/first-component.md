@@ -131,7 +131,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 | `SCAFFOLD_TARGET_EXISTS` | 同名のコンポーネントがすでに存在します。別の名前を使ってください。 |
 | `SMART_REGISTRY_COMPONENT_NOT_FOUND` | ページ内のコンポーネント名に誤りがあり、`smart/` に該当するコンポーネントがありません。 |
 
-その他のコードは[開発者ツールのエラー](/ja/reference/errors/developer/)と[外観と拡張のエラー](/ja/reference/errors/extend/)を参照してください。
+その他のコードは[開発者ツールのエラー](/ja/reference/errors/developer/)と[外観と拡張のエラー](/ja/reference/errors/extend/#プロジェクトのコンポーネント)を参照してください。
 
 ## 次のステップ
 

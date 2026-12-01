@@ -12,7 +12,7 @@ tags: [init, テンプレート, ひな形]
 `init` の主なオプションは 2 つです。`--template`（`-t`）で
 テンプレート、`--lang`（`-l`）でそのコンテンツの言語を指定します。既定は
 `--template=minimal --lang=en` で、英語の小さなサイトを作成します。テンプレートは
-最初の `init` で選択します（[クイックスタートのステップ 1](/ja/start/quick-start/)）。作成済みのプロジェクトでは `init` を再実行できません。
+最初の `init` で選択します（[クイックスタートのステップ 1](/ja/start/quick-start/#1-プロジェクトを作成する)）。作成済みのプロジェクトでは `init` を再実行できません。
 
 ```bash
 # 小さな英語サイト（既定）
@@ -56,7 +56,7 @@ php vendor/bin/docara init . --template=set --set=view --lang=ru
 
 各ページのフッターにセットのリリース情報を出すには、
 `footer` 領域に `shell.set-passport` を配置し、セットのパッケージを
-`simai-framework.lock.json` で固定します。[フッターにセット情報を表示する](/ja/settings/layout-and-regions/)を参照してください。
+`simai-framework.lock.json` で固定します。[フッターにセット情報を表示する](/ja/settings/layout-and-regions/#フッターにコンポーネントセットの情報を表示する)を参照してください。
 
 ## ビルド環境
 

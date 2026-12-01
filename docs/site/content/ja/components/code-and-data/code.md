@@ -158,5 +158,5 @@ Built 12 page(s) into build_local.
 ## 関連項目
 
 - [ファイルから読み込むコード](../code-from-file/)で同じパラメーターを使って抜粋する
-- [Markdown のコード](/ja/authoring/markdown/)
+- [Markdown のコード](/ja/authoring/markdown/#コード)
 - [インタラクティブな例](../../blocks/example/)

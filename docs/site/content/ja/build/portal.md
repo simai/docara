@@ -60,7 +60,7 @@ description: Docara サイトをポータルの特定パス向けにビルドし
 - ヘッダーの先頭に `portal.home_url` へのリンクが付き、ヘッダーには `data-portal-shell="header"`、フッターには `data-portal-shell="footer"` が設定されます。ポータルはこの属性を使って共通のシェルに切り替えられることを確認します。
 - `llms.txt` はビルドに残り、ポータル上の URL で各ページと `_docara/page-metadata.json` を参照します。`sitemap.xml` と `robots.txt` はポータルが作成するため、このビルドでは生成しません。
 - コンテンツやアセットが出力のルートに `CNAME`、`.nojekyll`、`robots.txt`、`sitemap.xml`、`404.html` を公開しようとすると、ビルドは `PORTAL_FILE_COLLISION` で停止します。
-- [404 ページ](/ja/build/hosting/)の `404.html` は生成されません。存在しない URL への応答はポータルが返します。ポータルビルドで `"not_found": {"enabled": true}` を指定すると `PORTAL_NOT_FOUND_PAGE_FORBIDDEN` で停止します。`404.md` は通常の `404/` ページとして公開されます。
+- [404 ページ](/ja/build/hosting/#404-ページ)の `404.html` は生成されません。存在しない URL への応答はポータルが返します。ポータルビルドで `"not_found": {"enabled": true}` を指定すると `PORTAL_NOT_FOUND_PAGE_FORBIDDEN` で停止します。`404.md` は通常の `404/` ページとして公開されます。
 - 言語接頭辞付きサイト向けに書いたリンクは、接頭辞なしのページを参照します。たとえば `[スタート](/ja/start/quick-start/)` は `/ja/acme/docs/` 向けビルドで `/ja/acme/docs/start/` になります。サイトルートからのリンク（`/start/`）も同様です。
 - 検索インデックス、アセット、メディア、サンプルのフレームは出力内に配置され、`base_url` 配下の URL で参照できます。
 

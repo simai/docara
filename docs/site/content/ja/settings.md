@@ -25,4 +25,4 @@ Docara の設定には、サイト（`docara.json`）、セクション（`secti
 1. リファレンスでフィールドを探し、どの階層で設定できるか確認します。
 2. スキーマに従い、`docara.json`、最も近い `section.json`、ページの設定ファイル、Markdown のメタデータのうち、該当するものを編集します。
 3. `docara doctor`、単一ページのビルド `build --page`、`verify-static` を実行します。共通の構造を変更した場合はサイト全体をビルドします。
-4. 予期しない値になった場合は、[ページプラン](/ja/settings/levels-and-inheritance/)で値の取得元を調べます。
+4. 予期しない値になった場合は、[ページプラン](/ja/settings/levels-and-inheritance/#値の出所を調べる)で値の取得元を調べます。

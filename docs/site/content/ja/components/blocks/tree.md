@@ -79,5 +79,5 @@ SIMAI Framework のツリー（`sf-tree`）を使います。
 ## 関連項目
 
 - [プロジェクトファイル](/ja/start/project-files/)で Docara プロジェクトのツリーを確認する
-- [リストと引用](/ja/authoring/markdown/)
+- [リストと引用](/ja/authoring/markdown/#リストと引用)
 - [コード](../../code-and-data/code/)

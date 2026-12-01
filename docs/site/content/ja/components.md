@@ -8,12 +8,12 @@
 
 | 構文 | 用途 |
 | --- | --- |
-| [見出しと本文](/ja/authoring/markdown/) | Markdown で記述する見出し、段落、強調 |
-| [リンクと画像](/ja/authoring/markdown/) | ページや外部サイトへのリンク、代替テキスト付きの画像 |
-| [リストと引用](/ja/authoring/markdown/) | 箇条書き、番号付きリスト、引用 |
-| [チェックリストと定義](/ja/authoring/markdown/) | チェックボックス付きのタスクと用語の定義 |
-| [脚注と出典](/ja/authoring/markdown/) | 番号付きの脚注とページ末尾の出典リスト |
-| [表](/ja/authoring/markdown/) | 画面幅が狭いときに表の内部を横スクロールできる Markdown の表 |
+| [見出しと本文](/ja/authoring/markdown/#見出しと本文) | Markdown で記述する見出し、段落、強調 |
+| [リンクと画像](/ja/authoring/markdown/#リンクと画像) | ページや外部サイトへのリンク、代替テキスト付きの画像 |
+| [リストと引用](/ja/authoring/markdown/#リストと引用) | 箇条書き、番号付きリスト、引用 |
+| [チェックリストと定義](/ja/authoring/markdown/#チェックリストと定義) | チェックボックス付きのタスクと用語の定義 |
+| [脚注と出典](/ja/authoring/markdown/#脚注と出典) | 番号付きの脚注とページ末尾の出典リスト |
+| [表](/ja/authoring/markdown/#表) | 画面幅が狭いときに表の内部を横スクロールできる Markdown の表 |
 
 ## コンテンツブロック
 

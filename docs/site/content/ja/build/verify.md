@@ -117,4 +117,4 @@ php vendor/simai/docara/scripts/verify-page-weight.php build_production --config
 
 リリース候補では、変更されない同じソースツリーから空のディレクトリ 2 つに別々にビルドし、正規化したツリーのダイジェストを比較します。変更可能な作業ツリーや、以前のビルドで残った Git の管理対象外の `build_*` は厳密な検証の根拠になりません。
 
-[出力の再現性が必要な理由](/ja/build/php-only/)。
+[出力の再現性が必要な理由](/ja/build/php-only/#再現性)。

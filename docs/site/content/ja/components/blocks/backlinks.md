@@ -63,5 +63,5 @@ description: 現在のページへのリンクがあるページを表示しま�
 
 ## 関連項目
 
-- [リンクと画像](/ja/authoring/markdown/)
+- [リンクと画像](/ja/authoring/markdown/#リンクと画像)
 - [メニューとセクション](/ja/authoring/navigation/)

@@ -80,4 +80,4 @@ description: "ファイルをダウンロードする前に、名前、形式、
 
 - [ボタン風リンク](../../inline/button/)でファイル情報なしのリンクを表示する
 - [図とキャプション](../figure/)
-- [リンクと画像](/ja/authoring/markdown/)
+- [リンクと画像](/ja/authoring/markdown/#リンクと画像)

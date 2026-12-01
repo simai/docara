@@ -56,7 +56,7 @@ php vendor/bin/docara build production
 
 `SECTION_DESCRIPTOR_LEGACY_NAME` は、古いファイル名
 `_section.json` が見つかったことを示します。エラーで示されたファイル名を `section.json` に変更してください。
-両方の名前を残すことはできません。正式な名前は `section.json` だけです。他のファイル検証コードは[共通のエラーコード](/ja/reference/errors/)にあります。
+両方の名前を残すことはできません。正式な名前は `section.json` だけです。他のファイル検証コードは[共通のエラーコード](/ja/reference/errors/#共通のコード)にあります。
 
 ## ページにスタイルが適用されない
 
@@ -96,7 +96,7 @@ php vendor/bin/docara serve local --host=localhost --port=8000
 - `FRAMEWORK_PROP_MANAGED` は、Docara が計算するフィールドであることを示します。
 - `FRAMEWORK_COMPONENT_UNSUPPORTED` を似たカスタム要素で回避することはできません。
 
-コンポーネントとそのパラメーターに関するコードは、[コンポーネントとパラメーター](/ja/reference/errors/content/)に掲載しています。
+コンポーネントとそのパラメーターに関するコードは、[コンポーネントとパラメーター](/ja/reference/errors/content/#コンポーネントとそのパラメータ)に掲載しています。
 
 対応するコンポーネントの正確な構文は、それぞれの自動生成ページで確認してください。旧バージョンで手動作成したルートには掲載していません。
 

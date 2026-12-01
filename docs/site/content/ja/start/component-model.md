@@ -12,7 +12,7 @@ Docara は Markdown を読むために型付きの `DocumentIr` を使います�
 | 行内の短いラベル、ボタン風リンク、アイコン、キー入力 | Inline Docara | [コンポーネントカタログ](/ja/components/) |
 | 独立した意味を持つまとまり | Docara のブロックコンポーネント | [コンポーネントカタログ](/ja/components/) |
 | 制約のある複数の入れ子ブロック | Docara のコンテナー | [背景付きの帯](/ja/components/layout/surface/)と[グリッド](/ja/components/layout/grid/) |
-| SIMAI Framework で検証済みの UI 部品 | Framework の Smart コンポーネント | [Framework コンポーネント](/ja/development/smart-components/) |
+| SIMAI Framework で検証済みの UI 部品 | Framework の Smart コンポーネント | [Framework コンポーネント](/ja/development/smart-components/#simai-framework-のコンポーネントを追加する) |
 | 特定のプロジェクトで使うコンポーネント | プロジェクトの Smart コンポーネントまたはサイトシェルの拡張 | [開発者向け SDK](/ja/development/developer-sdk/) |
 
 ## 通常の Markdown

@@ -90,4 +90,4 @@ SIMAI Framework のボタン `sf-button` を使います。
 
 - [バッジ](../badge/)で静的なラベルを表示する
 - [SIMAI Framework の ui.* コンポーネント](../../simai-framework/smart-ui/)のボタン `ui.button`
-- [リンクと画像](/ja/authoring/markdown/)
+- [リンクと画像](/ja/authoring/markdown/#リンクと画像)

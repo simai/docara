@@ -125,7 +125,7 @@ CI から削除できます。同じ Recipe 仕様を実装した別の配布物
 
 SIMAI Framework の無償リリースには `sf-admin-menu` と
 `sf-table` が含まれなくなりました。これらは SIMAI の商用コンポーネントパッケージに移りました。使用しているページは
-更新してください。たとえば `sf-table` を通常の [Markdown の表](/ja/authoring/markdown/)に置き換えられます。
+更新してください。たとえば `sf-table` を通常の [Markdown の表](/ja/authoring/markdown/#表)に置き換えられます。
 
 #### 新しいプロジェクトとコマンドライン
 

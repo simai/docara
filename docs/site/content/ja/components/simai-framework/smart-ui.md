@@ -360,7 +360,7 @@ SIMAI Framework のツールチップはすべて同じサイズです。`size` 
 ## その他のコンポーネント
 
 - `ui.input`、`ui.checkbox`、`ui.dropdown`、`ui.list-item`（`ui.dropdown` 内のテキスト版のみ）も Docara に同梱されています。インストールコマンド生成ツールなど、サイト独自のコンポーネントで利用されています。[拡張の例](/ja/examples/extensions/)を参照してください。Markdown から直接呼び出す場合は、サイトのロックファイルで許可する必要があります。
-- Framework のタブ（`sf-tabs`）は Docara の[タブ](/ja/components/blocks/tabs/)を介して配置します。`ui.tabs` を直接呼び出すことはできません。`ui.dataview` も未対応です。代わりに Docara の[表](/ja/authoring/markdown/)を使います。
+- Framework のタブ（`sf-tabs`）は Docara の[タブ](/ja/components/blocks/tabs/)を介して配置します。`ui.tabs` を直接呼び出すことはできません。`ui.dataview` も未対応です。代わりに Docara の[表](/ja/authoring/markdown/#表)を使います。
 
 現在のサイトが使用できるコンポーネントは
 `php vendor/bin/docara atlas --json` で一覧表示します。1 つのコンポーネントの詳細は
@@ -379,4 +379,4 @@ SIMAI Framework のツールチップはすべて同じサイズです。`size` 
 | `FRAMEWORK_PROP_MANAGED` | `id` など、Docara 自身が設定するパラメーターです |
 | `FRAMEWORK_PROP_UNSUPPORTED_IN_BOUNDED_RUNTIME` | 静的サイトのロックファイルで禁止されている値です |
 
-全コードの原因と対処方法は[ページのエラーリファレンス](/ja/reference/errors/content/)を参照してください。
+全コードの原因と対処方法は[ページのエラーリファレンス](/ja/reference/errors/content/#コンポーネントとそのパラメータ)を参照してください。

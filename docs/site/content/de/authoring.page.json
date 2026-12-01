@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Seiten schreiben",
+  "description": "Seiten in Markdown verfassen, die Navigation einrichten, Sprachfassungen pflegen und alte URLs erhalten.",
+  "navigation": {
+    "order": 20
+  }
+}

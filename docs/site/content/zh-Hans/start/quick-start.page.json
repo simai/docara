@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "快速入门",
+  "description": "使用 PHP、Composer 和 Node.js 创建并构建第一个 Docara 站点，四步通过 HTTP 打开页面。",
+  "navigation": {
+    "order": 20
+  }
+}

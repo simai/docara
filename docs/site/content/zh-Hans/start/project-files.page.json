@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "项目文件",
+  "description": "了解 Docara 站点目录的结构，区分由作者维护的文件和由 Docara 创建、更新的文件。",
+  "navigation": {
+    "order": 40
+  }
+}

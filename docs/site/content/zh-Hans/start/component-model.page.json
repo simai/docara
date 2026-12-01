@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "组件的工作原理",
+  "description": "了解何时使用普通 Markdown、Docara 组件或容器、SIMAI Framework 组件，以及项目自己的组件。",
+  "navigation": {
+    "order": 50
+  }
+}

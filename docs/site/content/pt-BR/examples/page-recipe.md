@@ -11,14 +11,14 @@ Este recurso avançado atende a quem gera páginas por meio de um programa. Pág
 ## Cabeçalho compacto
 
 ::::example {src="/pt-br/demonstrator-recipes/compact/" label="Resultado"}
-### inputs-compact.json
+### inputs-compact.pt-br.json
 
-:::code {src="../../../composition/inputs-compact.json" lang=json highlight="5-7"}
+:::code {src="../../../composition/inputs-compact.pt-br.json" lang=json highlight="5-7"}
 :::
 
-### header-compact.json
+### header-compact.pt-br.json
 
-:::code {src="../../../composition/header-compact.json" lang=json}
+:::code {src="../../../composition/header-compact.pt-br.json" lang=json}
 :::
 
 ### recipe.json
@@ -30,14 +30,14 @@ Este recurso avançado atende a quem gera páginas por meio de um programa. Pág
 ## Cabeçalho expandido
 
 ::::example {src="/pt-br/demonstrator-recipes/expanded/" label="Resultado"}
-### inputs-expanded.json
+### inputs-expanded.pt-br.json
 
-:::code {src="../../../composition/inputs-expanded.json" lang=json highlight="5-7"}
+:::code {src="../../../composition/inputs-expanded.pt-br.json" lang=json highlight="5-7"}
 :::
 
-### header-expanded.json
+### header-expanded.pt-br.json
 
-:::code {src="../../../composition/header-expanded.json" lang=json}
+:::code {src="../../../composition/header-expanded.pt-br.json" lang=json}
 :::
 
 ### recipe.json

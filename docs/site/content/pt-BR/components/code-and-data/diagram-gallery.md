@@ -502,12 +502,12 @@ quadrantChart
 ```markdown
 :::diagram {engine=mermaid title="Fluxo de arquivos durante a compilação"}
 sankey-beta
-Markdown pages,Build,118
-Page settings,Build,118
-Images,Build,40
-Build,HTML pages,118
-Build,Search index,118
-Build,Assets,40
+Páginas Markdown,Compilação,118
+Configurações de página,Compilação,118
+Imagens,Compilação,40
+Compilação,Páginas HTML,118
+Compilação,Índice de busca,118
+Compilação,Recursos,40
 :::
 ```
 :::

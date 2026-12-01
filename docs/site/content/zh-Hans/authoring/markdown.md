@@ -38,7 +38,7 @@ translation_key: guide.install
 # 安装
 ```
 
-仅允许以下键。其他键会导致构建以 [`FRONT_MATTER_KEY_UNKNOWN`](/zh-hans/reference/errors/content/#页面元数据-front-matter) 中止：
+仅允许以下键。其他键会导致构建以 [`FRONT_MATTER_KEY_UNKNOWN`](/zh-hans/reference/errors/content/#页面前置元数据-front-matter) 中止：
 
 - `title`、`description`：页面标题和描述。
 - `tags`：单行列表，例如 `tags: [deploy, publishing]`。[搜索](/zh-hans/settings/search/#用页面标签添加同义词)可以通过标签找到页面。

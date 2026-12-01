@@ -31,7 +31,7 @@ tags: [accessibility, a11y, screen-reader, keyboard]
 
 ## 如何检查
 
-**质量报告。** `docara qa report` 可以自动查出缺少说明的图片、“这里”之类的链接、不正确的标题层级、缺少表头的表格以及页面语言问题。诊断代码见[文档质量错误](/zh-hans/reference/errors/quality/#无障碍访问)。
+**质量报告。** `docara qa report` 可以自动查出缺少说明的图片、“这里”之类的链接、不正确的标题层级、缺少表头的表格以及页面语言问题。诊断代码见[文档质量错误](/zh-hans/reference/errors/quality/#无障碍)。
 
 ```bash
 php vendor/bin/docara build production

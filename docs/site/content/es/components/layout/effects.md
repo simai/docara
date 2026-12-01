@@ -51,7 +51,7 @@ El efecto se dibuja detrás del texto sin dificultar la lectura.
 ```
 :::
 
-La [página de inicio](/es/) de este sitio se abre con el efecto «Figuras de Chladni» (`chladni`) y una sección de bienvenida con espaciado amplio (`padding=2xl`). Puedes usar un efecto con cualquier variante de la sección. Elige entre `effect` y la imagen de fondo (
+La [página de inicio](/es/) de este sitio se abre con el efecto «Figuras de Chladni» (`chladni`) y una sección de bienvenida con espaciado amplio (`padding=2xl`). Puedes usar un efecto con cualquier variante de la sección. Elige entre `effect` y la imagen de fondo
 `media=background`.
 
 ## Parámetros

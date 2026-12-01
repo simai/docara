@@ -13,7 +13,7 @@ Estos bloques sirven para crear páginas de producto. La [página de inicio](/es
 | [`showcase`](#showcase-mostrar-el-resultado) | Un título, una explicación, una acción y una imagen grande del resultado |
 | [`promo`](#promo-llamada-final) | Bloque de cierre de la página con una sola acción |
 | [`columns`](../columns/) | De dos a cuatro columnas contiguas con proporciones definidas |
-| [`cta`](#cta-boton-de-accion) | Un enlace destacado en forma de botón |
+| [`cta`](#cta-botón-de-acción) | Un enlace destacado en forma de botón |
 
 ## Ejemplo
 

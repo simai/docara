@@ -80,7 +80,7 @@ Otros parámetros:
 
 `ui.button` es un botón para ejecutar acciones en la interfaz. Para ir
 a otra página, usa un [enlace con aspecto de botón](/es/components/inline/button/)
-`:button[...]` o un bloque [cta](/es/components/layout/landing-blocks/#cta-boton-de-accion).
+`:button[...]` o un bloque [cta](/es/components/layout/landing-blocks/#cta-botón-de-acción).
 
 ## Alerta ui.alert
 

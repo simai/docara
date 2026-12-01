@@ -6,7 +6,7 @@ description: "Presenta un procedimiento como una lista numerada o una línea de 
 
 Este bloque muestra una secuencia breve de acciones ordenadas. Una línea de tiempo permite distinguir los pasos completados, el actual y los pendientes. Para instrucciones sin estado, usa una lista sencilla.
 
-Usa los pasos para procesos que tienen un orden. Para enumerar páginas o tareas que se pueden hacer en cualquier orden, usa una lista normal o una [lista de definiciones](/es/authoring/markdown/#listas-de-comprobación-y-definiciones) con el enlace en el término y la descripción debajo.
+Usa los pasos para procesos que tienen un orden. Para enumerar páginas o tareas que se pueden hacer en cualquier orden, usa una lista normal o una [lista de definiciones](/es/authoring/markdown/#listas-de-tareas-y-definiciones) con el enlace en el término y la descripción debajo.
 
 ## Ejemplo
 

@@ -114,7 +114,7 @@ Os outros campos são herdados de `docara.json`. Para substituir o conjunto inte
 
 ## Crédito “Feito com Docara”
 
-Na parte inferior do menu esquerdo, o Docara exibe uma linha com o logotipo de 14 px de altura. O texto acompanha o idioma da página, por exemplo “Made with” em inglês e “Сделано на” em russo. A linha inteira é um link para <https://docara.io/>, aberto na mesma aba. Leitores de tela anunciam a frase completa, como “Feito com Docara” em português ou “Made with Docara” em inglês. A dica de contexto também exibe a frase completa.
+Na parte inferior do menu esquerdo, o Docara exibe uma linha com o logotipo de 14 px de altura. O texto acompanha o idioma da página, por exemplo, “Feito com” em português e “Made with” em inglês. A linha inteira é um link para <https://docara.io/>, aberto na mesma aba. Leitores de tela anunciam a frase completa, como “Feito com Docara” em português ou “Made with Docara” em inglês. A dica de contexto também exibe a frase completa.
 
 O logotipo é um SVG incorporado à página, com um quadrado cinza contendo um anel claro e letras na cor do texto da linha (`on-surface-variant`). Assim, a imagem se adapta aos temas claro e escuro. Ao passar o ponteiro, as letras ganham contraste e o quadrado fica vermelho.
 

@@ -75,9 +75,9 @@ Die Prüfungen sind in sechs Gruppen eingeteilt. Jede hat einen festen Code, ein
 
 Alle Codes mit Ursachen und Korrekturen finden Sie unter [Fehler bei der Dokumentationsqualität](/de/reference/errors/quality/).
 
-Gezählt werden Wörter im Seitentext ohne Codeblöcke, Live-Beispiele und Schaltflächen. Den Anteil lateinischer Wörter prüft Docara nur bei Sprachen mit anderer Schrift, etwa Russisch, Ukrainisch oder Chinesisch. Als Glossar gilt eine Seite namens `glossary.md`, `глоссарий.md` oder `словарь.md` oder die unter `quality.glossary` eingestellte Adresse. Ein Begriff ist ein lateinisch geschriebenes, mit einem Kleinbuchstaben beginnendes Wort, das mindestens zweimal im Text steht. Namen wie Docara, Abkürzungen wie JSON und gängige englische Wörter wie source, output oder title zählen nicht dazu. Singular und Plural gelten als ein Begriff: Erklärt das Glossar asset, deckt das auch assets ab.
+Gezählt werden Wörter im Seitentext ohne Codeblöcke, Live-Beispiele und Schaltflächen. Den Anteil lateinischer Wörter prüft Docara nur bei Sprachen mit anderer Schrift, etwa Russisch, Ukrainisch oder Chinesisch. Docara erkennt den Namen `glossary` sowie zwei russische Namen für „Glossar“ und „Wörterbuch“. In JSON-Schreibweise lauten sie `"\u0433\u043b\u043e\u0441\u0441\u0430\u0440\u0438\u0439"` und `"\u0441\u043b\u043e\u0432\u0430\u0440\u044c"`. Gemeint sind die dekodierten Zeichen. Für jeden dieser Namen akzeptiert Docara sowohl `<Name>.md` als auch `<Name>/index.md`. Einen anderen Pfad legen Sie mit `quality.glossary` fest. Ein Begriff ist ein lateinisch geschriebenes, mit einem Kleinbuchstaben beginnendes Wort, das mindestens zweimal im Text steht. Namen wie Docara, Abkürzungen wie JSON und gängige englische Wörter wie source, output oder title zählen nicht dazu. Singular und Plural gelten als ein Begriff: Erklärt das Glossar asset, deckt das auch assets ab.
 
-Das Thema gilt als benannt, wenn mindestens ein Titelwort mit vier oder mehr Buchstaben in der Beschreibung oder im ersten Absatz vorkommt, auch in einer anderen Wortform. So stimmen etwa die russischen Ausdrücke „Ошибки обновления“ und „коды ошибок“ in einem gebeugten Wort überein. Wörter mit Bindestrich werden in Teilen verglichen. Enthält der Titel kein Wort mit mehr als drei Buchstaben, etwa „API“, entfällt die Prüfung.
+Das Thema gilt als benannt, wenn mindestens ein Titelwort mit vier oder mehr Buchstaben in der Beschreibung oder im ersten Absatz vorkommt, auch in einer anderen Wortform. So erkennt Docara einen gemeinsamen Begriff im englischen Titel „Update errors“ und im Text „error codes“. Wörter mit Bindestrich werden in Teilen verglichen. Enthält der Titel kein Wort mit mehr als drei Buchstaben, etwa „API“, entfällt die Prüfung.
 
 Seiten mit `noindex` werden nicht bewertet, da die Website sie bewusst aus der Suche ausschließt.
 
@@ -123,7 +123,7 @@ Alternativ legen Sie die Grenze einmal in `docara.authoring.json` fest:
 | Feld | Bedeutung |
 | --- | --- |
 | `quality.min_score` | Mindestpunktzahl zwischen 0 und 100. Wird sie unterschritten, endet `qa report` mit Exitcode 1 und `QUALITY_SCORE_BELOW_MINIMUM`. `--min-score` hat Vorrang. |
-| `quality.glossary` | Adresse der Glossarseite, falls sie anders als `glossary`, `глоссарий` oder `словарь` heißt. |
+| `quality.glossary` | Adresse der Glossarseite, falls ihr Pfad von den oben genannten Standardnamen abweicht. |
 | `quality.exclude` | Seiten außerhalb der Bewertung, etwa interne Beispiele. Pfade sind wie in `rules` relativ zum Sprachverzeichnis. `*` steht für einen Namensteil, `**` für beliebig viele Verzeichnisse. |
 
 ## Inhaltliche Prüfung

@@ -70,7 +70,7 @@ Remplacez le contenu de `docara.json` par ce registre complet :
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "Russe",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",
@@ -159,7 +159,7 @@ Les pages de même chemin relatif sont associées automatiquement. Si les chemin
 La traduction doit conserver les niveaux de titre, les blocs `:::` et leurs paramètres, les liens, les tableaux, les listes et les blocs de code. Un écart de structure donne l’état `structure_mismatch`. La traduction peut modifier :
 
 - Le texte des titres, libellés, paragraphes et liens.
-- La langue et le fragment d’un lien interne. Les liens `/fr/start/#étapes` et `/en/start/#steps` sont considérés identiques, tout comme `#étapes` et `#steps`.
+- La langue et le fragment d’un lien interne. Les liens `/fr/start/quick-start/#modifier-une-page` et `/en/start/quick-start/#change-a-page` sont considérés identiques, tout comme `#modifier-une-page` et `#change-a-page`.
 - Le chemin d’un lien externe sur le même site. Les adresses `https://semver.org/lang/ru/` et `https://semver.org/` comptent comme un seul lien : vous pouvez renvoyer vers la version du site dans la langue du lecteur.
 - Dans les paramètres d’un bloc `:::`, les textes destinés au lecteur (`label`, `title`, `alt`, `caption`, `text`), la taille du fichier (`file_size`), l’onglet sélectionné (`default`) et la langue des chemins dans `src` et `href`. Ainsi, `/ru/demo/` et `/en/demo/` sont équivalents, tout comme `inputs.json` et `inputs.en.json`.
 - Le contenu des blocs de code, y compris les commentaires et les textes d’exemple. Seuls le nombre et le langage des blocs sont comparés.
@@ -302,7 +302,7 @@ Vous pouvez ainsi ajouter une langue sans introduire de branche conditionnelle d
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "Russe",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",

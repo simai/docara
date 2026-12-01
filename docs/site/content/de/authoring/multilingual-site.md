@@ -27,12 +27,12 @@ content/
       install.md
 ```
 
-Eine minimale Seite in der Ausgangssprache Russisch, `content/ru/index.md`:
+Ein Beispiel für eine englische Startseite in `content/en/index.md`:
 
 ```markdown
-# Документация
+# Documentation
 
-Начните с руководства по установке.
+Start with the installation guide.
 ```
 
 Legen Sie die Seiten der anderen Sprachen unter denselben relativen Pfaden an. Übereinstimmende Pfade wie `index.md` und `guide/install.md` verbinden Seiten für `hreflang` und die Sprachumschaltung. Fehlende Übersetzungen werden nicht erraten.
@@ -70,7 +70,7 @@ Ersetzen Sie `docara.json` durch dieses vollständige, lauffähige Register:
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "Russisch",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",
@@ -111,7 +111,7 @@ Ersetzen Sie `docara.json` durch dieses vollständige, lauffähige Register:
 
 Jede in `fallbacks` genannte Locale muss im selben Register stehen. Die arabische `content/ar/lang.json` darf unvollständig sein: Fehlende Pflichttexte stammen dann aus der englischen `content/en/lang.json`. Markdown-Inhalte werden dadurch nicht übersetzt. Für eine von rechts nach links geschriebene Sprache wie Arabisch geben Sie ausdrücklich `"direction": "rtl"` an.
 
-Jede Locale kann zudem ein eigenes Hauptmenü haben. Beispielsweise enthält `content/ru/section.json` russische Beschriftungen:
+Jede Sprache kann ein eigenes Hauptmenü haben. In diesem Beispiel legt `content/ar/section.json` die arabischen Menüeinträge fest:
 
 ```json
 {
@@ -119,7 +119,7 @@ Jede Locale kann zudem ein eigenes Hauptmenü haben. Beispielsweise enthält `co
   "header_navigation": {
     "enabled": true,
     "items": [
-      {"id": "start", "label": "Быстрый старт", "href": "/ru/start/quick-start/"},
+      {"id": "start", "label": "البدء السريع", "href": "/ar/start/quick-start/"},
       {"id": "github", "label": "GitHub", "href": "https://github.com/simai/docara"}
     ]
   }
@@ -159,7 +159,7 @@ Seiten mit demselben relativen Pfad werden automatisch zugeordnet. Bei unterschi
 Eine Übersetzung muss die Struktur der Seite beibehalten: Überschriftenebenen, `:::`-Blöcke und ihre Parameter, Links, Tabellen, Listen und Codeblöcke. Abweichungen ergeben `structure_mismatch`. Folgendes darf sich ändern:
 
 - der Text von Überschriften, Beschriftungen, Absätzen und Links;
-- der Sprachteil interner Links und ihre Anker: `/ru/start/#шаги` und `/en/start/#steps` gelten ebenso als derselbe Verweis wie `#шаги` und `#steps`;
+- der Sprachteil interner Links und ihre Anker: `/fr/start/quick-start/#modifier-une-page` und `/en/start/quick-start/#change-a-page` gelten ebenso als derselbe Verweis wie `#modifier-une-page` und `#change-a-page`;
 - die Zieladresse auf derselben externen Website: `https://semver.org/lang/ru/` und `https://semver.org/` gelten als derselbe Link. So kann die Übersetzung auf die passende Sprachversion der fremden Seite verweisen;
 - lesbarer Text in `:::`-Parametern (`label`, `title`, `alt`, `caption`, `text`), die Dateigröße (`file_size`), der ausgewählte Reiter (`default`) und der Sprachteil in `src` und `href`. `/ru/demo/` und `/en/demo/` werden ebenso als dieselbe Adresse behandelt wie `inputs.json` und `inputs.en.json`;
 - der Inhalt von Codeblöcken, etwa Kommentare und Beispieltexte. Verglichen werden nur Anzahl und Sprache der Blöcke.
@@ -236,7 +236,7 @@ Eine Seite, die das Original anzeigt:
 - beginnt mit einem Hinweis samt Link zum Original (Wortlaut siehe unten);
 - erhält `<meta name="robots" content="noindex">` und ein `canonical` auf die Ausgangsseite. Sie erscheint weder in den `hreflang`-Verweisen der beiden Seiten noch in der internen Suche oder in `sitemap.xml`.
 
-Der englische Standardhinweis lautet „This page is being translated; the original is shown (Русский).“ Für Russisch gibt es einen entsprechenden Text. Überschreiben Sie ihn bei Bedarf mit `language.fallback_notice` in `content/<locale>/lang.json`. `{source}` wird durch den Link zur Ausgangsseite ersetzt:
+Der englische Standardhinweis lautet „This page is being translated; the original is shown ({source}).“ Für Russisch gibt es einen entsprechenden Text. Überschreiben Sie ihn bei Bedarf mit `language.fallback_notice` in `content/<locale>/lang.json`. `{source}` wird durch den Link zur Ausgangsseite ersetzt:
 
 ```json
 {
@@ -302,7 +302,7 @@ Für eine weitere Sprache sind daher weder ein zusätzlicher Zweig im Generator 
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "Russisch",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",

@@ -84,7 +84,7 @@ Não encontrou a resposta? [Abra a busca](#docara-search).
 
 Use esse destino em um parágrafo, uma lista ou um botão de Hero ou CTA. A compilação gera um link para a página inicial do idioma com o atributo `data-docara-search-open`. `_docara/search.js` reconhece o atributo e abre a janela, como o botão “Buscar”. Sem JavaScript, o link leva à página inicial. Se a busca estiver desativada na página (`search.enabled: false`), o link também leva à página inicial. A página integrada [página 404](/pt-br/build/hosting/#página-404) usa o mesmo link.
 
-A busca normaliza maiúsculas e minúsculas, Unicode e as letras russas `е/ё`. Os resultados são classificados pelo título, pelas tags `tags`, pelos subtítulos, pela descrição e pelo texto principal. A busca local percorre o texto completo e compara prefixos. Ela ainda não oferece correção de digitação, análise morfológica nem busca semântica com IA.
+A busca normaliza maiúsculas, minúsculas e Unicode e trata as letras russas *ye* (U+0435) e *yo* (U+0451) como equivalentes. Os resultados são classificados pelo título, pelas tags `tags`, pelos subtítulos, pela descrição e pelo texto principal. A busca local percorre o texto completo e compara prefixos. Ela ainda não oferece correção de digitação, análise morfológica nem busca semântica com IA.
 
 ## Se a busca não funcionar
 

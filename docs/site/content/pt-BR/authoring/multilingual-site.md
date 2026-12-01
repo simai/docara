@@ -27,12 +27,12 @@ content/
       install.md
 ```
 
-Página mínima no idioma de origem, `content/ru/index.md`:
+Uma página mínima em inglês, `content/en/index.md`:
 
 ```markdown
-# Документация
+# Documentation
 
-Начните с руководства по установке.
+Start with the installation guide.
 ```
 
 Crie as páginas dos outros idiomas nos mesmos caminhos relativos. A correspondência entre `index.md` e `guide/install.md` vincula as páginas para `hreflang` e para o seletor de idioma. O Docara só oferece traduções existentes.
@@ -70,7 +70,7 @@ Substitua `docara.json` por este registro completo:
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "Russo",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",
@@ -111,7 +111,7 @@ Substitua `docara.json` por este registro completo:
 
 Todas as localidades listadas em `fallbacks` também precisam constar do registro. O arquivo árabe `content/ar/lang.json` pode ser parcial: os textos obrigatórios que faltam vêm do arquivo inglês `content/en/lang.json`. Esse mecanismo se aplica apenas à interface. O conteúdo Markdown requer tradução própria. Para uma escrita da direita para a esquerda, defina `"direction": "rtl"` explicitamente.
 
-Cada localidade também pode ter seu próprio menu superior. Por exemplo, `content/ru/section.json` contém os rótulos em russo:
+Cada localidade também pode ter seu próprio menu superior. Por exemplo, `content/ar/section.json` define os rótulos em árabe:
 
 ```json
 {
@@ -119,7 +119,7 @@ Cada localidade também pode ter seu próprio menu superior. Por exemplo, `conte
   "header_navigation": {
     "enabled": true,
     "items": [
-      {"id": "start", "label": "Быстрый старт", "href": "/ru/start/quick-start/"},
+      {"id": "start", "label": "البدء السريع", "href": "/ar/start/quick-start/"},
       {"id": "github", "label": "GitHub", "href": "https://github.com/simai/docara"}
     ]
   }
@@ -159,7 +159,7 @@ Páginas com o mesmo caminho relativo são vinculadas automaticamente. Se os cam
 Preserve na tradução os níveis de título, os blocos `:::` e seus parâmetros, os links, as tabelas, as listas e os blocos de código. Divergências de estrutura geram o status `structure_mismatch`. Você pode adaptar:
 
 - os títulos, rótulos, parágrafos e textos de links;
-- a parte do link interno que identifica o idioma e a âncora: `/fr/start/#étapes` e `/en/start/#steps` são equivalentes, assim como `#étapes` e `#steps`;
+- a parte do link interno que identifica o idioma e a âncora: `/fr/start/quick-start/#modifier-une-page` e `/en/start/quick-start/#change-a-page` são equivalentes, assim como `#modifier-une-page` e `#change-a-page`;
 - o caminho de um link externo no mesmo site: `https://semver.org/lang/ru/` e `https://semver.org/` contam como o mesmo link, permitindo direcionar o leitor à versão da página externa no idioma dele;
 - nos parâmetros dos blocos `:::`, o texto para o leitor (`label`, `title`, `alt`, `caption`, `text`), o tamanho do arquivo (`file_size`), a aba selecionada (`default`) e a parte que identifica o idioma nos endereços em `src` e `href`. `/ru/demo/` e `/en/demo/` são equivalentes, assim como `inputs.json` e `inputs.en.json`;
 - o conteúdo dos blocos de código, como comentários e textos de exemplo. A comparação considera apenas a quantidade de blocos e o idioma declarado em cada um.
@@ -236,7 +236,7 @@ Uma página com o texto original:
 - começa com um aviso e um link para o original (veja o texto abaixo);
 - recebe `<meta name="robots" content="noindex">` e `canonical` apontando para a página de origem. A página fica fora de `hreflang`, tanto da própria página quanto da original, da busca interna e de `sitemap.xml`.
 
-O aviso padrão em inglês é “This page is being translated; the original is shown (Русский).”, com um texto equivalente em russo. Você pode definir sua versão em `content/<locale>/lang.json` pela chave `language.fallback_notice`. `{source}` é substituído por um link para a página de origem:
+O aviso padrão em inglês é “This page is being translated; the original is shown ({source}).”, com um texto equivalente em russo. Você pode definir sua versão em `content/<locale>/lang.json` pela chave `language.fallback_notice`. `{source}` é substituído por um link para a página de origem:
 
 ```json
 {
@@ -302,7 +302,7 @@ Assim, a inclusão de um idioma dispensa ramificações novas no gerador ou cóp
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "Russo",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",

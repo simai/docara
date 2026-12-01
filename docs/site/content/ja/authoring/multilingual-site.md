@@ -27,12 +27,12 @@ content/
       install.md
 ```
 
-この例の原文は `content/ru/index.md` です。次のロシア語の見出しは「ドキュメント」、本文は「まずインストールガイドをお読みください」という意味です。
+たとえば、英語のトップページ `content/en/index.md` は次のように書けます。
 
 ```markdown
-# Документация
+# Documentation
 
-Начните с руководства по установке.
+Start with the installation guide.
 ```
 
 ほかの言語にも同じ相対パスでページを作ります。`index.md` や `guide/install.md` が一致すると、`hreflang` と言語切り替えで対応付けられます。Docara は存在しない翻訳を推測しません。
@@ -70,7 +70,7 @@ cp vendor/simai/docara/stubs/minimal/ru/content/ru/lang.json content/ru/lang.jso
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "ロシア語",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",
@@ -111,7 +111,7 @@ cp vendor/simai/docara/stubs/minimal/ru/content/ru/lang.json content/ru/lang.jso
 
 `fallbacks` に指定するロケールは、すべて同じレジストリに登録します。アラビア語の `content/ar/lang.json` で不足する必須ラベルは英語の `content/en/lang.json` から取得できます。フォールバックで Markdown 本文が翻訳されることはありません。右から左に書く言語は `"direction": "rtl"` を明示します。
 
-上部メニューも言語別に設定できます。たとえば `content/ru/section.json` にはロシア語のラベルを記述します。次の例では、クイックスタートへのリンクにロシア語の表示名を付けています。
+上部メニューも言語別に設定できます。たとえば、アラビア語の `content/ar/section.json` では次の項目を指定します。
 
 ```json
 {
@@ -119,7 +119,7 @@ cp vendor/simai/docara/stubs/minimal/ru/content/ru/lang.json content/ru/lang.jso
   "header_navigation": {
     "enabled": true,
     "items": [
-      {"id": "start", "label": "Быстрый старт", "href": "/ru/start/quick-start/"},
+      {"id": "start", "label": "البدء السريع", "href": "/ar/start/quick-start/"},
       {"id": "github", "label": "GitHub", "href": "https://github.com/simai/docara"}
     ]
   }
@@ -159,7 +159,7 @@ php vendor/bin/docara translations status --status=stale --json
 翻訳では見出しレベル、`:::` ブロックとそのパラメーター、リンク、表、リスト、コードブロックの構造を保ちます。構造が異なると `structure_mismatch` になります。次の内容は変更できます。
 
 - 見出し、ラベル、段落、リンクの表示テキスト。
-- 内部リンクの言語部分とアンカー。`/ru/start/#шаги` と `/en/start/#steps` は同一リンクとみなし、`#шаги` と `#steps` も対応します。
+- 内部リンクの言語部分とアンカー。`/fr/start/quick-start/#modifier-une-page` と `/en/start/quick-start/#change-a-page` は同一リンクとみなし、`#modifier-une-page` と `#change-a-page` も対応します。
 - 同じ外部サイト内のリンク先。たとえば `https://semver.org/lang/ru/` と `https://semver.org/` は同一リンクとして扱われ、読者をその言語のページへ案内できます。
 - `:::` ブロック内の読者向けの文言（`label`、`title`、`alt`、`caption`、`text`）、ファイルサイズ（`file_size`）、初期タブ（`default`）、`src` と `href` の言語部分。`/ru/demo/` と `/en/demo/`、また `inputs.json` と `inputs.en.json` はそれぞれ同じアドレスとして扱われます。
 - コードブロックの内容。コメントやサンプルの文言を翻訳できます。比較対象はブロックの数と言語だけです。
@@ -236,7 +236,7 @@ php vendor/bin/docara translations accept --locale=en --kind=lang --status=stale
 - 冒頭に原文へのリンクを含む通知を表示します（文言は後述）。
 - `<meta name="robots" content="noindex">` と原文を指す `canonical` を付けます。どちらのページの `hreflang` にも含めず、サイト内検索と `sitemap.xml` からも除きます。
 
-英語の既定の通知は「This page is being translated; the original is shown (Русский).」です。ロシア語でも同じ意味の通知を表示します。`content/<locale>/lang.json` の `language.fallback_notice` で変更でき、`{source}` は原文へのリンクになります。
+英語の既定の通知は「This page is being translated; the original is shown ({source}).」です。ロシア語でも同じ意味の通知を表示します。`content/<locale>/lang.json` の `language.fallback_notice` で変更でき、`{source}` は原文へのリンクになります。
 
 ```json
 {
@@ -302,7 +302,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "ロシア語",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",

@@ -84,7 +84,7 @@ Keine passende Antwort gefunden? [Suche öffnen](#docara-search).
 
 Das funktioniert in Absätzen und Listen sowie mit Schaltflächen in einem Hero- oder CTA-Block. Der Build erzeugt einen Link zur Startseite der jeweiligen Sprache mit dem Attribut `data-docara-search-open`. Das Skript `_docara/search.js` erkennt dieses Attribut und öffnet das Suchfenster. Ohne JavaScript führt der Link zur Startseite. Dasselbe gilt, wenn die Suche auf der Seite deaktiviert ist (`search.enabled: false`). Auch die integrierte [404-Seite](/de/build/hosting/#404-seite) verwendet einen solchen Link.
 
-Die Suche normalisiert Groß- und Kleinschreibung sowie Unicode und behandelt die russischen Buchstaben „е“ und „ё“ gleich. Titel, Schlagwörter (`tags`), Überschriften, Beschreibung und Haupttext fließen in die Rangfolge ein. Die lokale Volltextsuche erkennt Wortanfänge. Tippfehlerkorrektur, automatische Erkennung von Wortformen und semantische KI-Suche werden derzeit nicht unterstützt.
+Die Suche normalisiert Groß- und Kleinschreibung sowie Unicode und behandelt die russischen Buchstaben *je* (U+0435) und *jo* (U+0451) als gleichwertig. Titel, Schlagwörter (`tags`), Überschriften, Beschreibung und Haupttext fließen in die Rangfolge ein. Die lokale Volltextsuche erkennt Wortanfänge. Tippfehlerkorrektur, automatische Erkennung von Wortformen und semantische KI-Suche werden derzeit nicht unterstützt.
 
 ## Probleme mit der Suche beheben
 

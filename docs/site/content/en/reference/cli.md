@@ -291,7 +291,7 @@ comes from the type and the title, for example `how-to/rotate-the-keys`. See
 
 ```bash
 php vendor/bin/docara scaffold page guides/new-page \
-  --locale=ru --title="Новая страница" --profile=how_to --dry-run --json
+  --locale=en --title="New page" --profile=how_to --dry-run --json
 php vendor/bin/docara scaffold --apply=<plan-sha256> --json
 ```
 

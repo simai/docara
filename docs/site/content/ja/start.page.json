@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "はじめに",
+  "description": "Docara の入門ガイド。概要、クイックスタート、テンプレート、プロジェクトファイル、コンポーネントの仕組みを紹介します。",
+  "navigation": {
+    "order": 10
+  }
+}

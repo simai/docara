@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "プロジェクトファイル",
+  "description": "Docara サイトのディレクトリ構成と、著者が編集するファイル、Docara が生成・更新するファイルを説明します。",
+  "navigation": {
+    "order": 40
+  }
+}

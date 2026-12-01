@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "クイックスタート",
+  "description": "PHP、Composer、Node.js で最初の Docara サイトを作成し、4 ステップで HTTP からページを開きます。",
+  "navigation": {
+    "order": 20
+  }
+}

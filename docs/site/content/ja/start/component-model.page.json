@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "コンポーネントの仕組み",
+  "description": "通常の Markdown、Docara のコンポーネント、コンテナー、Framework のコンポーネント、プロジェクト独自のコンポーネントの使い分けを説明します。",
+  "navigation": {
+    "order": 50
+  }
+}

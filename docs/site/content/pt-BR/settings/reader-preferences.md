@@ -1,6 +1,6 @@
 ---
 description: "Menu de configurações do cabeçalho: tema, tamanho da fonte, largura da página, densidade, modo de leitura e visibilidade do sumário. Veja como configurar o menu em docara.json e como o navegador guarda as escolhas."
-tags: [preferências-de-leitura, preferências-de-leitura, tema, fonte, modo-de-leitura]
+tags: [preferências-de-leitura, tema, fonte, modo-de-leitura]
 ---
 
 # Preferências de leitura

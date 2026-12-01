@@ -1,6 +1,6 @@
 ---
 description: "O Docara gera automaticamente a navegação estrutural, o sumário da página e os links entre páginas a partir da estrutura do projeto e dos títulos do artigo."
-tags: [caminho-de-navegação, sumário, sumário, âncoras, navegação]
+tags: [caminho-de-navegação, sumário, âncoras, navegação]
 ---
 
 # Navegação de leitura

@@ -1,6 +1,6 @@
 ---
 description: "Configure o logotipo, nome, legenda, favicon e crédito “Feito com Docara”. Defina as cores a partir de uma cor principal e ajuste o esquema claro ou escuro, o desfoque e os cantos."
-tags: [logotipo, logotipo, logo, favicon, marca, tema, cor, cores]
+tags: [logotipo, logo, favicon, marca, tema, cor, cores]
 ---
 
 # Identidade visual e tema

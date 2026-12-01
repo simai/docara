@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.install-builder",
+  "code": "fr",
+  "template": "default",
+  "props": {
+    "copy_label": "Copier",
+    "status_ready": "La commande est prête. Vous pouvez la copier sans l’exécuter.",
+    "status_copied": "Commande copiée.",
+    "status_copy_failed": "Sélectionnez la commande et copiez-la manuellement.",
+    "command_unavailable": "Impossible de préparer la commande avec ces paramètres.",
+    "error_selection": "Choisissez un système d’exploitation et un mode d’installation compatibles.",
+    "error_input": "Vérifiez le nom du paquet et sa version. Utilisez des valeurs acceptées par Composer."
+  },
+  "children": {
+    "operating-system": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Système d’exploitation",
+        "name": "operating-system",
+        "placeholder": "Choisir un système",
+        "ariaLabel": "Système d’exploitation",
+        "search": false
+      },
+      "children": {
+        "macos": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "macOS",
+            "selected": true
+          }
+        },
+        "linux": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Linux"
+          }
+        },
+        "windows": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Windows PowerShell"
+          }
+        }
+      }
+    },
+    "method": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Mode d’installation",
+        "name": "install-method",
+        "placeholder": "Choisir une méthode",
+        "ariaLabel": "Mode d’installation",
+        "search": false
+      },
+      "children": {
+        "composer": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Composer",
+            "selected": true
+          }
+        },
+        "phar": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Composer PHAR"
+          }
+        }
+      }
+    },
+    "package": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Paquet Composer",
+        "name": "package",
+        "value": "simai/docara",
+        "hint": "Format : vendor/package"
+      }
+    },
+    "version": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Version",
+        "name": "version",
+        "value": "^3.0",
+        "hint": "Par exemple : ^3.0"
+      }
+    },
+    "development": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Ajouter aux dépendances de développement (--dev)",
+        "name": "development",
+        "value": "--dev"
+      }
+    },
+    "prefer-dist": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Privilégier les archives de distribution (--prefer-dist)",
+        "name": "prefer-dist",
+        "value": "--prefer-dist"
+      }
+    }
+  }
+}

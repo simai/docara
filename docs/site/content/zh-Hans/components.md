@@ -8,11 +8,11 @@
 
 | 语法 | 用途 |
 | --- | --- |
-| [标题和正文](/zh-hans/authoring/markdown/#标题和正文) | 使用 Markdown 编写标题、段落和强调文本 |
-| [链接和图片](/zh-hans/authoring/markdown/#链接和图片) | 链接到页面或网站，插入图片并添加无障碍说明 |
-| [列表和引用](/zh-hans/authoring/markdown/#列表和引用) | 无序列表、有序列表和引用块 |
-| [任务清单和定义](/zh-hans/authoring/markdown/#任务清单和定义) | 带复选框的任务，以及术语和定义 |
-| [脚注和来源](/zh-hans/authoring/markdown/#脚注和来源) | 编号脚注和页末的来源列表 |
+| [标题和正文](/zh-hans/authoring/markdown/#标题与文字) | 使用 Markdown 编写标题、段落和强调文本 |
+| [链接和图片](/zh-hans/authoring/markdown/#链接与图片) | 链接到页面或网站，插入图片并添加无障碍说明 |
+| [列表和引用](/zh-hans/authoring/markdown/#列表与引用) | 无序列表、有序列表和引用块 |
+| [任务清单和定义](/zh-hans/authoring/markdown/#任务清单与定义) | 带复选框的任务，以及术语和定义 |
+| [脚注和来源](/zh-hans/authoring/markdown/#脚注与来源) | 编号脚注和页末的来源列表 |
 | [表格](/zh-hans/authoring/markdown/#表格) | Markdown 表格，在窄屏上可在表格内横向滚动 |
 
 ## 内容区块

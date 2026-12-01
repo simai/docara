@@ -41,7 +41,7 @@ translation_key: guide.install
 仅允许以下键。其他键会导致构建以 [`FRONT_MATTER_KEY_UNKNOWN`](/zh-hans/reference/errors/content/#页面元数据-front-matter) 中止：
 
 - `title`、`description`：页面标题和描述。
-- `tags`：单行列表，例如 `tags: [deploy, publishing]`。[搜索](/zh-hans/settings/search/#同义词与页面标签)可以通过标签找到页面。
+- `tags`：单行列表，例如 `tags: [deploy, publishing]`。[搜索](/zh-hans/settings/search/#用页面标签添加同义词)可以通过标签找到页面。
 - `draft`：取值为 `true` 或 `false`。草稿不会发布，也不能通过 `--page` 构建为公开页面。
 - `noindex`：取值为 `true` 或 `false`。设为 `true` 时仍发布页面，但会添加 `<meta name="robots" content="noindex">`，并从 `sitemap.xml` 和 `llms.txt` 排除（见[网站地址](/zh-hans/settings/site-address/)）。站内搜索需另行配置，在 `<route>.page.json` 中设置 `"search": {"indexed": false}`。
 - `translation_key`：将同一页面的不同译本关联起来的稳定键。

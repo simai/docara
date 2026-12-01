@@ -1,6 +1,6 @@
 # 开发 Docara
 
-[开发者与 AI 智能体工作流程](/zh-hans/development/developer-sdk/#分步操作)介绍完整步骤：查找所需功能、制定计划、预览结果、试运行（`dry-run`，不写入更改）、按计划哈希应用更改，再验证结果。所有步骤都使用 Docara 的同一套内部服务。
+[开发者与 AI 智能体工作流程](/zh-hans/development/developer-sdk/#分步说明)介绍完整步骤：查找所需功能、制定计划、预览结果、试运行（`dry-run`，不写入更改）、按计划哈希应用更改，再验证结果。所有步骤都使用 Docara 的同一套内部服务。
 
 本节面向开发 Docara 引擎的人员。普通网站作者无需修改主题，按照[快速入门](/zh-hans/start/quick-start/)准备 PHP、Composer 和 Node.js 20+ 即可构建。
 
@@ -48,7 +48,7 @@
 4. 检查参数、限制、依赖是否齐全，并测试主题、键盘操作、响应式布局和无障碍功能。
 5. 添加独立的 Markdown 页面和测试样例。面向读者的文档正文应保留在页面中，不要移入清单、配置或 `lang.json`。
 
-Docara 元数据不能扩展清单所允许的范围，也不能单独提高组件的就绪状态。完整的接入条件见[SIMAI Framework 组件](/zh-hans/development/smart-components/#新的-simai-framework-组件)。
+Docara 元数据不能扩展清单所允许的范围，也不能单独提高组件的就绪状态。完整的接入条件见[SIMAI Framework 组件](/zh-hans/development/smart-components/#新增-simai-framework-组件)。
 
 ### 4. 登记需求
 

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.footer-links",
+  "code": "ar",
+  "template": "default",
+  "props": {
+    "docs_link": "التوثيق",
+    "components_link": "مكوّنات المشروع"
+  }
+}

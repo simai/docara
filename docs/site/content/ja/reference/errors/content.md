@@ -69,7 +69,7 @@ Markdownブロックは`:::名前`で始まり、`:::`で終了します。
 | `MARKDOWN_DETAILS_CONTENT_REQUIRED` | details にはヘッダーの後にテキストがありません。**対処方法:** 内容を追加してください。 |
 | `MARKDOWN_STEPS_ORDERED_LIST_REQUIRED` | [ステップ](/ja/components/blocks/steps/) には正確に1つの番号付きリストが含まれていません。**対処方法:** ブロック内に1つのリスト（`1.`、`2.`、`3.`）を残してください。 |
 | `MARKDOWN_TABS_ITEMS_REQUIRED` | [tabs](/ja/components/blocks/tabs/) では2つのタブ未満です。タブは3段階の見出しで構成され、その下にテキストが表示されます。**対処方法:** 2つ以上の見出し`###`を追加し、その中身を設定してください。 |
-| `MARKDOWN_TABS_ITEM_INVALID` | タブには署名またはコンテンツがありません。**対処方法:** 各`###`のヘッダーにその下にテキストを付与してください。 |
+| `MARKDOWN_TABS_ITEM_INVALID` | タブにラベルまたは内容がありません。 **対処方法:** 各 `###` 見出しにタイトルを付け、その下に内容を記述してください。 |
 | `MARKDOWN_TABS_DEFAULT_NOT_FOUND` | [tabs](/ja/components/blocks/tabs/) でパラメータ `default` は、ブロックに存在しないタブを指します。メッセージはブロックのタブの名前を一覧表示します。**対処方法:** ブロックのタブの署名またはその名前を指定してください。署名は小文字で、置き換え文字はハイフンに変更してください。 |
 | `MARKDOWN_TREE_LIST_REQUIRED` | [Tree](/ja/components/blocks/tree/) には内蔵された箇条書きリストが含まれていません。**対処方法:** ブロック内に1つのリスト `-` を保持し、その中に階層的な項目を含めます。 |
 | `MARKDOWN_FIGURE_IMAGE_REQUIRED` | [figure](/ja/components/images-and-files/figure/) に画像が1枚だけ含まれていないか、余分なテキストがあります。 **対処方法:** 画像は1枚にし、必要な場合だけキャプションを1段落追加してください。 |

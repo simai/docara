@@ -22,7 +22,7 @@
                 "block": "project.footer-smart",
                 "slot": "content",
                 "smart": "project.footer-links",
-                "view": "default",
+                "view": "zh-hans",
                 "props": {
                   "title": "实用链接"
                 }

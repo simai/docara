@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.footer-links",
+  "code": "zh-hans",
+  "template": "default",
+  "props": {
+    "docs_link": "文档",
+    "components_link": "项目组件"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "프로젝트 파일",
+  "description": "Docara 사이트 디렉터리에서 작성자가 관리하는 파일과 Docara가 생성하고 갱신하는 파일을 구분합니다.",
+  "navigation": {
+    "order": 40
+  }
+}

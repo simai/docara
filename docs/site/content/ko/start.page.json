@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "시작하기",
+  "description": "Docara 소개부터 첫 사이트 빌드까지 빠른 시작, 템플릿, 프로젝트 파일과 컴포넌트 구조를 알아봅니다.",
+  "navigation": {
+    "order": 10
+  }
+}

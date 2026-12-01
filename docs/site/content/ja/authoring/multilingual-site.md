@@ -27,7 +27,7 @@ content/
       install.md
 ```
 
-原文となるロシア語の最小ページ `content/ru/index.md`：
+この例の原文は `content/ru/index.md` です。次のロシア語の見出しは「ドキュメント」、本文は「まずインストールガイドをお読みください」という意味です。
 
 ```markdown
 # Документация
@@ -111,7 +111,7 @@ cp vendor/simai/docara/stubs/minimal/ru/content/ru/lang.json content/ru/lang.jso
 
 `fallbacks` に指定するロケールは、すべて同じレジストリに登録します。アラビア語の `content/ar/lang.json` で不足する必須ラベルは英語の `content/en/lang.json` から取得できます。フォールバックで Markdown 本文が翻訳されることはありません。右から左に書く言語は `"direction": "rtl"` を明示します。
 
-上部メニューも言語別に設定できます。たとえば `content/ru/section.json` にはロシア語のラベルを記述します。
+上部メニューも言語別に設定できます。たとえば `content/ru/section.json` にはロシア語のラベルを記述します。次の例では、クイックスタートへのリンクにロシア語の表示名を付けています。
 
 ```json
 {

@@ -15,7 +15,7 @@ tags: [アクセシビリティ, accessibility, a11y, スクリーンリーダ�
 - **言語。** ページには言語と書字方向（`lang`、`dir`）が指定されているため、スクリーンリーダーは適切な読み方を選べます。
 - **キーボード操作。** メニュー、タブ、折りたたみブロック、閲覧設定、コピーボタンはキーボードで操作でき、フォーカス枠も表示されます。キーの操作方法は各コンポーネントの「アクセシビリティ」を参照してください。
 - **動きを減らす設定。** OS で動きの軽減を有効にすると、スムーズスクロールとアニメーションが無効になり、ヒーローの背景効果は静止画になります。
-- **文字サイズとテーマ。** [閲覧設定](/en/settings/reader-preferences/)で文字を拡大し、ライトテーマとダークテーマを選べます。サイズはパーセント指定なので、ブラウザーの文字サイズ設定も反映されます。
+- **文字サイズとテーマ。** [閲覧設定](/ja/settings/reader-preferences/)で文字を拡大し、ライトテーマとダークテーマを選べます。サイズはパーセント指定なので、ブラウザーの文字サイズ設定も反映されます。
 
 ## 執筆者が対応する項目
 
@@ -45,6 +45,6 @@ php vendor/bin/docara qa report --env=production
 ## 関連項目
 
 - [ドキュメントの品質](/ja/authoring/documentation-quality/)
-- [閲覧設定パネル](/en/settings/reader-preferences/)
+- [閲覧設定パネル](/ja/settings/reader-preferences/)
 - [図](/ja/components/images-and-files/figure/) — 画像の説明とキャプション
 - [品質レポートのコード](/ja/reference/errors/quality/)

@@ -41,16 +41,16 @@ translation_key: guide.install
 使用できるキーは次のとおりです。他のキーがあると [`FRONT_MATTER_KEY_UNKNOWN`](/ja/reference/errors/content/#ページのフロントマター) でビルドが停止します。
 
 - `title` と `description` はページのタイトルと説明です。
-- `tags` は `tags: [デプロイ, 公開]` のように 1 行で書くリストです。[検索](/en/settings/search/#synonyms-page-tags)でページを探す際に使われます。
+- `tags` は `tags: [デプロイ, 公開]` のように 1 行で書くリストです。[検索](/ja/settings/search/#ページのタグで同義語を追加する)でページを探す際に使われます。
 - `draft` は `true` または `false` です。下書きは公開されず、公開用の `--page` ビルドもできません。
-- `noindex` は `true` または `false` です。`true` のページも公開されますが、`<meta name="robots" content="noindex">` が付き、`sitemap.xml` と `llms.txt` から除かれます（[サイトのアドレス](/en/settings/site-address/)を参照）。サイト内検索は `<route>.page.json` の `"search": {"indexed": false}` で別に設定します。
+- `noindex` は `true` または `false` です。`true` のページも公開されますが、`<meta name="robots" content="noindex">` が付き、`sitemap.xml` と `llms.txt` から除かれます（[サイトのアドレス](/ja/settings/site-address/)を参照）。サイト内検索は `<route>.page.json` の `"search": {"indexed": false}` で別に設定します。
 - `translation_key` は同じページの各言語版を結び付ける固定キーです。
 - `profile` は組み込みの[検証プロファイル](/ja/authoring/page-profiles/)です。`landing`、`article`、`tutorial`、`how_to`、`reference`、`explanation` から選びます。
 - `template` は `docara.authoring.json` に定義する[ページテンプレート](/ja/authoring/page-templates/)です。セクションの種類と順序を定めます。
 - `template_omit` は意図的に省くテンプレートのセクションです。`template_omit: [classes]` のように 1 行のリストで指定します。
 - `composition_recipe` はプロジェクトからの相対パスで指定する Composition Recipe の JSON 記述ファイルです。[Composition Recipe：拡張ヘッダー](/ja/demonstrator-recipes/expanded/)に例があります。
 
-メタデータにレイアウト、HTML、任意のフィールドは書けません。エラーにはソースファイル、行、列が表示されます。その他の設定は隣の `<page>.page.json` に記述します。[サイト、セクション、ページ](/en/settings/levels-and-inheritance/)を参照してください。
+メタデータにレイアウト、HTML、任意のフィールドは書けません。エラーにはソースファイル、行、列が表示されます。その他の設定は隣の `<page>.page.json` に記述します。[サイト、セクション、ページ](/ja/settings/levels-and-inheritance/)を参照してください。
 
 ## 見出しと本文
 
@@ -96,7 +96,7 @@ translation_key: guide.install
 
 スペースで囲まれていない場合やコード内にある場合は、通常の文字として扱われます。
 
-各見出しから決まった規則でアンカーを生成するため、見出しにリンクできます。生成規則は[読書コンテキスト](/en/settings/reading/#how-anchors-are-built)にあります。見出し名を変えるとフラグメントのアドレスも変わるため、編集後に `verify-static` を再実行してください。
+各見出しから決まった規則でアンカーを生成するため、見出しにリンクできます。生成規則は[読書コンテキスト](/ja/settings/reading/#アンカーの生成)にあります。見出し名を変えるとフラグメントのアドレスも変わるため、編集後に `verify-static` を再実行してください。
 
 ## リストと引用
 

@@ -1,6 +1,6 @@
 ---
 description: "Die init-Vorlagen minimal, showcase und set, ihre Dateien, die Voraussetzungen für den Build und die Prüfung der Installation."
-tags: [init, Projektvorlage, Vorlage]
+tags: [init, projektvorlage, vorlage]
 ---
 
 # Projektvorlagen und Build-Umgebung

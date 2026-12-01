@@ -1,6 +1,6 @@
 ---
 description: "Das Einstellungsmenü am Zahnrad: Farbschema, Schriftgröße, Seitenbreite, Anzeigedichte und Lesemodus konfigurieren. So merkt sich der Browser die Auswahl."
-tags: [Leseeinstellungen, Darstellung, Farbschema, Schriftgröße, Lesemodus]
+tags: [leseeinstellungen, darstellung, farbschema, schriftgröße, lesemodus]
 ---
 
 # Leseeinstellungen

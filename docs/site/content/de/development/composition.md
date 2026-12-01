@@ -1,6 +1,6 @@
 ---
 description: "Aufbau der Docara-Oberfläche: Layouts definieren Bereiche, Abschnitte füllen sie mit Blöcken, und Smart-Komponenten geben die einzelnen Elemente aus."
-tags: [Komposition, Design, Layout, Abschnitt, Block, Atlas, Vorschau]
+tags: [komposition, design, layout, abschnitt, block, atlas, vorschau]
 ---
 
 # Komposition der Oberfläche

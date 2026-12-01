@@ -1,7 +1,7 @@
 ---
 title: SDK für Entwickler und KI-Agenten
 description: "Mit Docara-Befehlen eigene Komponenten und Layouts finden, anlegen, prüfen und in der Vorschau ansehen – von Hand oder mit einem KI-Agenten."
-tags: [Entwicklung, SDK, Smart, Design, MCP, KI, Sicherheit]
+tags: [entwicklung, sdk, smart, design, mcp, ki, sicherheit]
 ---
 
 # SDK für Entwickler und KI-Agenten

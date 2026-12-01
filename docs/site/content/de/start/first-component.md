@@ -1,6 +1,6 @@
 ---
 description: "In 20 Minuten eine eigene Projektkomponente mit scaffold anlegen, mit Klassen des SIMAI Framework gestalten und in eine Seite einfügen."
-tags: [Tutorial, Projektkomponente, Smart, Scaffold]
+tags: [tutorial, projektkomponente, smart, scaffold]
 profile: tutorial
 ---
 

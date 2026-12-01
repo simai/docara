@@ -1,6 +1,6 @@
 ---
 description: "Docara erzeugt Navigationspfad, Inhaltsverzeichnis und Links zu benachbarten Seiten aus der Projektstruktur und den Überschriften des Artikels."
-tags: [Navigationspfad, Inhaltsverzeichnis, toc, Sprungmarken, Seitennavigation]
+tags: [navigationspfad, inhaltsverzeichnis, toc, sprungmarken, seitennavigation]
 ---
 
 # Orientierung beim Lesen

@@ -1,6 +1,6 @@
 ---
 description: "In 15 Minuten vom leeren Projekt zur Landingpage mit Einstiegsbereich, drei Vorteilen und einer Handlungsaufforderung."
-tags: [Tutorial, Landingpage, Hero, Einstieg]
+tags: [tutorial, landingpage, hero, einstieg]
 profile: tutorial
 ---
 

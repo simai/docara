@@ -1,6 +1,6 @@
 ---
 description: "Logo, Name, Zusatztext, Favicon und Docara-Hinweis einrichten. Websitefarben aus einer Hauptfarbe ableiten und Farbschema, Unschärfe und Rundung festlegen."
-tags: [Logo, Favicon, Markenauftritt, Design, Farbe, Farbpalette]
+tags: [logo, favicon, markenauftritt, design, farbe, farbpalette]
 ---
 
 # Markenauftritt und Design

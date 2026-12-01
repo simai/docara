@@ -1,6 +1,6 @@
 ---
 description: "Ansicht für Dokumentation oder Landingpage, Breite, Abstände, Scrollleisten und die fünf Layoutbereiche header, sidebar, main, outline und footer konfigurieren."
-tags: [Layout, Bereiche, preset, Landingpage, Breite]
+tags: [layout, bereiche, preset, landingpage, breite]
 ---
 
 # Layoutbereiche

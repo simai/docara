@@ -1,6 +1,6 @@
 ---
 description: "Was Docara leistet, welche Voraussetzungen und Grenzen es gibt und wie sich Docara von VitePress, Docusaurus und MkDocs unterscheidet."
-tags: [Docara, Überblick, Vergleich, VitePress, Docusaurus, MkDocs, Voraussetzungen]
+tags: [docara, überblick, vergleich, vitepress, docusaurus, mkdocs, voraussetzungen]
 ---
 
 # Was ist Docara?

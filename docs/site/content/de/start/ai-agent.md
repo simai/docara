@@ -1,6 +1,6 @@
 ---
 description: "Den Docara-Skill für einen KI-Agenten installieren und damit eine Website anlegen, Inhalte umziehen, Seiten bearbeiten und die Veröffentlichung vorbereiten."
-tags: [KI, Agent, Skill, Claude, Codex]
+tags: [ki, agent, skill, claude, codex]
 ---
 
 # Mit einem KI-Agenten arbeiten

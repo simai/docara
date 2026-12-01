@@ -1,6 +1,6 @@
 ---
 description: "Wie Docara Einstellungen für Website, Abschnitt und Seite zusammenführt, wie Vererbung und Zurücksetzen funktionieren und woher ein Wert stammt."
-tags: [Einstellungen, Konfiguration, Vererbung, Zurücksetzen, docara-json, section-json, page-json]
+tags: [einstellungen, konfiguration, vererbung, zurücksetzen, docara-json, section-json, page-json]
 ---
 
 # Website, Abschnitt und Seite

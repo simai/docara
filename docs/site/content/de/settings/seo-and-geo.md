@@ -1,6 +1,6 @@
 ---
 description: "Die Dokumentation für Suchmaschinen und KI-Assistenten erschließen: automatische Build-Ausgaben, nötige Einstellungen und Prüfungen vor der Veröffentlichung."
-tags: [SEO, GEO, Suche, KI, llms, Sitemap, robots, json-ld, Vorschaubild, share_image]
+tags: [seo, geo, suche, ki, llms, sitemap, robots, json-ld, vorschaubild, share_image]
 ---
 
 # SEO und GEO

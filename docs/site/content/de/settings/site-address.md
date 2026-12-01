@@ -1,6 +1,6 @@
 ---
 description: "Basispfad und öffentliche Adresse der Website für Sitemap, robots.txt, llms.txt, kanonische URLs, Linkvorschauen und Titel im Browser."
-tags: [site_url, base_url, Sitemap, robots, llms, SEO, Adresse]
+tags: [site_url, base_url, sitemap, robots, llms, seo, adresse]
 ---
 
 # Website-Adresse und Suchmaschinen

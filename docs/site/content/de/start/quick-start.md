@@ -1,5 +1,5 @@
 ---
-tags: [Installation, Einstieg, Schnellstart]
+tags: [installation, einstieg, schnellstart]
 ---
 
 # Schnellstart

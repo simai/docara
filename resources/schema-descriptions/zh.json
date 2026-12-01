@@ -2,6 +2,11 @@
   "schema": "docara.schema_descriptions.v1",
   "locale": "zh",
   "fields": {
+    "framework-lock.schema.json#/properties/package_projections": "与 Framework 一同提供的产品组件包，以包名为键。每个包使用自己的挂载路径，具体版本由该包的回执确定。",
+    "framework-lock.schema.json#/$defs/package_projection": "由包回执确定的产品组件包（simai.framework.product-package-receipt，第 1 版）。",
+    "framework-lock.schema.json#/$defs/package_projection/properties/requires": "构建该包时使用的 Framework 免费版发行版本，即回执中的 framework.release，必须与 runtime.pair_id 相同。",
+    "framework-lock.schema.json#/$defs/package_projection/properties/mount": "挂载路径：_docara/framework-packages/<包名>/<包源代码修订版本>。",
+    "framework-lock.schema.json#/$defs/ui_smart_source/properties/tree": "smart 表示独立的 simai/ui-smart 仓库（发行锁定文件 v1）。distr/smart 表示 ui 发行版本自身的目录，与 ui 使用同一提交（发行锁定文件 v2）。",
     "page.schema.json#/properties/description": "页面简介，用于搜索引擎、社交媒体和站内搜索结果。",
     "page.schema.json#/properties/locale": "页面语言。必须与文件所在目录的语言一致，否则构建会停止。",
     "page.schema.json#/properties/preset": "页面类型：`docs` 是左侧带菜单的文档页；`landing` 是不带文档菜单的着陆页。",

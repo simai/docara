@@ -2,6 +2,11 @@
   "schema": "docara.schema_descriptions.v1",
   "locale": "pt",
   "fields": {
+    "framework-lock.schema.json#/properties/package_projections": "Pacotes de componentes de produto servidos ao lado do Framework, cada um em seu próprio ponto de montagem. A chave é o nome do pacote, e o recibo de cada pacote identifica a versão usada.",
+    "framework-lock.schema.json#/$defs/package_projection": "Pacote de componentes de produto identificado pelo recibo do pacote (simai.framework.product-package-receipt, versão 1).",
+    "framework-lock.schema.json#/$defs/package_projection/properties/requires": "Versão gratuita do Framework usada para compilar o pacote. Corresponde a framework.release no recibo e deve ser igual a runtime.pair_id.",
+    "framework-lock.schema.json#/$defs/package_projection/properties/mount": "Ponto de montagem: _docara/framework-packages/<pacote>/<revisão do código-fonte do pacote>.",
+    "framework-lock.schema.json#/$defs/ui_smart_source/properties/tree": "smart identifica o repositório separado simai/ui-smart (lock de versão v1). distr/smart identifica o diretório da própria versão de ui e usa o mesmo commit de ui (lock de versão v2).",
     "page.schema.json#/properties/description": "Descrição curta da página para mecanismos de busca, redes sociais e resultados da busca no site.",
     "page.schema.json#/properties/locale": "Idioma da página. Deve corresponder ao idioma do diretório do arquivo; caso contrário, a compilação é interrompida.",
     "page.schema.json#/properties/preset": "Tipo de página: `docs` para uma página de documentação com menu à esquerda ou `landing` para uma página de apresentação sem o menu da documentação.",

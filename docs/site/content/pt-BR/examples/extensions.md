@@ -17,9 +17,9 @@ Quando os blocos integrados não bastam, o projeto pode acrescentar componentes 
 :::code {src="../../../smart/project.install-builder/manifest.json" lang=json highlight="18-32"}
 :::
 
-### view/pt-br.json
+### view/default.json
 
-:::code {src="../../../smart/project.install-builder/view/pt-br.json" lang=json}
+:::code {src="../../../smart/project.install-builder/view/default.json" lang=json}
 :::
 
 ### template/default.php

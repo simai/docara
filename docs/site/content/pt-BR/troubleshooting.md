@@ -11,7 +11,8 @@ Se a compilação ou outro comando exibir um código entre colchetes, como
 A mensagem `Root composer.json requires simai/docara ^3.0, found simai/docara[... v2.18.2] but it does not match the constraint` indica que o Composer encontra apenas a série 2.x. O Docara 3.x está no Packagist. Em geral, isso ocorre quando o cache de metadados do Composer está desatualizado ou quando `repositories` em `composer.json` aponta para o repositório antigo. Remova essa entrada, limpe o cache e repita a instalação:
 
 ```bash
-composer clear-cache composer require simai/docara:^3.0
+composer clear-cache
+composer require simai/docara:^3.0
 ```
 
 ## O Composer solicita uma extensão do PHP
@@ -119,7 +120,8 @@ Compile o site novamente após alterar os arquivos. `search.enabled` habilita a 
 Corrija o link no Markdown de origem e compile novamente para produção:
 
 ```bash
-php vendor/bin/docara build production php vendor/bin/docara verify-static build_production
+php vendor/bin/docara build production
+php vendor/bin/docara verify-static build_production
 ```
 
 No conteúdo, use a rota final `/section/page/` em vez do arquivo

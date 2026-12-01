@@ -15,7 +15,9 @@ Para compilar, você precisa de PHP e Node.js 20 ou posterior. Não é necessár
 :::
 
 ```bash
-php vendor/bin/docara build production php vendor/bin/docara verify-static build_production php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
+php vendor/bin/docara build production
+php vendor/bin/docara verify-static build_production
+php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 ```
 
 A visualização ocupa o terminal até você pressionar `Ctrl+C`. Acesse o site por HTTP. Evite `file://`.

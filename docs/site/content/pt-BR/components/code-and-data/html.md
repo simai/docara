@@ -52,7 +52,7 @@ O quadro só carrega quando se aproxima da área visível.
 
 ## Acessibilidade
 
-- Nas páginas em outros idiomas, o quadro tem o nome “HTML example”. Em russo, usa-se a tradução desse nome. Se o trecho for necessário para entender o assunto, descreva-o no texto.
+- Se você não definir um título, o quadro usa o nome acessível da chave `blocks.html` no idioma da página. Em português do Brasil, esse nome é “Exemplo de HTML”. Se o trecho for necessário para entender o assunto, descreva-o no texto.
 - Dentro do quadro, valem as regras comuns do HTML. Inclua títulos, textos alternativos de imagens e rótulos dos campos no próprio trecho.
 - Use Markdown para texto, links, imagens e componentes, para que estejam disponíveis na busca, no sumário e nos leitores de tela.
 

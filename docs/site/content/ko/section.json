@@ -1,0 +1,41 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Docara 문서",
+  "preset": "docs",
+  "layout": {
+    "container": {
+      "max": 7
+    }
+  },
+  "header_navigation": {
+    "enabled": true,
+    "repository": "https://github.com/simai/docara",
+    "items": [
+      {
+        "id": "home",
+        "label": "홈",
+        "href": "/ko/"
+      },
+      {
+        "id": "guide",
+        "label": "사용 안내서",
+        "href": "/ko/start/",
+        "sections": [
+          "/ko/start/",
+          "/ko/authoring/",
+          "/ko/settings/",
+          "/ko/build/",
+          "/ko/reference/",
+          "/ko/troubleshooting/",
+          "/ko/migration/",
+          "/ko/development/"
+        ]
+      },
+      {
+        "id": "components",
+        "label": "컴포넌트",
+        "href": "/ko/components/"
+      }
+    ]
+  }
+}

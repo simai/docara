@@ -127,7 +127,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 | `SCAFFOLD_TARGET_EXISTS` | يوجد مكوّن بهذا الاسم بالفعل. اختر اسمًا آخر. |
 | `SMART_REGISTRY_COMPONENT_NOT_FOUND` | راجع كتابة اسم المكوّن في الصفحة وطابقه مع اسمه في `smart/`. |
 
-تجد الرموز الأخرى في [مرجع أخطاء أدوات المطوّر](/ar/reference/errors/developer/) وفي [قسم مكوّنات المشروع ضمن أخطاء التخصيص والتوسعة](/ar/reference/errors/extend/#مكونات-المشروع).
+تجد الرموز الأخرى في [مرجع أخطاء أدوات المطوّر](/ar/reference/errors/developer/) وفي [قسم مكوّنات المشروع ضمن أخطاء التخصيص والتوسعة](/ar/reference/errors/extend/#مكوّنات-المشروع).
 
 ## الخطوات التالية
 

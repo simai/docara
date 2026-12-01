@@ -27,12 +27,12 @@ content/
       install.md
 ```
 
-هذا مثال مصغّر للصفحة الرئيسية باللغة الأصلية، الروسية، في `content/ru/index.md`:
+هذا مثال مصغّر للصفحة الرئيسية بالعربية في `content/ar/index.md`:
 
 ```markdown
-# Документация
+# التوثيق
 
-Начните с руководства по установке.
+ابدأ بدليل التثبيت.
 ```
 
 أنشئ صفحات اللغات الأخرى بالمسارات النسبية نفسها. تطابُق المسارات مثل `index.md` و`guide/install.md` هو ما يربط الصفحات من أجل `hreflang` ومبدّل اللغة. لا يفترض Docara وجود ترجمة مفقودة.
@@ -70,7 +70,7 @@ cp vendor/simai/docara/stubs/minimal/ru/content/ru/lang.json content/ru/lang.jso
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "الروسية",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",
@@ -111,7 +111,7 @@ cp vendor/simai/docara/stubs/minimal/ru/content/ru/lang.json content/ru/lang.jso
 
 يجب أن تكون كل لغة واردة في `fallbacks` معرّفة في السجل نفسه. فإذا خلا `content/ar/lang.json` من تسمية إلزامية، يأخذها Docara من `content/en/lang.json`. لا تترجم هذه الآلية محتوى Markdown. ولعرض العربية من اليمين إلى اليسار، حدّد `"direction": "rtl"` صراحةً.
 
-يمكن أن يكون لكل لغة شريط تنقّل علوي مستقل. مثلًا، يحتوي `content/ru/section.json` على تسميات روسية:
+يمكن أن يكون لكل لغة شريط تنقّل علوي مستقل. مثلًا، يحتوي `content/ar/section.json` على تسميات عربية:
 
 ```json
 {
@@ -119,7 +119,7 @@ cp vendor/simai/docara/stubs/minimal/ru/content/ru/lang.json content/ru/lang.jso
   "header_navigation": {
     "enabled": true,
     "items": [
-      {"id": "start", "label": "Быстрый старт", "href": "/ru/start/quick-start/"},
+      {"id": "start", "label": "البدء السريع", "href": "/ar/start/quick-start/"},
       {"id": "github", "label": "GitHub", "href": "https://github.com/simai/docara"}
     ]
   }
@@ -159,7 +159,7 @@ php vendor/bin/docara translations status --status=stale --json
 حافظ في الترجمة على مستويات العناوين وكتل `:::` ومعاملاتها والروابط والجداول والقوائم وكتل الشيفرة. يؤدي اختلاف هذه البنية إلى الحالة `structure_mismatch`. يمكنك تغيير ما يلي:
 
 - نصوص العناوين والتسميات والفقرات والروابط.
-- بادئة اللغة والجزء الذي يشير إلى عنوان فرعي في الرابط الداخلي. يعدّ Docara `/ru/start/#шаги` و`/en/start/#steps` رابطًا واحدًا، وينطبق ذلك أيضًا على `#шаги` و`#steps`.
+- بادئة اللغة والجزء الذي يشير إلى عنوان فرعي في الرابط الداخلي. يعدّ Docara `/ar/start/#الخطوات` و`/en/start/#steps` رابطًا واحدًا، وينطبق ذلك أيضًا على `#الخطوات` و`#steps`.
 - عنوان الرابط الخارجي إذا ظلّ على الموقع نفسه. مثلًا، يُعدّ `https://semver.org/lang/ru/` و`https://semver.org/` رابطًا واحدًا، فيمكن توجيه القارئ إلى النسخة المكتوبة بلغته.
 - في معاملات كتل `:::`، يمكنك تغيير النص الموجّه للقارئ (`label` و`title` و`alt` و`caption` و`text`)، وحجم الملف (`file_size`)، وعلامة التبويب المحددة (`default`)، والجزء الخاص باللغة في `src` و`href`. يعامل Docara `/ru/demo/` و`/en/demo/` على أنهما عنوان واحد، وكذلك `inputs.json` و`inputs.en.json`.
 - محتوى كتل الشيفرة، مثل التعليقات والنصوص التوضيحية. تقتصر المقارنة على عدد الكتل واللغة المعلنة لكل كتلة.
@@ -236,7 +236,7 @@ php vendor/bin/docara translations accept --locale=en --kind=lang --status=stale
 - يظهر في البداية تنبيه يتضمّن رابطًا إلى الأصل، كما يبيّن المثال أدناه.
 - تُضاف `<meta name="robots" content="noindex">`، ويشير `canonical` إلى الصفحة الأصلية. وتُستبعد صفحة النص البديل من روابط `hreflang` فيها وفي الصفحة الأصلية، ومن البحث الداخلي ومن `sitemap.xml`.
 
-في الإنجليزية يوضّح التنبيه الافتراضي أن ترجمة الصفحة جارية وأن النص المعروض هو الأصل الروسي («Русский»)، وتوجد صياغة مماثلة بالروسية. لتخصيصه عيّن `language.fallback_notice` في `content/<locale>/lang.json`. يستبدل Docara الرمز `{source}` برابط إلى الصفحة الأصلية. يوضّح المثال تسمية النسخة الإنجليزية:
+في الإنجليزية يوضّح التنبيه الافتراضي أن ترجمة الصفحة جارية وأن النص المعروض هو الأصل الروسي، وتوجد صياغة مماثلة بالروسية. لتخصيصه عيّن `language.fallback_notice` في `content/<locale>/lang.json`. يستبدل Docara الرمز `{source}` برابط إلى الصفحة الأصلية. يوضّح المثال تسمية النسخة الإنجليزية:
 
 ```json
 {
@@ -302,7 +302,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "الروسية",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",

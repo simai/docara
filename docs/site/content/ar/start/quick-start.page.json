@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "البدء السريع",
+  "description": "أنشئ موقع Docara الأول باستخدام PHP وComposer وNode.js، وتحقق منه وافتحه في المتصفح عبر HTTP في أربع خطوات.",
+  "navigation": {
+    "order": 20
+  }
+}

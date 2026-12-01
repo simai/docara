@@ -65,7 +65,7 @@ Der [Qualitätsbericht](/de/authoring/documentation-quality/) prüft unter ander
 
 ## Website-Wurzel
 
-Docara baut die Hauptadresse der Website (`https://docs.example.com/`) als Seite, die zur Standardsprache weiterleitet. Suchmaschinen verstehen diese Weiterleitung. Zuverlässiger ist jedoch eine serverseitige Weiterleitung mit dem HTTP-Status 301. Richten Sie sie ein, wenn Ihr Hosting dies erlaubt. Beispiele gibt es unter [Hosting](/de/build/hosting/#weiterleitung-von-der-website-wurzel).
+Docara baut die Hauptadresse der Website (`https://docs.example.com/`) als Seite, die zur Standardsprache weiterleitet. Suchmaschinen verstehen diese Weiterleitung. Zuverlässiger ist jedoch eine serverseitige Weiterleitung mit dem HTTP-Status 301. Richten Sie sie ein, wenn Ihr Hosting dies erlaubt. Beispiele gibt es unter [Hosting](/de/build/hosting/#weiterleitung-von-der-websitewurzel).
 
 ## Änderungsdatum
 

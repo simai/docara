@@ -659,6 +659,20 @@ MD);
     }
 
     #[Test]
+    public function an_html_block_inside_an_example_document_gets_its_label_in_the_page_language(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        file_put_contents($this->tmpPath('content/ru/nested.md'), "# Вложенный\n\n:::example {label=\"Изолированный HTML\"}\n````markdown\n:::html\n```html\n<p>Привет</p>\n```\n:::\n````\n:::\n");
+
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        $html = (string) file_get_contents($this->tmpPath('build_local/ru/nested/index.html'));
+        // The html frame sits escaped in the example document's srcdoc.
+        self::assertStringContainsString('data-docara-default-label=&quot;html&quot; title=&quot;Пример HTML&quot;', $html);
+        self::assertStringNotContainsString('title=&quot;HTML example&quot;', $html);
+    }
+
+    #[Test]
     public function incomplete_locale_ui_copy_borrows_missing_strings_from_its_declared_fallback(): void
     {
         $this->copyPortableFixture($this->tmp, legacyCompatibility: false);

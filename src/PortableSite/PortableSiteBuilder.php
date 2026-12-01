@@ -590,6 +590,18 @@ final readonly class PortableSiteBuilder
                 },
                 (string) $page['content_html'],
             );
+            // An html frame inside an example document sits escaped in that
+            // document's srcdoc (once per level of nesting), out of reach of
+            // the pattern above; its title gets the same word there.
+            $nestedFrom = PortableMarkdownRenderer::DEFAULT_LABEL_MARKER . '="html" title="'
+                . htmlspecialchars(PortableMarkdownRenderer::DEFAULT_LABELS['html'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') . '"';
+            $nestedTo = PortableMarkdownRenderer::DEFAULT_LABEL_MARKER . '="html" title="'
+                . htmlspecialchars($buildCopy['blocks.html'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') . '"';
+            for ($level = 0; $level < 3 && $nestedFrom !== $nestedTo; $level++) {
+                $nestedFrom = htmlspecialchars($nestedFrom, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+                $nestedTo = htmlspecialchars($nestedTo, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+                $page['content_html'] = str_replace($nestedFrom, $nestedTo, (string) $page['content_html']);
+            }
             // A diff line's screen-reader word (CodeLinePresenter) in the
             // page's language; lang.json may override code.added/removed.
             $page['content_html'] = (string) preg_replace_callback(

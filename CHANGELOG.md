@@ -107,6 +107,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **An HTML block inside an example is labelled in the page language.** The
+  screen-reader title of an `:::html` frame written inside an `:::example`
+  stayed “HTML example” on every language; it now takes the page language's
+  `blocks.html` text, as a frame on the page itself already did.
 - **Search works on a site with a script or region language tag.** The
   search script accepted only tags such as `ru` or `en-US`, so one page in
   `zh-Hans` (or `sr-Latn`) made it reject the whole index and search stopped

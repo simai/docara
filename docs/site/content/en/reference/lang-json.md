@@ -112,8 +112,8 @@ Set them in the `lang.json` of every language or in its fallback language from `
 | `navigation.previous_next` — The label of the "previous" and "next" link block | Page navigation | — |
 | `navigation.previous` — The link to the previous page | Previous | — |
 | `navigation.next` — The link to the next page | Next | — |
-| `navigation.expand` — The start of the label of the button that expands a menu section | <code>Expand: </code> | — |
-| `navigation.collapse` — The start of the label of the button that collapses a menu section | <code>Collapse: </code> | — |
+| `navigation.expand` — The start of the label of the button that expands a menu section | "Expand: " | — |
+| `navigation.collapse` — The start of the label of the button that collapses a menu section | "Collapse: " | — |
 | `navigation.contains_current` — Added to the label of the section that holds the open page | , contains the current page | — |
 | `language.label` — The label of the language switcher | Language | — |
 | `search.open` — The button that opens search | Open documentation search | — |

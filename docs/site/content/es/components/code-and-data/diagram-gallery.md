@@ -502,12 +502,12 @@ es proporcional al valor. Usa etiquetas en caracteres latinos; el diagrama no ad
 ```markdown
 :::diagram {engine=mermaid title="Flujo de archivos durante la compilación"}
 sankey-beta
-Markdown pages,Build,118
-Page settings,Build,118
-Images,Build,40
-Build,HTML pages,118
-Build,Search index,118
-Build,Assets,40
+Documentos Markdown,Compilar,118
+Ajustes de contenido,Compilar,118
+Archivos de imagen,Compilar,40
+Compilar,Documentos HTML,118
+Compilar,Buscador,118
+Compilar,Recursos,40
 :::
 ```
 :::

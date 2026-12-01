@@ -110,6 +110,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **Copy buttons are named in the page language in the built page.** The
+  copy button of a code block and of an example's source tabs read “Copy
+  code” or “Copy” in every language until the script ran; the build now
+  writes the page language's `code.copy` and `code.copied` texts.
 - **Wrap buttons are named in the page language in the built page.** The
   hidden “Wrap source lines” button of a code block and of an example's
   source tabs now carries the page language's `code.wrap` text before the

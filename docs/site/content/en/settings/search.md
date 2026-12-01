@@ -125,7 +125,7 @@ JavaScript, so the link leads to the home page. If search is off on the page
 built-in [404 page](/en/build/hosting/#the-404-page) has the same
 link.
 
-Search normalizes case, Unicode and the Russian `е/ё`. Results are ranked by
+Search normalizes case and Unicode and treats the Russian letters *ye* (U+0435) and *yo* (U+0451) as equivalent. Results are ranked by
 title, `tags`, headings, description and main text. This is local full-text
 search with prefix matching; it does not yet claim typo correction,
 morphology or semantic AI search.

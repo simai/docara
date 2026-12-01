@@ -19,12 +19,12 @@ path in `base_url`, the full address in `site_url` and the `portal` section.
 
 ```json
 {
-  "default_locale": "ru",
+  "default_locale": "en",
   "locales": {
-    "ru": {
-      "label": "Русский",
+    "en": {
+      "label": "English",
       "direction": "ltr",
-      "content_root": "content/ru",
+      "content_root": "content/en",
       "public_prefix": "",
       "fallbacks": []
     }

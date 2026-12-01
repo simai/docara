@@ -90,8 +90,8 @@ stateDiagram-v2
 - **`sankey-beta` does not render with non-Latin labels** — with or without
   quotes. Write flow labels in Latin script.
 - **`architecture-beta` and `xychart-beta` accept non-Latin labels only in
-  double quotes:** `service web(server)["Веб-сервер"]`,
-  `x-axis ["Главная", "Значки"]`.
+  double quotes:** `service web(server)["Ιστός"]`,
+  `x-axis ["Αρχική", "Εικονίδια"]`.
 - **In `erDiagram` a display name, including a non-Latin one, is set with an
   alias** in the entity block, and relationships use the Latin name:
 
@@ -147,8 +147,7 @@ graph LR
 :::
 ```
 
-- Without `title` the name is generic: "Diagram" on an English page,
-  "Схема" on a Russian page. An empty `label` stops the build with
+- Without `title`, the diagram has a generic name in the page language ("Diagram" in English). An empty `label` stops the build with
   `MARKDOWN_DIAGRAM_LABEL_EMPTY`.
 - Write the diagram directly inside the block, without a ```` ```mermaid ````
   fence: with one the build stops with `MARKDOWN_DIAGRAM_SOURCE_FENCED`.

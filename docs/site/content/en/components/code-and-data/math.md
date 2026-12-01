@@ -67,8 +67,7 @@ monospaced font.
   screen reader reads the label.
 - The label names the meaning of the expression: "Pythagorean theorem", not
   "a squared plus b squared".
-- Without `label` the label is generic: "Mathematical formula" on an
-  English page, "Математическая формула" on a Russian page. Give each
+- Without `label`, each formula has the same generic label in the page language ("Mathematical formula" in English). Give each
   formula its own label.
 
 ## Parameters

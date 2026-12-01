@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "تطوير Docara",
+  "description": "دليل تطوير محرك Docara: إعداد المستودع، والبنية، وتركيب الواجهة، ومكونات Smart، وأدوات التطوير، والاختبارات والأمثلة.",
+  "navigation": {
+    "order": 90
+  }
+}

@@ -26,7 +26,8 @@
     "collapse": "收起：",
     "contains_current": "，包含当前页面",
     "backlinks_heading": "链接到本页的页面",
-    "backlinks_empty": "暂无反向链接。"
+    "backlinks_empty": "暂无反向链接。",
+    "repository": "源代码仓库"
   },
   "language": {
     "label": "语言"
@@ -81,7 +82,8 @@
     "focus_mode_exit": "退出阅读模式（Esc）",
     "saved": "已保存：{setting} 设为{value}。",
     "applied_not_saved": "设置已应用，但浏览器不允许保存此选项。",
-    "restored": "已恢复网站默认设置。"
+    "restored": "已恢复网站默认设置。",
+    "outline_show": "显示页面目录"
   },
   "redirect": {
     "title": "页面已迁移",
@@ -92,7 +94,9 @@
     "copy": "复制",
     "copied": "已复制",
     "wrap": "长行自动换行",
-    "unwrap": "长行不换行"
+    "unwrap": "长行不换行",
+    "added": "新增",
+    "removed": "删除"
   },
   "examples": {
     "example": "示例",
@@ -172,5 +176,10 @@
     "keyboard": "键盘操作",
     "focus": "焦点",
     "none": "清单中未声明。"
+  },
+  "effects": {
+    "pause": "暂停背景动画",
+    "play": "播放背景动画",
+    "skip": "跳过场景"
   }
 }

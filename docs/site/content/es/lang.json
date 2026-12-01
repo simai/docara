@@ -26,7 +26,8 @@
     "collapse": "Contraer: ",
     "contains_current": ", contiene la página actual",
     "backlinks_heading": "Páginas que enlazan aquí",
-    "backlinks_empty": "Todavía no hay enlaces entrantes."
+    "backlinks_empty": "Todavía no hay enlaces entrantes.",
+    "repository": "Repositorio de código fuente"
   },
   "language": {
     "label": "Idioma"
@@ -81,7 +82,8 @@
     "focus_mode_exit": "Salir del modo de lectura (Esc)",
     "saved": "Preferencia guardada: {setting} — {value}.",
     "applied_not_saved": "Se ha aplicado la preferencia, pero el navegador no ha permitido guardarla.",
-    "restored": "Se han restablecido las preferencias del sitio."
+    "restored": "Se han restablecido las preferencias del sitio.",
+    "outline_show": "Mostrar el índice de la página"
   },
   "redirect": {
     "title": "Página trasladada",
@@ -92,7 +94,9 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "wrap": "Ajustar líneas largas",
-    "unwrap": "Desactivar el ajuste de líneas"
+    "unwrap": "Desactivar el ajuste de líneas",
+    "added": "Añadido",
+    "removed": "Eliminado"
   },
   "examples": {
     "example": "Ejemplo",
@@ -172,5 +176,10 @@
     "keyboard": "Teclado",
     "focus": "Foco",
     "none": "No se declara en el manifiesto."
+  },
+  "effects": {
+    "pause": "Pausar la animación de fondo",
+    "play": "Reproducir la animación de fondo",
+    "skip": "Saltar la escena"
   }
 }

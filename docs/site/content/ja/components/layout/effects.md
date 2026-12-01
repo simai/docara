@@ -1,6 +1,6 @@
 ---
 description: "ヒーローの背景エフェクト。docara.json のカタログ設定、エフェクトとテーマの選択、一時停止、動きの軽減、Content-Security-Policy、エラーを説明します。"
-tags: [アニメーション, エフェクト, effects, 背景]
+tags: [動画効果, エフェクト, effects, 背景]
 ---
 
 # 背景エフェクト

@@ -1,6 +1,6 @@
 ---
 description: 空のプロジェクトから、ヒーロー、特長、アクションリンクのあるランディングページを約 15 分で作ります。
-tags: [チュートリアル, ランディングページ, ヒーロー, landing]
+tags: [入門, landing, hero]
 profile: tutorial
 ---
 

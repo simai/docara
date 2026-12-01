@@ -1,6 +1,6 @@
 ---
 description: 検索エンジンや AI アシスタントの回答から Docara サイトを見つけられるようにする方法。ビルドで生成されるもの、必要な設定、公開前の確認事項を解説します。
-tags: [seo, geo, 検索, ai, llms, sitemap, robots, json-ld, カード, share_image]
+tags: [seo, geo, 検索, ai, llms, sitemap, robots, json-ld, 共有画像, share_image]
 ---
 
 # SEO と GEO

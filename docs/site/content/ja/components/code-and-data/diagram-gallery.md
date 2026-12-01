@@ -1,6 +1,6 @@
 ---
 description: "Docara がサポートする 22 種類の Mermaid 図を、表示結果、ソースコード、ドキュメントでの使用例とともに紹介します。"
-tags: [Mermaid, 図, ダイアグラム, flowchart, gantt]
+tags: [mermaid, 図, ダイアグラム, flowchart, gantt]
 ---
 
 # ダイアグラムギャラリー

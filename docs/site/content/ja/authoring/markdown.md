@@ -1,6 +1,6 @@
 ---
 description: Docara ページを Markdown で執筆するための手引きです。メタデータ、見出し、強調、リスト、引用、リンク、画像、表、コード、脚注を扱います。
-tags: [markdown, マークアップ, front-matter, 表, リンク, 脚注]
+tags: [markdown, markup, front-matter, 表, リンク, 脚注]
 ---
 
 # Markdown

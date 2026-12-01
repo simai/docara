@@ -1,6 +1,6 @@
 ---
 description: "ランディングページ用の features、showcase、promo、columns、cta。特長、成果、次の操作、カラムを実例で紹介します。"
-tags: [ランディングページ, landing, features, showcase, promo, columns, cta]
+tags: [landing, features, showcase, promo, columns, cta]
 ---
 
 # ランディングページのブロック

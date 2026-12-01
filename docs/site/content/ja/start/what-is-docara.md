@@ -1,6 +1,6 @@
 ---
 description: Docara の用途、制限、ビルド環境の要件を紹介し、VitePress、Docusaurus、MkDocs との違いを説明します。
-tags: [Docara, 概要, 比較, VitePress, Docusaurus, MkDocs, 要件]
+tags: [docara, 概要, 比較, vitepress, docusaurus, mkdocs, 要件]
 ---
 
 # Docara とは

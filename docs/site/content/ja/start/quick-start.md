@@ -1,5 +1,5 @@
 ---
-tags: [インストール, setup, install, はじめに]
+tags: [導入, setup, install, はじめに]
 ---
 
 # クイックスタート

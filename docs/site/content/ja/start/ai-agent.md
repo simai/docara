@@ -1,6 +1,6 @@
 ---
 description: AI エージェントに Docara スキルを追加し、新規サイトの作成、文書の移行、編集、検証、公開準備を依頼する方法を説明します。
-tags: [AI, エージェント, スキル, skill, Claude, Codex]
+tags: [ai, ai-agent, スキル, skill, claude, codex]
 ---
 
 # AI エージェントを使う

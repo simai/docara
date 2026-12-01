@@ -1,6 +1,6 @@
 ---
 description: init の minimal、showcase、set テンプレート、生成ファイル、ビルド環境の要件、インストールの確認方法を説明します。
-tags: [init, テンプレート, ひな形]
+tags: [init, ひな形]
 ---
 
 # テンプレートと実行環境

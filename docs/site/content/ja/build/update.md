@@ -1,6 +1,6 @@
 ---
 description: upgrade コマンドで Docara を更新し、更新候補を検証してオフラインでロールバックする方法。低水準の update コマンドと 2.x から 3.0 への手動移行も解説します。
-tags: [更新, upgrade, update, ロールバック, rollback, バージョン3への移行]
+tags: [更新, upgrade, update, 切り戻し, rollback, 3系への移行]
 ---
 
 # Docara の更新

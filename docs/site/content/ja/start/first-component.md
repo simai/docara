@@ -1,6 +1,6 @@
 ---
 description: 約 20 分で、scaffold コマンドからプロジェクトコンポーネントを作り、SIMAI Framework のクラスで外観を整えてページに追加します。
-tags: [チュートリアル, プロジェクトコンポーネント, Smart, scaffold]
+tags: [入門, 独自部品, smart, scaffold]
 profile: tutorial
 ---
 

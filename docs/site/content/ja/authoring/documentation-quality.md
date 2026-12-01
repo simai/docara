@@ -1,6 +1,6 @@
 ---
 description: "ドキュメントを 0～100 点で評価する docara qa report の検査項目、採点方法、CI の厳格モードと内容レビューを説明します。"
-tags: [品質, 評価, 検証, レポート, ci, AI]
+tags: [品質, 評価, 検証, 報告, ci, ai]
 profile: reference
 ---
 

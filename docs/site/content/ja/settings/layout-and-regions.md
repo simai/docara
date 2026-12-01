@@ -1,6 +1,6 @@
 ---
 description: "docs と landing の違い、幅、余白、スクロールバー、5 つのレイアウト領域（header、sidebar、main、outline、footer）を解説します。"
-tags: [レイアウト, layout, 領域, リージョン, preset, ランディングページ, 幅]
+tags: [レイアウト, layout, 領域, preset, landing, 幅]
 ---
 
 # レイアウト領域

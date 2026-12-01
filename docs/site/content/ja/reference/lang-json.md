@@ -1,6 +1,6 @@
 ---
 description: "content/<locale>/lang.json に設定する検索、目次、コピー、ナビゲーション、アクセシビリティのラベルと既定値の一覧。"
-tags: [lang-json, ラベル, 翻訳, インターフェース, i18n]
+tags: [lang-json, labels, translation, interface, i18n]
 ---
 
 # lang.json のインターフェース文字列

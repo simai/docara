@@ -1,6 +1,6 @@
 ---
 description: "Docara のバージョン番号の読み方、メジャー・マイナー・パッチで変わる点、変更履歴、非推奨の名前の確認方法、更新手順を説明します。"
-tags: [バージョン, 変更履歴, changelog, 更新, 非推奨]
+tags: [versions, changelog, update, deprecated]
 ---
 
 # バージョンと変更履歴

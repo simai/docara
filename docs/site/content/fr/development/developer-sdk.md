@@ -1,7 +1,7 @@
 ---
 title: SDK pour les développeurs et les agents IA
 description: "Trouver, créer, vérifier et prévisualiser un composant ou une mise en page du projet à l’aide des commandes Docara, à la main ou avec un agent IA."
-tags: [développement, SDK, Smart, conception, MCP, IA, sécurité]
+tags: [développement, sdk, smart, conception, mcp, ia, sécurité]
 ---
 
 # SDK pour les développeurs et les agents IA

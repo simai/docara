@@ -12,7 +12,7 @@ description: プロジェクトのディレクトリとファイルをツリー�
 ```markdown
 :::tree
 - content
-  - ru
+  - ja
     - index.md
     - section.json
   - assets

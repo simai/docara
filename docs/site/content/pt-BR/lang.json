@@ -30,7 +30,8 @@
     "repository": "Repositório do código-fonte"
   },
   "language": {
-    "label": "Idioma"
+    "label": "Idioma",
+    "fallback_notice": "Esta página está sendo traduzida. Você está lendo o original ({source})."
   },
   "search": {
     "open": "Abrir busca na documentação",
@@ -181,5 +182,13 @@
     "play": "Reproduzir a animação de fundo",
     "skip": "Pular a cena",
     "pause": "Pausar a animação de fundo"
+  },
+  "error": {
+    "not_found": {
+      "title": "Página não encontrada",
+      "message": "Não há uma página neste endereço. Ela pode ter mudado de lugar, ou o endereço pode conter um erro de digitação.",
+      "home": "Ir para a página inicial",
+      "search": "Buscar na documentação"
+    }
   }
 }

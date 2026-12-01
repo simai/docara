@@ -100,7 +100,7 @@ Ein ausdrücklich gestartetes `upgrade` wählt und prüft eine kompatible stabil
 - `--rollback` macht ein angewendetes Update anhand seiner ID oder mit `latest` ohne Netzwerkzugriff rückgängig.
 - `--json` gibt das Ergebnis als JSON aus.
 
-Ein Wechsel der Hauptversion, eine veränderliche Referenz oder ein veralteter Plan werden abgelehnt. Bei einer anderen Hauptversion lautet der Fehler `MAJOR_UPGRADE_REQUIRED`. Siehe [Von 2.x auf 3.0 umsteigen](/de/build/update/#переход-с-2-x-на-3-0).
+Ein Wechsel der Hauptversion, eine veränderliche Referenz oder ein veralteter Plan werden abgelehnt. Bei einer anderen Hauptversion lautet der Fehler `MAJOR_UPGRADE_REQUIRED`. Siehe [Von 2.x auf 3.0 umsteigen](/de/build/update/#von-2-x-auf-3-0-umsteigen).
 
 ## `update`
 
@@ -349,7 +349,7 @@ php vendor/bin/docara qa review-packet /de/start/quick-start/ --env=production
 Die Typen `smart`, `region` und `layout` planen oder prüfen optionale Browser-, Barrierefreiheits- und visuelle Tests anhand einer isolierten Vorschau über den Produktionspfad.
 
 - `--page` gibt die öffentliche Seitenroute für die Prüfung an und ist zusammen mit `--dry-run` erforderlich.
-- `--dry-run` veröffentlicht die Vorschau und erzeugt einen deterministischen Testplan. Fehlen `--dry-run` und ein nichtleerer Wert für `--page`, liefert der Befehl `QA_DRY_RUN_REQUIRED`, sofern weder `--verify` noch `--finalize-reference` verwendet wird.
+- `--dry-run` veröffentlicht die Vorschau und erzeugt einen deterministischen Testplan. Ohne die Kombination aus `--dry-run` und einem nichtleeren Wert für `--page` liefert der Befehl `QA_DRY_RUN_REQUIRED`, sofern weder `--verify` noch `--finalize-reference` verwendet wird.
 - `--finalize-reference` prüft den gespeicherten Referenzentwurf und bindet sein Manifest an einen neuen, unveränderlichen Plan.
 - `--verify` prüft einen externen QA-Bericht anhand der SHA-256-Prüfsumme des Plans.
 - `--json` gibt das Ergebnis als JSON aus.

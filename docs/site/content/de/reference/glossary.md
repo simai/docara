@@ -61,7 +61,7 @@ Einige Docara-Begriffe sind auch im Deutschen auf Englisch angegeben, weil sie s
 
 - **Ansicht (view)** – registrierte Ausgabevariante einer Komponente oder eines Abschnitts als Vorlage oder Auszeichnungsbaum. Beispielsweise bietet `docara.navigation` die Ansichten `header`, `tree` und `compact`. Siehe [Oberfläche zusammensetzen](/de/development/composition/).
 
-- **Seitenrahmen (shell)** – gemeinsame Elemente um den Seitentext: Kopfzeile, Menü, Inhaltsverzeichnis, Suche und Fußzeile. Das Projekt kann sie über Bindungen ersetzen. Siehe [Oberfläche zusammensetzen](/de/development/composition/#части-оболочки).
+- **Seitenrahmen (shell)** – gemeinsame Elemente um den Seitentext: Kopfzeile, Menü, Inhaltsverzeichnis, Suche und Fußzeile. Das Projekt kann sie über Bindungen ersetzen. Siehe [Oberfläche zusammensetzen](/de/development/composition/#bestandteile-der-seitenschale).
 
 - **Datenbindung (binding)** – Datenquelle für eine Smart-Komponente des Seitenrahmens, etwa der Menübaum für `docara.navigation`.
 
@@ -101,7 +101,7 @@ Einige Docara-Begriffe sind auch im Deutschen auf Englisch angegeben, weil sie s
 
 - **Probelauf und hashgebundene Anwendung (dry-run, hash-bound apply)** – Ein Befehl zeigt zunächst seinen Änderungsplan und dessen Kennung. Anschließend lässt sich genau dieser Plan ausführen. Geänderte Eingaben verhindern die Anwendung. Siehe [SDK für Entwickler und KI-Agenten](/de/development/developer-sdk/).
 
-- **Vorschau (preview)** – Ausgabe einer Seite, eines Bereichs oder einer Komponente zur Prüfung in `.docara-preview/`. Sie ist nicht zur Veröffentlichung bestimmt und wird von `verify-static` abgelehnt. Siehe [Oberfläche zusammensetzen](/de/development/composition/#предпросмотр).
+- **Vorschau (preview)** – Ausgabe einer Seite, eines Bereichs oder einer Komponente zur Prüfung in `.docara-preview/`. Sie ist nicht zur Veröffentlichung bestimmt und wird von `verify-static` abgelehnt. Siehe [Oberfläche zusammensetzen](/de/development/composition/#vorschau).
 
 - **Fixture** – überprüfbares Referenzbeispiel für einen Komponentenaufruf, mit dessen Ergebnis Tests ihre Ausgabe vergleichen.
 

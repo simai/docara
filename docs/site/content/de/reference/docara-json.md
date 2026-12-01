@@ -5,7 +5,7 @@ tags: [docara-json, settings, fields, schema]
 
 # docara.json
 
-`docara.json` konfiguriert die gesamte Website. Nur hier legen Sie das Inhaltsverzeichnis, den Basispfad und die öffentliche Adresse, die Sprachen und ihre URL-Regeln, die Dokumentationsversion, die Weiterleitungsdatei, die Leseeinstellungen, die Framework-Lockdatei und den Namensraum für eigene Smart-Komponenten fest. Einstellungen für Darstellung, Menü und Lesen gelten als Standard für alle Seiten.
+`docara.json` konfiguriert die gesamte Website. Nur hier legen Sie das Verzeichnis der Inhalte, den Basispfad und die öffentliche Adresse, die Sprachen und ihre URL-Regeln, die Dokumentationsversion, die Weiterleitungsdatei, die Leseeinstellungen, die Framework-Lockdatei und den Namensraum für eigene Smart-Komponenten fest. Einstellungen für Darstellung, Menü und Lesen gelten als Standard für alle Seiten.
 
 ## Die Feldtabellen lesen
 

@@ -44,7 +44,7 @@ Die Bereiche in `layout.regions.<Bereich>.sections` setzen sich aus Abschnitten 
 | `BINDING_SMART_MISMATCH`, `BINDING_PRESENTATION_FORBIDDEN` | Die Bindung kann diese Komponente oder Ansicht nicht mit Daten versorgen. **Abhilfe:** Wählen Sie eine für die Bindung angegebene Komponente und Ansicht. |
 | `BINDING_OWNED_PROP_COLLISION` | Ein von der Bindung gesetzter Parameter ist zusätzlich manuell angegeben. **Abhilfe:** Entfernen Sie ihn aus `props`. |
 
-## Projekt-Komponenten
+## Projektkomponenten
 
 Projektkomponenten liegen in `smart/<Name>/`. Mit `docara scaffold smart <Name> --dry-run` erstellen Sie ein Gerüst.
 

@@ -29,7 +29,7 @@ Die obersten Gruppen sind in `resources/schemas/lang.schema.json` festgelegt: `a
 
 ## Sprache registrieren
 
-Tragen Sie in `docara.json` das Inhaltsverzeichnis der Sprache, das URL-Präfix, die Schreibrichtung und die ausdrücklich festgelegten Ausweichsprachen (`fallbacks`) ein:
+Tragen Sie in `docara.json` das Verzeichnis für die Inhalte der jeweiligen Sprache, das URL-Präfix, die Schreibrichtung und die ausdrücklich festgelegten Ausweichsprachen (`fallbacks`) ein:
 
 ```json
 {
@@ -274,5 +274,5 @@ Die Vorlagen für `docara init` schreiben `reader.appearance`, `reader.appearanc
 ## Siehe auch
 
 - [Mehrsprachige Website](/de/authoring/multilingual-site/): Sprachen und Ausweichsprachen
-- [Fehlercodes für lang.json](/de/reference/errors/site/#строки-интерфейса-lang-json)
+- [Fehlercodes für lang.json](/de/reference/errors/site/#oberflächentexte-lang-json)
 - [Hintergrundeffekte](/de/components/layout/effects/): Beschriftung der Pausenschaltfläche

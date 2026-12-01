@@ -77,4 +77,4 @@ Docara baut die Website in einem temporären Verzeichnis. Erst wenn der neue Bui
 
 - [Fehlercodes](/de/reference/errors/)
 - [Befehle](/de/reference/cli/)
-- [Site, Abschnitt und Seite](/de/settings/levels-and-inheritance/)
+- [Website, Abschnitt und Seite](/de/settings/levels-and-inheritance/)

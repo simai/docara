@@ -27,7 +27,7 @@ composer show simai/docara
 
 ## Veraltete Namen
 
-Wenn ein Parametername oder ein Wert ersetzt wird, funktioniert die bisherige Schreibweise bis zur nächsten Minor-Version. Der Build läuft weiter und meldet in einer Zeile, wie viele veraltete Namen noch verwendet werden. `docara validate page <Pfad>` zeigt jede Stelle und ihren Ersatz mit dem Code `MARKDOWN_PARAMETER_DEPRECATED`. Siehe [Veraltete Parameternamen](/de/start/component-model/#устаревшие-имена-параметров).
+Wenn ein Parametername oder ein Wert ersetzt wird, funktioniert die bisherige Schreibweise bis zur nächsten Minor-Version. Der Build läuft weiter und meldet in einer Zeile, wie viele veraltete Namen noch verwendet werden. `docara validate page <Pfad>` zeigt jede Stelle und ihren Ersatz mit dem Code `MARKDOWN_PARAMETER_DEPRECATED`. Siehe [Veraltete Parameternamen](/de/start/component-model/#veraltete-parameternamen).
 
 Prüfen Sie vor dem Wechsel auf eine neue Minor-Version, dass keine Warnungen mehr vorliegen:
 

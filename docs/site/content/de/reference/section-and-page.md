@@ -64,4 +64,4 @@ Diese Einstellungsgruppen sind auf allen drei Ebenen identisch. Die Tabelle stam
 
 ## Markdown-Metadaten
 
-Im Metadatenblock (Frontmatter) am Anfang einer Markdown-Seite sind nur `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile` und `composition_recipe` zulässig. Die einzelnen Schlüssel sind unter [Markdown](/de/authoring/markdown/#метаданные-страницы) erklärt.
+Im Metadatenblock (Frontmatter) am Anfang einer Markdown-Seite sind nur `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile` und `composition_recipe` zulässig. Die einzelnen Schlüssel sind unter [Markdown](/de/authoring/markdown/#seitenmetadaten) erklärt.

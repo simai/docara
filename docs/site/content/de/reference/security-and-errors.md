@@ -11,7 +11,7 @@ Wenn Sie von einem sichtbaren Problem ausgehen, beginnen Sie mit der [Fehlerbehe
 ## Grundlegende Grenzen
 
 - Alle konfigurierten Pfade sind relativ und bleiben innerhalb des Websiteverzeichnisses.
-- Symbolische Links als Projektstamm, Inhaltsverzeichnis, Lockdatei oder Ausgabeverzeichnis werden abgelehnt.
+- Symbolische Links als Projektstamm, Verzeichnis der Inhalte, Lockdatei oder Ausgabeverzeichnis werden abgelehnt.
 - Rohes HTML wird entfernt, unsichere Links sind unzulässig.
 - Die Namen `_docara` und `.docara` sind reserviert.
 - Ob zwei Seiten dieselbe Adresse erhalten, wird vor dem Leeren des bisherigen Builds geprüft.

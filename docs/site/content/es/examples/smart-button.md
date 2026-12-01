@@ -9,7 +9,7 @@ Con tres líneas de Markdown puedes mostrar un botón con el estilo de SIMAI Fra
 ::::example {src="/es/demonstrator-results/smart-button/" label="Resultado"}
 ### Markdown de la página
 
-:::code {src="../demonstrator-results/smart-button.md" lang=markdown highlight="9-11"}
+:::code {src="../demonstrator-results/smart-button.md" lang=markdown highlight="10-12"}
 :::
 ::::
 

@@ -72,7 +72,7 @@ Docara comprueba el archivo antes de compilar. La compilación se detiene en los
 - El intervalo `lines` está mal escrito, termina antes de empezar o empieza después de la última línea.
 - El archivo no contiene la región `region` o los delimitadores `start_after` y `end_before`.
 
-Consulta los códigos y sus soluciones en [Código desde un archivo](/es/reference/errors/content/#código-desde-un-archivo), en la referencia de errores.
+Consulta los códigos y sus soluciones en [Código desde un archivo](/es/reference/errors/content/#código-del-archivo), en la referencia de errores.
 
 ## Accesibilidad
 

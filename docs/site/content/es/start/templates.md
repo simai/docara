@@ -47,7 +47,7 @@ La plantilla `set` genera la documentación de un conjunto de componentes de SIM
 
 `--set` es el identificador que figura en el archivo `set.json` del conjunto, por ejemplo, `view`. La plantilla lo coloca en `data-sf-sets`, en `SF_BOOT_CONFIG` y en los títulos. Si lo omites, se usa `my-set`. Si contiene mayúsculas o espacios, `init` lo rechaza sin escribir archivos. En lugar de los cuatro directorios habituales por tipo de página, `docara.authoring.json` asigna un tipo a cada sección: el resumen es una página de presentación, los componentes y los cambios son páginas de referencia, y la integración y las demostraciones son artículos.
 
-Si el paquete del conjunto está fijado en `simai-framework.lock.json`, el bloque `shell.set-passport` de la región `footer` añade los datos de la versión al pie de cada página. Consulta [Datos del conjunto de componentes en el pie de página](/es/settings/layout-and-regions/#datos-del-conjunto-de-componentes-en-el-pie-de-página).
+Si el paquete del conjunto está fijado en `simai-framework.lock.json`, el bloque `shell.set-passport` de la región `footer` añade los datos de la versión al pie de cada página. Consulta [Datos del conjunto de componentes en el pie de página](/es/settings/layout-and-regions/#datos-del-conjunto-de-componentes-en-el-pie).
 
 ## Entorno de compilación
 

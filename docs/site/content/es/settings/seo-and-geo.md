@@ -33,10 +33,10 @@ Sin `site_url`, la compilación local habitual no incluye estos archivos ni etiq
 4. **Descripción del sitio para IA**: `discovery.description`. Explica el producto en una o dos frases. En su ausencia, `llms.txt` utiliza la descripción de la portada.
 5. **Acceso de rastreadores de IA**: `discovery.ai_crawlers`.
 
-| Valor | Efecto |
+   | Valor | Efecto |
    |---|---|
-| `allow` (predeterminado) | Los rastreadores de IA pueden leer el sitio y los asistentes pueden citarlo. |
-| `deny` | `robots.txt` impide el rastreo a GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot y otros recopiladores de texto para IA. Los buscadores convencionales conservan el acceso. |
+   | `allow` (predeterminado) | Los rastreadores de IA pueden leer el sitio y los asistentes pueden citarlo. |
+   | `deny` | `robots.txt` impide el rastreo a GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot y otros recopiladores de texto para IA. Los buscadores convencionales conservan el acceso. |
 
 ```json
 {

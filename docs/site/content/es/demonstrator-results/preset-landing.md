@@ -5,7 +5,8 @@ noindex: true
 :::hero
 # Acepta pagos en tu tienda en línea en un día
 
-Acepta pagos con tarjeta y a través del sistema de pagos rápidos (SBP) con una sola API. El modo de prueba está disponible desde el registro.
+Acepta pagos con tarjeta y a través del sistema de pagos rápidos (SBP) con una sola API.
+El modo de prueba está disponible desde el registro.
 
 [Empieza gratis](/es/demonstrator-results/preset-docs/)
 :::

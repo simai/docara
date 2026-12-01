@@ -17,9 +17,9 @@ Si los bloques existentes no cubren tus necesidades, puedes añadir componentes 
 :::code {src="../../../smart/project.install-builder/manifest.json" lang=json highlight="18-32"}
 :::
 
-### view/es.json
+### Vista base (view/default.json)
 
-:::code {src="../../../smart/project.install-builder/view/es.json" lang=json}
+:::code {src="../../../smart/project.install-builder/view/default.json" lang=json}
 :::
 
 ### template/default.php
@@ -34,7 +34,7 @@ Selecciona otro sistema o versión en la demostración. El comando de instalaci�
 
 1. Cada componente tiene un directorio en `smart/` cuyo nombre sigue el formato `project.nombre`.
 2. `manifest.json` describe el componente, sus parámetros (`props`), las ranuras para elementos anidados (`slots`) y los archivos de estilos y scripts.
-3. La vista combina elementos de SIMAI Framework: listas desplegables `ui.dropdown`, campos `ui.input` y casillas `ui.checkbox`. Las etiquetas en español están en `view/es.json`, que la página selecciona con `"view":"es"`.
+3. La vista combina elementos de SIMAI Framework: listas desplegables `ui.dropdown`, campos `ui.input` y casillas `ui.checkbox`. La pestaña de código muestra la vista base. Las etiquetas en español están en `view/es.json`, que la página selecciona con `"view":"es"`.
 4. `template/default.php` contiene el marcado que Docara genera durante la compilación. El script de `assets/` añade la interacción en el navegador.
 
 En la página se utiliza la misma sintaxis que para los componentes de SIMAI Framework:

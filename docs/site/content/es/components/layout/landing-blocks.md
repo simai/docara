@@ -1,6 +1,6 @@
 ---
 description: "Bloques features, showcase, promo, columns y cta para páginas de destino. Ejemplos interactivos de ventajas, resultados, llamadas a la acción y columnas."
-tags: [página de destino, landing, features, showcase, promo, columns, cta]
+tags: [página-de-destino, landing, features, showcase, promo, columns, cta]
 ---
 
 # Bloques de una página de destino

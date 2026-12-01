@@ -30,7 +30,7 @@ Muestra una fila compacta de productos, socios o participantes. Cada elemento pu
 
 - Incluye una única lista de viñetas, sin listas anidadas ni texto adicional.
 - Se admiten de dos a doce elementos. Cada uno debe ser un párrafo breve de texto, un enlace o una imagen.
-- Consulta los errores de este bloque en [Bloques de las páginas de presentación](/es/reference/errors/content/#bloques-de-las-páginas-de-presentación).
+- Consulta los errores de este bloque en [Bloques de las páginas de presentación](/es/reference/errors/content/#bloques-de-páginas-de-presentación).
 
 ## Variantes
 

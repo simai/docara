@@ -9,7 +9,7 @@ El aviso destaca entre los párrafos. Aquí advierte de que el modo de prueba no
 ::::example {src="/es/demonstrator-results/smart-alert/" label="Resultado"}
 ### Markdown de la página
 
-:::code {src="../demonstrator-results/smart-alert.md" lang=markdown highlight="9-11"}
+:::code {src="../demonstrator-results/smart-alert.md" lang=markdown highlight="10-12"}
 :::
 ::::
 

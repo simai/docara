@@ -25,7 +25,7 @@ La página principal del producto prescinde del menú y del índice. En su lugar
 3. `:::features` convierte una lista en tarjetas y `:::cta` presenta un enlace como botón.
 4. La búsqueda está desactivada porque esta página de presentación no la necesita.
 
-:::code {src="../demonstrator-results/preset-landing.md" lang=markdown lines="5-11"}
+:::code {src="../demonstrator-results/preset-landing.md" lang=markdown lines="5-12"}
 :::
 
 ## Qué puedes cambiar

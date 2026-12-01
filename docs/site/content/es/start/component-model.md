@@ -12,7 +12,7 @@ Docara usa un `DocumentIr` tipado para leer Markdown. El Composition Document de
 | Etiqueta breve, botón de enlace, icono o tecla dentro de una línea | Componente en línea de Docara | [Catálogo de componentes](/es/components/) |
 | Fragmento con significado propio | Componente de bloque de Docara | [Catálogo de componentes](/es/components/) |
 | Varios bloques anidados con restricciones | Contenedor de Docara | [Surface](/es/components/layout/surface/) y [cuadrícula](/es/components/layout/grid/) |
-| Elemento de interfaz ya validado de SIMAI Framework | Componente Smart de SIMAI Framework | [Componentes de SIMAI Framework](/es/development/smart-components/#nuevo-componente-de-simai-framework) |
+| Elemento de interfaz ya validado de SIMAI Framework | Componente Smart de SIMAI Framework | [Componentes de SIMAI Framework](/es/development/smart-components/#incorporar-un-componente-de-simai-framework) |
 | Componente específico del proyecto | Componente Smart del proyecto o extensión de la estructura del sitio | [SDK para desarrolladores](/es/development/developer-sdk/) |
 
 ## Markdown

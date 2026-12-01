@@ -38,7 +38,7 @@ translation_key: guide.install
 # Instalación
 ```
 
-Solo se admiten estas claves. Una clave desconocida detiene la compilación con [`FRONT_MATTER_KEY_UNKNOWN`](/es/reference/errors/content/#metadatos-de-la-página-front-matter):
+Solo se admiten estas claves. Una clave desconocida detiene la compilación con [`FRONT_MATTER_KEY_UNKNOWN`](/es/reference/errors/content/#encabezado-de-la-página-front-matter):
 
 - `title` y `description`: título y descripción.
 - `tags`: lista en una línea, por ejemplo `tags: [deploy, publishing]`. La [búsqueda](/es/settings/search/#sinónimos-mediante-etiquetas) encuentra la página por sus etiquetas.

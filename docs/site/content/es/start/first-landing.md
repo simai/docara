@@ -59,7 +59,7 @@ Crea `content/en/product.md` con esta sección:
 El servicio reúne notas del correo, el chat y los documentos, y te las muestra
 donde trabajas.
 
-[Empieza gratis](/writing/)
+[Empieza gratis](/getting-started/first-page/)
 :::
 ```
 
@@ -91,7 +91,7 @@ Añade lo siguiente al final del archivo:
 Los primeros 30 días son gratis. No necesitas tarjeta.
 
 :::cta
-[Crear una cuenta](/writing/)
+[Crear una cuenta](/getting-started/first-page/)
 :::
 ```
 

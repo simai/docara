@@ -1055,8 +1055,6 @@
       });
     }
     if(copyButton){
-      copyButton.dataset.copyLabel=message('code.copy');
-      copyButton.dataset.copiedLabel=message('code.copied');
       var copyResetTimer=0;
       function sourceText(code){
         var lines=Array.from(code.querySelectorAll('.hljs-ln-code'));
@@ -1085,8 +1083,8 @@
         var icon=copyButton.querySelector('sf-icon');
         copyButton.dataset.copyState=copied?'copied':'idle';
         copyButton.setAttribute('aria-label',copied
-          ?(copyButton.dataset.copiedLabel||'Copied')
-          :(copyButton.dataset.copyLabel||'Copy'));
+          ?(copyButton.dataset.copiedLabel||message('code.copied'))
+          :(copyButton.dataset.copyLabel||message('code.copy')));
         if(icon){icon.setAttribute('icon',copied
           ?(copyButton.dataset.copiedIcon||'check')
           :(copyButton.dataset.copyIcon||'content_copy'))}

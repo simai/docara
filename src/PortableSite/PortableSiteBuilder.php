@@ -409,6 +409,7 @@ final readonly class PortableSiteBuilder
                 $plan->frameworkLock,
                 $this->frameworkAssetBase($plan->frameworkLock, (string) ($site['base_url'] ?? '/')),
             );
+            $pageCopy = $uiCopy->forLocale($pageLocale);
             try {
                 $compositionRecipe = $this->compositionRecipe($recipeCompiler, $root, $plan);
                 $pageResult = $pageBuilder->build(
@@ -417,6 +418,7 @@ final readonly class PortableSiteBuilder
                     $runtime,
                     (int) data_get($plan->configuration, 'reading.toc_depth', 3),
                     $compositionRecipe,
+                    $pageCopy,
                 );
             } catch (\Throwable $exception) {
                 throw new PortableConfigurationException(
@@ -469,6 +471,7 @@ final readonly class PortableSiteBuilder
                 'description' => $this->pageDescription($plan),
                 'locale' => $pageLocale,
                 'direction' => $localeDefinition->direction,
+                'ui_copy' => $pageCopy,
                 'translation_key' => $translationKey,
                 ...($translationFallback === null ? [] : ['translation_fallback' => $translationFallback]),
                 ...(($plan->frontMatter['noindex'] ?? false) === true || $translationFallback !== null
@@ -567,7 +570,6 @@ final readonly class PortableSiteBuilder
         foreach ($pages as &$page) {
             $pageLocale = (string) $page['locale'];
             $page['direction'] = $localeRegistry->get($pageLocale)->direction;
-            $page['ui_copy'] = $uiCopy->forLocale($pageLocale);
             $buildCopy = $uiCopy->buildCopy($pageLocale);
             $page['content_html'] = str_replace(
                 ' title="' . PortableMarkdownRenderer::INTERNAL_PREVIEW_DEFAULT_TITLE . '" ' . PortableMarkdownRenderer::INTERNAL_PREVIEW_DEFAULT_TITLE_MARKER,

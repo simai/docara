@@ -32,6 +32,7 @@ use Simai\Docara\Document\ComponentBlockNode;
 use Simai\Docara\Document\ContainerNode;
 use Simai\Docara\Document\SourceLocation;
 use Simai\Docara\Document\SourceNode;
+use Simai\Docara\I18n\UiCopy;
 use Simai\Docara\Markdown\AuthoringAttributeParser;
 use Simai\Docara\Markdown\CommonMarkInspector;
 use Simai\Docara\Markdown\DirectiveBlockStartParser;
@@ -59,6 +60,9 @@ final class PortableMarkdownRenderer
     private ComponentParameterModel $parameters;
 
     private PortableExampleRenderer $examples;
+
+    /** @var array<string, string> */
+    private array $uiCopy;
 
     private SmartComponentGateway $components;
 
@@ -118,9 +122,19 @@ final class PortableMarkdownRenderer
         $this->inlineComponents = new InlineComponentRenderer(components: $this->components);
         $this->attributes = new AuthoringAttributeParser($this->parameters);
         $this->examples = new PortableExampleRenderer;
+        $this->uiCopy = UiCopy::optionalDefaults('en');
         $this->projectExamples = $projectExamples;
         $this->examplePreviewPolicy = $examplePreviewPolicy ?? new ExamplePreviewPolicy;
         $this->codeLines = new CodeLinePresenter;
+    }
+
+    /** @param  array<string, string>  $uiCopy */
+    public function withUiCopy(array $uiCopy): self
+    {
+        $renderer = clone $this;
+        $renderer->uiCopy = $uiCopy + $this->uiCopy;
+
+        return $renderer;
     }
 
     public function componentGateway(): SmartComponentGateway
@@ -950,8 +964,8 @@ final class PortableMarkdownRenderer
             sources: $showSources ? $renderedSources : [],
             exampleLabel: $label,
             defaultLabel: $defaultLabel,
-            copyLabel: 'Copy code',
-            copiedLabel: 'Code copied',
+            copyLabel: $this->uiCopy['code.copy'],
+            copiedLabel: $this->uiCopy['code.copied'],
             requestedPreview: $previewDecision['requested'],
             resolvedPreview: $previewDecision['resolved'],
             previewReason: $previewDecision['reason'],
@@ -1148,8 +1162,8 @@ final class PortableMarkdownRenderer
             sources: $sources,
             exampleLabel: $label,
             defaultLabel: $defaultLabel,
-            copyLabel: 'Copy code',
-            copiedLabel: 'Code copied',
+            copyLabel: $this->uiCopy['code.copy'],
+            copiedLabel: $this->uiCopy['code.copied'],
             requestedPreview: 'page',
             resolvedPreview: 'page',
             previewReason: 'built_page',
@@ -4487,7 +4501,7 @@ HTML;
             . '<span class="sf-highlight__language sf-text-1/2 weight-medium">' . $this->escapeHtml($label) . '</span>'
             . ($wrap ? '<button type="button" data-docara-code-wrap-toggle hidden data-wrap-icon="wrap_text" data-unwrap-icon="format_text_overflow" class="sf-highlight__wrap-toggle sf-icon-button sf-icon-button--size-1/2 sf-icon-button--icon sf-icon-button--ghost sf-icon-button--on-surface flex items-cross-center" aria-label="Wrap source lines" aria-pressed="false">'
                 . '<span aria-hidden="true" class="sf-icon">wrap_text</span></button>' : '')
-            . '<button type="button" data-docara-code-copy class="sf-highlight__copy sf-icon-button sf-icon-button--size-1/2 sf-icon-button--icon sf-icon-button--ghost sf-icon-button--on-surface flex items-cross-center" aria-label="Copy">'
+            . '<button type="button" data-docara-code-copy class="sf-highlight__copy sf-icon-button sf-icon-button--size-1/2 sf-icon-button--icon sf-icon-button--ghost sf-icon-button--on-surface flex items-cross-center" aria-label="' . $this->escapeHtml($this->uiCopy['code.copy']) . '">'
             . '<span aria-hidden="true" class="sf-icon">content_copy</span></button></div>'
             . ($enhanced
                 ? '<pre class="sf-code-surface__scroll docara-code-scroll docara-code-scroll--lines"><code' . $attributes . ' data-highlighted="lines" data-docara-code-lines>'

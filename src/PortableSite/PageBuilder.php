@@ -21,19 +21,16 @@ final readonly class PageBuilder
      */
     public const RECIPE_PAGE_MARKDOWN = '<!-- Content is supplied by Composition Recipe. -->';
 
-    private DocumentRendererRegistry $renderers;
+    private SmartRenderer $smartRenderer;
 
     public function __construct(
         private PortableMarkdownRenderer $markdown,
         ?MarkdownCompiler $compiler = null,
-        ?DocumentRendererRegistry $renderers = null,
+        private ?DocumentRendererRegistry $renderers = null,
         ?SmartRenderer $smartRenderer = null,
     ) {
         $this->compiler = $compiler ?? new MarkdownCompiler(smarts: $markdown->componentGateway());
-        $this->renderers = $renderers ?? DocumentRendererRegistry::bundled(
-            $markdown,
-            $smartRenderer ?? $markdown->smartRenderer(),
-        );
+        $this->smartRenderer = $smartRenderer ?? $markdown->smartRenderer();
     }
 
     private MarkdownCompiler $compiler;
@@ -44,12 +41,17 @@ final readonly class PageBuilder
         FrameworkComponentRuntime $runtime,
         int $tocDepth,
         ?array $compositionRecipe = null,
+        array $uiCopy = [],
     ): PageBuilderResult {
         $document = $this->compiler->compile(
             $compositionRecipe === null ? $plan->markdown : self::RECIPE_PAGE_MARKDOWN,
             $plan->page,
         );
-        $rendered = $this->renderers->render(
+        $renderers = $this->renderers ?? DocumentRendererRegistry::bundled(
+            $this->markdown->withUiCopy($uiCopy),
+            $this->smartRenderer,
+        );
+        $rendered = $renderers->render(
             $document,
             new DocumentRenderContext(
                 $root,

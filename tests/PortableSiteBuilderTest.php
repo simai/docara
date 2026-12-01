@@ -721,6 +721,79 @@ MD);
     }
 
     #[Test]
+    public function source_copy_buttons_use_the_same_page_messages_before_and_after_hydration(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $site = $this->jsonFile($this->tmpPath('docara.json'));
+        $labels = [
+            'ru' => ['Скопировать', 'Скопировано'],
+            'en' => ['Copy', 'Copied'],
+            'zh-Hans' => ['复制', '已复制'],
+        ];
+        foreach ($labels as $locale => [$copy, $copied]) {
+            $dir = 'content/' . $locale;
+            $this->filesystem->ensureDirectoryExists($this->tmpPath($dir));
+            $site['locales'][$locale] = $this->localeDefinition($locale, 'ltr', $dir, strtolower($locale), []);
+            $path = $this->tmpPath($dir . '/lang.json');
+            $this->installTestContentLanguage($locale, $path);
+            $lang = $this->jsonFile($path);
+            unset($lang['code']);
+            if ($locale === 'zh-Hans') {
+                $lang['code']['copy'] = $copy;
+                $lang['code']['copied'] = $copied;
+            }
+            file_put_contents($path, CanonicalJson::encodePretty($lang));
+            file_put_contents($this->tmpPath($dir . '/index.md'), <<<'MD'
+# Copy controls
+
+```text
+Copy code
+```
+
+:::example
+```html
+<button>Copy code</button>
+```
+:::
+
+::::example {src="/ru/copy-preview/"}
+### HTML
+
+```html
+<p>Copy code</p>
+```
+::::
+MD);
+        }
+        file_put_contents($this->tmpPath('content/ru/copy-preview.md'), "# Preview\n");
+        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        foreach ($labels as $locale => [$copy, $copied]) {
+            $html = (string) file_get_contents($this->tmpPath('build_local/' . strtolower($locale) . '/index.html'));
+            $doc = new \DOMDocument;
+            $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($doc);
+            $buttons = $xpath->query('//button[@data-docara-example-copy]');
+            self::assertCount(2, $buttons);
+            foreach ($buttons as $button) {
+                self::assertSame($copy, $button->getAttribute('aria-label'));
+                self::assertSame($copy, $button->getAttribute('data-copy-label'));
+                self::assertSame($copied, $button->getAttribute('data-copied-label'));
+            }
+            $standalone = $xpath->query('//button[@data-docara-code-copy]');
+            self::assertGreaterThan(0, $standalone->length);
+            foreach ($standalone as $button) {
+                self::assertSame($copy, $button->getAttribute('aria-label'));
+            }
+            $messages = json_decode($xpath->evaluate('string(//script[@id="docara-runtime-copy"])'), true, flags: JSON_THROW_ON_ERROR);
+            self::assertSame($copy, $messages['code.copy']);
+            self::assertSame($copied, $messages['code.copied']);
+            self::assertStringContainsString('Copy code', $xpath->evaluate('string(//pre/code)'));
+        }
+    }
+
+    #[Test]
     public function incomplete_locale_ui_copy_borrows_missing_strings_from_its_declared_fallback(): void
     {
         $this->copyPortableFixture($this->tmp, legacyCompatibility: false);

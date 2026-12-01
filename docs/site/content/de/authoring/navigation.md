@@ -1,6 +1,6 @@
 ---
 description: Wie Docara aus Dateien und Verzeichnissen Menüs erstellt und wie Sie Abschnittsseiten, Reihenfolge, Sichtbarkeit, Hauptmenü, Baumtiefe und die Darstellung auf schmalen Bildschirmen steuern.
-tags: [Menü, Navigation, Abschnitte, Reihenfolge, order, hidden]
+tags: [menü, navigation, abschnitte, reihenfolge, order, hidden]
 ---
 
 # Menüs und Abschnitte

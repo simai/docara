@@ -1,6 +1,6 @@
 ---
 description: Mehrsprachige Websites mit beliebig vielen BCP-47-Locales, eigenen Adressen und Schreibrichtungen, übersetzten Oberflächentexten und einer Prüfung der Aktualität von Übersetzungen.
-tags: [i18n, l10n, Übersetzung, Lokalisierung, Mehrsprachigkeit, Sprache, Sprachen]
+tags: [i18n, l10n, übersetzung, lokalisierung, mehrsprachigkeit, sprache, sprachen]
 ---
 
 # Mehrsprachige Website

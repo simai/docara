@@ -1,6 +1,6 @@
 ---
 description: Eine Docara-Seite in Markdown schreiben – Metadaten, Überschriften, Hervorhebungen, Listen, Zitate, Links, Bilder, Tabellen, Code und Fußnoten.
-tags: [markdown, Auszeichnung, front-matter, Tabellen, Links, Fußnoten]
+tags: [markdown, auszeichnung, front-matter, tabellen, links, fußnoten]
 ---
 
 # Markdown

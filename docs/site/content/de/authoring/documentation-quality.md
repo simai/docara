@@ -1,6 +1,6 @@
 ---
 description: "Wie docara qa report die Dokumentation auf einer Skala von 0 bis 100 bewertet, wie sich die Punktzahl errechnet und wie Sie CI und inhaltliche Prüfung einrichten."
-tags: [Qualität, Bewertung, Prüfung, Bericht, CI, KI]
+tags: [qualität, bewertung, prüfung, bericht, ci, ki]
 profile: reference
 ---
 

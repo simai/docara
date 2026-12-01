@@ -1,6 +1,6 @@
 ---
 description: Welche Funktionen Docara für die Barrierefreiheit mitbringt, wie Sie Bilder, Links, Überschriften und Tabellen zugänglich gestalten und wie Sie das Ergebnis prüfen.
-tags: [Barrierefreiheit, accessibility, a11y, Screenreader, Tastatur]
+tags: [barrierefreiheit, accessibility, a11y, screenreader, tastatur]
 ---
 
 # Barrierefreiheit

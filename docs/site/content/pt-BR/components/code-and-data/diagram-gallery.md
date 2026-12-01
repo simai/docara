@@ -496,18 +496,18 @@ quadrantChart
 ### Fluxo
 
 `sankey-beta` mostra como uma quantidade se distribui entre etapas. A largura de cada faixa
-é proporcional ao valor. Use caracteres latinos nos rótulos. O diagrama não aceita rótulos em cirílico.
+é proporcional ao valor. Use letras sem acentos nos rótulos. O diagrama rejeita caracteres fora do conjunto ASCII, inclusive letras acentuadas e cirílicas.
 
 :::example {label="Diagrama"}
 ```markdown
 :::diagram {engine=mermaid title="Fluxo de arquivos durante a compilação"}
 sankey-beta
-Páginas Markdown,Compilação,118
-Configurações de página,Compilação,118
-Imagens,Compilação,40
-Compilação,Páginas HTML,118
-Compilação,Índice de busca,118
-Compilação,Recursos,40
+Arquivos Markdown,Compilador,118
+Ajustes da entrada,Compilador,118
+Imagens,Compilador,40
+Compilador,Arquivos HTML,118
+Compilador,Busca,118
+Compilador,Recursos,40
 :::
 ```
 :::

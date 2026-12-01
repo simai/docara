@@ -61,26 +61,26 @@ As entradas de `redirects.json` se tornam páginas HTML no endereço antigo: `ol
 
 ## Redirecionamento da raiz do site
 
-O Docara gera a raiz do site (`/` sob `base_url`) como uma página que redireciona para o idioma principal, por exemplo `/ru/`. Ela tem endereço canônico absoluto e `noindex`, que os mecanismos de busca reconhecem. Com um redirecionamento HTTP 301 no servidor, o rastreador recebe imediatamente o novo endereço. Se a hospedagem permitir, adicione uma regra.
+O Docara gera a raiz do site (`/` sob `base_url`) como uma página que redireciona para o idioma principal, por exemplo `/pt-br/`. Ela tem endereço canônico absoluto e `noindex`, que os mecanismos de busca reconhecem. Com um redirecionamento HTTP 301 no servidor, o rastreador recebe imediatamente o novo endereço. Se a hospedagem permitir, adicione uma regra.
 
 - **nginx:**
 
   ```nginx
   location = / {
-      return 301 /ru/;
+      return 301 /pt-br/;
   }
   ```
 
 - **Apache** (`.htaccess` na raiz do site):
 
   ```apache
-  RedirectMatch 301 ^/$ /ru/
+  RedirectMatch 301 ^/$ /pt-br/
   ```
 
 - **Netlify e Cloudflare Pages** (arquivo `_redirects` na raiz da compilação):
 
   ```text
-  /  /ru/  301
+  /  /pt-br/  301
   ```
 
 A página de redirecionamento continua na compilação para funcionar em hospedagens sem regras de servidor e na visualização local.
@@ -101,7 +101,7 @@ Consulte [SEO e GEO](/pt-br/settings/seo-and-geo/) para saber mais sobre as cóp
 
 Na raiz do site (sob `base_url`), a compilação cria `404.html`: a página “Página não encontrada”, com o cabeçalho, a navegação, a busca e o tema habituais do site. Ela contém um título, uma breve explicação, um link para a página inicial e um link que abre a busca (sem JavaScript, leva à página inicial). Usa o idioma principal do site (`default_locale`). O Docara inclui textos em inglês e russo.
 
-O servidor exibe essa página para qualquer endereço inexistente, como `/ru/a/b/c/`. Para funcionar em qualquer profundidade, todos os links, estilos, scripts e o índice de busca usam endereços a partir da raiz do site que levam `base_url` em conta, sem caminhos relativos.
+O servidor exibe essa página para qualquer endereço inexistente, como `/pt-br/a/b/c/`. Para funcionar em qualquer profundidade, todos os links, estilos, scripts e o índice de busca usam endereços a partir da raiz do site que levam `base_url` em conta, sem caminhos relativos.
 
 A página fica fora dos mecanismos de busca e da estrutura do site. Ela tem `<meta name="robots" content="noindex">` e não aparece na navegação, busca, `sitemap.xml`, `llms.txt` ou `_docara/page-metadata.json`.
 
@@ -153,7 +153,7 @@ Os textos da página usam as chaves `error.not_found.*` do `lang.json` do idioma
 }
 ```
 
-Para substituir todo o conteúdo, crie `404.md` na raiz do conteúdo do idioma principal, por exemplo `content/ru/404.md`. Use Markdown com metadados iniciais e componentes. A compilação publica a página como `404.html` em vez de `/ru/404/`, inclui `noindex`, a exclui da navegação e da busca e desativa o caminho de navegação, o sumário e os links de página anterior e próxima. Acrescente os links para a página inicial e a busca. Um link com `#docara-search` abre a busca como na página integrada. Se o JavaScript ou a busca estiverem indisponíveis, leva à página inicial (consulte [Busca local](/pt-br/settings/search/#link-que-abre-a-busca)):
+Para substituir todo o conteúdo, crie `404.md` na raiz do conteúdo do idioma principal, por exemplo `content/pt-BR/404.md`. Use Markdown com metadados iniciais e componentes. A compilação publica a página como `404.html` em vez de `/pt-br/404/`, inclui `noindex`, a exclui da navegação e da busca e desativa o caminho de navegação, o sumário e os links de página anterior e próxima. Acrescente os links para a página inicial e a busca. Um link com `#docara-search` abre a busca como na página integrada. Se o JavaScript ou a busca estiverem indisponíveis, leva à página inicial (consulte [Busca local](/pt-br/settings/search/#link-que-abre-a-busca)):
 
 ```markdown
 # Esta página não existe
@@ -162,7 +162,7 @@ Confira o endereço, comece pela [página inicial](/pt-br/) ou
 [abra a busca](#docara-search).
 ```
 
-Escreva os links a partir da raiz do site (`/ru/start/`). A compilação acrescenta `base_url`. Links e imagens relativos também são convertidos em endereços a partir da raiz, assumindo que a página está em `/ru/404/`.
+Escreva os links a partir da raiz do site (`/pt-br/start/`). A compilação acrescenta `base_url`. Links e imagens relativos também são convertidos em endereços a partir da raiz, assumindo que a página está em `/pt-br/404/`.
 
 ### Como desativar
 
@@ -174,7 +174,7 @@ Escreva os links a partir da raiz do site (`/ru/start/`). A compilação acresce
 }
 ```
 
-Com a página desativada, a compilação se comporta como antes de `404.html`: o arquivo não é gerado e, se existir `404.md`, ele é publicado como página comum em `/ru/404/`.
+Com a página desativada, a compilação se comporta como antes de `404.html`: o arquivo não é gerado e, se existir `404.md`, ele é publicado como página comum em `/pt-br/404/`.
 
 ### Vários idiomas e o portal
 

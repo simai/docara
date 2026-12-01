@@ -97,7 +97,7 @@ Defina os limites em um arquivo JSON e as exceções por página em `pages`:
   "max_page_bytes": 4500000,
   "max_image_bytes": 1300000,
   "pages": {
-    "/ru/components/code-and-data/diagram/": {"max_page_bytes": 6900000, "reason": "Mermaid"}
+    "/pt-br/components/code-and-data/diagram/": {"max_page_bytes": 6900000, "reason": "Mermaid"}
   }
 }
 ```

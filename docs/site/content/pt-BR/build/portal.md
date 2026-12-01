@@ -4,7 +4,7 @@ description: "Como compilar um site Docara para uma rota de um portal e gerar um
 
 # Compilação para um portal
 
-Um portal reúne vários produtos em um único site, por exemplo `https://portal.example.com/`. Cada produto ocupa uma rota (`/ru/acme/docs/`). A página inicial, o prefixo de idioma e os arquivos da hospedagem pertencem ao portal. A seção `portal` de `docara.json` permite compilar um site para essa rota. O comando `portal-artifact` empacota o resultado em três arquivos que o portal baixa, verifica e distribui nas rotas correspondentes.
+Um portal reúne vários produtos em um único site, por exemplo `https://portal.example.com/`. Cada produto ocupa uma rota (`/pt-br/acme/docs/`). A página inicial, o prefixo de idioma e os arquivos da hospedagem pertencem ao portal. A seção `portal` de `docara.json` permite compilar um site para essa rota. O comando `portal-artifact` empacota o resultado em três arquivos que o portal baixa, verifica e distribui nas rotas correspondentes.
 
 ## Configuração
 
@@ -12,12 +12,12 @@ Use uma configuração separada para compilar o site de um portal: um único idi
 
 ```json
 {
-  "default_locale": "ru",
+  "default_locale": "pt-BR",
   "locales": {
-    "ru": {
-      "label": "Russo",
+    "pt-BR": {
+      "label": "Português (Brasil)",
       "direction": "ltr",
-      "content_root": "content/ru",
+      "content_root": "content/pt-BR",
       "public_prefix": "",
       "fallbacks": []
     }
@@ -28,11 +28,11 @@ Use uma configuração separada para compilar o site de um portal: um único idi
     "detect_browser_language": false,
     "legacy_unprefixed_redirects": false
   },
-  "base_url": "/ru/acme/docs/",
-  "site_url": "https://portal.example.com/ru/acme/docs/",
+  "base_url": "/pt-br/acme/docs/",
+  "site_url": "https://portal.example.com/pt-br/acme/docs/",
   "portal": {
     "product": "acme-docs",
-    "home_url": "https://portal.example.com/ru/",
+    "home_url": "https://portal.example.com/pt-br/",
     "home_label": "portal.example.com"
   }
 }
@@ -59,7 +59,7 @@ Um site sem a seção `portal` compila normalmente.
 - `llms.txt` permanece na compilação e aponta para as páginas e para `_docara/page-metadata.json` com endereços do portal. Os arquivos `sitemap.xml` e `robots.txt` são gerados pelo próprio portal.
 - Se o conteúdo ou os recursos tentarem publicar `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml` ou `404.html` na raiz da compilação, ela será interrompida com `PORTAL_FILE_COLLISION`.
 - A página `404.html` ([Página 404](/pt-br/build/hosting/#página-404)) não é gerada porque o portal responde a endereços inexistentes. Definir `"not_found": {"enabled": true}` na compilação de portal provoca `PORTAL_NOT_FOUND_PAGE_FORBIDDEN`. O arquivo `404.md` é publicado como uma página comum em `404/`.
-- Links escritos para um site com prefixos de idioma apontam para páginas internas sem esse prefixo. Por exemplo, `[Iniciar](/pt-br/start/quick-start/)` em uma compilação para `/ru/acme/docs/` se torna `/ru/acme/docs/start/`. Links a partir da raiz do site (`/start/`) funcionam da mesma maneira.
+- Links escritos para um site com prefixos de idioma apontam para páginas internas sem esse prefixo. Por exemplo, `[Iniciar](/pt-br/start/quick-start/)` em uma compilação para `/pt-br/acme/docs/` se torna `/pt-br/acme/docs/start/quick-start/`. Links a partir da raiz do site (`/start/`) funcionam da mesma maneira.
 - O índice de busca, os recursos, as mídias e os quadros dos exemplos permanecem dentro da compilação. Seus endereços partem de `base_url`.
 
 Compile e verifique o site do portal da mesma forma que qualquer outro:
@@ -105,8 +105,8 @@ Registro:
     "release": "v1.2.0",
     "repository": "acme/docs",
     "commit": "<40 hex>",
-    "locale": "ru",
-    "base_path": "/ru/acme/docs/",
+    "locale": "pt-BR",
+    "base_path": "/pt-br/acme/docs/",
     "archive": "acme-docs-1.2.0-portal.tar.gz",
     "sha256": "<64 hex>",
     "files": 1706,

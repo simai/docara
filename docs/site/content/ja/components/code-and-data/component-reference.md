@@ -33,7 +33,7 @@ components/
     smart.manifest.json
     component.json
 content/
-  ru/
+  ja/
     lang.json
     component-reference.json
 ```

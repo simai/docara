@@ -1,0 +1,18 @@
+{
+    "schema": "docara.component_reference.v1",
+    "$comment": "نصوص عربية يعرضها المكوّن :::component_reference من بيانات المكوّنات.",
+    "strings": {
+        "A number field with minus and plus buttons that keeps its value within the limits.": "حقل عددي مزوّد بزرّي الزيادة والنقصان يُبقي القيمة ضمن الحدود المحددة.",
+        "The field's name for assistive technology.": "اسم الحقل الذي تقرؤه التقنيات المساعدة.",
+        "The current value.": "القيمة الحالية.",
+        "How much one press of a button changes the value.": "مقدار التغيّر في القيمة عند الضغط على الزر مرة واحدة.",
+        "A step of the Framework size scale.": "درجة على مقياس الأحجام في SIMAI Framework.",
+        "Text shown while the field is empty.": "النص المعروض عندما يكون الحقل فارغًا.",
+        "The value changed after a press, a key or typing.": "تغيّرت القيمة بالنقر على زر أو بالضغط على مفتاح أو بالكتابة في الحقل.",
+        "Adds the step, or the given amount, and returns the new value.": "يضيف مقدار الخطوة أو المقدار المحدد ويعيد القيمة الجديدة.",
+        "Home sets the value to zero": "يضبط مفتاح Home القيمة على صفر",
+        "The field takes focus; Tab skips the buttons.": "ينتقل التركيز إلى الحقل، ويتجاوز مفتاح Tab الزرّين.",
+        "css:--demo-counter-gap": "المسافة بين الحقل والزرّين.",
+        "css:--demo-counter-accent": "لون الزرّين عند مرور المؤشر فوقهما."
+    }
+}

@@ -242,27 +242,27 @@ Você também pode definir esses textos em `lang.json`, em grupos como `error`, 
 
 ### Textos integrados que não podem ser alterados
 
-O Docara grava esses textos em inglês ou russo na compilação. A última coluna explica o significado em português. Não é possível alterá-los em `lang.json`: a chave `schema` identifica o esquema do próprio arquivo, e o crédito do Docara faz parte da verificação de marca.
+O Docara inclui esses textos em inglês e russo. Os rótulos das tabelas de esquema (`schema.*`) e o crédito `branding.credit` também estão disponíveis em chinês, espanhol, português, japonês, alemão, francês, italiano, coreano e árabe. Esses rótulos aparecem na última coluna como são exibidos em português do Brasil. Não é possível alterá-los em `lang.json`: a chave `schema` identifica o esquema do próprio arquivo, e o crédito do Docara faz parte da verificação de marca.
 
 | Chave e uso | Inglês | Exemplo em português |
 | --- | --- | --- |
 | `examples.result_label` — Rótulo do resultado em um exemplo gerado por `docara scaffold` | Result | Resultado |
 | `schema.field` — Cabeçalho da coluna de campos da referência de configuração | Field | Campo |
-| `schema.description` — Cabeçalho da coluna de descrição | What it does | Função |
-| `schema.default` — Rótulo do valor padrão abaixo da descrição do campo | Default | Padrão |
-| `schema.required` — Indicação de campo obrigatório | required | obrigatório |
+| `schema.description` — Cabeçalho da coluna de descrição | What it does | Descrição |
+| `schema.default` — Rótulo do valor padrão abaixo da descrição do campo | Default | Valor padrão |
+| `schema.required` — Indicação de campo obrigatório | required | Obrigatório |
 | `schema.details` — Rótulo dos detalhes técnicos expansíveis do campo | Technical details | Detalhes técnicos |
 | `schema.type` — Rótulo do tipo de campo | Type | Tipo |
-| `schema.scope` — Rótulo do nível de configuração | Level | Nível |
+| `schema.scope` — Rótulo do nível de configuração | Level | Escopo |
 | `schema.validation` — Rótulo da regra de validação | Validation | Validação |
-| `schema.provenance` — Rótulo da localização no esquema | Schema | Esquema |
-| `schema.description_missing` — Mensagem quando o campo não tem descrição | No description yet. | Ainda não há descrição. |
-| `schema.inherited` — Indicação de valor herdado | inherited | herdado |
-| `schema.default_inherited` — Valor herdado ou, na sua ausência, valor integrado (`{value}`) | inherited; otherwise {value} | herdado; caso contrário, {value} |
+| `schema.provenance` — Rótulo da localização no esquema | Schema | Definição do esquema |
+| `schema.description_missing` — Mensagem quando o campo não tem descrição | No description yet. | Sem descrição. |
+| `schema.inherited` — Indicação de valor herdado | inherited | Herdado |
+| `schema.default_inherited` — Valor herdado ou, na sua ausência, valor integrado (`{value}`) | inherited; otherwise {value} | Usa o valor herdado ou, na ausência dele, {value} |
 | `schema.path` — Rótulo do caminho exato do campo | Path | Caminho |
-| `schema.key_region` — Nome da região no caminho do campo | region | região |
-| `schema.key_locale` — Código do idioma no caminho do campo | locale | idioma |
-| `schema.key_any` — Chave arbitrária no caminho do campo | key | chave |
+| `schema.key_region` — Nome da região no caminho do campo | region | Região |
+| `schema.key_locale` — Código do idioma no caminho do campo | locale | Localidade |
+| `schema.key_any` — Chave arbitrária no caminho do campo | key | Chave |
 | `branding.credit` — Crédito do Docara; `{docara}` representa o link | Made with {docara} | Feito com {docara} |
 
 ### Chaves sem uso

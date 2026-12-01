@@ -7,7 +7,7 @@ tags: [错误, scaffold, preview, qa, documentation, mcp, sdk]
 
 以下错误由创建和验证项目内容的命令返回，包括 `scaffold`、`preview`、`qa` 和 `documentation`，以及通过本地 MCP 调用的等效操作。命令用法见[开发者和 AI 智能体 SDK](/zh-hans/development/developer-sdk/)。
 
-大多数团队采用两步操作：首先使用 `--dry-run` 生成计划并返回其哈希值 `plan_id`，然后使用 `--apply=<plan_id>` 应用该计划。如果项目在两步之间发生变更，计划将不会被应用。
+大多数命令分两步执行：先用 `--dry-run` 生成计划并返回其哈希值 `plan_id`，再用 `--apply=<plan_id>` 应用该计划。如果项目在两步之间发生变化，则不会应用计划。
 
 ## 项目
 

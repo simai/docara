@@ -1,5 +1,5 @@
 ---
-description: "Markdown 页面中的错误代码 — 前置信息、区块、组件及其参数、图片、链接和目录 — 包含原因及修复方法。**处理方法：**"
+description: "Markdown 页面错误代码，涵盖前置元数据、内容块、组件及其参数、图片、链接和页内目录。每项均附原因及修复方法。"
 ---
 
 # 页面与 Markdown 错误
@@ -14,7 +14,7 @@ description: "Markdown 页面中的错误代码 — 前置信息、区块、组�
 | --- | --- |
 | `FRONT_MATTER_UNTERMINATED` | 块以 `---` 开始，但未闭合。**处理方法：** 添加闭合行 `---`。 |
 | `FRONT_MATTER_SYNTAX_INVALID` | 这一行不符合 `key: value` 格式，例如键含有大写字母或值跨多行。**处理方法：** 每行写一对 `key: value`。 |
-| `FRONT_MATTER_KEY_UNKNOWN` | 密钥不在支持列表中。**处理方法：** 删除该密钥或将其配置移至 `<page>.page.json`。 |
+| `FRONT_MATTER_KEY_UNKNOWN` | 不支持该配置键。**处理方法：** 删除该键，或将对应设置移至 `<page>.page.json`。 |
 | `FRONT_MATTER_KEY_DUPLICATE` | 键值重复指定。**处理方法：** 保留一个。 |
 | `FRONT_MATTER_VALUE_EMPTY` | 键没有值或字符串为空。**处理方法：** 指定值或删除该键。 |
 | `FRONT_MATTER_STRING_INVALID` | 该文本在双引号内不是正确的 JSON 字符串，或没有引号的文本包含 `[`、`]`、`{`、`}`。**处理方法：** 将此类文本放入双引号中：`title: "字段 [beta]"`。 |
@@ -131,10 +131,10 @@ Markdown 块以 `:::name` 开始，以 `:::` 结束。
 | 代码 | 原因和处理方法 |
 | --- | --- |
 | `MARKDOWN_EXAMPLE_FENCED_SOURCE_REQUIRED` | 在 [示例](/zh-hans/components/blocks/example/) 中没有代码块。**处理方法：** 添加 Markdown 或 HTML、CSS 和 JavaScript 的代码块。 |
-| `MARKDOWN_EXAMPLE_SOURCE_ONLY` | **处理方法：** 将说明移出代码块。 |
+| `MARKDOWN_EXAMPLE_SOURCE_ONLY` | 示例的代码块之外还有正文。**处理方法：** 将说明文字移到整个示例块之外。 |
 | `MARKDOWN_EXAMPLE_HTML_REQUIRED` | 有 CSS 或 JavaScript，但没有 HTML。**处理方法：** 添加 `html` 代码块。 |
 | `MARKDOWN_EXAMPLE_SOURCE_COMBINATION_INVALID` | 示例包含 Markdown 混合 HTML、CSS 或 JavaScript。**处理方法：** 创建两个独立示例。 |
-| `MARKDOWN_EXAMPLE_SOURCE_DUPLICATE` | **处理方法：** 合并为一个代码块。 |
+| `MARKDOWN_EXAMPLE_SOURCE_DUPLICATE` | 示例中有两个相同语言的代码块。**处理方法：** 将它们合并为一个代码块。 |
 | `MARKDOWN_EXAMPLE_LABEL_INVALID` | 示例签名为空。**处理方法：** 输入签名或删除该属性。 |
 | `MARKDOWN_EXAMPLE_PREVIEW_INVALID` | `preview` 不等于 `auto`、`inline` 或 `sandbox`。**处理方法：** 请选择这三个值中的一个。 |
 | `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED` | 指定 `preview=inline`，但示例会执行脚本或样式，或更改其主题（`theme_switch=true`），或专为工作台设计（`viewport=desktop`），而后者需要独立的框架。**处理方法：** 移除 `preview=inline` 或指定 `preview=sandbox`。 |
@@ -253,7 +253,7 @@ SIMAI Framework组件通过带有参数的 JSON 块调用。每个组件的参�
 
 ## 页面结构
 
-在输出 Docara 之前，会将页面分解为块，并检查每个打开的块是否已正确关闭且位于允许的位置。**处理方法：**
+输出前，Docara 会将页面解析为内容块，并检查每个打开的块是否已闭合以及是否位于允许的位置。
 
 | 代码 | 原因和处理方法 |
 | --- | --- |
@@ -294,7 +294,7 @@ SIMAI Framework组件通过带有参数的 JSON 块调用。每个组件的参�
 
 ## examples 目录中的共用示例
 
-共用示例位于 `examples/<path>/`，通过 `:::example {id="<path>"}` 调用。详见[交互示例](/zh-hans/components/blocks/example/)。
+共用示例位于 `examples/<path>/`，通过 `:::example {id="<path>"}` 调用。详见[交互示例](/zh-hans/components/blocks/example/#项目共享示例)。
 
 | 代码 | 原因和处理方法 |
 | --- | --- |

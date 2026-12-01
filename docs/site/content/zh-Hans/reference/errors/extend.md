@@ -1,5 +1,5 @@
 ---
-description: "菜单和设计区域、外壳组合、项目组件、design/ 目录中的模板以及配方的错误代码：含原因及解决方法。**处理方法：**"
+description: "菜单与布局区域、站点外壳组合、项目组件、design/ 中的布局及组合配方的错误代码、原因和修复方法。"
 tags: [错误, 布局, 区域, smart, design, 配方, 绑定]
 ---
 
@@ -32,7 +32,7 @@ tags: [错误, 布局, 区域, smart, design, 配方, 绑定]
 | `DECLARATIVE_SECTION_CAPABILITY_MISMATCH`, `DECLARATIVE_SECTION_REGION_FORBIDDEN` | 该部分不适用于此区域。**处理方法：** 将其放置到其适用的区域中——详情请参见 `docara atlas --json`。 |
 | `DECLARATIVE_BLOCK_SECTION_FORBIDDEN`, `DECLARATIVE_BLOCK_SLOT_FORBIDDEN`, `DECLARATIVE_REGION_BLOCK_KIND_FORBIDDEN`, `DECLARATIVE_BLOCK_PAYLOAD_MISMATCH` | 该块不能放置到此部分或该部分的此位置，或其数据与块的类型不匹配。**处理方法：** 使用 `shell.element` 或 `shell.smart`，并将其字段与示例进行核对。 |
 | `DECLARATIVE_ELEMENT_INVALID`, `DECLARATIVE_ELEMENT_HREF_FORBIDDEN`, `DECLARATIVE_ELEMENT_HREF_INVALID`, `DECLARATIVE_ELEMENT_ARIA_LABEL_INVALID` | 元素 `shell.element` 格式错误：`href` 未分配给链接元素，链接指向的不是该网站地址，或屏幕访问程序的签名为空。**处理方法：** 仅将 `href` 分配给 `a` 元素，填写从网站根路径开始的地址，并填写签名。 |
-| `DECLARATIVE_REGION_SET_PASSPORT_INVALID`, `SET_PASSPORT_PACKAGE_UNKNOWN`, `SET_PASSPORT_INVALID` | 块 `shell.set-passport` 配置错误，应不在底部区域或指定的包并非 `simai-framework.lock.json` 中组件集合；或集合描述文件 `set.json` 无法读取，或其中缺少名称。**处理方法：** 将块放置于 `footer` 区域，`package` 字段中指定来自锁定文件的集合名称，`history` 字段中填写从网站根路径开始的地址；若 `set.json` 出错，请重新加载集合包。 |
+| `DECLARATIVE_REGION_SET_PASSPORT_INVALID`, `SET_PASSPORT_PACKAGE_UNKNOWN`, `SET_PASSPORT_INVALID` | `shell.set-passport` 块语法有误、位置不在页脚、引用的软件包不是 `simai-framework.lock.json` 中的组件集，或者组件集的 `set.json` 无法读取或缺少名称。**处理方法：** 将该块放入 `footer` 区域，在 `package` 中指定锁文件里的组件集名称，并用 `history` 指定相对于站点根目录的地址。若问题出在 `set.json`，请重新接入组件集软件包。 |
 | `DECLARATIVE_VIEW_UTILITY_NOT_ALLOWED` | 在 `utilities` 中指定了一个在 SIMAI Framework锁定版本中不存在的类。**处理方法：** 请使用 [框架工具参考](https://ui.simai.io/) 中的类。 |
 | `DECLARATIVE_AUTHOR_EXECUTABLE_SURFACE_FORBIDDEN` | 在 `layout` 设置中，存在一个类似模板或代码的字段（名称为 `template`、`html`、`script`、`style`、`php`、`path` 等），或包含 `<script`、`<style`、`<?php`、`javascript:` 等内容的值。仅允许选择已注册的部分。**处理方法：** 删除该字段；将自定义布局放在 `design/` 目录下的一个独立部分中。 |
 

@@ -262,7 +262,7 @@ php vendor/bin/docara translations accept --apply=<plan-sha256> --json
 - `--key` — 翻译键；重复以接受键值集；
 - `--prefix` — 接受所有以前缀开头的 `unverified` 和 `stale` 键，例如分区 `guide/`;
 - `--review` 指定 `ai_verified`（默认）或 `human_reviewed`；
-- `--exclude-reason` — 故意排除本地/密钥对；始终需要明确的理由；
+- `--exclude-reason` 有意排除指定的语言区域与键组合；必须明确说明原因；
 - `--dry-run` — 生成可验证的构建计划；
 - `--apply` — 原子性地应用精确的 SHA-256 计划；
 - `--json` — 以 JSON 格式输出结果。

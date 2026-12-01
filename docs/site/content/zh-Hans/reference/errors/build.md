@@ -13,13 +13,13 @@ Docara 在读取项目和写入输出时可能遇到以下错误，涉及 `build
 
 | 代码 | 原因和处理方法 |
 | --- | --- |
-| `ROOT_NOT_FOUND`, `PORTABLE_ROOT_INVALID` | 项目文件夹不存在或无法读取。**处理方法：** 在包含 `docara.json` 的文件夹中运行命令，或指定该文件的位置。 |
+| `ROOT_NOT_FOUND`, `PORTABLE_ROOT_INVALID` | 项目目录不存在或无法读取。**处理方法：** 在包含 `docara.json` 的目录中运行命令，或传入该目录的路径。 |
 | `ROOT_PATH_INVALID` | 项目路径为空或包含 `..`。**处理方法：** 请指定项目文件夹路径，不得包含向上目录的跳转。 |
 | `ABSOLUTE_PATH_FORBIDDEN` | 在设置中指定了绝对路径，例如 `/Users/…/content`。**处理方法：** 将路径改为相对于项目根目录的形式：`content/ru`。 |
 | `RELATIVE_PATH_INVALID` | 路径在设置中为空或包含反斜杠`\`。**处理方法：** 使用正斜杠`/`指定路径：`content/ru`。 |
 | `PORTABLE_FILE_READ_FAILED` | 页面文件无法读取。**处理方法：** 确认文件存在且可读。 |
 
-## 设置层
+## 配置层级
 
 设置由 `docara.json`、`section.json` 和 `<page>.page.json` 组成。分支重置的处理方法请参见[「网站、分区和页面」](/zh-hans/settings/levels-and-inheritance/#继承顺序)部分。
 
@@ -28,7 +28,7 @@ Docara 在读取项目和写入输出时可能遇到以下错误，涉及 `build
 | `CONFIGURATION_ROOT_INVALID` | 配置文件不是 JSON 对象，例如数组或字符串。**处理方法：** 从文件开始使用 `{`，并在末尾使用 `}`。 |
 | `RESET_DIRECTIVE_INVALID` | `$reset` 未指定为 `true` 或在 `$value` 旁边存在其他键。**处理方法：** 写为 `{"$reset": true}` 或 `{"$reset": true, "$value": {…}}`，且不得包含其他键。 |
 
-## 重新构建一页
+## 单页重新构建
 
 `docara build --page /zh-hans/section/page/` 会在现有完整构建基础上重新构建单个页面。如果完整构建已过时，或有影响其他页面的变更，该命令将中止执行，以防止网站出现半旧状态。
 
@@ -53,7 +53,7 @@ Docara 在读取项目和写入输出时可能遇到以下错误，涉及 `build
 | `PORTABLE_LOCAL_ASSET_RECEIPT_UNSAFE` | 页面所引用的 `/assets/` 中的文件不存在，或该文件是符号链接或硬链接。**处理方法：** 在 `assets/` 目录中放置一个普通文件，并重新构建网站。 |
 | `PORTABLE_BUILD_LOCALE_MISMATCH` | 该页面位于某语言文件夹下，但构建操作针对的是另一个语言。**处理方法：** 检查 `docara.json` 文件中语言的 `content_root` 配置，并将页面放入对应语言的文件夹中。 |
 
-## 记录和替换构建目录
+## 写入和替换构建目录
 
 Docara 将网站构建到临时文件夹中，并在新构建完成时替换旧结果。如果替换失败，将恢复之前的构建。
 
@@ -62,7 +62,7 @@ Docara 将网站构建到临时文件夹中，并在新构建完成时替换旧�
 | `DESTINATION_OUTSIDE_SITE_FORBIDDEN` | 构建目录位于项目外部，或名称不是 `build` 且不是 `build_*`。**处理方法：** 在项目内部使用 `build_<environment>` 进行构建。 |
 | `DESTINATION_SYMLINK_FORBIDDEN` | 构建目录 — 符号链接。**处理方法：** 将链接替换为普通文件夹；若需发布到其他位置，请复制已完成的构建。 |
 | `DESTINATION_INPUT_OVERLAP_FORBIDDEN` | 构建目录与原始文件夹相同，或嵌套在其中，例如在 `content/` 中。**处理方法：** 选择单独的目录 `build_<environment>`。 |
-| `DESTINATION_ROLLBACK_SYMLINK_FORBIDDEN` | 构建目录或收据文件夹 — 符号链接。**处理方法：** 将链接替换为普通文件夹；若需发布到其他位置，请复制已完成的构建。 |
+| `DESTINATION_ROLLBACK_SYMLINK_FORBIDDEN` | 构建目录或存放构建记录的目录是符号链接。**处理方法：** 将符号链接替换为普通目录；如需发布到其他位置，请复制已完成的构建。 |
 | `DESTINATION_ROLLBACK_PREPARE_FAILED`, `DESTINATION_PROMOTION_FAILED` | 无法将新构建安装到旧构建的位置；旧构建已恢复。**处理方法：** 检查文件夹权限，并关闭持有其文件的程序，然后重新尝试。 |
 | `DESTINATION_PROMOTION_AND_RESTORE_FAILED` | 无法将新版本安装到位，也无法回滚旧版本。**处理方法：** 重新执行完整构建；在此之前，请勿发布构建目录。 |
 | `DESTINATION_ROLLBACK_CLEANUP_FAILED` | 本次构建已经完成，但无法移除上次构建的临时副本。**处理方法：** 手动删除构建输出目录旁的 `<build-dir>.docara-rollback` 或 `<build-dir>.docara.rollback` 目录。 |

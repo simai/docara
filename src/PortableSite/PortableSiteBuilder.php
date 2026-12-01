@@ -151,7 +151,7 @@ final readonly class PortableSiteBuilder
             designs: $designRegistry,
             bindings: BindingRegistry::bundled(),
         );
-        $projectExamples = new ProjectExampleRepository($root, (string) ($site['base_url'] ?? '/'));
+        $projectExamples = new ProjectExampleRepository($root, (string) ($site['base_url'] ?? '/'), LocaleRegistry::fromSite($site));
         $markdown = new PortableMarkdownRenderer(
             components: $gateway,
             smartRenderer: $smartRenderer,

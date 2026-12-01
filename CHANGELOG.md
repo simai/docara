@@ -16,6 +16,34 @@ All notable changes to Docara are recorded here. The format follows
   Arabic gets the schema table labels and the “Made with Docara” credit in its
   own language instead of English; other build strings still fall back to
   English.
+- **A shared example can have per-language files.** Beside the base
+  `examples/<id>/index.html` an example may keep `index.<lang>.html`, and if
+  needed `index.<lang>.css` and `index.<lang>.js`, for a language declared in
+  `locales`. A page in that language shows and lists the language file in the
+  result and the code tabs; any file it lacks falls back to the base one. The
+  id stays the same for all languages, so the translation check by example id
+  does not change, and the shared `assets/` folder keeps its public path
+  `_docara/examples/<id>/`. A language file for an undeclared language stops
+  the build with `PROJECT_EXAMPLE_FILE_FORBIDDEN`, and a language file without
+  the base `index.html` with the new `PROJECT_EXAMPLE_BASE_SOURCE_MISSING`.
+- **A page can name the code files it describes, and the documentation report
+  says when they change.** The new `documentation_tracking` provider
+  `page_sources` (docs freshness Level 1) reads the front matter key
+  `sources: [ui-source:src/smart/settings/index.js, docara.json]` on
+  source-locale pages: `root:path` items start from a folder named in the
+  provider's `roots` (`{"ui-source": "../ui-source"}`), plain paths from the
+  site, and `*`/`?` may stand in the last segment. Status and build hash the
+  raw bytes (SHA-256) and compare them with the digests `docara documentation
+  accept --source=pages --key=/ru/guide/settings/ --dry-run` / `--apply`
+  recorded in the same `documentation.lock.json`: `current`, `changed` with
+  `changed_sources`, `missing` with `missing_sources`, and the new `unbound`
+  for a page in the provider's `routes` without `sources`. The new
+  `documentation_tracking.strict_sections` (for example `["/guide/"]`) stops
+  the build and makes `docara documentation status` exit 1 when a page under
+  it is `changed` or `missing` (`DOCUMENTATION_STRICT_SECTION_BLOCKED`);
+  without it everything stays a report. No AI and no network at build time;
+  absolute paths, `..` and links leading out of a root are refused
+  (`FRONT_MATTER_SOURCE_PATH_INVALID`, `DOCUMENTATION_PAGE_SOURCE_UNSAFE`).
 - **A badge can carry a value: `:badge[@simai-studio/view]{value=1.19.1}`.**
   The badge draws the SIMAI Framework name and value badge (sf-badge,
   decisions C317-C319): after the name a `.sf-badge-divider` as high as the

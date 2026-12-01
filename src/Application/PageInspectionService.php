@@ -180,7 +180,7 @@ final readonly class PageInspectionService
         $framework = FrameworkLock::fromJsonFile($runtime->root . '/' . ltrim($frameworkPath, '/'))->toArray();
         $project = ProjectSmartRuntime::fromSite($runtime->root, $runtime->site, $framework);
         $compiler = new MarkdownCompiler(smarts: $project?->gateway ?? SmartComponentGateway::bundled($framework));
-        $exampleRepository = new ProjectExampleRepository($runtime->root, (string) ($runtime->site['base_url'] ?? '/'));
+        $exampleRepository = new ProjectExampleRepository($runtime->root, (string) ($runtime->site['base_url'] ?? '/'), LocaleRegistry::fromSite($runtime->site));
         foreach ($sources as $source) {
             $raw = (string) file_get_contents($runtime->root . '/' . $source->path);
             $document = (new FrontMatterParser)->parse($raw, $source->path);
@@ -250,7 +250,7 @@ final readonly class PageInspectionService
             $this->compileMarkdown($runtime, $source, $this->compiledMarkdown($document));
             foreach ($examples as $example) {
                 if ($example['mode'] === 'reusable') {
-                    (new ProjectExampleRepository($runtime->root, (string) ($runtime->site['base_url'] ?? '/')))->load($example['id'], $source->path);
+                    (new ProjectExampleRepository($runtime->root, (string) ($runtime->site['base_url'] ?? '/'), LocaleRegistry::fromSite($runtime->site)))->load($example['id'], $source->path);
                 }
             }
             array_push($diagnostics, ...$this->technicalDiagnostics($runtime, $source, $document->markdown, $links, $routeSet));
@@ -429,6 +429,7 @@ final readonly class PageInspectionService
             projectExamples: new ProjectExampleRepository(
                 $runtime->root,
                 (string) ($runtime->site['base_url'] ?? '/'),
+                LocaleRegistry::fromSite($runtime->site),
             ),
             examplePreviewPolicy: $this->examplePreviewPolicy($runtime),
         ))->examplePreviews(

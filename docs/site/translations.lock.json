@@ -1434,11 +1434,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/blocks/example.md",
-            "source_sha256": "cc5958dcff46079d0416715e5d58692af9b3fcdcab1b1c8a077fa0416dcc401a",
-            "source_structure_sha256": "7f57e44aa04b40d1182f70f4b02edcf846e83e1c7ba73b0313445ed90289f5c8",
+            "source_sha256": "d8d75b1796af52d0306478d7b9352ad90fbf2b223c300951c040c165dcd70006",
+            "source_structure_sha256": "0f19220426d441d126af255949086fedba8b54cc1852e73196eab3022e747827",
             "target_path": "content/en/components/blocks/example.md",
-            "target_sha256": "917fa8e741b3785239f3b5bdcd66262a8cb3d8481c3bdde7d2851a54018b78cd",
-            "target_structure_sha256": "7f57e44aa04b40d1182f70f4b02edcf846e83e1c7ba73b0313445ed90289f5c8"
+            "target_sha256": "9d721ba8b0bd42fda0f30ef9f167bc299838d121999b221f6fbb63a6fcd579e6",
+            "target_structure_sha256": "0f19220426d441d126af255949086fedba8b54cc1852e73196eab3022e747827"
         },
         {
             "key": "components/blocks/steps.md",
@@ -2370,11 +2370,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/content.md",
-            "source_sha256": "30c891b0f5386658d6dafb5f2dec18464cc52bf8ade1b0250f669827cbb64f25",
-            "source_structure_sha256": "0bc03241437f482565c552d3dc44ec317e0903acead86ceaf57eab86c0ddeac3",
+            "source_sha256": "0b30f68f5dd0e8cf20f058acfb8129c2834e40a3627eb6156748a79f75e0c749",
+            "source_structure_sha256": "6c5c688b193e39dfd2717d193bfb15c7031c2f76fc0f57be8ba872de364f1f6b",
             "target_path": "content/en/reference/errors/content.md",
-            "target_sha256": "e952a7b45192a88953d6a8ba9167bb37dc4ea36153eede77619275c7a0e82f32",
-            "target_structure_sha256": "0bc03241437f482565c552d3dc44ec317e0903acead86ceaf57eab86c0ddeac3"
+            "target_sha256": "01ca7be25091cb3befe57e15a11a316d3a03dbe8c7759fd7c0a632753aaec29b",
+            "target_structure_sha256": "6c5c688b193e39dfd2717d193bfb15c7031c2f76fc0f57be8ba872de364f1f6b"
         },
         {
             "key": "reference/errors/developer.md",

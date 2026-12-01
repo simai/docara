@@ -46,7 +46,7 @@
         },
         {
             "source_ref": "docs/site/content/ru/components/blocks/example.md",
-            "source_sha256": "4e05e546ad6c409b0e5be32383d6d41e055703716da66e8afea932fe9e8f2a4d",
+            "source_sha256": "591d12b438a54f46cb41e955ef745263a2b0134e3751fd1cef7caaeac2a7a192",
             "release": "3.20.0",
             "source_url": "https://github.com/simai/docara/blob/v3.20.0/docs/site/content/ru/components/blocks/example.md",
             "history_url": "https://github.com/simai/docara/commits/v3.20.0/docs/site/content/ru/components/blocks/example.md",
@@ -637,5 +637,5 @@
             "history_exact": false
         }
     ],
-    "content_sha256": "5ac71ccbe209f4e7f7309a8bfe5b83cbb536a6a684c672df699025cbe204e532"
+    "content_sha256": "35f004a6b7d0f9e6fec01b474c2973180bfc6129aa3e0f212e6eb942b209420a"
 }

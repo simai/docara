@@ -209,6 +209,25 @@ Docara shows only the tabs that exist and publishes the needed files with
 build: a targeted build stops so that it does not leave other pages with
 the old version.
 
+If the example's text needs a translation, put a language file beside the
+base file: `index.en.html`, and if needed `index.en.css` and `index.en.js`.
+The language code comes from `locales` in `docara.json`. A page in that
+language takes the language file, and where there is none, the base
+`index.html`, `index.css` or `index.js`; this applies both to the result and
+to the code tabs. The `id` is the same for all languages, and the `assets/`
+folder is shared. The base `index.html` is required with language files
+too; a file with a language code that is not in `locales` stops the build
+with the error `PROJECT_EXAMPLE_FILE_FORBIDDEN`.
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.en.html
+      index.css
+```
+
 Give files from `assets/` as a relative path: `assets/photo.svg`. In a frame
 such a path leads to the example's published folder. In an inline example
 Docara rewrites the paths to its files in attributes, including inside the

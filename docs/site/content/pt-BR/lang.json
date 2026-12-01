@@ -26,7 +26,8 @@
     "collapse": "Recolher: ",
     "contains_current": ", contém a página atual",
     "backlinks_heading": "Páginas que apontam para cá",
-    "backlinks_empty": "Ainda não há links para esta página."
+    "backlinks_empty": "Ainda não há links para esta página.",
+    "repository": "Repositório do código-fonte"
   },
   "language": {
     "label": "Idioma"
@@ -81,7 +82,8 @@
     "focus_mode_exit": "Sair do modo de leitura (Esc)",
     "saved": "Preferência salva: {setting} — {value}.",
     "applied_not_saved": "Preferência aplicada, mas o navegador não permitiu salvá-la.",
-    "restored": "As preferências do site foram restauradas."
+    "restored": "As preferências do site foram restauradas.",
+    "outline_show": "Mostrar o sumário da página"
   },
   "redirect": {
     "title": "Página movida",
@@ -92,7 +94,9 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "wrap": "Quebrar linhas longas",
-    "unwrap": "Desativar quebra de linha"
+    "unwrap": "Desativar quebra de linha",
+    "removed": "Removido",
+    "added": "Adicionado"
   },
   "examples": {
     "example": "Exemplo",
@@ -172,5 +176,10 @@
     "keyboard": "Teclado",
     "focus": "Foco",
     "none": "Não declarado no manifesto."
+  },
+  "effects": {
+    "play": "Reproduzir a animação de fundo",
+    "skip": "Pular a cena",
+    "pause": "Pausar a animação de fundo"
   }
 }

@@ -2249,6 +2249,30 @@ MD;
     }
 
     #[Test]
+    public function a_redirect_stub_speaks_the_language_of_the_page_it_leads_to(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $site = $this->jsonFile($this->tmpPath('docara.json'));
+        $this->filesystem->ensureDirectoryExists($this->tmpPath('content/en'));
+        $site['locales']['en'] = $this->localeDefinition('en', 'ltr', 'content/en', 'en', []);
+        $this->installTestContentLanguage('en', $this->tmpPath('content/en/lang.json'));
+        file_put_contents($this->tmpPath('content/en/index.md'), "# Home\n\nText.\n");
+        file_put_contents($this->tmpPath('content/en/guide.md'), "# Guide\n\nText.\n");
+        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
+        $redirects = $this->jsonFile($this->tmpPath('redirects.json'));
+        $redirects['redirects'][] = ['from' => 'en/guide-old', 'to' => 'en/guide'];
+        file_put_contents($this->tmpPath('redirects.json'), CanonicalJson::encodePretty($redirects));
+
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        $stub = (string) file_get_contents($this->tmpPath('build_local/en/guide-old/index.html'));
+        $english = $this->jsonFile($this->tmpPath('content/en/lang.json'))['redirect']['title'];
+        self::assertStringContainsString('<html lang="en"', $stub);
+        self::assertStringContainsString('<title>' . htmlspecialchars($english, ENT_QUOTES | ENT_HTML5) . '</title>', $stub);
+        self::assertStringNotContainsString('Страница перемещена', $stub);
+    }
+
+    #[Test]
     public function redirects_are_deterministic_scoped_to_the_build_and_bound_to_exact_generated_pages(): void
     {
         $this->copyPortableFixture($this->tmp);

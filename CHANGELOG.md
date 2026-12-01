@@ -110,6 +110,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **A redirect page speaks the language of the page it leads to.** Every
+  redirect stub was written in the build's default language, so an old
+  English address showed `lang="ru"` and the Russian “page moved” text; it
+  now takes the target page's language, direction and words.
 - **Copy buttons are named in the page language in the built page.** The
   copy button of a code block and of an example's source tabs read “Copy
   code” or “Copy” in every language until the script ran; the build now

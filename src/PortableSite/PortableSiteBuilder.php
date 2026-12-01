@@ -991,6 +991,7 @@ final readonly class PortableSiteBuilder
             $documentationVersion,
             $uiCopy->forLocale($buildLocale),
             $localeRegistry->default()->direction,
+            static fn (string $locale): array => [$uiCopy->forLocale($locale), $localeRegistry->get($locale)->direction],
         );
         $localeRoutePublisher = new PortableLocaleRoutePublisher($this->files);
         $localeRoutePlan = $localeRoutePublisher->plan(

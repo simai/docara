@@ -33,6 +33,7 @@ final readonly class PortableRedirectPublisher
         string $documentationVersion,
         array $copy,
         string $direction,
+        ?\Closure $language = null,
     ): array {
         $source = $site['redirects_file'] ?? null;
         if ($source === null) {
@@ -66,6 +67,7 @@ final readonly class PortableRedirectPublisher
         $baseUrl = $this->deploymentBase((string) ($site['base_url'] ?? '/'));
         $pageOutputs = [];
         $pageUrls = [];
+        $pageLocales = [];
         foreach ($pages as $page) {
             $output = $page['output'] ?? null;
             $url = $page['url'] ?? null;
@@ -77,6 +79,9 @@ final readonly class PortableRedirectPublisher
             }
             $pageOutputs[$output] = true;
             $pageUrls[$output] = $url;
+            if (is_string($page['locale'] ?? null)) {
+                $pageLocales[$output] = $page['locale'];
+            }
         }
 
         $assetOutputs = [];
@@ -125,6 +130,7 @@ final readonly class PortableRedirectPublisher
         $canonicalSource['redirects'] = $configured;
 
         $records = [];
+        $recordLocales = [];
         foreach ($configured as $redirect) {
             $from = (string) $redirect['from'];
             $to = (string) $redirect['to'];
@@ -174,6 +180,7 @@ final readonly class PortableRedirectPublisher
                 );
             }
 
+            $recordLocales[$from] = $pageLocales[$targetOutput] ?? $locale;
             $records[] = [
                 'from' => $from,
                 'to' => $fragment === null ? $to : $to . '#' . $fragment,
@@ -210,10 +217,19 @@ final readonly class PortableRedirectPublisher
         return [
             'receipt' => $receipt,
             'pages' => array_map(
-                static fn (array $record): array => [
-                    'output' => $record['output'],
-                    'bytes' => self::renderPage($record, $locale, $documentationVersion, $copy, $direction, $origin),
-                ],
+                // A stub speaks the language of the page it leads to: its
+                // lang, direction and words, not the build's default locale.
+                static function (array $record) use ($recordLocales, $locale, $language, $documentationVersion, $copy, $direction, $origin): array {
+                    $recordLocale = $recordLocales[$record['from']] ?? $locale;
+                    [$recordCopy, $recordDirection] = $recordLocale !== $locale && $language !== null
+                        ? $language($recordLocale)
+                        : [$copy, $direction];
+
+                    return [
+                        'output' => $record['output'],
+                        'bytes' => self::renderPage($record, $recordLocale, $documentationVersion, $recordCopy, $recordDirection, $origin),
+                    ];
+                },
                 $records,
             ),
         ];

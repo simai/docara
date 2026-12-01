@@ -38,7 +38,7 @@ translation_key: guide.install
 # Installation
 ```
 
-Der Block erlaubt nur die folgenden Schlüssel. Jeder andere stoppt den Build mit [`FRONT_MATTER_KEY_UNKNOWN`](/de/reference/errors/content/#seitenkopf-frontmatter):
+Der Block erlaubt nur die folgenden Schlüssel. Jeder andere stoppt den Build mit [`FRONT_MATTER_KEY_UNKNOWN`](/de/reference/errors/content/#frontmatter-der-seite):
 
 - `title` und `description` geben Titel und Beschreibung der Seite an.
 - `tags` enthält eine einzeilige Liste, etwa `tags: [Deployment, Veröffentlichung]`. Über diese Schlagwörter findet die [Suche](/de/settings/search/#synonyme-über-schlagwörter-ergänzen) die Seite.

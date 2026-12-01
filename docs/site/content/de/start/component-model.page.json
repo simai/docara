@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Wie Komponenten funktionieren",
+  "description": "Wann Markdown ausreicht und wann Sie einen Docara-Block, einen Container, eine Komponente des SIMAI Framework oder eine eigene Projektkomponente verwenden.",
+  "navigation": {
+    "order": 50
+  }
+}

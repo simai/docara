@@ -1,0 +1,6 @@
+{
+  "schema": "docara.page.v1",
+  "title": "حزمة SDK لتطبيقات الأجهزة المحمولة",
+  "description": "مثال على إدراج زر من SIMAI Framework في نص الصفحة.",
+  "navigation": {"order": 100}
+}

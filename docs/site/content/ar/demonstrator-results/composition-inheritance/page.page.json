@@ -1,0 +1,37 @@
+{
+  "schema": "docara.page.v1",
+  "title": "إلغاء دفعة",
+  "description": "مثال على تطبيق إعدادات الموقع والقسم والصفحة معًا.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "$reset": true,
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "page-context",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "آخر تحديث في 2 نوفمبر 2026.", "utilities": ["m-0"]}}
+            ]
+          }
+        ]
+      },
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "page-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "هل لديك سؤال عن إلغاء الدفعة؟ تواصل مع دعم Acme Pay.", "utilities": ["m-0"]}}
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

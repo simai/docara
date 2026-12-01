@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "الكائن Payment",
+  "description": "يحدد القسم عمودًا ضيقًا للنص، ثم توسّعه الصفحة ليتسع للجدول.",
+  "layout": {
+    "container": {"max": 7}
+  }
+}

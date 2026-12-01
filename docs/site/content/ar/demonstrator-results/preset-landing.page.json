@@ -1,0 +1,14 @@
+{
+  "schema": "docara.page.v1",
+  "title": "الرئيسية",
+  "description": "مثال على صفحة هبوط لخدمة مدفوعات.",
+  "preset": "landing",
+  "layout": {
+    "container": {"max": 7}
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  },
+  "navigation": {"order": 1}
+}

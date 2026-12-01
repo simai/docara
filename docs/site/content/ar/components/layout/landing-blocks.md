@@ -1,6 +1,6 @@
 ---
 description: "كتل صفحات الهبوط features وshowcase وpromo وcolumns وcta: عرض المزايا والنتائج، والدعوة إلى اتخاذ إجراء وتقسيم الأعمدة، مع أمثلة تفاعلية."
-tags: [هبوط, صفحة هبوط, features, showcase, promo, columns, cta]
+tags: [هبوط, صفحة-هبوط, features, showcase, promo, columns, cta]
 ---
 
 # كتل صفحة الهبوط

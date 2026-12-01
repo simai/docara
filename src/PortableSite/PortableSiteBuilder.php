@@ -622,6 +622,14 @@ final readonly class PortableSiteBuilder
                     (string) $page['content_html'],
                 );
             }
+            // Both standalone code blocks and example source tabs expose their
+            // wrap control before the client-side toolbar is initialized.
+            $page['content_html'] = (string) preg_replace_callback(
+                '/(<button type="button" data-docara-(?:code-wrap-toggle|example-wrap) hidden\b[^>]*? aria-label=")Wrap source lines(")/',
+                static fn (array $match): string => $match[1]
+                    . htmlspecialchars($page['ui_copy']['code.wrap'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') . $match[2],
+                (string) $page['content_html'],
+            );
             // A diff line's screen-reader word (CodeLinePresenter) in the
             // page's language; lang.json may override code.added/removed.
             $page['content_html'] = (string) preg_replace_callback(

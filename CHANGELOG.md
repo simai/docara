@@ -110,6 +110,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **Wrap buttons are named in the page language in the built page.** The
+  hidden “Wrap source lines” button of a code block and of an example's
+  source tabs now carries the page language's `code.wrap` text before the
+  script runs.
 - **An example without a label is named in the page language in the built
   page.** Its frame title, first tab and tab list read “Example” until the
   shell script ran; the build now writes the page language's

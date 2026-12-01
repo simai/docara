@@ -1,0 +1,14 @@
+{
+  "schema": "docara.page.v1",
+  "title": "首页",
+  "description": "支付服务的着陆页示例。",
+  "preset": "landing",
+  "layout": {
+    "container": {"max": 7}
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  },
+  "navigation": {"order": 1}
+}

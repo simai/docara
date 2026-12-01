@@ -1,0 +1,7 @@
+{
+  "schema": "docara.page.v1",
+  "title": "快速入门",
+  "description": "包含菜单和目录的文档示例。",
+  "preset": "docs",
+  "navigation": {"order": 10}
+}

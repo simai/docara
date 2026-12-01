@@ -1,0 +1,37 @@
+{
+  "schema": "docara.page.v1",
+  "title": "取消付款",
+  "description": "此页面展示如何组合站点、栏目和页面设置。",
+  "layout": {
+    "regions": {
+      "outline": {
+        "$reset": true,
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "page-context",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "更新于 2026 年 11 月 2 日。", "utilities": ["m-0"]}}
+            ]
+          }
+        ]
+      },
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "page-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "对取消付款有疑问？请联系 Acme Pay 客服。", "utilities": ["m-0"]}}
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

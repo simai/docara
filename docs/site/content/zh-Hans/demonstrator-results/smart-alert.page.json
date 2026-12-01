@@ -1,0 +1,6 @@
+{
+  "schema": "docara.page.v1",
+  "title": "测试模式",
+  "description": "正文中嵌入 SIMAI Framework 提示框的页面示例。",
+  "navigation": {"order": 30}
+}

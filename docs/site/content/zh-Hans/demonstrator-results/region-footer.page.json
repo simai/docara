@@ -1,0 +1,34 @@
+{
+  "schema": "docara.page.v1",
+  "title": "API 错误代码",
+  "description": "页脚包含文字和链接的页面示例。",
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "© 2026 Acme Pay。客服全天候提供支持。", "utilities": ["m-0"]}
+              },
+              {
+                "id": "status",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "快速入门", "href": "/zh-hans/demonstrator-results/preset-docs/", "aria_label": "打开 Acme Pay 快速入门"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 80}
+}

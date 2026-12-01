@@ -1,0 +1,6 @@
+{
+  "schema": "docara.page.v1",
+  "title": "移动应用 SDK",
+  "description": "正文中嵌入 SIMAI Framework 按钮的页面示例。",
+  "navigation": {"order": 100}
+}

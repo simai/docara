@@ -45,12 +45,12 @@ When an old page has become a section of another page, add the section's
 anchor to `to` after `#`, as it appears in the address:
 
 ```json
-{ "from": "components/tree-item", "to": "components/blocks/tree#узел-дерева" }
+{ "from": "components/tree-item", "to": "components/blocks/tree#élément" }
 ```
 
-The reader lands right on the "Узел дерева" heading. The anchor may be in any
+The reader lands right on the “Élément” heading. The anchor may be in any
 language: the build percent-encodes it in the published address
-(`%D1%83…`), and the browser finds the heading by its original text.
+(`%C3%A9l%C3%A9ment`), and the browser finds the heading by its original text.
 `verify-static` checks that the page has an element with that `id`; without
 one the check fails.
 

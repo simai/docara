@@ -100,9 +100,9 @@ is explained too.
 
 The page topic counts as named if at least one title word of four letters or
 more appears in the description or the first paragraph, in any form: for
-example «Ошибки обновления» and «коды ошибок» match. Hyphenated words are
+example, “Update errors” and “error codes” match. Hyphenated words are
 compared by their parts. If the title has no word longer than three letters,
-for example "Code", the check does not apply.
+for example “API”, the check does not apply.
 
 Pages with `noindex` are left out of the score: the site itself hides them
 from search.

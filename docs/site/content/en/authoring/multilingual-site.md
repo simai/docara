@@ -298,8 +298,8 @@ A page with the source text:
   source page, and takes no part in `hreflang` (neither its own nor the
   source page's), in site search or in `sitemap.xml`.
 
-The default notice text is "This page is being translated; the original is
-shown (Русский)." for English and a similar one for Russian. You can set it
+The default English notice reads “This page is being translated; the original is
+shown ({source}).” Russian has its own default. You can customize the notice
 in `content/<locale>/lang.json` with the `language.fallback_notice` key,
 where `{source}` is replaced with a link to the source page:
 

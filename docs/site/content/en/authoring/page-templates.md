@@ -48,7 +48,7 @@ A template for component pages and a rule that gives it to every page in the
 
 A page from this template starts with a `#` heading and a short
 introduction, then come `## Example`, `## Markup` and the rest of the list.
-The «Variants» and «See also» sections may be left out; the others are
+The “Variants” and “See also” sections may be left out; the others are
 required.
 
 ## Template fields

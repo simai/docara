@@ -53,7 +53,7 @@ smart/project.notice/
 
 ### ひな型に含まれるサンプル
 
-`docara init --template=showcase` で作成したロシア語版の `/ru/project-demos/` には、次の 2 つのコンポーネントがあります。日本語の実例は[プロジェクトのデモ](/ja/project-demos/)で確認できます。
+`docara init --template=showcase` で作成したロシア語版の `/ru/project-demos/` には、次の 2 つのコンポーネントがあります。日本語の実例は `/ja/project-demos/` で確認できます。
 
 - `project.install-builder` は `ui.input` と `ui.checkbox` の入力値から Composer コマンドを組み立て、クリップボードにコピーします。
 - `project.product-configurator` はサンプルプランの料金をブラウザーで計算します。`ui.dropdown` の `options` スロットには、`type=text` を指定した子コンポーネント `ui.list-item` を選択肢として配置します。

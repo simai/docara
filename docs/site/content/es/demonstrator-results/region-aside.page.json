@@ -1,0 +1,38 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Notificaciones de pago",
+  "description": "Página de ejemplo con una advertencia junto al índice.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "aside-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "signature",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.alert",
+                "view": "default",
+                "props": {
+                  "type": "warning",
+                  "variant": "outlined",
+                  "title": "Verifica la firma",
+                  "supporting-text": "Sin ella, cualquiera podría falsificar la notificación.",
+                  "closable": false,
+                  "aria-label": "Verifica la firma de las notificaciones"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 60}
+}

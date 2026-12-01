@@ -1,0 +1,6 @@
+{
+  "schema": "docara.page.v1",
+  "title": "SDK para aplicaciones móviles",
+  "description": "Página de ejemplo con un botón de SIMAI Framework en el cuerpo del texto.",
+  "navigation": {"order": 100}
+}

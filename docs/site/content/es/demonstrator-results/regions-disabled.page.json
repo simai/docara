@@ -1,0 +1,13 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Condiciones de uso de la API",
+  "description": "Página de ejemplo sin menú ni índice.",
+  "layout": {
+    "container": {"max": 7},
+    "regions": {
+      "sidebar": {"enabled": false},
+      "outline": {"enabled": false}
+    }
+  },
+  "navigation": {"order": 110}
+}

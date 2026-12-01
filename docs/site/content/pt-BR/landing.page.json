@@ -1,0 +1,13 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Como a página inicial foi construída",
+  "description": "Mapa técnico dos componentes que formam a página de apresentação do Docara.",
+  "navigation": {
+    "hidden": true,
+    "order": 100
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  }
+}

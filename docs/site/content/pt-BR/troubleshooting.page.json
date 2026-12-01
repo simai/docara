@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Solução de problemas",
+  "description": "Diagnóstico por sintoma: compilação, visualização local, endereços das páginas, componentes, busca e temas.",
+  "navigation": {
+    "order": 70
+  }
+}

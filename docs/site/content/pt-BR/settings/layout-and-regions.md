@@ -1,6 +1,6 @@
 ---
 description: "Escolha o tipo de página, docs ou landing, a largura, os espaçamentos, as barras de rolagem e as cinco regiões do layout: header, sidebar, main, outline e footer."
-tags: [layout, layout, regiões, regiões, preset, landing page, largura]
+tags: [layout, layout, regiões, regiões, preset, landing-page, largura]
 ---
 
 # Regiões do layout

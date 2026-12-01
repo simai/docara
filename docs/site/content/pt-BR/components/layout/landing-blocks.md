@@ -1,6 +1,6 @@
 ---
 description: "Blocos features, showcase, promo, columns e cta para landing pages. Veja exemplos interativos de benefícios, apresentações de resultados, chamadas para ação e colunas."
-tags: [landing page, landing, features, showcase, promo, columns, cta]
+tags: [landing-page, landing, features, showcase, promo, columns, cta]
 ---
 
 # Blocos de landing page

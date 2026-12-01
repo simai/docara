@@ -9,7 +9,7 @@ description: "أدرج زرًا من SIMAI Framework داخل نص الصفحة 
 ::::example {src="/ar/demonstrator-results/smart-button/" label="النتيجة"}
 ### مصدر الصفحة بصيغة Markdown
 
-:::code {src="../demonstrator-results/smart-button.md" lang=markdown highlight="9-11"}
+:::code {src="../demonstrator-results/smart-button.md" lang=markdown highlight="10-12"}
 :::
 ::::
 

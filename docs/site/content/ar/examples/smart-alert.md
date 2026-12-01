@@ -9,7 +9,7 @@ description: "أدرج تنبيهًا بارزًا من SIMAI Framework داخل
 ::::example {src="/ar/demonstrator-results/smart-alert/" label="النتيجة"}
 ### مصدر الصفحة بصيغة Markdown
 
-:::code {src="../demonstrator-results/smart-alert.md" lang=markdown highlight="9-11"}
+:::code {src="../demonstrator-results/smart-alert.md" lang=markdown highlight="10-12"}
 :::
 ::::
 

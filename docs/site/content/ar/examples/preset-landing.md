@@ -25,7 +25,7 @@ description: "أنشئ صفحة هبوط للمنتج من دون قائمة ا�
 3. يحوّل `:::features` القائمة إلى بطاقات، ويحوّل `:::cta` الرابط إلى زر.
 4. خيار البحث معطّل هنا لأن صفحة الهبوط لا تحتاج إليه.
 
-:::code {src="../demonstrator-results/preset-landing.md" lang=markdown lines="5-11"}
+:::code {src="../demonstrator-results/preset-landing.md" lang=markdown lines="5-12"}
 :::
 
 ## ما الذي يمكنك تغييره؟

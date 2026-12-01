@@ -57,7 +57,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 
 Öffnen Sie `http://127.0.0.1:8000` und prüfen Sie Startseite, eine untergeordnete Seite, Suche und einen Link mit Sprungziel. Beenden Sie die Vorschau mit `Ctrl+C`.
 
-Mit `--no-build` sehen Sie genau das Verzeichnis, das die Prüfung zuvor bestanden hat. Öffnen Sie die Vorschau über HTTP, damit Links und Ressourcen wie auf dem Webhost aufgelöst werden.
+Mit `--no-build` sehen Sie genau das Verzeichnis, das die Prüfung zuvor bestanden hat. Öffnen Sie die Vorschau über HTTP. Bei einem Aufruf über `file://` werden Links und Ressourcen anders aufgelöst als auf dem Webhost.
 
 ## Wenn die Prüfung fehlschlägt
 

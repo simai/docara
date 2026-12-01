@@ -1,0 +1,62 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Docara",
+  "description": "Docara は Markdown と JSON から静的なドキュメントサイトを生成します。Composer で導入でき、PHP と SIMAI Framework で動作します。生成したサイトは任意のホスティングに公開できます。",
+  "preset": "landing",
+  "layout": {
+    "container": {
+      "max": 7
+    },
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-wrap",
+              "items-center",
+              "content-main-between",
+              "gap-2"
+            ],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "p",
+                  "text": "Docara © 2026 Rim Zabarov",
+                  "utilities": [
+                    "m-0"
+                  ]
+                }
+              },
+              {
+                "id": "made-with",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "a",
+                  "text": "Docara で作成",
+                  "href": "/ja/start/what-is-docara/",
+                  "aria_label": "Docara とは"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "hidden": true,
+    "order": 0
+  },
+  "search": {
+    "enabled": true,
+    "indexed": true
+  }
+}

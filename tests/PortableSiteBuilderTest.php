@@ -659,6 +659,21 @@ MD);
     }
 
     #[Test]
+    public function an_example_without_a_label_is_named_in_the_page_language_at_build_time(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        file_put_contents($this->tmpPath('content/ru/unlabelled.md'), "# Без подписи\n\n:::example\n```html\n<p>Привет</p>\n```\n:::\n");
+
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        $html = (string) file_get_contents($this->tmpPath('build_local/ru/unlabelled/index.html'));
+        self::assertMatchesRegularExpression('/<iframe[^>]* title="Пример" data-docara-example-default-label/', $html);
+        self::assertStringContainsString('<span class="sf-button-text-container">Пример</span>', $html);
+        self::assertStringContainsString('<nav role="tablist" aria-label="Пример"', $html);
+        self::assertStringNotContainsString(' title="Example" data-docara-example-default-label', $html);
+    }
+
+    #[Test]
     public function an_html_block_inside_an_example_document_gets_its_label_in_the_page_language(): void
     {
         $this->copyPortableFixture($this->tmp, legacyCompatibility: false);

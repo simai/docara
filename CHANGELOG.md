@@ -110,6 +110,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **An example without a label is named in the page language in the built
+  page.** Its frame title, first tab and tab list read “Example” until the
+  shell script ran; the build now writes the page language's
+  `examples.example` text, so a reader without the script hears it too.
 - **An HTML block inside an example is labelled in the page language.** The
   screen-reader title of an `:::html` frame written inside an `:::example`
   stayed “HTML example” on every language; it now takes the page language's

@@ -602,6 +602,26 @@ final readonly class PortableSiteBuilder
                 $nestedTo = htmlspecialchars($nestedTo, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
                 $page['content_html'] = str_replace($nestedFrom, $nestedTo, (string) $page['content_html']);
             }
+            // An example without its own label is named "Example" in the
+            // page language at build time, not only once the shell script
+            // runs: the frame's title, its first tab and its tab list.
+            $exampleWord = htmlspecialchars((string) ($page['ui_copy']['examples.example'] ?? 'Example'), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+            if ($exampleWord !== 'Example') {
+                $exampleWord = str_replace(['\\', '$'], ['\\\\', '\\$'], $exampleWord);
+                $page['content_html'] = (string) preg_replace(
+                    [
+                        '/(<iframe(?: [a-z-]+(?:="[^"]*")?)*?) title="Example"( data-docara-example-default-label)/',
+                        '/( data-docara-example-default-label[^>]*><span class="sf-button-text-container">)Example(<\\/span>)/',
+                        '/(<nav role="tablist" )aria-label="Example"( class="sf-tabs-top docara-example-preview__tabs)/',
+                    ],
+                    [
+                        '$1 title="' . $exampleWord . '"$2',
+                        '$1' . $exampleWord . '$2',
+                        '$1aria-label="' . $exampleWord . '"$2',
+                    ],
+                    (string) $page['content_html'],
+                );
+            }
             // A diff line's screen-reader word (CodeLinePresenter) in the
             // page's language; lang.json may override code.added/removed.
             $page['content_html'] = (string) preg_replace_callback(

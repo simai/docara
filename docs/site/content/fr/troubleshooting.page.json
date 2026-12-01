@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Dépannage",
+  "description": "Diagnostiquer les problèmes de compilation, d’aperçu local, de routage, de composants, de recherche et de thèmes à partir de leurs symptômes.",
+  "navigation": {
+    "order": 70
+  }
+}

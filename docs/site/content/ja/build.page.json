@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "ビルドと公開",
+  "description": "静的サイトのビルド、検証、公開、以前のバージョンへの復元。",
+  "navigation": {
+    "order": 50
+  }
+}

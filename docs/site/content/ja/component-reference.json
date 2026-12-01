@@ -1,0 +1,18 @@
+{
+    "schema": "docara.component_reference.v1",
+    "$comment": "日本語ページの :::component_reference ブロックに表示するマニフェストの文言（components/code-and-data/component-reference.md）。",
+    "strings": {
+        "A number field with minus and plus buttons that keeps its value within the limits.": "値を設定範囲に保つ、増減ボタン付きの数値入力フィールド。",
+        "The field's name for assistive technology.": "スクリーンリーダー用のフィールド名。",
+        "The current value.": "現在の値。",
+        "How much one press of a button changes the value.": "ボタンを 1 回押したときの変化量。",
+        "A step of the Framework size scale.": "Framework のサイズスケールの段階。",
+        "Text shown while the field is empty.": "フィールドが空のときに表示するテキスト。",
+        "The value changed after a press, a key or typing.": "ボタンやキーの操作、または入力によって値が変わったときに発生します。",
+        "Adds the step, or the given amount, and returns the new value.": "ステップ幅または指定した数値を加算し、新しい値を返します。",
+        "Home sets the value to zero": "Home キーで値を 0 に戻す",
+        "The field takes focus; Tab skips the buttons.": "フィールドにフォーカスが移り、Tab キーはボタンをスキップします。",
+        "css:--demo-counter-gap": "フィールドとボタンの間隔。",
+        "css:--demo-counter-accent": "ポインターを重ねたときのボタンの色。"
+    }
+}

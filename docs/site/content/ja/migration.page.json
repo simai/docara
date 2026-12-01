@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "移行",
+  "description": "既存サイトのコンテンツを段階的に Docara に移し、結果を検証する手順。",
+  "navigation": {
+    "order": 80
+  }
+}

@@ -112,6 +112,65 @@
     "log_collapse": "Contraer el registro",
     "log_expand": "Expandir el registro",
     "log_events_empty": "Aquí aparecerán los eventos del ejemplo",
-    "log_console_empty": "La consola está vacía"
+    "log_console_empty": "La consola está vacía",
+    "preview_title": "Resultado del ejemplo"
+  },
+  "blocks": {
+    "diagram": "Diagrama",
+    "math": "Fórmula matemática",
+    "html": "Ejemplo de HTML"
+  },
+  "atlas": {
+    "empty": "El Atlas aceptado no contiene entradas que coincidan con este filtro.",
+    "owner": "Responsable",
+    "namespace": "Espacio de nombres",
+    "origin": "Origen",
+    "provider": "Proveedor",
+    "authoring": "Modo de autoría",
+    "capabilities": "Funciones",
+    "container": "Contenedor"
+  },
+  "set": {
+    "version": "{title} {version}",
+    "build": "{title}, compilación {revision}",
+    "framework_from": "Para SIMAI Framework {version} y versiones posteriores",
+    "framework": "Para SIMAI Framework {range}",
+    "licence": "Licencia: {licence}",
+    "source": "Código fuente",
+    "history": "Historial de versiones"
+  },
+  "reference": {
+    "tag": "Etiqueta",
+    "summary": "Finalidad",
+    "contract": "Contrato",
+    "contract_version": "{id}, versión {version}",
+    "lifecycle": "Ciclo de vida",
+    "lifecycle_experimental": "Experimental: la API puede cambiar entre versiones",
+    "lifecycle_stable": "Estable",
+    "section_attributes": "Atributos",
+    "section_events": "Eventos",
+    "section_methods": "Métodos",
+    "section_css": "Variables CSS",
+    "section_accessibility": "Accesibilidad",
+    "attribute": "Atributo",
+    "values": "Valores",
+    "default": "Valor predeterminado",
+    "description": "Descripción",
+    "required": "Obligatorio",
+    "empty": "Vacío",
+    "event": "Evento",
+    "detail": "Datos en detail",
+    "former_events": "Nombres anteriores que aún se emiten después del evento actual con el mismo valor de detail:",
+    "method": "Método",
+    "returns": "Valor de retorno",
+    "variable": "Variable",
+    "type": "Tipo",
+    "role": "Rol",
+    "accessible_name": "Nombre accesible",
+    "name_required": "Obligatorio",
+    "name_optional": "Opcional",
+    "keyboard": "Teclado",
+    "focus": "Foco",
+    "none": "No se declara en el manifiesto."
   }
 }

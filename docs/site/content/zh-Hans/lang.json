@@ -112,6 +112,65 @@
     "log_collapse": "收起日志",
     "log_expand": "展开日志",
     "log_events_empty": "示例触发的事件将显示在这里",
-    "log_console_empty": "控制台暂无输出"
+    "log_console_empty": "控制台暂无输出",
+    "preview_title": "示例效果"
+  },
+  "blocks": {
+    "diagram": "图表",
+    "math": "数学公式",
+    "html": "HTML 示例"
+  },
+  "atlas": {
+    "empty": "已验收的 Atlas 中没有符合此筛选条件的条目。",
+    "owner": "负责人",
+    "namespace": "命名空间",
+    "origin": "来源",
+    "provider": "提供方",
+    "authoring": "编写方式",
+    "capabilities": "功能",
+    "container": "容器"
+  },
+  "set": {
+    "version": "{title} {version}",
+    "build": "{title}，构建版本 {revision}",
+    "framework_from": "适用于 SIMAI Framework {version} 及更高版本",
+    "framework": "适用于 SIMAI Framework {range}",
+    "licence": "许可证：{licence}",
+    "source": "源代码",
+    "history": "版本历史"
+  },
+  "reference": {
+    "tag": "标签",
+    "summary": "用途",
+    "contract": "契约",
+    "contract_version": "{id}，版本 {version}",
+    "lifecycle": "生命周期",
+    "lifecycle_experimental": "实验性：不同版本之间的 API 可能会变化",
+    "lifecycle_stable": "稳定",
+    "section_attributes": "属性",
+    "section_events": "事件",
+    "section_methods": "方法",
+    "section_css": "CSS 变量",
+    "section_accessibility": "无障碍",
+    "attribute": "属性",
+    "values": "可用值",
+    "default": "默认值",
+    "description": "说明",
+    "required": "必填",
+    "empty": "空值",
+    "event": "事件",
+    "detail": "detail 中的数据",
+    "former_events": "旧事件名称仍然有效。派发当前事件后会以这些旧名称再次派发，detail 保持一致：",
+    "method": "方法",
+    "returns": "返回值",
+    "variable": "变量",
+    "type": "类型",
+    "role": "角色",
+    "accessible_name": "无障碍名称",
+    "name_required": "必填",
+    "name_optional": "可选",
+    "keyboard": "键盘操作",
+    "focus": "焦点",
+    "none": "清单中未声明。"
   }
 }

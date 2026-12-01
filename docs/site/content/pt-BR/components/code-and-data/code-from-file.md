@@ -10,7 +10,7 @@ Insira um trecho de um arquivo do projeto sem copiá-lo para o Markdown. O Docar
 
 :::example {label="Código de um arquivo"}
 ```markdown
-:::code {src="../../../../snippets/pt-br/install.php" lines="1-8"}
+:::code {src="../../../../snippets/install.pt-br.php" lines="1-8"}
 :::
 ```
 :::
@@ -18,7 +18,7 @@ Insira um trecho de um arquivo do projeto sem copiá-lo para o Markdown. O Docar
 ## Sintaxe
 
 ```markdown
-:::code {src="../../../../snippets/pt-br/install.php" lines="1-8"}
+:::code {src="../../../../snippets/install.pt-br.php" lines="1-8"}
 :::
 ```
 

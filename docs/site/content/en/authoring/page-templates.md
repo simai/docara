@@ -61,7 +61,7 @@ required.
 | `other_sections` | `true` allows `##` sections that are not in the template. By default `false`: an extra section is a finding. |
 | `sections` | The sections, in order. |
 | `sections[].id` | The section's permanent id. `template_omit` refers to it. |
-| `sections[].heading` | The text of the `##` heading. A string for every language or an object per language, for example `{"ru": "Пример", "en": "Example"}`. |
+| `sections[].heading` | The text of the `##` heading. A string for every language or an object per language, for example `{"fr": "Exemple", "en": "Example"}`. |
 | `sections[].required` | `true` — the section is required. |
 | `sections[].example` | `true` — the section needs a live `:::example`. |
 | `sections[].example_per_subsection` | `true` — a live example is needed under every `###` heading of the section, so each variant or state has its own example. |

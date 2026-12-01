@@ -96,7 +96,7 @@ Procure o identificador exato na [referência de componentes](/pt-br/components/
 - `FRAMEWORK_PROP_MANAGED` indica que o Docara calcula o campo.
 - Evite tentar contornar `FRAMEWORK_COMPONENT_UNSUPPORTED` usando um elemento personalizado com nome semelhante.
 
-Consulte [Componentes e parâmetros](/pt-br/reference/errors/content/#componentes-e-parâmetros) para ver todos os códigos relacionados a componentes e seus parâmetros.
+Consulte [Componentes e parâmetros](/pt-br/reference/errors/content/#componentes-e-seus-parâmetros) para ver todos os códigos relacionados a componentes e seus parâmetros.
 
 A sintaxe exata de cada componente disponível está na página gerada para ele. As antigas rotas mantidas manualmente podem estar desatualizadas.
 

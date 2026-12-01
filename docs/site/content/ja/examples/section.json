@@ -1,0 +1,13 @@
+{
+  "schema": "docara.section.v1",
+  "title": "開発者向けの例",
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "reading": {
+    "previous_next": false
+  }
+}

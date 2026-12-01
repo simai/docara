@@ -91,7 +91,7 @@ Algunos términos de Docara se conservan en inglés para que puedas reconocerlos
 
 - **Composition Recipe y Composition Document.** La primera es la descripción de la página que Docara entrega al generador de SIMAI Framework. El segundo es el árbol de la página que el generador devuelve. Consulta [Arquitectura](/es/development/architecture/).
 
-- **verify-static.** Comando que comprueba el directorio generado: páginas, enlaces y fragmentos, recursos, búsqueda y registros de compilación. Consulta [Verificar la compilación](/es/build/verify/).
+- **verify-static.** Comando que comprueba el directorio generado: páginas, enlaces y fragmentos, recursos, búsqueda y registros de compilación. Consulta [Verifica la compilación](/es/build/verify/).
 
 - **Fail closed.** Si las entradas no son válidas, la compilación se detiene sin intentar adivinar la intención del autor. Consulta [Seguridad](/es/reference/security-and-errors/).
 

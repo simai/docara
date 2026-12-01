@@ -32,7 +32,7 @@ El entorno predeterminado es `local`, y el directorio de resultados es `build_<e
 `--page` actualiza rápidamente una página existente después de la primera compilación completa:
 
 ```bash
-php vendor/bin/docara build production --page=/ru/components/inline/badge/
+php vendor/bin/docara build production --page=/es/components/inline/badge/
 ```
 
 Docara verifica los registros aceptados de la compilación completa, selecciona la ruta antes de compilar las demás páginas y genera su HTML con el mismo PageBuilder. La navegación y la búsqueda se conservan de la compilación completa. Si añades, eliminas o renombras páginas, o cambias el menú, `docara.json` o el archivo de bloqueo de SIMAI Framework, ejecuta una compilación completa sin `--page`.
@@ -45,7 +45,7 @@ Si en `docara.json` se especifica `site_url`, la compilación también genera `s
 php vendor/bin/docara verify-static [directory] [--receipts=DIR]
 ```
 
-Sin argumento, verifica `build_production`. Lee los registros del directorio contiguo `<directory>.docara/`. Puedes indicar otro con `--receipts`, por ejemplo para verificar una copia ya desplegada en un servidor. El comando lee el directorio estático, los registros y el manifiesto sin ejecutar el PHP del proyecto. Devuelve JSON con `html_pages`, `local_references_checked` y la lista `broken`. Consulta [Verificar el resultado estático](/es/build/verify/).
+Sin argumento, verifica `build_production`. Lee los registros del directorio contiguo `<directory>.docara/`. Puedes indicar otro con `--receipts`, por ejemplo para verificar una copia ya desplegada en un servidor. El comando lee el directorio estático, los registros y el manifiesto sin ejecutar el PHP del proyecto. Devuelve JSON con `html_pages`, `local_references_checked` y la lista `broken`. Consulta [Verifica el resultado estático](/es/build/verify/).
 
 Para el sitio con `site_url`, la verificación también lee `sitemap.xml`, `robots.txt` y `llms.txt`: los archivos son correctos, cada dirección está bajo `site_url`, cada enlace del sitemap dirige a una página compilada y indexable, y cada página indexable está presente en el sitemap. Los errores se muestran con `reference: "@discovery-files"`.
 
@@ -143,7 +143,7 @@ php vendor/bin/docara inspect <kind> <id> [--json]
 Muestra un objeto registrado, su propietario y su procedencia. Tipos: `page`, `source`, `smart`, `binding`, `layout`, `view`, `section`, `block`, `provider`, `schema`, `fixture` o `state`. Usa `--json` para obtener JSON.
 
 ```bash
-php vendor/bin/docara inspect page /ru/start/ --json
+php vendor/bin/docara inspect page /es/start/ --json
 php vendor/bin/docara inspect source simai-framework:component.buttons --json
 ```
 
@@ -165,7 +165,7 @@ Verifica el proyecto, la página, el origen de documentación, un componente Sma
 
 ```bash
 php vendor/bin/docara validate project --json
-php vendor/bin/docara validate page /ru/start/ --json
+php vendor/bin/docara validate page /es/start/ --json
 ```
 
 El archivo `docara.authoring.json` opcional asigna a las páginas uno de los perfiles integrados: `landing`, `article`, `tutorial`, `how_to`, `reference` o `explanation`. Sin él, la validación del perfil no se aplica. La validación detecta brechas estructurales medibles y deja un checklist de contenido con estado `review_required`; no activa el modelo de inteligencia artificial ni modifica el Markdown. El formato del archivo y los perfiles se describen en la página [Perfiles de página](/es/authoring/page-profiles/).
@@ -173,8 +173,8 @@ El archivo `docara.authoring.json` opcional asigna a las páginas uno de los per
 ## `scaffold`
 
 ```bash
-php vendor/bin/docara scaffold page [<route>] --type=how_to --title="..." [--locale=ru] [--json]
-php vendor/bin/docara scaffold <kind> <id> [--locale=ru] [--title="..."] \
+php vendor/bin/docara scaffold page [<route>] --type=how_to --title="..." [--locale=es] [--json]
+php vendor/bin/docara scaffold <kind> <id> [--locale=es] [--title="..."] \
   [--profile=how_to] [--source=<id>] [--entity=<key>] --dry-run [--json]
 php vendor/bin/docara scaffold --apply=<plan-sha256> [--json]
 ```
@@ -194,16 +194,16 @@ Genera un plan de creación vinculado a su hash. El tipo puede ser `smart`, `des
 
 ```bash
 php vendor/bin/docara scaffold page guides/new-page \
-  --locale=ru --title="Новая страница" --profile=how_to --dry-run --json
+  --locale=es --title="Página nueva" --profile=how_to --dry-run --json
 php vendor/bin/docara scaffold --apply=<plan-sha256> --json
 ```
 
 El generador solo crea archivos Markdown que todavía no existen. Edita las páginas existentes directamente y ejecuta después `validate`, la compilación y `verify-static`. Cuando se indica una fuente, el generador obtiene del contrato el título y la estructura verificable sin inventar API ni ejemplos:
 
 ```bash
-php vendor/bin/docara scaffold page /ru/components/new-component/ \
+php vendor/bin/docara scaffold page /es/components/new-component/ \
   --source=simai-framework --entity=component.new-component \
-  --locale=ru --profile=reference --dry-run --json
+  --locale=es --profile=reference --dry-run --json
 ```
 
 ## `documentation`
@@ -240,7 +240,7 @@ Cuando la fuente incluye `linkage`, la acción `linkage` compara las páginas co
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json
 php vendor/bin/docara documentation accept \
   --source=simai-framework --key=component.buttons \
-  --route=/ru/components/buttons/ \
+  --route=/es/components/buttons/ \
   --example=default=components/buttons/basic \
   --review=ai_verified --dry-run --json
 ```
@@ -276,7 +276,7 @@ Con `translation_tracking.mode: "publish-current"`, la compilación publica solo
 ## `locale`
 
 ```text
-php vendor/bin/docara locale add <код> [--default] [--label=<подпись>] [--direction=ltr|rtl] [--dry-run] [--json]
+php vendor/bin/docara locale add <código> [--default] [--label=<etiqueta>] [--direction=ltr|rtl] [--dry-run] [--json]
 ```
 
 Acción: `add`. Código — código BCP 47 con código de idioma de dos o tres letras: `en`, `de`, `fr-CA`.
@@ -343,7 +343,7 @@ php vendor/bin/docara qa --verify=<plan-sha256> [--json]
 ```bash
 php vendor/bin/docara build production
 php vendor/bin/docara qa report --env=production --min-score=80
-php vendor/bin/docara qa review-packet /ru/start/quick-start/ --env=production
+php vendor/bin/docara qa review-packet /es/start/quick-start/ --env=production
 ```
 
 Los tipos `smart`, `region` y `layout` permiten planificar o verificar pruebas opcionales de navegador, accesibilidad (a11y) y presentación visual. Utilizan una vista previa aislada generada mediante el mismo proceso que en producción.

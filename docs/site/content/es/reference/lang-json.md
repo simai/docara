@@ -274,5 +274,5 @@ Las plantillas de `docara init` escriben `reader.appearance`, `reader.appearance
 ## Véase también
 
 - [Sitios multilingües](/es/authoring/multilingual-site/): idiomas e idiomas de respaldo.
-- [Códigos de error de lang.json](/es/reference/errors/site/#строки-интерфейса-lang-json).
+- [Códigos de error de lang.json](/es/reference/errors/site/#textos-de-interfaz-lang-json).
 - [Efectos de fondo](/es/components/layout/effects/): etiquetas del botón de pausa.

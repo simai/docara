@@ -14,7 +14,7 @@ El comando `docara verify-static` comprueba la compilación terminada y presenta
 - `reference`: enlace de la página o indicador de verificación que empieza por `@`;
 - `target`: destino del enlace, indicador o explicación.
 
-Si la entrada carece de un indicador `@`, se trata de un enlace roto. Falta el archivo que indica `target`. Corrige el enlace en el Markdown original y vuelve a compilar el sitio. Consulta [Verificar el resultado](/es/build/verify/).
+Si la entrada carece de un indicador `@`, se trata de un enlace roto. Falta el archivo que indica `target`. Corrige el enlace en el Markdown original y vuelve a compilar el sitio. Consulta [Verifica el resultado](/es/build/verify/).
 
 Muchos indicadores aparecen porque se ha modificado el directorio de salida después de ejecutar `docara build` o porque se compiló con otra versión de Docara. Vuelve a compilar con la misma versión y evita editar los archivos en `build_*`.
 
@@ -22,7 +22,7 @@ Muchos indicadores aparecen porque se ha modificado el directorio de salida desp
 
 Estos errores suelen corregirse en el Markdown.
 
-| Indicador | Causa y cómo resolverlo |
+| Indicador | Causa y solución |
 | --- | --- |
 | `@missing-fragment` | El enlace apunta a un fragmento `#...` inexistente. El nombre aparece después de los dos puntos. **Cómo resolverlo:** Comprueba el `id` del encabezado en la página compilada y corrige el enlace. El fragmento cambia cuando cambia el texto del encabezado. |
 | `@duplicate-html-id` | Dos elementos de la página tienen el mismo `id`, normalmente por encabezados idénticos. **Cómo resolverlo:** Cambia el nombre de uno de los encabezados. |
@@ -36,7 +36,7 @@ Estos errores suelen corregirse en el Markdown.
 
 ## Contenido de la compilación
 
-| Indicador | Causa y cómo resolverlo |
+| Indicador | Causa y solución |
 | --- | --- |
 | `@unsafe-artifact-entry` | La compilación contiene un enlace simbólico, un enlace físico o un archivo especial. **Cómo resolverlo:** Retíralos de `assets/` y del contenido y vuelve a compilar. |
 | `@build-receipts-in-output` | El directorio publicado contiene el directorio auxiliar `.docara/`. Debe situarse junto a la compilación. **Cómo resolverlo:** Vuelve a compilar sin copiar `.docara/` en el directorio publicado. |
@@ -48,7 +48,7 @@ Estos errores suelen corregirse en el Markdown.
 
 ## Búsqueda, idiomas y redirecciones
 
-| Indicador | Causa y cómo resolverlo |
+| Indicador | Causa y solución |
 | --- | --- |
 | `@search-artifacts-missing` | La búsqueda está activa, pero faltan sus archivos en `_docara/`. **Cómo resolverlo:** Vuelve a compilar. |
 | `@search-artifacts-unexpected` | La búsqueda está desactivada, pero quedan archivos de búsqueda o enlaces a ellos. **Cómo resolverlo:** Compila de nuevo en un directorio limpio. |
@@ -58,7 +58,7 @@ Estos errores suelen corregirse en el Markdown.
 
 ## SIMAI Framework y catálogo de componentes
 
-| Indicador | Causa y cómo resolverlo |
+| Indicador | Causa y solución |
 | --- | --- |
 | `@framework-asset-projection`, `@framework-shell-asset`, `@vendor-asset-selection` | Los archivos de SIMAI Framework en `_docara/` no coinciden con los fijados en `simai-framework.lock.json`. **Cómo resolverlo:** Vuelve a compilar sin modificar los archivos de `_docara/`. |
 | `@framework-shell-stylesheet`, `@site-theme-stylesheet` | Se han modificado los estilos de presentación o el tema después de compilar. **Cómo resolverlo:** Vuelve a compilar. |
@@ -67,6 +67,6 @@ Estos errores suelen corregirse en el Markdown.
 
 ## Código de error en lugar de indicador
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `PREVIEW_BUILD_PURPOSE_FORBIDDEN` | El directorio elegido es una vista previa. **Cómo resolverlo:** Genera la compilación de publicación con `docara build production` y verifica `build_production`. |

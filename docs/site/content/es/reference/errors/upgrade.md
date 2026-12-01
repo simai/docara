@@ -8,7 +8,7 @@ El comando `docara upgrade` emite estos códigos. Los archivos del proyecto perm
 
 ## Selección de la versión
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `UPGRADE_ACTION_CONFLICT` | Se ha indicado más de una acción: `--check`, `--dry-run`, `--apply` o `--rollback`. **Cómo resolverlo:** Elige una sola. |
 | `UPGRADE_TARGET_VERSION_INVALID` | El valor de `--to` es una rama, un intervalo, `latest` o una versión preliminar. Se requiere una versión estable exacta en formato `X.Y.Z`. **Cómo resolverlo:** Indica, por ejemplo, `--to=3.7.0`. |
@@ -20,7 +20,7 @@ El comando `docara upgrade` emite estos códigos. Los archivos del proyecto perm
 
 ## Proyecto y Composer
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `UPGRADE_PROJECT_UNSAFE`, `UPGRADE_PROJECT_INVALID` | El directorio del proyecto no existe, es un enlace o carece de un archivo obligatorio como `docara.json`. **Cómo resolverlo:** Ejecuta el comando desde el directorio del sitio. |
 | `PROJECT_LOCAL_RUNTIME_REQUIRED` | Faltan `composer.json`, `composer.lock` y `vendor/` en el proyecto porque Docara se instaló en otra ubicación. **Cómo resolverlo:** Desde el directorio del sitio, ejecuta `composer require simai/docara:^3.0` y vuelve a intentarlo. El motor anterior permanece intacto. |
@@ -33,7 +33,7 @@ El comando `docara upgrade` emite estos códigos. Los archivos del proyecto perm
 
 Antes de sustituir la versión instalada, Docara compila y verifica el sitio en una copia del proyecto.
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `UPGRADE_CANDIDATE_CHECK_FAILED` | En la versión nueva ha fallado `doctor`, `validate`, la compilación o `verify-static`. El mensaje contiene los detalles. **Cómo resolverlo:** Corrige el problema del proyecto o conserva la versión actual. |
 | `UPGRADE_CANDIDATE_INCOMPLETE`, `UPGRADE_CANDIDATE_INVALID` | No se ha completado la compilación de la copia del proyecto con la versión nueva. **Cómo resolverlo:** Vuelve a ejecutar `docara upgrade`. |
@@ -41,7 +41,7 @@ Antes de sustituir la versión instalada, Docara compila y verifica el sitio en 
 
 ## Plan y aplicación
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `UPGRADE_PLAN_ID_INVALID` | El identificador que recibe `--apply` difiere del que generó `--dry-run`. **Cómo resolverlo:** Copia `plan_sha256` del resultado de `--dry-run`. |
 | `UPGRADE_PLAN_NOT_FOUND`, `UPGRADE_PLAN_INVALID`, `UPGRADE_PLAN_HASH_MISMATCH` | El plan ha cambiado o no se encuentra. **Cómo resolverlo:** Vuelve a ejecutar `--dry-run`. |
@@ -52,7 +52,7 @@ Antes de sustituir la versión instalada, Docara compila y verifica el sitio en 
 
 ## Reversión
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `UPGRADE_ROLLBACK_ID_INVALID` | El identificador de reversión no es válido. **Cómo resolverlo:** Usa `latest` o el valor `rollback_id` de la salida de `--apply`. |
 | `UPGRADE_ROLLBACK_UNAVAILABLE` | No hay ninguna actualización que se pueda revertir. **Cómo resolverlo:** El proyecto ya está en la versión anterior. |

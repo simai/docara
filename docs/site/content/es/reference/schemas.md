@@ -27,7 +27,7 @@ Los esquemas JSON describen los archivos de configuración y los archivos auxili
 | `docara.documentation_status.v1` | `build_<environment>.docara/documentation-status.json` | Informe generado que indica si la documentación está al día con el código fuente |
 | `docara.authoring.v1` | `docara.authoring.json` | [Perfiles de página](/es/authoring/page-profiles/) para `docara validate page` |
 
-Hay otro archivo del proyecto que carece de esquema de Docara. El archivo `page-weight.json` fija los límites de peso de las páginas para el script `verify-page-weight.php`. Consulta [Verificar la compilación](/es/build/verify/). El formato de `redirects.json` se describe en [Redirecciones](/es/authoring/redirects/) y el de `lang.json` en [Textos de interfaz en lang.json](/es/reference/lang-json/).
+Hay otro archivo del proyecto que carece de esquema de Docara. El archivo `page-weight.json` fija los límites de peso de las páginas para el script `verify-page-weight.php`. Consulta [Verifica la compilación](/es/build/verify/). El formato de `redirects.json` se describe en [Redirecciones](/es/authoring/redirects/) y el de `lang.json` en [Textos de interfaz en lang.json](/es/reference/lang-json/).
 
 ## Ejemplos de validación
 

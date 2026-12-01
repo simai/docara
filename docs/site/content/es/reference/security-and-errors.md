@@ -47,6 +47,6 @@ La [referencia de códigos de error](/es/reference/errors/) recoge la causa y la
 - [Páginas y Markdown](/es/reference/errors/content/): front matter, bloques, componentes, enlaces e imágenes.
 - [Configuración del sitio](/es/reference/errors/site/): redirecciones, idiomas, `lang.json`, búsqueda, efectos y página 404.
 - [Actualizar Docara](/es/reference/errors/upgrade/).
-- [Verificar la compilación](/es/reference/errors/verify-static/): diagnósticos de `verify-static`, como `@missing-fragment` y `@duplicate-html-id`.
+- [Verifica la compilación](/es/reference/errors/verify-static/): diagnósticos de `verify-static`, como `@missing-fragment` y `@duplicate-html-id`.
 
 El código exacto facilita el diagnóstico. Corrige el archivo fuente, vuelve a compilar y [verifica el resultado](/es/build/verify/). Evita editar a mano el directorio `build_*`.

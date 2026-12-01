@@ -8,7 +8,7 @@ tags: [error, errores, código-de-error, diagnóstico]
 Cuando una compilación o un comando se detiene, Docara muestra un código entre corchetes y una explicación breve en inglés:
 
 ```text
-[FRONT_MATTER_KEY_UNKNOWN] Supported keys: title, description, ... Source [content/ru/start.md], line [3], column [1].
+[FRONT_MATTER_KEY_UNKNOWN] Supported keys: title, description, ... Source [content/es/start.md], line [3], column [1].
 ```
 
 El código se mantiene entre versiones e idiomas, por lo que puedes usarlo para buscar la causa. El texto que sigue al código identifica el archivo, la línea o el campo que debes corregir. Los comandos con `--json` devuelven el mismo identificador en el campo `code` de la lista de diagnósticos.
@@ -23,7 +23,7 @@ Cada error tiene un código estable, un nivel, una ruta segura al archivo, un JS
 docara doctor --json
 docara atlas --json
 docara inspect smart ui.dropdown --json
-docara inspect page /ru/start/component-model/ --json
+docara inspect page /es/start/component-model/ --json
 docara schema smart --json
 ```
 
@@ -50,7 +50,7 @@ Si el diagnóstico señala un archivo, corrige primero la ruta, el campo o la l�
 
 Estos códigos se pueden encontrar en cualquier proyecto. Se refieren a la validación de los archivos de configuración y de la estructura de directorios.
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `JSON_INVALID` | El JSON del archivo de configuración contiene un error de sintaxis como una coma de más o de menos, comillas simples o un comentario. **Cómo resolverlo:** Abre el archivo indicado y corrige la sintaxis. Un editor con validación de JSON señalará el lugar exacto. |
 | `JSON_OBJECT_REQUIRED` | El archivo contiene una lista, una cadena o un número en lugar de un objeto `{...}`. **Cómo resolverlo:** Encierra la configuración entre llaves. |

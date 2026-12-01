@@ -23,7 +23,7 @@ Casi todos los códigos de esta página indican una discrepancia entre el archiv
 
 ## Archivo de bloqueo
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `FRAMEWORK_LOCK_MISSING`, `FRAMEWORK_LOCK_PATH_INVALID` | No existe el archivo indicado por `framework_lock`. **Cómo resolverlo:** Copia el archivo del paquete como se indica arriba y comprueba la ruta en `docara.json`. |
 | `FRAMEWORK_LOCK_JSON_INVALID` | El archivo de bloqueo contiene JSON no válido. **Cómo resolverlo:** Recupéralo del historial del proyecto o sustitúyelo por el archivo del paquete. |
@@ -37,7 +37,7 @@ Casi todos los códigos de esta página indican una discrepancia entre el archiv
 
 ## Invocación de componentes
 
-| Código | Causa y cómo resolverlo |
+| Código | Causa y solución |
 | --- | --- |
 | `FRAMEWORK_PRESET_UNKNOWN` | El componente de SIMAI Framework no tiene un ajuste predefinido con ese nombre. **Cómo resolverlo:** Consulta los nombres en `docara inspect smart <componente> --json` o elimina `preset`. |
 | `FRAMEWORK_PRESET_INVALID` | El valor de `preset` no es una cadena. **Cómo resolverlo:** Utiliza `"preset": "nombre"`. |

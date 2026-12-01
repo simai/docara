@@ -1,0 +1,12 @@
+{
+  "schema": "docara.schema_descriptions.v1",
+  "locale": "ar",
+  "fields": {
+    "framework-lock.schema.json#/properties/package_projections": "حزم مكوّنات المنتج المتاحة إلى جانب الإطار، ولكل حزمة مسار مستقل. يُستخدم اسم الحزمة مفتاحًا، ويحدّد إيصال الحزمة الإصدار المستخدَم.",
+    "framework-lock.schema.json#/$defs/package_projection": "حزمة مكوّنات منتج يحدّدها إيصال الحزمة (الإصدار 1 من simai.framework.product-package-receipt).",
+    "framework-lock.schema.json#/$defs/package_projection/properties/requires": "إصدار الإطار المجاني الذي بُنيت به الحزمة. يقابل الحقل framework.release في الإيصال ويجب أن يطابق runtime.pair_id.",
+    "framework-lock.schema.json#/$defs/package_projection/properties/mount": "مسار إتاحة الحزمة: _docara/framework-packages/<اسم الحزمة>/<مراجعة مصدر الحزمة>.",
+    "framework-lock.schema.json#/$defs/ui_smart_source/properties/tree": "تشير القيمة smart إلى المستودع المستقل simai/ui-smart في الإصدار الأول من ملف قفل الإصدار. وتشير distr/smart إلى مجلد داخل إصدار ui نفسه وتستخدم إيداع ui ذاته في الإصدار الثاني من ملف القفل."
+  },
+  "derived_defaults": {}
+}

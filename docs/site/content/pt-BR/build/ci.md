@@ -46,7 +46,7 @@ Este fluxo compila o site a cada alteração no ramo `main` e o publica no GitHu
 Antes da primeira execução, ative a publicação em **Settings → Pages → Source: GitHub Actions**. Depois, salve o arquivo `.github/workflows/docs.yml`:
 
 ```yaml {title=".github/workflows/docs.yml"}
-name: Documentation
+name: Documentação
 
 on:
   push:

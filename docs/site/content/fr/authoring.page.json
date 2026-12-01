@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Rédiger des pages",
+  "description": "Rédigez des pages Docara en Markdown, organisez-les dans le menu, proposez plusieurs langues et conservez les anciennes adresses.",
+  "navigation": {
+    "order": 20
+  }
+}

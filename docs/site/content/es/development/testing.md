@@ -70,7 +70,7 @@ El catálogo de componentes legible por máquinas se deriva de la compilación y
 
 ### Peso y carga de las páginas
 
-El registro `build_production.docara/performance.json` detalla por página los estilos, las fuentes y los scripts de carga inmediata, el número de solicitudes, el tamaño y los archivos compartidos más grandes. `verify-static` recalcula los datos y rechaza tamaños o hashes desactualizados. Los umbrales se definen en `verify-page-weight.php`; consulta [Peso de la página](/es/build/verify/#peso-de-la-página). Ajústalos a partir de mediciones de tu proyecto: una referencia, una página de presentación y un sitio sencillo tienen necesidades distintas.
+El registro `build_production.docara/performance.json` detalla por página los estilos, las fuentes y los scripts de carga inmediata, el número de solicitudes, el tamaño y los archivos compartidos más grandes. `verify-static` recalcula los datos y rechaza tamaños o hashes desactualizados. Los umbrales se definen en `verify-page-weight.php`; consulta [Peso de la página](/es/build/verify/#peso-de-las-páginas). Ajústalos a partir de mediciones de tu proyecto: una referencia, una página de presentación y un sitio sencillo tienen necesidades distintas.
 
 ### Contexto de lectura
 

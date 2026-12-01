@@ -479,7 +479,7 @@ quadrantChart
 
 ### 流量
 
-`sankey-beta` 展示数量如何在不同阶段间流动，带宽代表流量。标签请使用拉丁字母，使用西里尔字母会导致图表无法绘制。
+`sankey-beta` 展示数量如何在不同阶段间流动，带宽代表流量。标签请使用拉丁字母，使用西里尔字母会导致图表无法绘制。 本例中，Markdown 页面（Markdown pages）、页面设置（Page settings）和图片（Images）进入构建阶段（Build），输出 HTML 页面（HTML pages）、搜索索引（Search index）和静态资源（Assets）。
 
 :::example {label="图表"}
 ```markdown

@@ -64,4 +64,4 @@ tags: [section-json, page-json, front-matter, settings, fields]
 
 ## Markdown のメタデータ
 
-Markdown ページ先頭のメタデータ（フロントマター）で指定できるキーは、`title`、`description`、`tags`、`draft`、`noindex`、`translation_key`、`profile`、`composition_recipe` です。各キーの説明は [Markdown](/ja/authoring/markdown/#метаданные-страницы) を参照してください。
+Markdown ページ先頭のメタデータ（フロントマター）で指定できるキーは、`title`、`description`、`tags`、`draft`、`noindex`、`translation_key`、`profile`、`composition_recipe` です。各キーの説明は [Markdown](/ja/authoring/markdown/#ページのメタデータ) を参照してください。

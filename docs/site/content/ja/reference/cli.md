@@ -100,7 +100,7 @@ php vendor/bin/docara upgrade --rollback=<id|latest> --json
 - `--rollback` はネットワークを使わず、ID または `latest` で指定した更新を取り消します。
 - `--json` は結果を JSON で出力します。
 
-別のメジャーバージョン、可変参照、古くなった計画は拒否されます。別のメジャーバージョンを要求すると `MAJOR_UPGRADE_REQUIRED` が返ります。[2.x から 3.0 への移行](/ja/build/update/#переход-с-2-x-на-3-0)を参照してください。
+別のメジャーバージョン、可変参照、古くなった計画は拒否されます。別のメジャーバージョンを要求すると `MAJOR_UPGRADE_REQUIRED` が返ります。[2.x から 3.0 への移行](/ja/build/update/#2-x-から-3-0-への移行)を参照してください。
 
 ## `update`
 
@@ -179,7 +179,7 @@ php vendor/bin/docara scaffold <kind> <id> [--locale=ja] [--title="..."] \
 php vendor/bin/docara scaffold --apply=<plan-sha256> [--json]
 ```
 
-ひな形のハッシュ付き計画を作り、明示的な操作で適用します。種類は `smart`、`design`、`page`。`id` は成果物の ID または言語ルートからのページパスです。ページの場合は `--dry-run` を省略すると、その種類のテンプレートからすぐに作成します。`<route>` を省略すると、種類とタイトルから `how-to/rotate-the-keys` のような URL を生成します。[ページプロファイル](/ja/authoring/page-profiles/#новая-страница-по-типу)を参照してください。
+ひな形のハッシュ付き計画を作り、明示的な操作で適用します。種類は `smart`、`design`、`page`。`id` は成果物の ID または言語ルートからのページパスです。ページの場合は `--dry-run` を省略すると、その種類のテンプレートからすぐに作成します。`<route>` を省略すると、種類とタイトルから `how-to/rotate-the-keys` のような URL を生成します。[ページプロファイル](/ja/authoring/page-profiles/#種類を指定してページを作成する)を参照してください。
 
 - `--locale` はページの登録済み言語です。既定はサイトの既定言語です。
 - `--title` はページタイトルです。

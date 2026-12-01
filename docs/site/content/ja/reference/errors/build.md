@@ -5,36 +5,36 @@ tags: [error, build, page, path, build-folder]
 
 # ビルドエラー
 
-これらのエラーは、Docaraがプロジェクトを読み込み、結果を記録する際に、コマンド `build`、`serve` および1ページの再ビルド（`build --page`）が発生したときに発生します。ページ内のテキストに関するエラーについては、[「ページおよびMarkdownのエラー」](/ja/reference/errors/content/)セクションで別途説明しています。
+Docara がプロジェクトを読んで結果を書き込むときに、`build`、`serve`、1ページの再ビルド（`build --page`）で発生するエラーです。本文に関するエラーは[ページと Markdown のエラー](/ja/reference/errors/content/)を参照してください。
 
 ## プロジェクトのルートとパス
 
-プロジェクトのルートは`docara.json`フォルダです。すべての設定内のパスは、このフォルダに対して相対的に記述されます。
+プロジェクトのルートは `docara.json` があるディレクトリです。設定内のパスはすべてここからの相対パスです。
 
 | コード | 原因と対処方法 |
 | --- | --- |
 | `ROOT_NOT_FOUND`, `PORTABLE_ROOT_INVALID` | プロジェクトフォルダが存在しないか、読み取りが不可能です。**対処方法:** `docara.json`のフォルダ内からコマンドを実行するか、そのパスを指定してください。 |
-| `ROOT_PATH_INVALID` | プロジェクトのパスが空または`..`を含んでいます。**対処方法:** プロジェクトフォルダのパスを指定してください。上層ディレクトリへの移動は含めず、絶対パスで指定してください。 |
-| `ABSOLUTE_PATH_FORBIDDEN` | 設定では絶対パスが指定されています。たとえば `/Users/…/content` です。**対処方法:** プロジェクトのルートから相対パスに変更してください。たとえば `content/ru`。 |
-| `RELATIVE_PATH_INVALID` | 設定内のパスが空または逆のスラッシュ（`\`）を含んでいます。**対処方法:** `/` を使用してパスを記述してください: `content/ru`。 |
+| `ROOT_PATH_INVALID` | プロジェクトのパスが空か `..` を含んでいます。 **対処方法:** 上位ディレクトリへの移動を含まないパスでプロジェクトのディレクトリを指定してください。 |
+| `ABSOLUTE_PATH_FORBIDDEN` | 設定内に `/Users/…/content` などの絶対パスが指定されています。 **対処方法:** `content/ja` のようにプロジェクトルートからの相対パスを指定してください。 |
+| `RELATIVE_PATH_INVALID` | 設定のパスが空、またはバックスラッシュ `\` を含んでいます。 **対処方法:** `content/ja` のように区切りに `/` を使ってください。 |
 | `PORTABLE_FILE_READ_FAILED` | ページファイルが読み込めません。**対処方法:** ファイルが存在し、読み取り可能であることを確認してください。 |
 
 ## 設定レイヤー
 
-設定値は `docara.json`、`section.json`、`<ページ>.page.json` を組み合わせて決めます。設定グループをリセットする方法は、[サイト、セクション、ページ](/ja/settings/levels-and-inheritance/#порядок-наследования)を参照してください。
+設定値は `docara.json`、`section.json`、`<ページ>.page.json` を組み合わせて決めます。設定グループをリセットする方法は、[サイト、セクション、ページ](/ja/settings/levels-and-inheritance/#継承の順序)を参照してください。
 
 | コード | 原因と対処方法 |
 | --- | --- |
 | `CONFIGURATION_ROOT_INVALID` | 設定ファイルはJSONオブジェクトではありません。たとえば、配列または文字列です。**対処方法:** ファイルの先頭に`{`を、末尾に`}`を追加してください。 |
 | `RESET_DIRECTIVE_INVALID` | `$reset` は `true` として指定されていないか、または `$value` の周辺に他のキーがある。**対処方法:** 他のキーなしに `{"$reset": true}` または `{"$reset": true, "$value": {…}}` を記述してください。 |
 
-## 1ページの再構成
+## 1ページの再ビルド
 
 `docara build --page /ja/section/page/`は、既に完成した完全なビルドの上に1つのページだけを再構築します。完全なビルドが古くなっているか、他のページに影響を与える変更が行われた場合、そのコマンドは停止し、サイトが半分古い状態に残らないようにします。
 
 | コード | 原因と対処方法 |
 | --- | --- |
-| `PORTABLE_PAGE_SELECTOR_INVALID` | ページのアドレスは公開アドレスとして記録されていません。**対処方法:** `/` で始まり、`/ru/components/inline/badge/` で終えるようにアドレスを指定してください。 |
+| `PORTABLE_PAGE_SELECTOR_INVALID` | ページの URL が公開 URL の形式ではありません。 **対処方法:** `/ja/components/inline/badge/` のように先頭と末尾に `/` がある URL を指定してください。 |
 | `PORTABLE_PAGE_NOT_FOUND` | 最新の完全なビルドでは、そのアドレスを持つページが存在しません。たとえば、新たに追加またはリネームしたページのケースです。**対処方法:** 完全なビルドを実行してください。 |
 | `PORTABLE_INCREMENTAL_BUILD_PURPOSE_CHANGED` | 完成されたビルドは、別の環境用に作成されました。**対処方法:** 必要な環境用に完全なビルドを実行し、その後、ページを再ビルドしてください。 |
 | `PORTABLE_INCREMENTAL_ENGINE_CHANGED` | 完全なビルド後にDocaraまたはその依存関係が更新されました。**対処方法:** 完全なビルドを実行してください。 |
@@ -66,12 +66,12 @@ Docara は一時ディレクトリでサイトをビルドし、完了してか�
 | `DESTINATION_ROLLBACK_PREPARE_FAILED`, `DESTINATION_PROMOTION_FAILED` | 新しいビルドを古いビルドの場所に置き換えることができませんでした。古いビルドが復元されました。**対処方法:** フォルダのアクセス権を確認し、そのフォルダを保持しているプログラムをすべて終了した後、再試行してください。 |
 | `DESTINATION_PROMOTION_AND_RESTORE_FAILED` | 新しいビルドを元の場所に置くことができず、古いバージョンを元に戻すこともできませんでした。**対処方法:** 完全なビルドを再実行してください。その前に、ビルドディレクトリを公開しないでください。 |
 | `DESTINATION_ROLLBACK_CLEANUP_FAILED` | ビルドは完了しましたが、以前のビルドの一時コピーを削除できませんでした。**対処方法:** ビルドディレクトリの近くに存在する`<出力ディレクトリ>.docara-rollback`または`<出力ディレクトリ>.docara.rollback`ディレクトリを手動で削除してください。 |
-| `DESTINATION_CANDIDATE_INVALID` | 新しいビルドの一時フォルダが消えたり、その中にはクイットンが存在しません。**対処方法:** ビルドを再実行してください。同じプロジェクトについて2つのビルドを同時に実行しないでください。 |
-| `PORTABLE_BUILD_IN_PROGRESS` | 同いディレクトリで別のビルドが進行しています。たとえば、`serve` と `build` が同時に実行されます。2つ目のビルドはすぐに停止し、変更は行われません。**対処方法:** 1つ目のビルドが終了するのを待ち、その後2つ目のビルドを再実行してください。ビルドディレクトリの隣に存在する`<出力ディレクトリ>.docara-lock`ファイルは削除する必要はありません。 |
+| `DESTINATION_CANDIDATE_INVALID` | 新しいビルドの一時ディレクトリが消失したか、ビルド記録がありません。 **対処方法:** ビルドをやり直し、同じプロジェクトの複数のビルドを同時に実行しないでください。 |
+| `PORTABLE_BUILD_IN_PROGRESS` | 同じ出力ディレクトリに対して別のビルドが実行中です。たとえば `serve` と `build` を同時に起動した場合、2つ目は何も変更せず停止します。 **対処方法:** 先のビルドの終了後に2つ目を再実行してください。出力ディレクトリの隣にある `<出力ディレクトリ>.docara-lock` は削除しないでください。 |
 | `PORTABLE_BUILD_LOCK_FAILED` | ファイル `<出力ディレクトリ>.docara-lock`を開けませんでした。このファイルは、進行中のビルドを示しています。**対処方法:** プロジェクトフォルダ内の書き込み権限を確認した後、再試行してください。 |
 | `BUILD_PURPOSE_UNSUPPORTED` | `verify-static`は、公開用でないビルド（たとえば`serve`コマンドで生成されたもの）を検証します。**対処方法:** `docara build production`コマンドでサイトをビルドし、そのビルドを検証してください。 |
-| `PORTABLE_DIAGNOSTIC_WRITE_FAILED`, `PORTABLE_PERFORMANCE_RECEIPT_WRITE_FAILED` | ビルドのログを記録できませんでした。**対処方法:** ディスク上のディスク空間と書き込み許可を確認の上、再試行してください。 |
-| `PORTABLE_PERFORMANCE_HTML_INVALID`, `PORTABLE_PERFORMANCE_PAGE_INVALID`, `PORTABLE_PERFORMANCE_PAGE_UNSAFE`, `PORTABLE_PERFORMANCE_RESOURCE_OUTSIDE_BASE`, `PORTABLE_PERFORMANCE_RESOURCE_TRAVERSAL`, `PORTABLE_PERFORMANCE_RESOURCE_UNSAFE`, `PORTABLE_PERFORMANCE_RESOURCE_URL_INVALID`, `PORTABLE_VENDOR_SELECTION_INPUT_INVALID` | ページの重さに関するレポートは、参照しているページやファイルを確認できませんでした。ファイルが存在しなかった、または`base_url`を越えており、または参照先として設定されている可能性があります。**対処方法:** `docara.json`内の`base_url`およびプロジェクトのテンプレートでファイルへの参照を確認した後、完全なビルドを実行してください。 |
+| `PORTABLE_DIAGNOSTIC_WRITE_FAILED`, `PORTABLE_PERFORMANCE_RECEIPT_WRITE_FAILED` | ビルドレポートを書き込めませんでした。 **対処方法:** ディスクの空き容量と書き込み権限を確認してから再試行してください。 |
+| `PORTABLE_PERFORMANCE_HTML_INVALID`, `PORTABLE_PERFORMANCE_PAGE_INVALID`, `PORTABLE_PERFORMANCE_PAGE_UNSAFE`, `PORTABLE_PERFORMANCE_RESOURCE_OUTSIDE_BASE`, `PORTABLE_PERFORMANCE_RESOURCE_TRAVERSAL`, `PORTABLE_PERFORMANCE_RESOURCE_UNSAFE`, `PORTABLE_PERFORMANCE_RESOURCE_URL_INVALID`, `PORTABLE_VENDOR_SELECTION_INPUT_INVALID` | ページ容量のレポートが、ビルド済みページまたはそこから参照するファイルを解析できません。ファイルが消失した、`base_url` の外を指す、またはリンクになった可能性があります。 **対処方法:** `docara.json` の `base_url` とプロジェクトテンプレート内のファイル参照を確認し、フルビルドしてください。 |
 
 ## 関連項目
 

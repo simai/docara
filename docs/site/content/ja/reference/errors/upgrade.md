@@ -13,7 +13,7 @@ description: "docara upgrade がバージョン選択、更新候補の検証、
 | `UPGRADE_ACTION_CONFLICT` | `--check`、`--dry-run`、`--apply`、`--rollback` の複数の操作を指定しています。 **対処方法:** 操作を1つだけ指定してください。 |
 | `UPGRADE_TARGET_VERSION_INVALID` | `--to` に安定版の正確な番号 `X.Y.Z` ではなく、ブランチ、バージョン範囲、`latest`、プレリリースを指定しています。 **対処方法:** `--to=3.7.0` のような正確な番号を指定してください。 |
 | `UPGRADE_CURRENT_VERSION_INVALID` | `composer.lock` のインストール済み Docara バージョンを認識できません。 **対処方法:** `composer install` を実行して再試行してください。 |
-| `MAJOR_UPGRADE_REQUIRED` | 2.x のプロジェクトに 3.x を指定するなど、異なるメジャーバージョンを要求しています。自動更新はできません。 **対処方法:** [2.x から 3.0 への移行](/ja/build/update/#переход-с-2-x-на-3-0)の手順に従って手動で移行してください。 |
+| `MAJOR_UPGRADE_REQUIRED` | 2.x のプロジェクトに 3.x を指定するなど、異なるメジャーバージョンを要求しています。自動更新はできません。 **対処方法:** [2.x から 3.0 への移行](/ja/build/update/#2-x-から-3-0-への移行)の手順に従って手動で移行してください。 |
 | `UPGRADE_DOWNGRADE_FORBIDDEN` | 現在より古いバージョンを要求しています。 **対処方法:** 元に戻すには `docara upgrade --rollback=latest` を使ってください。 |
 | `UPGRADE_TARGET_RESOLUTION_MISMATCH` | Composer が指定とは異なるバージョンを選びました。通常は `composer.json` の制約が原因です。 **対処方法:** `composer.json` の `simai/docara` の制約を確認してください。 |
 | `UPGRADE_ENGINE_ADOPTION_REQUIRED` | エンジンの所有権記録（`.docara/engine`）に対応する前のプロジェクトです。 **対処方法:** 一度だけ `docara update --dry-run --adopt --json` を実行して計画を確認し、`docara update --apply --json` を実行してから `upgrade` を再試行してください。 |

@@ -94,7 +94,7 @@ tags: [error, scaffold, preview, qa, documentation, mcp, sdk]
 | `DOCUMENTATION_EXAMPLE_CASES_MISSING` | ページには、通知で示された例が含まれていません。**対処方法:** 通知で示された例を追加してください。 |
 | `DOCUMENTATION_EXCLUSION_REASON_REQUIRED` | そのエンティティは理由なく除外されました。**対処方法:** 除外の理由を記述してください。 |
 | `DOCUMENTATION_REVIEW_INVALID` | 認識できない検証タイプが`--review`に存在します。**対処方法:** `ai_verified`または`human_reviewed`を指定してください。 |
-| `DOCUMENTATION_STATUS_FILTER_INVALID` | 不明なステータスが `--status` で発生しました。**対処方法:** [「ステータス」](/ja/authoring/documentation-tracking/#статусы) のセクションからステータスを取得してください。 |
+| `DOCUMENTATION_STATUS_FILTER_INVALID` | 不明なステータスが `--status` で発生しました。**対処方法:** [「ステータス」](/ja/authoring/documentation-tracking/#ステータス) のセクションからステータスを取得してください。 |
 | `DOCUMENTATION_LOCK_INVALID`, `DOCUMENTATION_LOCK_DUPLICATE`, `DOCUMENTATION_LOCK_SOURCE_LOCALE_MISMATCH` | `documentation.lock.json`が損傷しています。その中でエンティティが2回記録されているか、言語設定と一致していない可能性があります。**対処方法:**ファイルを手動で編集しないでください。履歴からファイルを復元し、コマンド `docara documentation accept` で変更を適用してください。 |
 | `DOCUMENTATION_LINKAGE_NOT_CONFIGURED` | コマンド `docara documentation linkage` が実行されていますが、どのソースにも `linkage` が存在しません。**対処方法:** `documentation_tracking.sources` に `linkage` をソースに追加してください。 |
 | `DOCUMENTATION_LINKAGE_INVENTORY_INVALID`, `DOCUMENTATION_LINKAGE_CHANGES_INVALID`, `DOCUMENTATION_LINKAGE_JOURNAL_INVALID` | コンポーネント一覧、変更報告書または変更ログがSIMAI Frameworkの形式でない、損傷している、またはプロジェクト外に存在する場合。**対処方法:** 変更なしでバージョンファイル（`simai.framework.unit-inventory`、`simai.framework.unit-change-report`、または`simai.change-journal`）をコピーしてください。 |

@@ -70,7 +70,7 @@ Markdownブロックは`:::名前`で始まり、`:::`で終了します。
 | `MARKDOWN_STEPS_ORDERED_LIST_REQUIRED` | [ステップ](/ja/components/blocks/steps/) には正確に1つの番号付きリストが含まれていません。**対処方法:** ブロック内に1つのリスト（`1.`、`2.`、`3.`）を残してください。 |
 | `MARKDOWN_TABS_ITEMS_REQUIRED` | [tabs](/ja/components/blocks/tabs/) では2つのタブ未満です。タブは3段階の見出しで構成され、その下にテキストが表示されます。**対処方法:** 2つ以上の見出し`###`を追加し、その中身を設定してください。 |
 | `MARKDOWN_TABS_ITEM_INVALID` | タブにラベルまたは内容がありません。 **対処方法:** 各 `###` 見出しにタイトルを付け、その下に内容を記述してください。 |
-| `MARKDOWN_TABS_DEFAULT_NOT_FOUND` | [tabs](/ja/components/blocks/tabs/) でパラメータ `default` は、ブロックに存在しないタブを指します。メッセージはブロックのタブの名前を一覧表示します。**対処方法:** ブロックのタブの署名またはその名前を指定してください。署名は小文字で、置き換え文字はハイフンに変更してください。 |
+| `MARKDOWN_TABS_DEFAULT_NOT_FOUND` | [tabs](/ja/components/blocks/tabs/) の `default` が存在しないタブを指しています。メッセージにはブロック内のタブ名が表示されます。 **対処方法:** タブのラベルか、ラベルを小文字にして記号をハイフンに置き換えた名前を指定してください。 |
 | `MARKDOWN_TREE_LIST_REQUIRED` | [Tree](/ja/components/blocks/tree/) には内蔵された箇条書きリストが含まれていません。**対処方法:** ブロック内に1つのリスト `-` を保持し、その中に階層的な項目を含めます。 |
 | `MARKDOWN_FIGURE_IMAGE_REQUIRED` | [figure](/ja/components/images-and-files/figure/) に画像が1枚だけ含まれていないか、余分なテキストがあります。 **対処方法:** 画像は1枚にし、必要な場合だけキャプションを1段落追加してください。 |
 | `MARKDOWN_MEDIA_CONTENT_REQUIRED` | [media](/ja/components/images-and-files/media/) には画像またはテキストがありません。**対処方法:** 画像とその周辺にテキストを追加してください。 |
@@ -135,7 +135,7 @@ Markdownブロックは`:::名前`で始まり、`:::`で終了します。
 | `MARKDOWN_EXAMPLE_HTML_REQUIRED` | CSSまたはJavaScriptはありますが、HTMLはありません。**対処方法:** コードブロック`html`を追加してください。 |
 | `MARKDOWN_EXAMPLE_SOURCE_COMBINATION_INVALID` | Markdown と HTML、CSS、または JavaScript の混在例。**対処方法:** 2つの別々の例を作成してください。 |
 | `MARKDOWN_EXAMPLE_SOURCE_DUPLICATE` | 同じ言語のコードブロックが2つあります。 **対処方法:** 1つのブロックにまとめてください。 |
-| `MARKDOWN_EXAMPLE_LABEL_INVALID` | サンプルの署名が空です。**対処方法:** 署名を記入するか、属性を削除してください。 |
+| `MARKDOWN_EXAMPLE_LABEL_INVALID` | 実行例のラベルが空です。 **対処方法:** ラベルを入力するか、属性を削除してください。 |
 | `MARKDOWN_EXAMPLE_PREVIEW_INVALID` | `preview` は `auto`、`inline` または `sandbox` に等しくない。**対処方法:** 3つの値のいずれかを指定してください。 |
 | `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED` | `preview=inline`が指定されていますが、サンプルはスクリプトまたはスタイルを実行したり、テーマを変更したり（`theme_switch=true`）するか、デスクトップ用に作成されています（`viewport=desktop`）。その場合、独立したフレームが必要です。**対処方法:** `preview=inline`を削除するか、`preview=sandbox`を指定してください。 |
 | `MARKDOWN_EXAMPLE_ID_INVALID` | `examples/` の例を指す `id` が不正です。 **対処方法:** `examples/` からの相対パスを小文字で記述し、区切りに `/` を使ってください。 |
@@ -145,7 +145,7 @@ Markdownブロックは`:::名前`で始まり、`:::`で終了します。
 | `MARKDOWN_EXAMPLE_LOG_REQUIRED` | 例に`log_open`または`log_console=false`がありますが、ログは含まれていません。**対処方法:** `log`でイベントを指定するか、`log_console=true`を有効にするか、その他の場合、このパラメータを削除してください。 |
 | `MARKDOWN_EXAMPLE_PAGE_SOURCE_INVALID` | 例ページではタブが存在しないか、タブが空または重複しているか、または最初の`###`の前にテキストが含まれている。**対処方法:** `### ファイル名`でブロックを開始し、各見出しの下に`:::code`ブロックを設定してください。 |
 | `MARKDOWN_EXAMPLE_PROJECT_CONTEXT_REQUIRED` | `id`の例はビルドプロジェクト外で使用されています。**対処方法:** サイトディレクトリ内の`docara build`でページをビルドしてください。 |
-| `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE` | ページ上の2つの例が同じ識別子を共有しています。**対処方法:** 例に異なる `id` または署名を割り当ててください。 |
+| `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE` | 2つの実行例に同じ識別子が使われています。 **対処方法:** 例ごとに別の `id` またはラベルを指定してください。 |
 | `MARKDOWN_EXAMPLE_INLINE_ID_CHECK_FAILED` | ページを解析できず、例の確認が不可能です。**対処方法:** サンプルの近くでビルドが報告したマークアップのエラーを修正してください。 |
 
 ## ランディングページブロック
@@ -177,7 +177,7 @@ Markdownブロックは`:::名前`で始まり、`:::`で終了します。
 | `MARKDOWN_HERO_EFFECT_DATA_UNSAFE` | `effect_data` — 絶対パス、`..`付きパス、参照、ファイルが`.json`でない、またはアドレスから取得したエフェクトの名前が`id`に一致しない。**対処方法:** サイトフォルダにファイル`.json`を配置し、その相対パスを指定してください。 |
 | `MARKDOWN_HERO_EFFECT_MEDIA_CONFLICT` | バックグラウンド効果とバックグラウンド画像を同時に使用しない。**対処方法:** どちらか一方だけを使用してください。 |
 
-バックグラウンド効果のコードは`docara.json`に依存しており、[バックグラウンド効果](/ja/reference/errors/site/#фоновые-эффекты)のセクションで説明されています。
+バックグラウンド効果のコードは`docara.json`に依存しており、[バックグラウンド効果](/ja/reference/errors/site/#背景エフェクト)のセクションで説明されています。
 
 ### Features, logos, CTA, showcase, promo, columns, surface
 
@@ -267,10 +267,10 @@ Docaraがページをブロックに分割し、各開いているブロック�
 | `DOCUMENT_IR_EXAMPLE_UNCLOSED` | [例](/ja/components/blocks/example/) には終端行 `:::` がありません。**対処方法:** 例の最後のコードブロックの後にその行を追加してください。 |
 | `DOCUMENT_HTML_COMMENT_UNCLOSED` | コメント `<!--` は閉じられていません。**対処方法:** `-->` を追加してください。 |
 | `DOCUMENT_DIRECTIVE_LIMIT_EXCEEDED` | ページのブロック数が128個を超えています。 **対処方法:** ページを分割してください。 |
-| `DOCUMENT_CONTAINER_CHILD_COUNT_MIN` | 空のポールまたはグリッドです。**対処方法:** コンテンツを追加するか、ブロックを削除してください。 |
+| `DOCUMENT_CONTAINER_CHILD_COUNT_MIN` | 帯またはグリッドが空です。 **対処方法:** 内容を追加するか、ブロックを削除してください。 |
 | `DOCUMENT_CONTAINER_CHILD_COUNT_MAX` | ブロック内に許容数を超える子要素があります。たとえば1つの帯に64枚を超えるカードがあります。 **対処方法:** 内容を複数のブロックに分けてください。 |
-| `DOCUMENT_CONTAINER_CHILD_FORBIDDEN`, `DOCUMENT_CONTAINER_SMART_CHILD_FORBIDDEN` | ブロック内部に含まれているが、そのブロックが受け入れない要素が含まれている：たとえば、ポールがポールに含まれている、または「インライン」を宣言していないプロジェクトコンポーネントなど。**対処方法:** ブロック内部に含まれる要素を外部に移動してください。どの要素がインラインで使用できるかは、ブロックのページに記載されています。 |
-| `DOCUMENT_CONTAINER_DEPTH_EXCEEDED` | ブロックが非常に深くネストされています。**対処方法:** ネストの深さを減らしてください。「ポール → セット → カード」が最も許容されるネストの深さです。 |
+| `DOCUMENT_CONTAINER_CHILD_FORBIDDEN`, `DOCUMENT_CONTAINER_SMART_CHILD_FORBIDDEN` | ブロック内に許可されていない子要素があります。たとえば帯の中に別の帯を置いたり、埋め込み可能として定義されていないプロジェクトコンポーネントを配置した場合です。 **対処方法:** 子ブロックを外に移してください。使用できる子要素は各ブロックのページで確認できます。 |
+| `DOCUMENT_CONTAINER_DEPTH_EXCEEDED` | ブロックの入れ子が深すぎます。 **対処方法:** 「帯 → グリッド → カード」が最も深い構成です。この範囲に収めてください。 |
 | `DOCUMENT_SMART_PROPS_JSON_INVALID` | コンポーネントのパラメーター — 修正されていないJSONです。**対処方法:** 引号とコンマを確認してください。 |
 | `DOCUMENT_SMART_PROPS_INVALID` | コンポーネントのパラメータが`{…}`オブジェクトとして記録されていません。**対処方法:** パラメータを{}（カッコ）で囲み直してください。 |
 | `DOCUMENT_IR_INPUT_INVALID` | ページをUTF-8としてテキストで読み込めませんでした。**対処方法:** ファイルをUTF-8で保存してください。 |

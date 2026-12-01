@@ -274,5 +274,5 @@ Docara はこれらの文字列をビルド時に英語またはロシア語で�
 ## 関連項目
 
 - [多言語サイト](/ja/authoring/multilingual-site/)：言語とフォールバックの仕組み
-- [lang.json のエラーコード](/ja/reference/errors/site/#строки-интерфейса-lang-json)
+- [lang.json のエラーコード](/ja/reference/errors/site/#インターフェース文字列-lang-json)
 - [背景エフェクト](/ja/components/layout/effects/)：一時停止ボタンのラベル

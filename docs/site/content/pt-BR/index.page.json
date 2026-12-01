@@ -1,0 +1,62 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Docara",
+  "description": "O Docara gera sites estáticos de documentação a partir de Markdown e JSON. Instalado pelo Composer, utiliza PHP e SIMAI Framework e pode ser publicado em qualquer hospedagem.",
+  "preset": "landing",
+  "layout": {
+    "container": {
+      "max": 7
+    },
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-wrap",
+              "items-center",
+              "content-main-between",
+              "gap-2"
+            ],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "p",
+                  "text": "Docara © 2026 Rim Zabarov",
+                  "utilities": [
+                    "m-0"
+                  ]
+                }
+              },
+              {
+                "id": "made-with",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "a",
+                  "text": "Feito com Docara",
+                  "href": "/pt-br/start/what-is-docara/",
+                  "aria_label": "O que é o Docara"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "hidden": true,
+    "order": 0
+  },
+  "search": {
+    "enabled": true,
+    "indexed": true
+  }
+}

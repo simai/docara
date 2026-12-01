@@ -100,7 +100,7 @@ Ein ausdrücklich gestartetes `upgrade` wählt und prüft eine kompatible stabil
 - `--rollback` macht ein angewendetes Update anhand seiner ID oder mit `latest` ohne Netzwerkzugriff rückgängig.
 - `--json` gibt das Ergebnis als JSON aus.
 
-Ein Wechsel der Hauptversion, eine veränderliche Referenz oder ein veralteter Plan werden abgelehnt. Bei einer anderen Hauptversion lautet der Fehler `MAJOR_UPGRADE_REQUIRED`. Siehe [Von 2.x auf 3.0 umsteigen](/de/build/update/#von-2-x-auf-3-0-umsteigen).
+Ein Wechsel der Hauptversion, eine veränderliche Referenz oder ein veralteter Plan werden abgelehnt. Bei einer anderen Hauptversion lautet der Fehler `MAJOR_UPGRADE_REQUIRED`. Siehe [Von 2.x auf 3.0 umsteigen](/de/build/update/#umstieg-von-2-x-auf-3-0).
 
 ## `update`
 

@@ -8,7 +8,7 @@ Crie um pagamento, encaminhe o comprador à página de pagamento e aguarde a not
 
 ## 1. Crie um pagamento
 
-```bash {title="Запрос"}
+```bash {title="Solicitação"}
 curl https://api.acme-pay.example/v1/payments \
   -u "$ACME_TEST_KEY:" \
   -d amount=1500.00 \

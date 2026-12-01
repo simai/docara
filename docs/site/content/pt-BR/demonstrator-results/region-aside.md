@@ -12,7 +12,7 @@ Defina o endereço para notificações no painel. Ele deve usar HTTPS e responde
 
 ## Formato da notificação
 
-```json {title="Тело запроса"}
+```json {title="Corpo da solicitação"}
 {
   "event": "payment.succeeded",
   "payment_id": "pay_2Hk81",

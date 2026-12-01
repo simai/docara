@@ -8,7 +8,7 @@ Um pagamento com status `pending` pode ser cancelado enquanto o comprador ainda 
 
 ## Solicitação
 
-```bash {title="Запрос"}
+```bash {title="Solicitação"}
 curl -X POST https://api.acme-pay.example/v1/payments/pay_2Hk81/cancel \
   -u "$ACME_TEST_KEY:"
 ```

@@ -10,7 +10,7 @@ noindex: true
 
 Envie o identificador do pagamento. O valor do reembolso será igual ao do pagamento.
 
-```bash {title="Запрос"}
+```bash {title="Solicitação"}
 curl https://api.acme-pay.example/v1/refunds \
   -u "$ACME_TEST_KEY:" \
   -d payment_id=pay_2Hk81

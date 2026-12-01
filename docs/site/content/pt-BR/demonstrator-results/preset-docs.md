@@ -12,7 +12,7 @@ No painel, abra a seção “Chaves” e selecione “Criar chave de teste”. A
 
 ## 2. Crie um pagamento
 
-```bash {title="Запрос"}
+```bash {title="Solicitação"}
 curl https://api.acme-pay.example/v1/payments \
   -u "$ACME_TEST_KEY:" \
   -d amount=100.00 \

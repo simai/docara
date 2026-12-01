@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Archivos del proyecto",
+  "description": "Qué contiene el directorio del sitio Docara, qué archivos editas tú y cuáles genera y actualiza Docara.",
+  "navigation": {
+    "order": 40
+  }
+}

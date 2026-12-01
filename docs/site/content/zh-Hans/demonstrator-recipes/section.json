@@ -1,0 +1,51 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Acme Pay 示例：使用模板生成页面",
+  "branding": {
+    "title": "Acme Pay",
+    "label": "API 文档",
+    "mode": "text"
+  },
+  "header_navigation": {
+    "items": [
+      {
+        "id": "guide",
+        "label": "指南",
+        "href": "/zh-hans/demonstrator-results/preset-docs/"
+      },
+      {
+        "id": "api",
+        "label": "API",
+        "href": "/zh-hans/demonstrator-results/inheritance/page/"
+      },
+      {
+        "id": "sdk",
+        "label": "SDK",
+        "href": "/zh-hans/demonstrator-results/region-sidebar/"
+      }
+    ]
+  },
+  "layout": {
+    "container": {
+      "max": 7
+    },
+    "regions": {
+      "sidebar": {
+        "enabled": false
+      },
+      "outline": {
+        "enabled": false
+      }
+    }
+  },
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "reading": {
+    "breadcrumbs": false,
+    "previous_next": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "simai.composition.inputs.v1",
+  "scope": "docara-site",
+  "values": {
+    "headerMode": {
+      "kind": "setting",
+      "value": "compact",
+      "valueDigest": "sha256:886faf3fbc9f853264de745e42584714338cc21178976b45aa9c67f19d42c2c1",
+      "origin": { "scope": "docara-site", "owner": "docara/settings", "ref": "header.mode", "revision": "1" }
+    },
+    "body": {
+      "kind": "content",
+      "value": [{"type": "text", "value": "付款后 180 天内可向买家全额或部分退款。每笔退款都通过单独的 API 请求创建，并有独立的状态。"}],
+      "valueDigest": "sha256:23d126cb7a04628f94eb6ae16ed5cf59ddeadd29867b8f0655b0bce45c233b30",
+      "origin": { "scope": "docara-site", "owner": "docara/content", "ref": "page.demo", "revision": "1" }
+    }
+  }
+}

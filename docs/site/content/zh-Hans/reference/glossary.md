@@ -106,4 +106,3 @@ Docara 的配置字段、文件和错误消息会使用一些英文术语。本�
 - **测试样例（fixture）**：可验证的组件调用示例，供测试比较输出结果。
 
 - **SDK 与 MCP**：供开发者和 AI 智能体使用的命令（`inspect`、`schema`、`scaffold`、`validate`、`preview`、`test`、`qa`），以及通过 MCP 协议提供相同命令的可选适配器。见[开发者和 AI 智能体 SDK](/zh-hans/development/developer-sdk/)。
-  

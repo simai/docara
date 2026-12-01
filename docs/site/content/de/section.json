@@ -1,0 +1,41 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Docara-Dokumentation",
+  "preset": "docs",
+  "layout": {
+    "container": {
+      "max": 7
+    }
+  },
+  "header_navigation": {
+    "enabled": true,
+    "repository": "https://github.com/simai/docara",
+    "items": [
+      {
+        "id": "home",
+        "label": "Startseite",
+        "href": "/de/"
+      },
+      {
+        "id": "guide",
+        "label": "Handbuch",
+        "href": "/de/start/",
+        "sections": [
+          "/de/start/",
+          "/de/authoring/",
+          "/de/settings/",
+          "/de/build/",
+          "/de/reference/",
+          "/de/troubleshooting/",
+          "/de/migration/",
+          "/de/development/"
+        ]
+      },
+      {
+        "id": "components",
+        "label": "Komponenten",
+        "href": "/de/components/"
+      }
+    ]
+  }
+}

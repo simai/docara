@@ -1,0 +1,18 @@
+{
+  "schema": "simai.composition.inputs.v1",
+  "scope": "docara-site",
+  "values": {
+    "headerMode": {
+      "kind": "setting",
+      "value": "compact",
+      "valueDigest": "sha256:886faf3fbc9f853264de745e42584714338cc21178976b45aa9c67f19d42c2c1",
+      "origin": { "scope": "docara-site", "owner": "docara/settings", "ref": "header.mode", "revision": "1" }
+    },
+    "body": {
+      "kind": "content",
+      "value": [{"type": "text", "value": "يمكنك ردّ المبلغ كاملًا أو جزئيًا إلى المشتري خلال 180 يومًا من تاريخ الدفع. تُنشأ كل عملية استرداد بطلب مستقل إلى واجهة البرمجة، وتكون لها حالتها الخاصة."}],
+      "valueDigest": "sha256:cacba4f547b1bcce750ed0033eef271fee009de59f2b2040649567742b34f8f9",
+      "origin": { "scope": "docara-site", "owner": "docara/content", "ref": "page.demo", "revision": "1" }
+    }
+  }
+}

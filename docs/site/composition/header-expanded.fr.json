@@ -1,0 +1,15 @@
+{
+  "id": "header",
+  "node": {
+    "type": "layout.section",
+    "slots": { "default": [
+      { "id": "context", "node": { "type": "content.paragraph", "data": { "content": { "literal": [{ "type": "text", "value": "Référence de l’API · version 2026-10 · mise à jour le 2 novembre 2026" }] } } } },
+      { "id": "title", "node": { "type": "content.heading", "data": { "level": { "literal": 1 }, "content": { "literal": [{ "type": "text", "value": "Rembourser un paiement" }] } } } },
+      { "id": "facts", "node": { "type": "content.heading", "data": { "level": { "literal": 2 }, "content": { "literal": [{ "type": "text", "value": "En bref" }] } } } },
+      { "id": "request", "node": { "type": "content.paragraph", "data": { "content": { "literal": [{ "type": "text", "value": "Requête : ", "marks": ["strong"] }, { "type": "text", "value": "POST /v1/payments/{id}/refunds", "marks": ["code"] }] } } } },
+      { "id": "deadline", "node": { "type": "content.paragraph", "data": { "content": { "literal": [{ "type": "text", "value": "Délai : ", "marks": ["strong"] }, { "type": "text", "value": "180 jours après le paiement" }] } } } },
+      { "id": "event", "node": { "type": "content.paragraph", "data": { "content": { "literal": [{ "type": "text", "value": "Résultat : ", "marks": ["strong"] }, { "type": "text", "value": "événement " }, { "type": "text", "value": "refund.succeeded", "marks": ["code"] }] } } } },
+      { "id": "about", "node": { "type": "content.heading", "data": { "level": { "literal": 2 }, "content": { "literal": [{ "type": "text", "value": "Description" }] } } } }
+    ] }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "simai.composition.inputs.v1",
+  "scope": "docara-site",
+  "values": {
+    "headerMode": {
+      "kind": "setting",
+      "value": "compact",
+      "valueDigest": "sha256:886faf3fbc9f853264de745e42584714338cc21178976b45aa9c67f19d42c2c1",
+      "origin": { "scope": "docara-site", "owner": "docara/settings", "ref": "header.mode", "revision": "1" }
+    },
+    "body": {
+      "kind": "content",
+      "value": [{"type": "text", "value": "결제 후 180일 이내에 구매자에게 결제 금액의 전부 또는 일부를 환불할 수 있습니다. 환불 건마다 별도의 API 요청으로 생성하며 각 환불에는 개별 상태가 있습니다."}],
+      "valueDigest": "sha256:441e571ab59c9326138014bc9414f81c31058be4870278c050fc05e0250138cf",
+      "origin": { "scope": "docara-site", "owner": "docara/content", "ref": "page.demo", "revision": "1" }
+    }
+  }
+}

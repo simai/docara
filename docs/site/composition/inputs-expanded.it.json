@@ -1,0 +1,33 @@
+{
+  "schema": "simai.composition.inputs.v1",
+  "scope": "docara-site",
+  "values": {
+    "headerMode": {
+      "kind": "setting",
+      "value": "expanded",
+      "valueDigest": "sha256:c60ad395f956f970f43b45b950c381db8108ca2064e11748e72262d8c2ab46b0",
+      "origin": {
+        "scope": "docara-site",
+        "owner": "docara/settings",
+        "ref": "header.mode",
+        "revision": "1"
+      }
+    },
+    "body": {
+      "kind": "content",
+      "value": [
+        {
+          "type": "text",
+          "value": "Puoi rimborsare all’acquirente l’intero importo o una parte entro 180 giorni dal pagamento. Ogni rimborso viene creato con una richiesta API separata e ha un proprio stato."
+        }
+      ],
+      "valueDigest": "sha256:68f94651e126933a4e26dff426de3f53aee076e4ccc738d2f64b8fdcbd194136",
+      "origin": {
+        "scope": "docara-site",
+        "owner": "docara/content",
+        "ref": "page.demo",
+        "revision": "1"
+      }
+    }
+  }
+}

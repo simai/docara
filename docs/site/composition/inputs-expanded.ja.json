@@ -1,0 +1,33 @@
+{
+  "schema": "simai.composition.inputs.v1",
+  "scope": "docara-site",
+  "values": {
+    "headerMode": {
+      "kind": "setting",
+      "value": "expanded",
+      "valueDigest": "sha256:c60ad395f956f970f43b45b950c381db8108ca2064e11748e72262d8c2ab46b0",
+      "origin": {
+        "scope": "docara-site",
+        "owner": "docara/settings",
+        "ref": "header.mode",
+        "revision": "1"
+      }
+    },
+    "body": {
+      "kind": "content",
+      "value": [
+        {
+          "type": "text",
+          "value": "支払日から180日以内であれば、購入者に全額または一部を払い戻せます。払い戻しごとに個別の API リクエストを送信します。各払い戻しには独自のステータスがあります。"
+        }
+      ],
+      "valueDigest": "sha256:6f1fcef2b124fea04cd8ede717caf359ebad6bb219bf5a21e7db21795876842f",
+      "origin": {
+        "scope": "docara-site",
+        "owner": "docara/content",
+        "ref": "page.demo",
+        "revision": "1"
+      }
+    }
+  }
+}

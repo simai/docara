@@ -1,0 +1,51 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Acme Pay 데모: 템플릿으로 만든 페이지",
+  "branding": {
+    "title": "Acme Pay",
+    "label": "API 문서",
+    "mode": "text"
+  },
+  "header_navigation": {
+    "items": [
+      {
+        "id": "guide",
+        "label": "안내서",
+        "href": "/ko/demonstrator-results/preset-docs/"
+      },
+      {
+        "id": "api",
+        "label": "API",
+        "href": "/ko/demonstrator-results/inheritance/page/"
+      },
+      {
+        "id": "sdk",
+        "label": "SDK",
+        "href": "/ko/demonstrator-results/region-sidebar/"
+      }
+    ]
+  },
+  "layout": {
+    "container": {
+      "max": 7
+    },
+    "regions": {
+      "sidebar": {
+        "enabled": false
+      },
+      "outline": {
+        "enabled": false
+      }
+    }
+  },
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "reading": {
+    "breadcrumbs": false,
+    "previous_next": false
+  }
+}

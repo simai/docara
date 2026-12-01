@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Migration",
+  "description": "Migrer un site vers Docara, préserver ses URL publiques et vérifier la nouvelle version avant la mise en ligne.",
+  "navigation": {
+    "order": 80
+  }
+}

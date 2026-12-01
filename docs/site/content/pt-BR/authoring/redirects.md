@@ -90,4 +90,4 @@ Teste por HTTP a URL de origem e o destino normal a partir da mesma compilação
 
 - [Menu e seções](/pt-br/authoring/navigation/): o que fazer ao mudar o endereço da página
 - [Site multilíngue](/pt-br/authoring/multilingual-site/): redirecionamento de endereços sem prefixo de idioma
-- [Códigos de erro de redirecionamento](/pt-br/reference/errors/site/#перенаправления)
+- [Códigos de erro de redirecionamento](/pt-br/reference/errors/site/#redirecionamentos)

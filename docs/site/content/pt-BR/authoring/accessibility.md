@@ -31,7 +31,7 @@ Um site Docara deve atender também a quem usa apenas o teclado, depende de leit
 
 ## Como verificar
 
-**Relatório de qualidade.** `docara qa report` verifica o que pode ser identificado no texto automaticamente: imagens sem descrição, links como “aqui”, ordem dos títulos, tabelas sem cabeçalho e idioma da página. Consulte os códigos na seção [Acessibilidade](/pt-br/reference/errors/quality/#доступность) da referência de erros.
+**Relatório de qualidade.** `docara qa report` verifica o que pode ser identificado no texto automaticamente: imagens sem descrição, links como “aqui”, ordem dos títulos, tabelas sem cabeçalho e idioma da página. Consulte os códigos na seção [Acessibilidade](/pt-br/reference/errors/quality/#acessibilidade) da referência de erros.
 
 ```bash
 php vendor/bin/docara build production

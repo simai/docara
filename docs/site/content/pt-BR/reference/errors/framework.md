@@ -1,0 +1,71 @@
+---
+description: "Erros na distribuição do SIMAI Framework: arquivo de bloqueio, predefinições, avisos de carregamento e verificação dos arquivos. Consulte as causas e as soluções."
+tags: [erro, framework, simai-framework, lock, versões-fixadas]
+---
+
+# Erros na distribuição do SIMAI Framework
+
+O pacote do Docara inclui o SIMAI Framework com seus estilos, scripts, ícones, fontes e descrições dos componentes. O arquivo `simai-framework.lock.json` do projeto, indicado pelo campo `framework_lock` de `docara.json`, identifica a versão exata da distribuição. Antes de compilar, o Docara compara cada arquivo do Framework com o hash fixado. Assim, o site não depende de servidores externos nem muda por conta própria. Consulte [Arquivo de bloqueio do SIMAI Framework](/pt-br/reference/framework-lock/).
+
+## Solução para os casos mais comuns
+
+Quase todos os códigos desta página indicam que o arquivo de bloqueio diverge da distribuição instalada ou que há arquivos danificados no pacote.
+
+1. Evite editar `simai-framework.lock.json` à mão.
+2. Se você atualizou o Docara recentemente, substitua o arquivo de bloqueio do projeto pelo que acompanha o pacote:
+
+   ```bash
+   cp vendor/simai/docara/stubs/portable/simai-framework.lock.json simai-framework.lock.json
+   ```
+
+3. Restaure os arquivos do pacote a partir de `composer.lock`: remova o diretório `vendor/simai/docara` e execute `composer install`.
+4. Execute uma compilação completa. Se o erro persistir, informe-o conforme as orientações em [Erros internos](/pt-br/reference/errors/internal/#что-делать).
+
+## Arquivo de bloqueio
+
+| Código | Causa e como corrigir |
+| --- | --- |
+| `FRAMEWORK_LOCK_MISSING`, `FRAMEWORK_LOCK_PATH_INVALID` | O arquivo indicado por `framework_lock` não existe. **Como corrigir:** Copie o arquivo do pacote conforme o exemplo acima e confira o caminho em `docara.json`. |
+| `FRAMEWORK_LOCK_JSON_INVALID` | O arquivo de bloqueio contém JSON inválido. **Como corrigir:** Restaure-o a partir do histórico do projeto ou substitua-o pelo arquivo do pacote. |
+| `FRAMEWORK_LOCK_SCHEMA_INVALID`, `FRAMEWORK_LOCK_INVALID`, `FRAMEWORK_LOCK_IDENTITY_INVALID` | Faltam campos no arquivo ou as versões declaradas nele são incompatíveis entre si. **Como corrigir:** Use o arquivo fornecido com o pacote. |
+| `FRAMEWORK_MOVING_REFERENCE_FORBIDDEN`, `FRAMEWORK_ASSET_MOVING_REFERENCE_FORBIDDEN` | A versão foi indicada por uma referência móvel, como `main`, `master` ou `latest`, cujo conteúdo muda com o tempo. **Como corrigir:** Indique uma versão exata no formato `v1.2.3` ou use o arquivo do pacote. |
+| `FRAMEWORK_RUNTIME_RELEASE_REFERENCE_INVALID`, `FRAMEWORK_ASSET_COMMIT_REQUIRED` | A versão não está no formato `v1.2.3` ou o endereço do arquivo não identifica o commit exato. **Como corrigir:** Use o arquivo do pacote. |
+| `FRAMEWORK_MANIFEST_NOT_LOCKED`, `FRAMEWORK_MANIFEST_UPSTREAM_REVISION_MISMATCH`, `FRAMEWORK_RUNTIME_PROJECTION_MISMATCH` | O arquivo de bloqueio indica uma versão do SIMAI Framework diferente da distribuída pela instalação atual do Docara. Isso costuma ocorrer após uma atualização do Docara. **Como corrigir:** Substitua o arquivo pelo que acompanha o pacote. |
+| `FRAMEWORK_LOCK_CHANGED_DURING_BUILD` | O arquivo de bloqueio mudou durante a compilação. **Como corrigir:** Aguarde o fim da edição e compile novamente. |
+| `FRAMEWORK_RUNTIME_MISSING` | O projeto não tem páginas. **Como corrigir:** Adicione uma página ao diretório de um idioma, por exemplo, `content/pt-BR/index.md`. |
+| `FRAMEWORK_ASSET_PLAN_NOT_STABLE` | O conjunto de arquivos do SIMAI Framework necessários à página mudou após a renderização. **Como corrigir:** Compile novamente. Se o erro se repetir, informe o problema. |
+
+## Chamada de componente
+
+| Código | Causa e como corrigir |
+| --- | --- |
+| `FRAMEWORK_PRESET_UNKNOWN` | O componente do SIMAI Framework não tem uma predefinição com esse nome. **Como corrigir:** Consulte os nomes em `docara inspect smart <componente> --json` ou remova `preset`. |
+| `FRAMEWORK_PRESET_INVALID` | O valor de `preset` não é uma string. **Como corrigir:** Use `"preset": "nome"`. |
+
+## Avisos de carregamento
+
+O Docara normalmente identifica de antemão quais estilos e scripts do SIMAI Framework são necessários para a página e carrega apenas esses recursos. Esses avisos indicam que parte do código será carregada sob demanda no navegador. A compilação continua e o site funciona.
+
+| Código | Significado |
+| --- | --- |
+| `FRAMEWORK_COMPONENT_DYNAMIC_FALLBACK`, `FRAMEWORK_SMART_DYNAMIC_FALLBACK`, `FRAMEWORK_RELATION_DYNAMIC_FALLBACK` | O componente ou uma dependência será carregado sob demanda no navegador. **Como corrigir:** Se a página funcionar, nenhuma ação é necessária. |
+| `FRAMEWORK_SHELL_PRELOAD_METADATA_MISSING` | A versão fixada não contém uma lista de arquivos para pré-carregamento. **Como corrigir:** Nenhuma ação é necessária. O aviso desaparecerá após a atualização do Docara e do arquivo de bloqueio. |
+
+## Verificações da distribuição
+
+Estes códigos se referem aos arquivos do pacote do Docara ou às respectivas descrições no arquivo de bloqueio. Em todos os casos, siga a [solução para os casos mais comuns](#solução-para-os-casos-mais-comuns).
+
+| O que é verificado | Códigos |
+| --- | --- |
+| Os arquivos do SIMAI Framework estão presentes no pacote e correspondem aos hashes. | `FRAMEWORK_BUNDLED_ASSET_HASH_MISMATCH`, `FRAMEWORK_BUNDLED_ASSET_MISSING`, `FRAMEWORK_BUNDLED_ASSET_UNSAFE`, `FRAMEWORK_BUNDLED_DYNAMIC_ASSET_HASH_MISMATCH`, `FRAMEWORK_BUNDLED_DYNAMIC_ASSET_MISSING`, `FRAMEWORK_BUNDLED_DYNAMIC_ASSET_UNSAFE`, `FRAMEWORK_BUNDLED_RUNTIME_INVALID`, `FRAMEWORK_BUNDLED_RUNTIME_MISSING`, `FRAMEWORK_BUNDLED_RUNTIME_UNSAFE`, `FRAMEWORK_PACKAGE_ARCHIVE_ENTRY_FORBIDDEN`, `FRAMEWORK_PACKAGE_ARCHIVE_HASH_MISMATCH`, `FRAMEWORK_PACKAGE_ARCHIVE_UNREADABLE`, `FRAMEWORK_PACKAGE_ASSET_HASH_MISMATCH`, `FRAMEWORK_PACKAGE_ASSET_MISSING`, `FRAMEWORK_PACKAGE_ASSET_NOT_PROJECTED`, `FRAMEWORK_PACKAGE_ASSET_PUBLICATION_FAILED`, `FRAMEWORK_PACKAGE_ASSET_UNSAFE`, `FRAMEWORK_PACKAGE_FILE_HASH_MISMATCH`, `FRAMEWORK_PACKAGE_FILE_MISSING`, `FRAMEWORK_PACKAGE_FILE_NOT_IN_RECEIPT`, `FRAMEWORK_PACKAGE_OUTPUT_MISSING`, `FRAMEWORK_PACKAGE_OUTPUT_SYMLINK_FORBIDDEN`, `FRAMEWORK_PACKAGE_RECEIPT_INVALID`, `FRAMEWORK_PACKAGE_RECEIPT_MANIFEST_MISMATCH`, `FRAMEWORK_PACKAGE_RECEIPT_RELEASE_MISSING`, `FRAMEWORK_PACKAGE_RECEIPT_REQUIRED_FILE_UNLISTED`, `FRAMEWORK_PACKAGE_RECEIPT_SCHEMA_UNSUPPORTED`, `FRAMEWORK_PACKAGE_RECEIPT_UNREADABLE` |
+| O arquivo de bloqueio enumera todos os arquivos publicados e os descreve de maneira consistente. | `FRAMEWORK_ASSET_NOT_PROJECTED`, `FRAMEWORK_ASSET_PATH_INVALID`, `FRAMEWORK_ASSET_PROJECTION_FILE_INVALID`, `FRAMEWORK_ASSET_PROJECTION_INVALID`, `FRAMEWORK_ASSET_PUBLICATION_FAILED`, `FRAMEWORK_DYNAMIC_ASSET_NOT_PROJECTED`, `FRAMEWORK_DYNAMIC_ASSET_PROJECTION_FILE_INVALID`, `FRAMEWORK_DYNAMIC_ASSET_PROJECTION_INVALID`, `FRAMEWORK_DYNAMIC_ASSET_PUBLICATION_FAILED`, `FRAMEWORK_NONCLAIMS_INVALID`, `FRAMEWORK_PACKAGE_PROJECTIONS_INVALID`, `FRAMEWORK_PACKAGE_PROJECTION_FILE_INVALID`, `FRAMEWORK_PACKAGE_PROJECTION_INVALID`, `FRAMEWORK_PACKAGE_PROJECTION_UNSUPPORTED`, `FRAMEWORK_PORTABLE_ASSET_ENCODING_INVALID`, `FRAMEWORK_PORTABLE_ASSET_HASH_INVALID`, `FRAMEWORK_PORTABLE_ASSET_HASH_MISMATCH`, `FRAMEWORK_PORTABLE_ASSET_MISSING`, `FRAMEWORK_PORTABLE_ASSET_PROJECTION_COLLISION`, `FRAMEWORK_PORTABLE_ASSET_PROJECTION_INVALID`, `FRAMEWORK_PORTABLE_ASSET_PROJECTION_PATH_INVALID`, `FRAMEWORK_PORTABLE_ASSET_UNSAFE`, `FRAMEWORK_RUNTIME_ASSET_HASH_MISMATCH`, `FRAMEWORK_RUNTIME_ASSET_MISSING`, `FRAMEWORK_RUNTIME_ASSET_NOT_PROJECTED`, `FRAMEWORK_RUNTIME_ASSET_UNSAFE`, `FRAMEWORK_RUNTIME_COMPONENT_MISSING`, `FRAMEWORK_RUNTIME_DEPENDENCY_INVALID`, `FRAMEWORK_RUNTIME_LOCK_INVALID`, `FRAMEWORK_RUNTIME_LOCK_V2_INVALID`, `FRAMEWORK_RUNTIME_MANIFEST_FILE_INVALID`, `FRAMEWORK_RUNTIME_MANIFEST_HASH_MISMATCH`, `FRAMEWORK_RUNTIME_MANIFEST_INVALID`, `FRAMEWORK_RUNTIME_MANIFEST_MISSING`, `FRAMEWORK_RUNTIME_MANIFEST_NOT_PROJECTED`, `FRAMEWORK_RUNTIME_MANIFEST_UNSAFE`, `FRAMEWORK_RUNTIME_PACKET_HASH_MISMATCH`, `FRAMEWORK_RUNTIME_PROJECTION_INVALID` |
+| Descrições dos componentes do SIMAI Framework e regras de uso no Docara. | `FRAMEWORK_CONSTRAINTS_INVALID`, `FRAMEWORK_CONSTRAINT_COMBINATION_INVALID`, `FRAMEWORK_CONSTRAINT_REQUIREMENT_INVALID`, `FRAMEWORK_CONSUMER_POLICY_ASSET_NOT_OMITTED`, `FRAMEWORK_CONSUMER_POLICY_INVALID`, `FRAMEWORK_CONSUMER_POLICY_MISSING`, `FRAMEWORK_CONSUMER_POLICY_WIDENS_MANIFEST`, `FRAMEWORK_CRITICAL_ASSET_UNACCOUNTED`, `FRAMEWORK_EXAMPLE_PROPS_MISSING`, `FRAMEWORK_GATEWAY_CALL_INVALID`, `FRAMEWORK_MANIFEST_ATLAS_INVALID`, `FRAMEWORK_MANIFEST_COMPONENT_ASSET_MISSING`, `FRAMEWORK_MANIFEST_CONSTRAINT_INVALID`, `FRAMEWORK_MANIFEST_CONTROL_INVALID`, `FRAMEWORK_MANIFEST_HASH_MISMATCH`, `FRAMEWORK_MANIFEST_INVALID`, `FRAMEWORK_MANIFEST_JSON_INVALID`, `FRAMEWORK_MANIFEST_LOCKS_INVALID`, `FRAMEWORK_MANIFEST_LOCK_INVALID`, `FRAMEWORK_MANIFEST_MISSING`, `FRAMEWORK_MANIFEST_PROP_PATTERN_INVALID`, `FRAMEWORK_MANIFEST_PROP_SCHEMA_INVALID`, `FRAMEWORK_MANIFEST_PROP_TYPE_UNSUPPORTED`, `FRAMEWORK_MANIFEST_PROVIDER_MISMATCH`, `FRAMEWORK_MANIFEST_READINESS_NOT_ADMITTED`, `FRAMEWORK_MANIFEST_SOURCE_UNSAFE`, `FRAMEWORK_PRESET_CONTRACT_INVALID`, `FRAMEWORK_PROPS_SCHEMA_INVALID`, `FRAMEWORK_RENDER_MANIFEST_INVALID` |
+| Componentes Smart do SIMAI Framework fixados para o Docara. | `SMART_FRAMEWORK_ARTIFACT_CONSTRAINT_INVALID`, `SMART_FRAMEWORK_ARTIFACT_CONTRACT_MISMATCH`, `SMART_FRAMEWORK_ARTIFACT_DEPENDENCY_INVALID`, `SMART_FRAMEWORK_ARTIFACT_DUPLICATE`, `SMART_FRAMEWORK_ARTIFACT_FILE_LOCK_INVALID`, `SMART_FRAMEWORK_ARTIFACT_HASH_MISMATCH`, `SMART_FRAMEWORK_ARTIFACT_LOCK_INVALID`, `SMART_FRAMEWORK_ARTIFACT_LOCK_ORDER_INVALID`, `SMART_FRAMEWORK_ARTIFACT_NOT_LOCKED`, `SMART_FRAMEWORK_ARTIFACT_PATH_UNSAFE`, `SMART_FRAMEWORK_ARTIFACT_TREE_MISMATCH`, `SMART_FRAMEWORK_PACKET_LOCK_INVALID`, `SMART_FRAMEWORK_PACKET_NOT_LOCKED`, `SMART_FRAMEWORK_PORTABLE_LOCK_CONTRACT_INVALID`, `SMART_FRAMEWORK_PORTABLE_LOCK_INVALID`, `SMART_FRAMEWORK_PORTABLE_LOCK_MISSING`, `SMART_FRAMEWORK_REVISION_IMMUTABLE_REQUIRED`, `SMART_FRAMEWORK_RUNTIME_ASSET_LOCK_INVALID`, `SMART_FRAMEWORK_RUNTIME_ASSET_MISMATCH` |
+| Ícones e fontes | `FRAMEWORK_ICON_ASSET_HASH_MISMATCH`, `FRAMEWORK_ICON_ASSET_INVALID`, `FRAMEWORK_ICON_ASSET_MISSING`, `FRAMEWORK_ICON_ASSET_NOT_PROJECTED`, `FRAMEWORK_ICON_ASSET_UNSAFE`, `FRAMEWORK_ICON_CATALOG_FONT_SIZE_MISMATCH`, `FRAMEWORK_ICON_CATALOG_INDEX_HASH_MISMATCH`, `FRAMEWORK_ICON_CATALOG_INDEX_INVALID`, `FRAMEWORK_ICON_CATALOG_MANIFEST_HASH_MISMATCH`, `FRAMEWORK_ICON_CATALOG_MANIFEST_INVALID`, `FRAMEWORK_ICON_PACKET_HASH_MISMATCH`, `FRAMEWORK_ICON_PRELOAD_MISSING`, `FRAMEWORK_ICON_PROJECTION_INVALID`, `FRAMEWORK_ICON_SUBSET_CSS_HASH_MISMATCH`, `FRAMEWORK_ICON_SUBSET_FONT_SIZE_MISMATCH`, `FRAMEWORK_ICON_SUBSET_MANIFEST_HASH_MISMATCH`, `FRAMEWORK_ICON_SUBSET_MANIFEST_INVALID`, `FRAMEWORK_TYPOGRAPHY_ASSET_HASH_MISMATCH`, `FRAMEWORK_TYPOGRAPHY_ASSET_INVALID`, `FRAMEWORK_TYPOGRAPHY_ASSET_MISSING`, `FRAMEWORK_TYPOGRAPHY_ASSET_NOT_PROJECTED`, `FRAMEWORK_TYPOGRAPHY_ASSET_UNSAFE`, `FRAMEWORK_TYPOGRAPHY_PRELOAD_MISSING`, `FRAMEWORK_TYPOGRAPHY_PROJECTION_INVALID`, `FRAMEWORK_TYPOGRAPHY_PUBLIC_PATH_INVALID` |
+| Plano de carregamento de estilos e scripts nas páginas. | `FRAMEWORK_ASSET_BASE_INVALID`, `FRAMEWORK_ASSET_PLAN_HTML_ENCODING_INVALID`, `FRAMEWORK_ASSET_PLAN_HTML_INVALID`, `FRAMEWORK_ASSET_PROJECTION_CLOSURE_MISMATCH`, `FRAMEWORK_ASSET_SOURCE_REVISION_REQUIRED`, `FRAMEWORK_COMPONENT_TAG_INVALID`, `FRAMEWORK_EXPLICIT_REQUIREMENT_INVALID`, `FRAMEWORK_EXPLICIT_REQUIREMENT_UNKNOWN`, `FRAMEWORK_RULE_REGISTRY_ENTRY_INVALID`, `FRAMEWORK_RULE_REGISTRY_INVALID`, `FRAMEWORK_RULE_REGISTRY_REGEX_INVALID`, `FRAMEWORK_RULE_REGISTRY_TAGS_INVALID`, `FRAMEWORK_RULE_REGISTRY_TAG_CONFLICT`, `FRAMEWORK_RULE_REGISTRY_TAG_INVALID`, `FRAMEWORK_RULE_REGISTRY_TYPE_INVALID`, `FRAMEWORK_RUNTIME_DEPENDENCY_MISSING`, `FRAMEWORK_RUNTIME_FONT_PRELOAD_INVALID`, `FRAMEWORK_RUNTIME_PUBLIC_PATH_INVALID`, `FRAMEWORK_SHELL_CSS_ENCODING_INVALID`, `FRAMEWORK_SHELL_CSS_INVALID`, `FRAMEWORK_SHELL_CSS_ORDER_INVALID`, `FRAMEWORK_SHELL_CSS_URL_EXTERNAL`, `FRAMEWORK_SHELL_CSS_URL_INVALID`, `FRAMEWORK_SHELL_CSS_URL_TRAVERSAL`, `FRAMEWORK_SHELL_CSS_URL_UNSUPPORTED`, `FRAMEWORK_SHELL_PRELOAD_METADATA_INVALID`, `FRAMEWORK_SHELL_PUBLIC_PATH_INVALID`, `FRAMEWORK_SMART_ASSET_PATH_INVALID`, `FRAMEWORK_UI_ASSET_PATH_INVALID` |
+
+## Veja também
+
+- [Arquivo de bloqueio do SIMAI Framework](/pt-br/reference/framework-lock/)
+- [Atualização](/pt-br/build/update/)
+- [Códigos de erro](/pt-br/reference/errors/)

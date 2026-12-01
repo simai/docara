@@ -1,0 +1,37 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Zahlung stornieren",
+  "description": "Beispielseite zum Zusammenspiel von Website-, Abschnitts- und Seiteneinstellungen.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "$reset": true,
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "page-context",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "Aktualisiert am 2. November 2026.", "utilities": ["m-0"]}}
+            ]
+          }
+        ]
+      },
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "page-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "Fragen zur Stornierung? Wenden Sie sich an den Support von Acme Pay.", "utilities": ["m-0"]}}
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

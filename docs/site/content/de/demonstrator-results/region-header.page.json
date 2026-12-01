@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Die erste Zahlung annehmen",
+  "description": "Beispielseite einer Zahlungs-API mit Aktionsschaltfläche in der Kopfzeile.",
+  "layout": {
+    "regions": {
+      "sidebar": {"enabled": false},
+      "header": {
+        "enabled": true,
+        "sections": [
+          {"id": "site-brand", "section": "docara.header"},
+          {
+            "id": "header-action",
+            "section": "docara.shell",
+            "blocks": [
+              {
+                "id": "get-key",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.button",
+                "view": "default",
+                "props": {
+                  "text": "Schlüssel anfordern",
+                  "preset": "primary",
+                  "aria-label": "Testschlüssel für die API anfordern"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 20}
+}

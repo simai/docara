@@ -15,7 +15,7 @@ Docara のファイル、設定フィールド、エラーメッセージには�
 
 - **ページ設定ファイル（sidecar、`<page>.page.json`）** — Markdown ファイルの隣に置く任意の JSON ファイル。同じページだけに適用する設定を記述します。[サイト、セクション、ページ](/ja/settings/levels-and-inheritance/)を参照してください。
 
-- **ページの種類（preset）** — `docs` はメニューと目次のあるドキュメント、`landing` はメニューと目次のないランディングページを表します。[レイアウトの領域](/ja/settings/layout-and-regions/#2種類のページ)を参照してください。
+- **ページの種類（preset）** — `docs` はメニューと目次のあるドキュメント、`landing` はメニューと目次のないランディングページを表します。[レイアウトの領域](/ja/settings/layout-and-regions/#2-種類のページ)を参照してください。
 
 - **リセット（`$reset`）** — 継承した設定グループをクリアするキー。[継承とリセットの例](/ja/settings/levels-and-inheritance/#継承とリセットの例)を参照してください。
 
@@ -87,7 +87,7 @@ Docara のファイル、設定フィールド、エラーメッセージには�
 
 - **解決済みページ計画（resolved page plan）** — 継承を適用した最終的なページ設定と、各値の出典。[JSON スキーマ](/ja/reference/schemas/#ビルド後のページ計画)を参照してください。
 
-- **値の出典（provenance）** — 各設定値をどのファイルが指定したかを示す記録。[設定値の出典](/ja/settings/levels-and-inheritance/#設定値の出典)を参照してください。
+- **値の出典（provenance）** — 各設定値をどのファイルが指定したかを示す記録。[設定値の出典](/ja/settings/levels-and-inheritance/#値の出所を調べる)を参照してください。
 
 - **Composition Recipe と Composition Document** — Docara が SIMAI Framework のビルダーに渡すページ定義と、ビルダーが返す完成したページツリー。[アーキテクチャ](/ja/development/architecture/)を参照してください。
 

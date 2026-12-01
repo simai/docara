@@ -179,7 +179,7 @@ php vendor/bin/docara scaffold <kind> <id> [--locale=ja] [--title="..."] \
 php vendor/bin/docara scaffold --apply=<plan-sha256> [--json]
 ```
 
-ひな形のハッシュ付き計画を作り、明示的な操作で適用します。種類は `smart`、`design`、`page`。`id` は成果物の ID または言語ルートからのページパスです。ページの場合は `--dry-run` を省略すると、その種類のテンプレートからすぐに作成します。`<route>` を省略すると、種類とタイトルから `how-to/rotate-the-keys` のような URL を生成します。[ページプロファイル](/ja/authoring/page-profiles/#種類を指定してページを作成する)を参照してください。
+ひな形のハッシュ付き計画を作り、明示的な操作で適用します。種類は `smart`、`design`、`page`。`id` は成果物の ID または言語ルートからのページパスです。ページの場合は `--dry-run` を省略すると、その種類のテンプレートからすぐに作成します。`<route>` を省略すると、種類とタイトルから `how-to/rotate-the-keys` のような URL を生成します。[ページプロファイル](/ja/authoring/page-profiles/#種類を指定して新しいページを作る)を参照してください。
 
 - `--locale` はページの登録済み言語です。既定はサイトの既定言語です。
 - `--title` はページタイトルです。

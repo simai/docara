@@ -21,7 +21,7 @@ Docara がプロジェクトを読んで結果を書き込むときに、`build`
 
 ## 設定レイヤー
 
-設定値は `docara.json`、`section.json`、`<ページ>.page.json` を組み合わせて決めます。設定グループをリセットする方法は、[サイト、セクション、ページ](/ja/settings/levels-and-inheritance/#継承の順序)を参照してください。
+設定値は `docara.json`、`section.json`、`<ページ>.page.json` を組み合わせて決めます。設定グループをリセットする方法は、[サイト、セクション、ページ](/ja/settings/levels-and-inheritance/#設定を継承する順序)を参照してください。
 
 | コード | 原因と対処方法 |
 | --- | --- |

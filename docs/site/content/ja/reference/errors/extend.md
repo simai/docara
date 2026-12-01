@@ -25,7 +25,7 @@ tags: [error, layout, regions, smart, design, recipe, binding]
 | コード | 原因と対処方法 |
 | --- | --- |
 | `DECLARATIVE_REGION_UNKNOWN` | `layout.regions` にレイアウトに存在しない領域があります。 **対処方法:** `header`、`sidebar`、`main`、`outline`、`footer` を使ってください。 |
-| `DECLARATIVE_REGION_CONFIGURATION_INVALID`, `DECLARATIVE_REGION_SECTION_INVALID`, `DECLARATIVE_REGION_BLOCK_INVALID`, `DECLARATIVE_REGION_ELEMENT_INVALID` | 領域、セクション、またはブロックの記述が誤っています：オブジェクトが存在しません、`id`または`section`が指定されていません、不明なフィールドがあります。**対処方法:**[「カスタム領域の構成」](/ja/settings/layout-and-regions/#領域を独自に構成する)の例と記録を確認してください。 |
+| `DECLARATIVE_REGION_CONFIGURATION_INVALID`, `DECLARATIVE_REGION_SECTION_INVALID`, `DECLARATIVE_REGION_BLOCK_INVALID`, `DECLARATIVE_REGION_ELEMENT_INVALID` | 領域、セクション、またはブロックの記述が誤っています：オブジェクトが存在しません、`id`または`section`が指定されていません、不明なフィールドがあります。**対処方法:**[「カスタム領域の構成」](/ja/settings/layout-and-regions/#独自の領域構成)の例と記録を確認してください。 |
 | `DECLARATIVE_REGION_SECTION_LIMIT_EXCEEDED`, `DECLARATIVE_REGION_BLOCK_LIMIT_EXCEEDED` | 1つの領域が8セクション、または1つのセクションが12ブロックを超えています。 **対処方法:** 項目をまとめるか、不要な項目を削除してください。 |
 | `DECLARATIVE_SECTION_INSTANCE_ID_DUPLICATED`, `DECLARATIVE_BLOCK_INSTANCE_ID_DUPLICATED`, `DECLARATIVE_DOCUMENT_NODE_ID_DUPLICATED` | 2つの要素が同じ`id`を取得しました。**対処方法:** 各セクションおよびブロックに独自の`id`を割り当ててください。 |
 | `DECLARATIVE_DOCUMENT_REGION_MANAGED` | 領域`main`はページ自体で埋められ、セクションで説明することはできません。**対処方法:** `main`から`sections`を削除してください。 |

@@ -1,0 +1,9 @@
+{
+  "schema": "docara.section.v1",
+  "title": "페이지 작성",
+  "layout": {
+    "container": {
+      "max": 7
+    }
+  }
+}

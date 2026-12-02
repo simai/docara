@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Scrivere le pagine",
+  "description": "Come scrivere pagine in Markdown, organizzarle nel menu, pubblicarle in più lingue e mantenere funzionanti i vecchi indirizzi.",
+  "navigation": {
+    "order": 20
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Build e pubblicazione",
+  "layout": {
+    "container": {
+      "max": 7
+    }
+  }
+}

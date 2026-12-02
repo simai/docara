@@ -177,7 +177,7 @@ Un bloc Markdown s’ouvre par une ligne `:::nom` et se termine par une ligne `:
 | `MARKDOWN_HERO_EFFECT_DATA_UNSAFE` | `effect_data` utilise un chemin absolu, un chemin contenant `..`, un lien ou un fichier autre que `.json`. Autre cause possible : le nom de l’effet dérivé de l’adresse ne convient pas comme `id`. Placez un fichier `.json` dans le dossier du site et indiquez son chemin relatif. |
 | `MARKDOWN_HERO_EFFECT_MEDIA_CONFLICT` | Le bloc associe un effet de fond et une image de fond. Gardez l’un des deux. |
 
-Pour les erreurs d’effet de fond liées à `docara.json`, consultez la rubrique [Effets d’arrière-plan](/fr/reference/errors/site/#effets-d-arrière-plan).
+Pour les erreurs d’effet de fond liées à `docara.json`, consultez la rubrique [Effets de fond](/fr/reference/errors/site/#effets-de-fond).
 
 ### Features, logos, CTA, showcase, promo, columns, surface
 

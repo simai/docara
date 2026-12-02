@@ -1,6 +1,6 @@
 ---
 description: "SIMAI Framework 배포본의 잠금 파일, 프리셋, 로딩 경고, 파일 검증 오류 코드와 해결 방법입니다."
-tags: [error, framework, simai-framework, lock, pinning]
+tags: [오류, framework, simai-framework, lock, 버전-고정]
 ---
 
 # SIMAI Framework 배포 오류
@@ -19,7 +19,7 @@ Docara 패키지에는 SIMAI Framework의 스타일, 스크립트, 아이콘, �
    ```
 
 3. `vendor/simai/docara` 폴더를 삭제한 뒤 `composer install`을 실행해 `composer.lock`에 지정된 패키지 파일을 복원하세요.
-4. 전체 빌드를 실행하세요. 오류가 계속되면 [내부 오류 보고 방법](/ko/reference/errors/internal/)에 따라 보고하세요.
+4. 전체 빌드를 실행하세요. 오류가 계속되면 [내부 오류 보고 방법](/ko/reference/errors/internal/#오류-보고-방법)에 따라 보고하세요.
 
 ## 잠금 파일
 
@@ -67,5 +67,5 @@ Docara는 기본적으로 페이지에 필요한 Framework 스타일과 스크�
 ## 관련 문서
 
 - [Framework 잠금 파일](/ko/reference/framework-lock/)
-- [업데이트](/en/build/update/)
+- [업데이트](/ko/build/update/)
 - [오류 코드](/ko/reference/errors/)

@@ -1,6 +1,6 @@
 ---
 description: "content/<locale>/lang.json에서 검색, 목차, 복사 버튼, 페이지 탐색과 접근성 문구를 설정하는 방법 및 전체 문자열 목록입니다."
-tags: [lang-json, labels, translation, interface, i18n]
+tags: [lang-json, 문구, 번역, 인터페이스, i18n]
 ---
 
 # lang.json 인터페이스 문구
@@ -86,8 +86,8 @@ Docara에는 별도의 언어 팩이나 `language_pack` 필드, `languages/` 디
 | `navigation.previous_next` — 이전·다음 페이지 탐색 영역 | Page navigation | 이전 및 다음 페이지 |
 | `navigation.previous` — 이전 페이지 링크 | Previous | 이전 |
 | `navigation.next` — 다음 페이지 링크 | Next | 다음 |
-| `navigation.expand` — 메뉴 섹션 펼치기 버튼 | «Expand: » | 펼치기:  |
-| `navigation.collapse` — 메뉴 섹션 접기 버튼 | «Collapse: » | 접기:  |
+| `navigation.expand` — 메뉴 섹션 펼치기 버튼 | "Expand: " | 펼치기:  |
+| `navigation.collapse` — 메뉴 섹션 접기 버튼 | "Collapse: " | 접기:  |
 | `navigation.contains_current` — 현재 페이지가 포함된 섹션 표시 | , contains the current page | , 현재 페이지 포함 |
 | `language.label` — 언어 선택기 이름 | Language | 언어 |
 | `search.open` — 검색 열기 버튼 | Open documentation search | 문서 검색 열기 |
@@ -274,5 +274,5 @@ Docara에는 별도의 언어 팩이나 `language_pack` 필드, `languages/` 디
 ## 관련 문서
 
 - [다국어 사이트](/en/authoring/multilingual-site/) — 언어 및 대체 언어 구성
-- [lang.json 오류 코드](/ko/reference/errors/site/)
-- [배경 효과](/en/components/layout/effects/) — 일시 정지 버튼 문구
+- [lang.json 오류 코드](/ko/reference/errors/site/#인터페이스-문구-lang-json)
+- [배경 효과](/ko/components/layout/effects/) — 일시 정지 버튼 문구

@@ -1,6 +1,6 @@
 ---
 description: "docara qa report가 검사하는 문서 완성도, 최신성, 찾기 용이성, 가독성, 접근성 및 링크 문제의 원인과 해결 방법입니다."
-tags: [quality, score, errors]
+tags: [품질, 점수, 오류]
 ---
 
 # 문서 품질 오류
@@ -78,6 +78,6 @@ tags: [quality, score, errors]
 
 ## 관련 문서
 
-- 문서 품질은 어떻게 평가되는지
-- 페이지 프로필 설정 (/ko/authoring/page-profiles/)
+- [문서 품질](/en/authoring/documentation-quality/) — 점수 계산 방법
+- [페이지 프로필](/en/authoring/page-profiles/)
 - [오류 코드](/ko/reference/errors/)

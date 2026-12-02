@@ -37,7 +37,7 @@ php vendor/bin/docara build production --page=/ko/components/inline/badge/
 
 Docara는 전체 빌드의 기록을 검증하고 다른 페이지를 컴파일하기 전에 경로를 선택한 다음 동일한 PageBuilder로 해당 HTML만 생성합니다. 메뉴와 검색은 전체 빌드의 결과를 유지합니다. 페이지를 추가·삭제하거나 이름을 변경한 경우 또는 메뉴, `docara.json`, Framework 잠금 파일이 바뀐 경우에는 `--page` 없이 전체 빌드를 실행하세요.
 
-`docara.json`에 `site_url`이 있으면 `sitemap.xml`, `robots.txt`, `llms.txt`, 절대 `canonical` 및 `hreflang` 주소와 Open Graph 태그도 생성합니다. [사이트 주소와 검색 엔진](/en/settings/site-address/)
+`docara.json`에 `site_url`이 있으면 `sitemap.xml`, `robots.txt`, `llms.txt`, 절대 `canonical` 및 `hreflang` 주소와 Open Graph 태그도 생성합니다. [사이트 주소와 검색 엔진](/ko/settings/site-address/)
 
 ## `verify-static`
 
@@ -287,7 +287,7 @@ php vendor/bin/docara locale add <코드> [--default] [--label=<레이블>] [--d
 - `--dry-run` — 파일을 쓰지 않고 모든 변경 사항을 미리 표시합니다.
 - `--json` — 결과를 JSON으로 출력합니다.
 
-`docara.json`에 언어를 추가하고 `content/<코드>/lang.json`을 생성합니다. 기존 페이지가 없으면 홈페이지 초안도 만들며 `translation_tracking`을 활성화합니다. `--default`를 지정하면 접두사가 있는 주소로 전환하고 이전 기본 언어의 옛 주소를 `redirects.json`에 기록해 리디렉션합니다.
+`docara.json`에 언어를 추가하고 `content/<코드>/lang.json`을 생성합니다. 기존 페이지가 없으면 홈페이지 초안도 만들며 `translation_tracking`을 활성화합니다. `--default`를 지정하면 접두사가 있는 주소로 전환하고 이전 기본 언어의 옛 주소를 `redirects.json`에 기록해 리디렉션합니다. 파일은 모두 함께 기록되며 일부만 적용되지 않습니다. [다국어 사이트](/en/authoring/multilingual-site/)
 
 ## `atlas`
 
@@ -360,7 +360,7 @@ php vendor/bin/docara qa review-packet /ko/start/quick-start/ --env=production
 mkdir /path/to/site
 cd /path/to/site
 composer require simai/docara:^3.0
-php vendor/bin/docara init . --lang=ru
+php vendor/bin/docara init . --lang=en
 php vendor/bin/docara capabilities --json
 php vendor/bin/docara build production
 php vendor/bin/docara verify-static build_production

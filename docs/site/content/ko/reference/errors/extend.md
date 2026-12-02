@@ -1,11 +1,11 @@
 ---
 description: "메뉴, 레이아웃 영역, 사이트 셸 구성, 프로젝트 컴포넌트, design/의 레이아웃 및 구성 레시피 오류를 해결하는 방법입니다."
-tags: [error, layout, regions, smart, design, recipe, binding]
+tags: [오류, 레이아웃, 영역, smart, design, 레시피, 바인딩]
 ---
 
 # 화면 구성과 확장 오류
 
-메뉴와 레이아웃 영역, 사용자 지정 셸 섹션, `smart/`의 프로젝트 컴포넌트, `design/`의 레이아웃 및 섹션, 구성 레시피로 페이지 구조를 만들 때 발생하는 오류입니다. [레이아웃 영역](/en/settings/layout-and-regions/)과 [인터페이스 구성](/en/development/composition/)을 참고하세요.
+메뉴와 레이아웃 영역, 사용자 지정 셸 섹션, `smart/`의 프로젝트 컴포넌트, `design/`의 레이아웃 및 섹션, 구성 레시피로 페이지 구조를 만들 때 발생하는 오류입니다. [레이아웃 영역](/en/settings/layout-and-regions/)과 [인터페이스 구성](/ko/development/composition/)을 참고하세요.
 
 ## 메뉴와 레이아웃
 
@@ -44,7 +44,7 @@ tags: [error, layout, regions, smart, design, recipe, binding]
 | `BINDING_SMART_MISMATCH`, `BINDING_PRESENTATION_FORBIDDEN` | 바인딩이 이 컴포넌트 또는 뷰에 데이터를 채울 수 없습니다. 바인딩에 지정된 컴포넌트와 뷰를 선택하세요. |
 | `BINDING_OWNED_PROP_COLLISION` | 바인딩이 제공하는 매개변수를 직접 지정했습니다. `props`에서 해당 값을 제거하세요. |
 
-## 프로젝트의 구성 요소
+## 프로젝트 컴포넌트
 
 프로젝트 컴포넌트는 `smart/<이름>/`에 둡니다. `docara scaffold smart <이름> --dry-run`으로 생성 계획을 만들 수 있습니다.
 
@@ -93,6 +93,6 @@ tags: [error, layout, regions, smart, design, recipe, binding]
 ## 관련 문서
 
 - [레이아웃 영역](/en/settings/layout-and-regions/)
-- [인터페이스 구성](/en/development/composition/)
-- [Smart 컴포넌트](/en/development/smart-components/)
+- [인터페이스 구성](/ko/development/composition/)
+- [Smart 컴포넌트](/ko/development/smart-components/)
 - [오류 코드](/ko/reference/errors/)

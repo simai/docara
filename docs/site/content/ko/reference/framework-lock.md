@@ -71,5 +71,5 @@ Framework는 Smart 컴포넌트와 Core의 동작 컴포넌트를 함께 제공�
 ## 관련 문서
 
 - [JSON 스키마](/ko/reference/schemas/)
-- [Docara 업데이트](/en/build/update/) — 고정된 버전 변경 방법
-- [Smart 컴포넌트](/en/development/smart-components/) — 잠금 파일을 통한 컴포넌트 사용 승인
+- [Docara 업데이트](/ko/build/update/) — 고정된 버전 변경 방법
+- [Smart 컴포넌트](/ko/development/smart-components/) — 잠금 파일을 통한 컴포넌트 사용 승인

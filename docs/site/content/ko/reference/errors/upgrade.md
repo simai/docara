@@ -4,7 +4,7 @@ description: "docara upgrade 명령의 버전 선택, 후보 검증, 변경 계�
 
 # 업데이트 오류
 
-다음 오류는 `docara upgrade`에서 발생합니다. 검증을 통과하기 전에는 프로젝트 파일이 바뀌지 않습니다. 적용 중 오류가 발생하면 이전 `composer.lock`, `vendor/` 및 빌드 결과를 복원합니다. [Docara 업데이트](/en/build/update/)에서 작업 순서를 확인하세요.
+다음 오류는 `docara upgrade`에서 발생합니다. 검증을 통과하기 전에는 프로젝트 파일이 바뀌지 않습니다. 적용 중 오류가 발생하면 이전 `composer.lock`, `vendor/` 및 빌드 결과를 복원합니다. [Docara 업데이트](/ko/build/update/)에서 작업 순서를 확인하세요.
 
 ## 버전 선택
 
@@ -13,7 +13,7 @@ description: "docara upgrade 명령의 버전 선택, 후보 검증, 변경 계�
 | `UPGRADE_ACTION_CONFLICT` | `--check`, `--dry-run`, `--apply`, `--rollback` 중 둘 이상을 지정했습니다. **해결 방법:** 작업을 하나만 선택하세요. |
 | `UPGRADE_TARGET_VERSION_INVALID` | `--to`가 정확한 안정 버전 `X.Y.Z`가 아닌 브랜치, 범위, `latest` 또는 사전 릴리스 버전입니다. **해결 방법:** `--to=3.7.0`처럼 버전을 정확히 지정하세요. |
 | `UPGRADE_CURRENT_VERSION_INVALID` | `composer.lock`에서 설치된 Docara 버전을 확인할 수 없습니다. **해결 방법:** `composer install`을 실행한 뒤 다시 시도하세요. |
-| `MAJOR_UPGRADE_REQUIRED` | 2.x 프로젝트에서 3.x를 요청하는 등 주 버전이 다릅니다. 자동 업데이트할 수 없습니다. **해결 방법:** [2.x에서 3.0으로 마이그레이션](/en/build/update/#moving-from-2-x-to-3-0)에 따라 수동으로 이전하세요. |
+| `MAJOR_UPGRADE_REQUIRED` | 2.x 프로젝트에서 3.x를 요청하는 등 주 버전이 다릅니다. 자동 업데이트할 수 없습니다. **해결 방법:** [2.x에서 3.0으로 마이그레이션](/ko/build/update/#2-x에서-3-0으로-업그레이드)에 따라 수동으로 이전하세요. |
 | `UPGRADE_DOWNGRADE_FORBIDDEN` | 설치된 버전보다 이전 버전을 요청했습니다. **해결 방법:** 되돌리려면 `docara upgrade --rollback=latest`를 사용하세요. |
 | `UPGRADE_TARGET_RESOLUTION_MISMATCH` | 대개 `composer.json`의 버전 제약으로 인해 Composer가 요청과 다른 버전을 선택했습니다. **해결 방법:** `composer.json`의 `simai/docara` 버전 제약을 확인하세요. |
 | `UPGRADE_ENGINE_ADOPTION_REQUIRED` | 엔진 파일 소유권 기록(`.docara/engine`)을 도입하기 전에 만든 프로젝트입니다. **해결 방법:** 한 번만 `docara update --dry-run --adopt --json`으로 계획을 검토하고 `docara update --apply --json`으로 적용한 뒤 업데이트를 다시 실행하세요. |

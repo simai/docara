@@ -1,6 +1,6 @@
 ---
 description: "프로젝트 루트, 경로, 설정 상속, 단일 페이지 빌드와 결과 파일에 관한 빌드 오류 코드 및 해결 방법입니다."
-tags: [error, build, page, path, build-folder]
+tags: [오류, build, 페이지, 경로, 빌드-폴더]
 ---
 
 # 빌드 오류
@@ -21,7 +21,7 @@ tags: [error, build, page, path, build-folder]
 
 ## 설정 단계
 
-설정은 `docara.json`, `section.json`, `<page>.page.json`의 값을 결합합니다. 상속된 설정을 초기화하는 방법은 [사이트·섹션·페이지 설정](/en/settings/levels-and-inheritance/)을 참고하세요.
+설정은 `docara.json`, `section.json`, `<page>.page.json`의 값을 결합합니다. 상속된 설정을 초기화하는 방법은 [사이트·섹션·페이지 설정](/en/settings/levels-and-inheritance/#inheritance-order)을 참고하세요.
 
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |

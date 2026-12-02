@@ -1,6 +1,6 @@
 ---
 description: "docara.json의 모든 필드와 설명, 기본값, 자료형, 검증 규칙을 살펴봅니다. 필드 표는 빌드 시 JSON 스키마에서 생성됩니다."
-tags: [docara-json, settings, fields, schema]
+tags: [docara-json, 설정, 필드, 스키마]
 ---
 
 # docara.json
@@ -20,7 +20,7 @@ tags: [docara-json, settings, fields, schema]
 
 ## 주소 및 게시
 
-[사이트 주소와 검색 엔진](/en/settings/site-address/)에서 자세히 알아보세요.
+[사이트 주소와 검색 엔진](/ko/settings/site-address/)에서 자세히 알아보세요.
 
 :::schema_reference {schema=site scope=site fields=base_url,site_url,discovery,redirects_file,not_found,page_transforms,portal}
 :::
@@ -41,7 +41,7 @@ tags: [docara-json, settings, fields, schema]
 
 ## 메뉴, 읽기 및 검색
 
-[메뉴와 섹션](/en/authoring/navigation/), [읽기 설정](/en/settings/reading/), [검색](/en/settings/search/) 및 [독자 설정 패널](/en/settings/reader-preferences/)을 참고하세요.
+[메뉴와 섹션](/en/authoring/navigation/), [읽기 설정](/ko/settings/reading/), [검색](/ko/settings/search/) 및 [독자 설정 패널](/ko/settings/reader-preferences/)을 참고하세요.
 
 :::schema_reference {schema=site scope=site fields=navigation,header_navigation,header,reading,search,reader_preferences}
 :::

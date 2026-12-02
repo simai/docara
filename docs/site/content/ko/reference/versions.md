@@ -1,6 +1,6 @@
 ---
 description: "Docara 버전 번호의 의미와 주 버전, 부 버전, 패치 버전에서 바뀌는 내용, 변경 이력을 읽는 위치와 사용 중단 경고를 설명합니다."
-tags: [versions, changelog, update, deprecated]
+tags: [버전, changelog, update, 사용-중단]
 ---
 
 # 버전과 변경 사항
@@ -37,10 +37,10 @@ php vendor/bin/docara build production
 
 ## 업데이트 방법
 
-같은 주 버전 내에서는 `docara upgrade`로 업데이트하세요. 이 명령은 새 버전을 선택해 프로젝트 복사본을 빌드하고 검증한 뒤, 검증에 성공한 경우에만 파일을 교체합니다. 주 버전이 바뀌면 수동으로 마이그레이션해야 합니다. [Docara 업데이트](/en/build/update/)에서 두 절차를 확인할 수 있습니다.
+같은 주 버전 내에서는 `docara upgrade`로 업데이트하세요. 이 명령은 새 버전을 선택해 프로젝트 복사본을 빌드하고 검증한 뒤, 검증에 성공한 경우에만 파일을 교체합니다. 주 버전이 바뀌면 수동으로 마이그레이션해야 합니다. [Docara 업데이트](/ko/build/update/)에서 두 절차를 확인할 수 있습니다.
 
 ## 관련 문서
 
-- [Docara 업데이트](/en/build/update/)
+- [Docara 업데이트](/ko/build/update/)
 - [오류 코드](/ko/reference/errors/)
 - [CLI 명령어](/ko/reference/cli/)

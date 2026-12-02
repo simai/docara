@@ -1,6 +1,6 @@
 ---
 description: "section.json과 page.json의 모든 필드, 기본값, 자료형과 검증 규칙, 공통 화면 구성 필드 및 페이지 메타데이터 키를 설명합니다."
-tags: [section-json, page-json, front-matter, settings, fields]
+tags: [section-json, page-json, front-matter, 설정, 필드]
 ---
 
 # section.json과 page.json

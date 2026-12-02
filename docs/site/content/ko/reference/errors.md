@@ -1,6 +1,6 @@
 ---
 description: "Docara 오류 메시지를 읽는 법과 공통 설정 오류 코드, 분야별 진단 코드의 원인과 해결 방법을 설명합니다."
-tags: [error, errors, error-code, diagnostics]
+tags: [오류, 오류-코드, 진단]
 ---
 
 # 오류 코드
@@ -76,11 +76,11 @@ docara schema smart --json
 | `PORTABLE_PAGE_TRANSFORM_FAILED` | `page_transforms`의 명령이 실패했습니다. 메시지에 종료 코드와 출력이 표시됩니다. **해결 방법:** 명령이나 입력을 수정하세요. 마지막 인수로 빌드 디렉터리가 전달됩니다. |
 | `PORTABLE_INCREMENTAL_BASE_MISSING` | 기존 전체 빌드 없이 단일 페이지 빌드(`--page`)를 요청했습니다. **해결 방법:** 먼저 `--page` 없이 전체 빌드를 실행하세요. |
 | `AUTHORING_JSON_INVALID`, `AUTHORING_SCHEMA_INVALID`, `AUTHORING_FILE_UNSAFE`, `AUTHORING_RULE_CONFLICT`, `AUTHORING_PROFILE_UNKNOWN` | `docara.authoring.json`의 JSON이 잘못됐거나 파일 대신 링크를 사용했거나 한 페이지에 서로 다른 프로필 규칙이 적용되거나 프로필 이름이 알려지지 않았습니다. **해결 방법:** [페이지 프로필](/en/authoring/page-profiles/#file-errors)을 참고하세요. |
-| `AUTHORING_TEMPLATE_UNKNOWN`, `AUTHORING_TEMPLATE_INVALID`, `AUTHORING_RULE_INVALID`, `AUTHORING_TEMPLATE_OMIT_INVALID`, `PAGE_TEMPLATE_GENERATED_REGION_INVALID` | 페이지 템플릿이 잘못됐습니다. 알 수 없는 템플릿, 중복 ID나 섹션 제목, 프로필과 템플릿이 모두 없는 규칙, 잘못된 `template_omit`, 짝이 없는 생성 영역 표시 등이 원인입니다. **해결 방법:** [페이지 템플릿](/en/authoring/page-templates/)을 확인하세요. |
-| `PAGE_PROFILE_ONE_H1_MISSING`, `PAGE_PROFILE_INTRODUCTION_MISSING`, `PAGE_PROFILE_MULTIPLE_SECTIONS_MISSING`, `PAGE_PROFILE_MAIN_MATERIAL_MISSING`, `PAGE_PROFILE_ORDERED_STEPS_MISSING`, `PAGE_PROFILE_STRUCTURED_REFERENCE_MISSING`, `PAGE_PROFILE_ACTION_MISSING` | `docara validate page`가 프로필 필수 항목 누락을 경고했습니다. 빌드는 계속됩니다. **해결 방법:** 빠진 항목을 추가하거나 프로필을 바꾸세요. [페이지 프로필](/en/authoring/page-profiles/) |
-| `PAGE_PROFILE_INFERRED` | `docara validate page`가 경로와 본문을 바탕으로 프로필을 추정했습니다. 빌드는 계속됩니다. **해결 방법:** 추정이 맞으면 front matter에 `profile:`을 명시하세요. [페이지 프로필](/en/authoring/page-profiles/) |
+| `AUTHORING_TEMPLATE_UNKNOWN`, `AUTHORING_TEMPLATE_INVALID`, `AUTHORING_RULE_INVALID`, `AUTHORING_TEMPLATE_OMIT_INVALID`, `PAGE_TEMPLATE_GENERATED_REGION_INVALID` | 페이지 템플릿이 잘못됐습니다. 알 수 없는 템플릿, 중복 ID나 섹션 제목, 프로필과 템플릿이 모두 없는 규칙, 잘못된 `template_omit`, 짝이 없는 생성 영역 표시 등이 원인입니다. **해결 방법:** [페이지 템플릿](/en/authoring/page-templates/#file-errors)을 확인하세요. |
+| `PAGE_PROFILE_ONE_H1_MISSING`, `PAGE_PROFILE_INTRODUCTION_MISSING`, `PAGE_PROFILE_MULTIPLE_SECTIONS_MISSING`, `PAGE_PROFILE_MAIN_MATERIAL_MISSING`, `PAGE_PROFILE_ORDERED_STEPS_MISSING`, `PAGE_PROFILE_STRUCTURED_REFERENCE_MISSING`, `PAGE_PROFILE_ACTION_MISSING` | `docara validate page`가 프로필 필수 항목 누락을 경고했습니다. 빌드는 계속됩니다. **해결 방법:** 빠진 항목을 추가하거나 프로필을 바꾸세요. [페이지 프로필](/en/authoring/page-profiles/#profiles-and-what-they-check) |
+| `PAGE_PROFILE_INFERRED` | `docara validate page`가 경로와 본문을 바탕으로 프로필을 추정했습니다. 빌드는 계속됩니다. **해결 방법:** 추정이 맞으면 front matter에 `profile:`을 명시하세요. [페이지 프로필](/en/authoring/page-profiles/#if-no-profile-is-set) |
 | `PAGE_EDITORIAL_REVIEW_REQUIRED` | `docara validate page`가 프로필의 의미상 검토 항목을 알려 줍니다. **해결 방법:** 오류가 아니므로 보고서의 질문에 따라 내용을 직접 검토하세요. |
-| `PAGE_TEMPLATE_SECTION_MISSING`, `PAGE_TEMPLATE_SECTION_UNKNOWN`, `PAGE_TEMPLATE_SECTION_ORDER` | `docara validate page`에서 페이지의 `##` 섹션이 템플릿과 다릅니다. 필수 섹션이 없거나 추가 섹션이 있거나 순서가 다릅니다. 빌드는 계속됩니다. **해결 방법:** 템플릿에 맞추거나 의도적으로 생략한 항목을 `template_omit`에 지정하세요. |
+| `PAGE_TEMPLATE_SECTION_MISSING`, `PAGE_TEMPLATE_SECTION_UNKNOWN`, `PAGE_TEMPLATE_SECTION_ORDER` | `docara validate page`에서 페이지의 `##` 섹션이 템플릿과 다릅니다. 필수 섹션이 없거나 추가 섹션이 있거나 순서가 다릅니다. 빌드는 계속됩니다. **해결 방법:** 템플릿에 맞추거나 의도적으로 생략한 항목을 `template_omit`에 지정하세요. [페이지 템플릿](/en/authoring/page-templates/#what-docara-validate-page-checks) |
 | `PAGE_TEMPLATE_EXAMPLE_MISSING`, `PAGE_TEMPLATE_SUBSECTION_EXAMPLE_MISSING` | `docara validate page`에서 섹션이나 하위 `###` 제목 아래에 템플릿이 요구하는 라이브 예제가 없습니다. **해결 방법:** `:::example` 블록을 추가하세요. |
 | `PAGE_TEMPLATE_GENERATED_SECTION_EDITED` | `docara validate page`에서 생성된 섹션의 `<!-- docara:generated -->` 표시 밖에 텍스트가 있습니다. **해결 방법:** 원본 코드나 섹션 생성 프로그램에서 수정한 뒤 다시 생성하세요. |
 | `PAGE_TEMPLATE_LOCALE_UNDECLARED` | `docara validate page`에서 템플릿에 페이지 언어의 제목이 없어 검사를 건너뜁니다. **해결 방법:** 템플릿 섹션의 `heading`에 해당 언어 제목을 추가하세요. |

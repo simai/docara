@@ -1,6 +1,6 @@
 ---
 description: "Docara가 컴포넌트 설명, 템플릿, 빌드 데이터를 내부적으로 검사하는 항목과 오류 보고 방법, 명령 출력의 검사 통과 표시를 설명합니다."
-tags: [error, internal-error, report-a-bug, validate, doctor]
+tags: [오류, 내부-오류, 오류-보고, validate, doctor]
 ---
 
 # 내부 오류

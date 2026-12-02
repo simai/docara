@@ -1,11 +1,11 @@
 ---
 description: "개발자와 AI 에이전트용 scaffold, preview, qa, 문서 추적 및 로컬 MCP 명령에서 발생하는 오류의 원인과 해결 방법입니다."
-tags: [error, scaffold, preview, qa, documentation, mcp, sdk]
+tags: [오류, scaffold, preview, qa, documentation, mcp, sdk]
 ---
 
 # 개발 도구 오류
 
-`scaffold`, `preview`, `qa`, `documentation` 및 같은 작업을 제공하는 로컬 MCP로 프로젝트 구성 요소를 생성하거나 검사할 때 발생하는 오류입니다. [개발자 및 AI 에이전트 SDK](/en/development/developer-sdk/)
+`scaffold`, `preview`, `qa`, `documentation` 및 같은 작업을 제공하는 로컬 MCP로 프로젝트 구성 요소를 생성하거나 검사할 때 발생하는 오류입니다. [개발자 및 AI 에이전트 SDK](/ko/development/developer-sdk/)
 
 대부분의 명령은 두 단계로 실행됩니다. 먼저 `--dry-run`이 계획을 만들고 해시인 `plan_id`를 반환합니다. 이어서 `--apply=<plan_id>`가 해당 계획만 적용합니다. 그사이에 프로젝트가 변경되면 계획을 적용하지 않습니다.
 
@@ -116,7 +116,7 @@ tags: [error, scaffold, preview, qa, documentation, mcp, sdk]
 
 ## 관련 문서
 
-- [개발자 및 AI 에이전트 SDK](/en/development/developer-sdk/)
+- [개발자 및 AI 에이전트 SDK](/ko/development/developer-sdk/)
 - [CLI 명령어](/ko/reference/cli/)
 - [문서 최신성](/en/authoring/documentation-tracking/)
 - [오류 코드](/ko/reference/errors/)

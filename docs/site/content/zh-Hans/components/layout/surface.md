@@ -76,14 +76,14 @@ description: 为普通 Markdown 添加背景区块，选择正文宽度或全宽
 
 :::::surface {width=content padding=md}
 :::project.product-configurator
-{"view":"zh-hans","title":"本地配置器","base_price":2500,"team_price":4500,"business_price":8000,"currency":"¥"}
+{"view":"zh-hans","title":"本地配置器","base_price":2500,"team_price":4500,"business_price":8000,"currency":"CNY"}
 :::
 :::::
 
 ``````markdown
 :::::surface {width=content padding=md}
 :::project.product-configurator
-{"view":"zh-hans","title":"本地配置器","base_price":2500,"team_price":4500,"business_price":8000,"currency":"¥"}
+{"view":"zh-hans","title":"本地配置器","base_price":2500,"team_price":4500,"business_price":8000,"currency":"CNY"}
 :::
 :::::
 ``````

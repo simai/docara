@@ -247,7 +247,7 @@ SIMAI Framework组件通过带有参数的 JSON 块调用。每个组件的参�
 | `FRAMEWORK_PROP_MINIMUM_INVALID`, `FRAMEWORK_PROP_MAXIMUM_INVALID` | 数值小于最小值或大于最大值。**处理方法：** 请在允许的范围内指定数值。 |
 | `FRAMEWORK_PROP_MIN_LENGTH_INVALID`, `FRAMEWORK_PROP_MAX_LENGTH_INVALID` | 文本过短或过长。**处理方法：** 缩短或扩展文本。 |
 | `FRAMEWORK_PROP_PATTERN_INVALID` | 该行不符合参数格式。**处理方法：** 检查组件页面的格式。 |
-| `FRAMEWORK_PROP_UNSUPPORTED_IN_BOUNDED_RUNTIME` | 参数值在 `simai-framework.lock.json` 中被禁止：静态站点不支持该参数，例如 `"closable": true` 或 `ui.alert` 中的 `"type": "success"`。错误消息中指明了 `component:parameter`。**处理方法：** 选择其他值；禁用列表请参见页面 [Smart-组件 ui.*](/zh-hans/components/simai-framework/smart-ui/)。 |
+| `FRAMEWORK_PROP_UNSUPPORTED_IN_BOUNDED_RUNTIME` | 参数值在 `simai-framework.lock.json` 中被禁止：静态站点不支持该参数，例如 `"closable": true` 或 `ui.alert` 中的 `"type": "success"`。错误消息中指明了 `component:parameter`。**处理方法：** 选择其他值；禁用列表请参见页面 [SIMAI Framework 的 ui.* 组件](/zh-hans/components/simai-framework/smart-ui/)。 |
 | `SMART_PROPS_INVALID` | Smart组件的参数检查未通过。消息中包含字段路径。**处理方法：** 检查Smart组件的参数与说明是否一致。 |
 | `TYPED_COMPONENT_UNSUPPORTED` | 该模块在Docara中不存在。**处理方法：** 请检查模块名称在[组件目录](/zh-hans/components/)中的设置。 |
 

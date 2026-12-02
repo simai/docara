@@ -2373,7 +2373,7 @@
             "source_sha256": "0b30f68f5dd0e8cf20f058acfb8129c2834e40a3627eb6156748a79f75e0c749",
             "source_structure_sha256": "6c5c688b193e39dfd2717d193bfb15c7031c2f76fc0f57be8ba872de364f1f6b",
             "target_path": "content/en/reference/errors/content.md",
-            "target_sha256": "01ca7be25091cb3befe57e15a11a316d3a03dbe8c7759fd7c0a632753aaec29b",
+            "target_sha256": "0a1e1de57f34d71db986efcbc681bf6a4add32662de04e6e050227955bbff42e",
             "target_structure_sha256": "6c5c688b193e39dfd2717d193bfb15c7031c2f76fc0f57be8ba872de364f1f6b"
         },
         {
@@ -2505,7 +2505,7 @@
             "source_sha256": "7987431d2ccd8269d319876feba30cfa0446d049ef07612d0a8fa7df0c0aea5e",
             "source_structure_sha256": "3428c534c760acb59869a7d0e4f96d78abd434dc56ca4ad7492c928140d7a19d",
             "target_path": "content/en/reference/lang-json.md",
-            "target_sha256": "cdfef3cbbbb52ea9f3c96ca381b57333beb715cbd7f7d2c32fc2fc934cec0f81",
+            "target_sha256": "aa1acf28863d4c9786abbd9797357125b2641a538b38be4d1f040e083a740616",
             "target_structure_sha256": "3428c534c760acb59869a7d0e4f96d78abd434dc56ca4ad7492c928140d7a19d"
         },
         {

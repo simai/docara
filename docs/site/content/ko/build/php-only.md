@@ -41,11 +41,11 @@ php vendor/bin/docara build production
 ```text
 build_production/                  디렉터리 전체를 배포
   index.html
-404.html                         존재하지 않는 주소의 오류 페이지
+  404.html                         존재하지 않는 주소의 오류 페이지
   section/page/index.html
   _docara/search-index.json
   _docara/search.js
-  _docara/docara-shell.<sha256>.css   общие стили первого кадра, несколько на страницу
+  _docara/docara-shell.<sha256>.css   최초 화면의 공통 스타일(페이지당 여러 파일)
   _docara/framework/
   _docara/vendor/simai-framework/runtime/<revision>/
   old/route/index.html

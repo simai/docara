@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "페이지 작성",
+  "description": "Markdown으로 Docara 페이지를 작성하고 메뉴를 배치하며 여러 언어와 이전 주소를 관리합니다.",
+  "navigation": {
+    "order": 20
+  }
+}

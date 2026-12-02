@@ -76,14 +76,14 @@ description: "일반 Markdown을 본문 또는 영역 전체 너비의 배경으
 
 :::::surface {width=content padding=md}
 :::project.product-configurator
-{"view":"ko","title":"로컬 구성 도구","base_price":2500,"team_price":4500,"business_price":8000,"currency":"₽"}
+{"view":"ko","title":"로컬 구성 도구","base_price":2500,"team_price":4500,"business_price":8000,"currency":"KRW"}
 :::
 :::::
 
 ``````markdown
 :::::surface {width=content padding=md}
 :::project.product-configurator
-{"view":"ko","title":"로컬 구성 도구","base_price":2500,"team_price":4500,"business_price":8000,"currency":"₽"}
+{"view":"ko","title":"로컬 구성 도구","base_price":2500,"team_price":4500,"business_price":8000,"currency":"KRW"}
 :::
 :::::
 ``````

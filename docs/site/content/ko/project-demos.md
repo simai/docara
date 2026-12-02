@@ -19,5 +19,5 @@ noindex: true
 목록에서 기본 요금제를 바꾸고 체크박스로 옵션을 추가하면 브라우저에서 합계를 다시 계산합니다. 이 데모는 데이터를 전송하거나 실제 주문을 만들지 않습니다.
 
 :::project.product-configurator
-{"view":"ko","title":"제품 구성 예제","base_price":2500,"team_price":4500,"business_price":8000,"currency":"₽"}
+{"view":"ko","title":"제품 구성 예제","base_price":2500,"team_price":4500,"business_price":8000,"currency":"KRW"}
 :::

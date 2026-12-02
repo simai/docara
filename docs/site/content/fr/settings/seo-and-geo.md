@@ -65,7 +65,7 @@ Le [rapport de qualité](/fr/authoring/documentation-quality/) contrôle les des
 
 ## Racine du site
 
-Docara produit à la racine (`https://docs.example.com/`) une page qui redirige vers la langue principale. Les moteurs savent la lire, mais une redirection HTTP 301 est plus fiable. Configurez-la si votre hébergeur le permet. Des exemples figurent dans [Héberger le site](/fr/build/hosting/#redirection-depuis-la-racine-du-site).
+Docara produit à la racine (`https://docs.example.com/`) une page qui redirige vers la langue principale. Les moteurs savent la lire, mais une redirection HTTP 301 est plus fiable. Configurez-la si votre hébergeur le permet. Des exemples figurent dans [Héberger le site](/fr/build/hosting/#rediriger-la-racine-du-site).
 
 ## Dates de modification
 
@@ -85,4 +85,4 @@ L’environnement de CI doit avoir accès à l’historique Git. Dans GitHub Act
 
 - [Adresse du site et moteurs de recherche](/fr/settings/site-address/) : contenu de `sitemap.xml`, `robots.txt` et `llms.txt`.
 - [Identité visuelle et thème](/fr/settings/branding-and-theme/) : logo et image de partage.
-- [Champs de docara.json](/fr/reference/docara-json/#adresse-et-publication)
+- [Champs de docara.json](/fr/reference/docara-json/#adresses-et-publication)

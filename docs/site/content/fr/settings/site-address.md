@@ -71,4 +71,4 @@ Le `<title>` suit le format « Titre de la page — Nom du site ». Si les deux 
 
 - [Héberger le site](/fr/build/hosting/) : `base_url` selon la plateforme.
 - [Compiler pour un portail](/fr/build/portal/)
-- [Champs d’adresse et de publication de docara.json](/fr/reference/docara-json/#adresse-et-publication)
+- [Champs d’adresse et de publication de docara.json](/fr/reference/docara-json/#adresses-et-publication)

@@ -326,7 +326,7 @@ Cherchez la page par `output` ou `url`, puis procédez comme suit :
 3. Recherchez ce pointeur dans `provenance`.
 4. Vérifiez la source indiquée et son empreinte SHA-256 dans `trace`.
 
-`@defaults` désigne une valeur intégrée. `docara.json`, `section.json` ou le fichier de la page indiquent le fichier exact qui définit la valeur. Si le pointeur n’existe plus après une réinitialisation, la valeur a été supprimée. Le pointeur de la branche vidée reste présent et désigne le fichier qui l’a réinitialisée. Les champs du registre sont décrits dans [Schémas JSON](/fr/reference/schemas/#plan-de-page-résolu).
+`@defaults` désigne une valeur intégrée. `docara.json`, `section.json` ou le fichier de la page indiquent le fichier exact qui définit la valeur. Si le pointeur n’existe plus après une réinitialisation, la valeur a été supprimée. Le pointeur de la branche vidée reste présent et désigne le fichier qui l’a réinitialisée. Les champs du registre sont décrits dans [Schémas JSON](/fr/reference/schemas/#plan-d-une-page-après-génération).
 
 Pour une seule page, ces commandes donnent accès aux mêmes informations :
 

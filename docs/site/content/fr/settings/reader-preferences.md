@@ -132,4 +132,4 @@ Les préférences restent dans le navigateur du lecteur. Elles ne modifient ni l
 
 - [Identité visuelle et thème](/fr/settings/branding-and-theme/) : thème par défaut du site.
 - [Navigation dans la documentation](/fr/settings/reading/) : sommaire et fil d’Ariane.
-- [Champ reader_preferences](/fr/reference/docara-json/#menu-lecture-et-recherche)
+- [Champ reader_preferences](/fr/reference/docara-json/#navigation-lecture-et-recherche)

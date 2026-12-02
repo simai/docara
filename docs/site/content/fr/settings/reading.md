@@ -115,7 +115,7 @@ L’accueil n’affiche pas de fil d’Ariane à une seule entrée. Une page qui
 - Désactivez `previous_next` pour une page de référence indépendante sans ordre de lecture particulier.
 - Désactivez `breadcrumbs` seulement si la page indique déjà clairement sa position. L’arborescence latérale reste disponible.
 
-Toute modification de `reading` au niveau du site ou d’une section impose une compilation complète. Consultez le [plan de page généré](/fr/reference/schemas/#plan-de-page-résolu) pour voir les valeurs effectives et leur origine.
+Toute modification de `reading` au niveau du site ou d’une section impose une compilation complète. Consultez le [plan de page généré](/fr/reference/schemas/#plan-d-une-page-après-génération) pour voir les valeurs effectives et leur origine.
 
 ## Voir aussi
 

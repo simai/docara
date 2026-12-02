@@ -12,7 +12,7 @@ Docara 的每种配置文件和内部文件都由 JSON 模式描述。Docara 使
 | `docara.section.v1` | `section.json` | 分区的可继承设置 |
 | `docara.page.v1` | `<page>.page.json` | 单个页面的设置 |
 | `docara.redirects.v1` | `redirects_file` 指定的文件 | 站内重定向 |
-| `docara.redirect_receipt.v1` | `build_<environment>.docara/redirects.json` | 可验证的重定向发布结果 |
+| `docara.redirect_receipt.v2` | `build_<environment>.docara/redirects.json` | 记录每个重定向目标的语言、文字方向和提示文本，用于验证生成的重定向页面。验证器也接受旧版本生成的 v1 记录。 |
 | `docara.component_call.v1` | 规范化的组件调用 | 定义标识符和参数的形式；组件准入规则决定哪些组件可以调用 |
 | `docara.framework_lock.v1` | `simai-framework.lock.json` | 已锁定版本的运行时、组件描述和资源 |
 | `https://schemas.simai.io/docara/component-catalog-entry/v1` | 软件包源文件中的条目 | 一条组件目录记录 |

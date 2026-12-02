@@ -12,7 +12,7 @@ Os esquemas JSON descrevem cada arquivo de configuração e cada arquivo auxilia
 | `docara.section.v1` | `section.json` | Configurações herdadas da seção |
 | `docara.page.v1` | `<page>.page.json` | Configurações de uma página |
 | `docara.redirects.v1` | Arquivo indicado por `redirects_file` | Redirecionamentos internos |
-| `docara.redirect_receipt.v1` | `build_<environment>.docara/redirects.json` | Resultado verificável da publicação dos redirecionamentos |
+| `docara.redirect_receipt.v2` | `build_<environment>.docara/redirects.json` | Resultado da publicação dos redirecionamentos, com o idioma, a direção de escrita e os textos de cada destino. A verificação também aceita os registros v1 de versões anteriores. |
 | `docara.component_call.v1` | Chamada normalizada de componente | Formato do identificador e dos parâmetros. As regras de admissão determinam quais componentes podem ser chamados. |
 | `docara.framework_lock.v1` | `simai-framework.lock.json` | Versões fixadas do ambiente de execução, das descrições dos componentes e dos recursos |
 | `https://schemas.simai.io/docara/component-catalog-entry/v1` | Entrada no código-fonte do pacote | Uma entrada do catálogo de componentes |

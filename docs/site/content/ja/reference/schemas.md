@@ -12,7 +12,7 @@ Docara の設定ファイルと管理用ファイルの形式は JSON スキー�
 | `docara.section.v1` | `section.json` | セクションから継承する設定 |
 | `docara.page.v1` | `<page>.page.json` | 個々のページの設定 |
 | `docara.redirects.v1` | `redirects_file` で指定したファイル | サイト内のリダイレクト |
-| `docara.redirect_receipt.v1` | `build_<environment>.docara/redirects.json` | リダイレクトの公開結果を検証するための記録 |
+| `docara.redirect_receipt.v2` | `build_<environment>.docara/redirects.json` | リダイレクト先ごとの言語、文字の表示方向、表示文言を記録した公開結果。旧バージョンが生成した v1 の記録も検証できます。 |
 | `docara.component_call.v1` | 正規化されたコンポーネント呼び出し | 識別子とパラメーターの形式。呼び出し可否はコンポーネントの利用許可で決まります。 |
 | `docara.framework_lock.v1` | `simai-framework.lock.json` | 固定されたランタイム、コンポーネント定義、アセットのバージョン |
 | `https://schemas.simai.io/docara/component-catalog-entry/v1` | パッケージのソースにある定義 | コンポーネントカタログの1項目 |

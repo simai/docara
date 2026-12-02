@@ -12,7 +12,7 @@ Les fichiers de configuration et les fichiers internes de Docara sont décrits p
 | `docara.section.v1` | `section.json` | Paramètres hérités d’une section |
 | `docara.page.v1` | `<page>.page.json` | Configuration d’une page |
 | `docara.redirects.v1` | Fichier indiqué par `redirects_file` | Redirections internes |
-| `docara.redirect_receipt.v1` | `build_<environment>.docara/redirects.json` | Rapport permettant de vérifier les redirections publiées |
+| `docara.redirect_receipt.v2` | `build_<environment>.docara/redirects.json` | Rapport des redirections publiées avec la langue, le sens d’écriture et les libellés de chaque destination. Le vérificateur accepte aussi les rapports v1 des versions antérieures. |
 | `docara.component_call.v1` | Appel de composant normalisé | Forme de l’identifiant et des paramètres. L’autorisation du composant détermine quels appels sont possibles. |
 | `docara.framework_lock.v1` | `simai-framework.lock.json` | Versions verrouillées de l’environnement d’exécution, des descriptions de composants et des ressources |
 | `https://schemas.simai.io/docara/component-catalog-entry/v1` | Entrée dans les sources du paquet | Une fiche du catalogue de composants |

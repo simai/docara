@@ -12,7 +12,7 @@ description: "مرجع مخططات JSON لملفات إعداد Docara وملف
 | `docara.section.v1` | `section.json` | إعدادات القسم القابلة للوراثة |
 | `docara.page.v1` | `<page>.page.json` | إعدادات صفحة واحدة |
 | `docara.redirects.v1` | الملف المحدد في `redirects_file` | تعريف عمليات إعادة التوجيه الداخلية |
-| `docara.redirect_receipt.v1` | `build_<environment>.docara/redirects.json` | سجل يتيح التحقق من عمليات إعادة التوجيه المنشورة |
+| `docara.redirect_receipt.v2` | `build_<environment>.docara/redirects.json` | سجلّ نشر عمليات إعادة التوجيه، ويتضمّن لغة كل وجهة واتجاه الكتابة فيها والنصوص المعروضة. تقبل أداة التحقّق أيضًا سجلّات v1 الصادرة عن الإصدارات السابقة. |
 | `docara.component_call.v1` | استدعاء المكوّن بعد توحيد صيغته | بنية المعرّف والمعاملات. تحدد قواعد اعتماد المكوّنات أيّها يمكن استدعاؤه. |
 | `docara.framework_lock.v1` | `simai-framework.lock.json` | النسخ المثبّتة لبيئة التشغيل وبيانات تعريف المكوّنات والموارد |
 | `https://schemas.simai.io/docara/component-catalog-entry/v1` | مدخلة في مصادر الحزمة | مدخلة واحدة في دليل المكوّنات |

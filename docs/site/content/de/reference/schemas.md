@@ -12,7 +12,7 @@ Für jede Konfigurations- und Verwaltungsdatei gibt es ein JSON-Schema. Docara v
 | `docara.section.v1` | `section.json` | Vererbbare Einstellungen eines Abschnitts |
 | `docara.page.v1` | `<page>.page.json` | Einstellungen einer einzelnen Seite |
 | `docara.redirects.v1` | Datei aus `redirects_file` | Websiteinterne Weiterleitungen |
-| `docara.redirect_receipt.v1` | `build_<environment>.docara/redirects.json` | Prüfbarer Nachweis der veröffentlichten Weiterleitungen |
+| `docara.redirect_receipt.v2` | `build_<environment>.docara/redirects.json` | Nachweis der veröffentlichten Weiterleitungen mit Sprache, Schreibrichtung und Anzeigetexten für jedes Ziel. Die Prüfung unterstützt auch v1-Nachweise aus älteren Versionen. |
 | `docara.component_call.v1` | Normalisierter Komponentenaufruf | Form der Kennung und der Parameter. Welche Komponente aufgerufen werden darf, bestimmt ihre Freigabe. |
 | `docara.framework_lock.v1` | `simai-framework.lock.json` | Festgelegte Versionen von Laufzeit, Komponentenbeschreibungen und Assets |
 | `https://schemas.simai.io/docara/component-catalog-entry/v1` | Eintrag im Paketquellcode | Ein einzelner Eintrag im Komponentenkatalog |

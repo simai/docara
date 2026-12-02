@@ -1,0 +1,42 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Ricevere il primo pagamento",
+  "description": "Pagina dimostrativa della documentazione dell’API di pagamento con un pulsante nell’intestazione.",
+  "layout": {
+    "regions": {
+      "sidebar": {
+        "enabled": false
+      },
+      "header": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-brand",
+            "section": "docara.header"
+          },
+          {
+            "id": "header-action",
+            "section": "docara.shell",
+            "blocks": [
+              {
+                "id": "get-key",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.button",
+                "view": "default",
+                "props": {
+                  "text": "Ottieni una chiave",
+                  "preset": "primary",
+                  "aria-label": "Ottieni una chiave API di prova"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "order": 20
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Codici di errore dell’API",
+  "description": "Pagina dimostrativa con testo e link nel piè di pagina.",
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-col",
+              "gap-1"
+            ],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "p",
+                  "text": "© 2026 Acme Pay. L’assistenza è disponibile 24 ore su 24.",
+                  "utilities": [
+                    "m-0"
+                  ]
+                }
+              },
+              {
+                "id": "status",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "a",
+                  "text": "Guida rapida",
+                  "href": "/it/demonstrator-results/preset-docs/",
+                  "aria_label": "Apri la guida rapida di Acme Pay"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "order": 80
+  }
+}

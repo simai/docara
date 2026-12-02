@@ -1,0 +1,47 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Notifiche di pagamento",
+  "description": "Pagina dimostrativa con un avviso accanto all’indice.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "page-outline",
+            "section": "docara.outline"
+          },
+          {
+            "id": "aside-note",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-col",
+              "gap-1"
+            ],
+            "blocks": [
+              {
+                "id": "signature",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.alert",
+                "view": "default",
+                "props": {
+                  "type": "warning",
+                  "variant": "outlined",
+                  "title": "Verifica la firma",
+                  "supporting-text": "Senza una firma, chiunque potrebbe falsificare la notifica.",
+                  "closable": false,
+                  "aria-label": "Verifica la firma delle notifiche"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "order": 60
+  }
+}

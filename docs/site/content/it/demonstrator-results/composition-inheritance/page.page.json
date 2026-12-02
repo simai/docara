@@ -1,0 +1,70 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Annullare un pagamento",
+  "description": "Pagina dimostrativa che combina le impostazioni del sito, della sezione e della pagina.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "$reset": true,
+        "enabled": true,
+        "sections": [
+          {
+            "id": "page-outline",
+            "section": "docara.outline"
+          },
+          {
+            "id": "page-context",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-col",
+              "gap-1"
+            ],
+            "blocks": [
+              {
+                "id": "label",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "p",
+                  "text": "Aggiornato il 2 novembre 2026.",
+                  "utilities": [
+                    "m-0"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "page-footer",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-col",
+              "gap-1"
+            ],
+            "blocks": [
+              {
+                "id": "label",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "p",
+                  "text": "Hai domande sull’annullamento? Scrivi all’assistenza Acme Pay.",
+                  "utilities": [
+                    "m-0"
+                  ]
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

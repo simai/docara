@@ -1,0 +1,18 @@
+{
+    "schema": "docara.component_reference.v1",
+    "$comment": "한국어 페이지의 :::component_reference 블록에 표시할 매니페스트 문자열 번역입니다 (components/code-and-data/component-reference.md).",
+    "strings": {
+        "A number field with minus and plus buttons that keeps its value within the limits.": "빼기 및 더하기 버튼이 있는 숫자 입력 필드입니다. 값은 정해진 범위 안에서만 바뀝니다.",
+        "The field's name for assistive technology.": "보조 기술에 제공하는 필드 이름입니다.",
+        "The current value.": "현재 값입니다.",
+        "How much one press of a button changes the value.": "버튼을 한 번 누를 때 값이 바뀌는 양입니다.",
+        "A step of the Framework size scale.": "Framework 크기 척도의 한 단계입니다.",
+        "Text shown while the field is empty.": "입력 필드가 비어 있을 때 표시하는 텍스트입니다.",
+        "The value changed after a press, a key or typing.": "버튼 클릭, 키 조작 또는 직접 입력으로 값이 변경되었습니다.",
+        "Adds the step, or the given amount, and returns the new value.": "기본 증분 또는 지정한 양을 더한 후 새 값을 반환합니다.",
+        "Home sets the value to zero": "Home 키를 누르면 값이 0으로 설정됩니다.",
+        "The field takes focus; Tab skips the buttons.": "입력 필드가 포커스를 받습니다. Tab 키로 이동할 때 버튼은 건너뜁니다.",
+        "css:--demo-counter-gap": "입력 필드와 버튼 사이의 간격입니다.",
+        "css:--demo-counter-accent": "버튼 위에 포인터를 올렸을 때의 색상입니다."
+    }
+}

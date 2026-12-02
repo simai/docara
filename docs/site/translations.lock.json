@@ -2514,10 +2514,10 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/schemas.md",
-            "source_sha256": "748ed5f0cc09f8084d79bdabadf26461edcf0f2fdf47fb66393915c05fc691f1",
+            "source_sha256": "feb38262c530ca3b8f441285db4e324a0508639f0a866f778e412f5c9f6f27ce",
             "source_structure_sha256": "5ec9512c819bdff5155137e1b4d7b1392ba7e0b29a45fe4aeb1c7a6b9c405f32",
             "target_path": "content/en/reference/schemas.md",
-            "target_sha256": "c1e8e4e0f244ffd0a8049b74eb8f2d55f0b820d946710732781f1c7bd9e3e13d",
+            "target_sha256": "26dee7f6f9f107a3483ee854e477647cedec34545deef99aabd1450ab022b409",
             "target_structure_sha256": "5ec9512c819bdff5155137e1b4d7b1392ba7e0b29a45fe4aeb1c7a6b9c405f32"
         },
         {

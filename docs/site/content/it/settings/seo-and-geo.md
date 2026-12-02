@@ -33,10 +33,10 @@ Senza `site_url` questi elementi vengono omessi e puoi continuare a usare la con
 4. **Descrizione del sito per l'IA** in `discovery.description`. Bastano una o due frasi che identifichino il prodotto. Se ometti il campo, `llms.txt` usa la descrizione della pagina iniziale.
 5. **Accesso dei crawler per l'IA** in `discovery.ai_crawlers`:
 
-| Valore | Effetto |
+   | Valore | Effetto |
    |---|---|
-| `allow` (predefinito) | I crawler per l'IA possono leggere il sito e gli assistenti possono citarlo. |
-| `deny` | `robots.txt` blocca GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot e altri crawler per l'IA. I normali motori di ricerca mantengono l'accesso. |
+   | `allow` (predefinito) | I crawler per l'IA possono leggere il sito e gli assistenti possono citarlo. |
+   | `deny` | `robots.txt` blocca GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot e altri crawler per l'IA. I normali motori di ricerca mantengono l'accesso. |
 
 ```json
 {

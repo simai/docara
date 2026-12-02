@@ -38,7 +38,7 @@ translation_key: guide.install
 # Installazione
 ```
 
-Il blocco ammette solo le chiavi seguenti. Qualsiasi altra chiave interrompe la build con [`FRONT_MATTER_KEY_UNKNOWN`](/it/reference/errors/content/#intestazione-della-pagina-front-matter):
+Il blocco ammette solo le chiavi seguenti. Qualsiasi altra chiave interrompe la build con [`FRONT_MATTER_KEY_UNKNOWN`](/it/reference/errors/content/#metadati-della-pagina-front-matter):
 
 - `title` e `description`: titolo e descrizione della pagina;
 - `tags`: elenco su una riga, ad esempio `tags: [deploy, pubblicazione]`. La [ricerca](/it/settings/search/#sinonimi-tramite-i-tag) può trovare la pagina tramite questi tag;

@@ -326,7 +326,7 @@ Trova la pagina tramite `output` o `url`, poi:
 3. Cerca lo stesso puntatore in `provenance`.
 4. Verifica in `trace` la sorgente indicata e il suo SHA-256.
 
-`@defaults` indica un valore integrato. `docara.json`, `section.json` o il file della pagina identificano il file responsabile. Se dopo il reset manca il puntatore, il valore è stato eliminato. Rimane invece il puntatore del ramo svuotato, che identifica il file che ha eseguito il reset. Per i campi della ricevuta consulta [Schemi JSON](/it/reference/schemas/#piano-della-pagina-dopo-la-build).
+`@defaults` indica un valore integrato. `docara.json`, `section.json` o il file della pagina identificano il file responsabile. Se dopo il reset manca il puntatore, il valore è stato eliminato. Rimane invece il puntatore del ramo svuotato, che identifica il file che ha eseguito il reset. Per i campi della ricevuta consulta [Schemi JSON](/it/reference/schemas/#piano-di-pagina-dopo-la-build).
 
 Per una singola pagina puoi ottenere le stesse informazioni con:
 

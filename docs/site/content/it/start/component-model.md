@@ -12,7 +12,7 @@ Per leggere Markdown, Docara utilizza una rappresentazione intermedia tipizzata,
 | Badge, pulsante-link, icona o scorciatoia da tastiera in una riga di testo | Componente in linea di Docara | [Catalogo dei componenti](/it/components/) |
 | Elemento di contenuto con una funzione propria | Componente a blocchi di Docara | [Catalogo dei componenti](/it/components/) |
 | Più blocchi annidati con vincoli | Contenitore Docara | [Surface](/it/components/layout/surface/) e [griglia](/it/components/layout/grid/) |
-| Elemento di interfaccia già approvato di SIMAI Framework | Componente Smart di SIMAI Framework | [Componenti di SIMAI Framework](/it/development/smart-components/#integrare-un-componente-di-simai-framework) |
+| Elemento di interfaccia già approvato di SIMAI Framework | Componente Smart di SIMAI Framework | [Componenti di SIMAI Framework](/it/development/smart-components/#nuovo-componente-di-simai-framework) |
 | Componente specifico del progetto | Componente Smart del progetto o estensione della struttura del sito | [SDK per sviluppatori](/it/development/developer-sdk/) |
 
 ## Markdown

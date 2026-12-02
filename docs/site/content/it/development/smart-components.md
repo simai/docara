@@ -114,7 +114,7 @@ La build completa e quella di una pagina (`--page`) usano lo stesso generatore. 
 
 Questa sezione è rivolta a chi sviluppa Docara. L'ammissione di una nuova chiamata `:::ui.*` dipende dal contenuto esatto del file di lock `simai-framework.lock.json`. Una modifica al parser Markdown, allo schema o al catalogo da sola non abilita la chiamata.
 
-Controlla prima se bastano il Markdown standard o un blocco Docara esistente, come descritto nella [panoramica dello sviluppo](/it/development/#estendere-le-funzionalita). Procedi quindi così:
+Controlla prima se bastano il Markdown standard o un blocco Docara esistente, come descritto nella [panoramica dello sviluppo](/it/development/#estendere-le-funzionalità). Procedi quindi così:
 
 1. Aggiungi la definizione secondo lo schema pubblico `sf.smart_artifact_abi` / `smart.manifest.schema.json`, specificando parametri, metodo di rendering e revisione immutabile della sorgente.
 2. Registra la definizione nel file di lock di SIMAI Framework con la revisione del provider e l'hash SHA-256.

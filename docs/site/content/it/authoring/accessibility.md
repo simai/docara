@@ -31,7 +31,7 @@ Un sito Docara deve poter essere letto anche da chi usa solo la tastiera, un let
 
 ## Come verificare una pagina
 
-**Rapporto sulla qualità.** `docara qa report` cerca automaticamente immagini senza descrizione, link con testi come «qui», titoli fuori sequenza, tabelle senza intestazioni e problemi con la lingua dichiarata. Trovi i codici nella sezione [Accessibilità](/it/reference/errors/quality/#accessibilita) del riferimento degli errori.
+**Rapporto sulla qualità.** `docara qa report` cerca automaticamente immagini senza descrizione, link con testi come «qui», titoli fuori sequenza, tabelle senza intestazioni e problemi con la lingua dichiarata. Trovi i codici nella sezione [Accessibilità](/it/reference/errors/quality/#accessibilità) del riferimento degli errori.
 
 ```bash
 php vendor/bin/docara build production

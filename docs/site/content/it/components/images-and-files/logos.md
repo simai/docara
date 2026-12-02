@@ -30,7 +30,7 @@ Il blocco presenta una fila compatta di prodotti, partner o partecipanti. Ogni v
 
 - Inserisci un solo elenco puntato, senza sottoelenchi o testo aggiuntivo.
 - Usa da due a dodici voci. Ogni voce è un breve paragrafo che contiene un testo, un link o un’immagine.
-- Per gli errori del blocco consulta [Blocchi per le landing page](/it/reference/errors/content/#blocchi-per-le-landing-page) nel riferimento degli errori.
+- Per gli errori del blocco consulta [Blocchi per le landing page](/it/reference/errors/content/#blocchi-delle-pagine-di-destinazione) nel riferimento degli errori.
 
 ## Varianti
 

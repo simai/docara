@@ -108,4 +108,4 @@ I parametri `--max-page-bytes`, `--max-image-bytes`, `--image-oversize-ratio` e 
 
 Per un candidato al rilascio genera il sito due volte dallo stesso albero di sorgenti immutabile in due directory vuote. Confronta l’impronta canonica dei due alberi. Una copia di lavoro modificabile o una vecchia directory `build_*` ignorata da Git non identificano con certezza gli input verificati.
 
-[Perché la build deve essere riproducibile](/it/build/php-only/#riproducibilita).
+[Perché la build deve essere riproducibile](/it/build/php-only/#riproducibilità).

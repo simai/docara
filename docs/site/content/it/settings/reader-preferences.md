@@ -48,7 +48,7 @@ Docara imposta il carattere radice all'87,5% o al 112,5%. Tipografia, spaziature
 
 **Normale** usa le dimensioni standard di SIMAI Framework. **Compatta** riduce di una misura pulsanti, campi, menu, tabelle e relative spaziature. Questo permette di visualizzare più contenuti nelle pagine ricche di dati.
 
-L'autore imposta il valore predefinito in `settings.density` (consulta [Marchio e tema](/it/settings/branding-and-theme/#schema-chiaro-e-scuro-densita-sfocatura-e-arrotondamento)).
+L'autore imposta il valore predefinito in `settings.density` (consulta [Marchio e tema](/it/settings/branding-and-theme/#schema-chiaro-e-scuro-densità-sfocatura-e-arrotondamento)).
 
 ## Indice e modalità lettura
 
@@ -63,7 +63,7 @@ Entrambi i pulsanti hanno un'etichetta stabile e lo stato `aria-pressed`. Lo sta
 
 ## Valori predefiniti
 
-L'autore seleziona il tema del sito con `settings.theme`, ereditabile e ridefinibile in `section.json` e `<page>.page.json` (consulta [Marchio e tema](/it/settings/branding-and-theme/#schema-chiaro-e-scuro-densita-sfocatura-e-arrotondamento)). La preferenza locale del lettore ha la precedenza. Nel pannello laterale «Ripristina le impostazioni» elimina tutte le personalizzazioni e riapplica i valori della pagina corrente. Per carattere e larghezza il valore iniziale è «Normale»; per la densità vale `settings.density`.
+L'autore seleziona il tema del sito con `settings.theme`, ereditabile e ridefinibile in `section.json` e `<page>.page.json` (consulta [Marchio e tema](/it/settings/branding-and-theme/#schema-chiaro-e-scuro-densità-sfocatura-e-arrotondamento)). La preferenza locale del lettore ha la precedenza. Nel pannello laterale «Ripristina le impostazioni» elimina tutte le personalizzazioni e riapplica i valori della pagina corrente. Per carattere e larghezza il valore iniziale è «Normale»; per la densità vale `settings.density`.
 
 `modal_blur` e `ui_radius` sono impostazioni dell'autore. Vengono applicate prima della comparsa della pagina e non figurano nel pannello del lettore.
 

@@ -45,7 +45,7 @@ Cerca nel messaggio di errore il nome del file, il JSON Pointer e il codice `SCH
 
 Se hai modificato le impostazioni di una sezione, controlla il file `section.json` più vicino. Per una singola pagina, controlla il relativo file `<page>.page.json`.
 
-Il codice `SECTION_DESCRIPTOR_LEGACY_NAME` segnala un file con il vecchio nome `_section.json`. Rinomina il file indicato in `section.json` e conserva soltanto il nome canonico. Gli altri errori di validazione dei file si trovano tra i [codici generali](/it/reference/errors/#codici-generali).
+Il codice `SECTION_DESCRIPTOR_LEGACY_NAME` segnala un file con il vecchio nome `_section.json`. Rinomina il file indicato in `section.json` e conserva soltanto il nome canonico. Gli altri errori di validazione dei file si trovano tra i [codici generali](/it/reference/errors/#codici-comuni).
 
 ## La pagina si apre senza stili
 
@@ -83,7 +83,7 @@ Apri il [catalogo dei componenti](/it/components/) e cerca l’identificatore es
 - `FRAMEWORK_PROP_MANAGED` indica un campo calcolato da Docara.
 - In presenza di `FRAMEWORK_COMPONENT_UNSUPPORTED`, evita di sostituire il componente con un elemento personalizzato simile per aggirare il controllo.
 
-Trovi i codici nella sezione [Componenti e proprietà](/it/reference/errors/content/#componenti-e-proprieta).
+Trovi i codici nella sezione [Componenti e proprietà](/it/reference/errors/content/#componenti-e-parametri).
 
 Le pagine generate del catalogo riportano la sintassi esatta dei componenti supportati. I vecchi percorsi mantenuti a mano possono essere obsoleti.
 

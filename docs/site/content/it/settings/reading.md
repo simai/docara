@@ -115,7 +115,7 @@ Nella pagina iniziale il percorso di navigazione con una sola voce viene omesso.
 - Disattiva `previous_next` su una pagina di consultazione autonoma se l'ordine di lettura è irrilevante.
 - Disattiva `breadcrumbs` soltanto se la pagina spiega già chiaramente la propria posizione. L'albero di sinistra resta comunque accessibile.
 
-Modificare `reading` a livello di sito o sezione richiede una build completa. Per verificare i valori risultanti e la loro origine, consulta il [piano della pagina dopo la build](/it/reference/schemas/#piano-della-pagina-dopo-la-build).
+Modificare `reading` a livello di sito o sezione richiede una build completa. Per verificare i valori risultanti e la loro origine, consulta il [piano della pagina dopo la build](/it/reference/schemas/#piano-di-pagina-dopo-la-build).
 
 ## Vedi anche
 

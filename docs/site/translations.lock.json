@@ -1350,10 +1350,10 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/build/update.md",
-            "source_sha256": "b19aa03236f378e4ad3de10885cfa84c79ad31a4a45db7bceb2ccd75ff010056",
+            "source_sha256": "bec638c8751406f1690e1c9cee0b09c032cb79ff1e59f1931d5108d909464c02",
             "source_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3",
             "target_path": "content/en/build/update.md",
-            "target_sha256": "aedec2993736c8ae5cbe5e98ccff2db48a50105109b16134d64cc746b302b4d3",
+            "target_sha256": "ee5601885aee129c9a7c1e5c4d8e8127da99f75c295e8735048826b3ccb4a84b",
             "target_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3"
         },
         {

@@ -721,6 +721,58 @@ MD);
     }
 
     #[Test]
+    public function example_controls_and_log_use_page_messages_in_static_html(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $path = $this->tmpPath('content/ru/lang.json');
+        $lang = $this->jsonFile($path);
+        $lang['examples']['log_clear'] = 'Очистить "журнал" & консоль';
+        $lang['examples']['viewport_mobile'] = 'Телефон & планшет';
+        file_put_contents($path, CanonicalJson::encodePretty($lang));
+        file_put_contents($this->tmpPath('content/ru/example-controls.md'), <<<'MD'
+# Примеры
+
+:::example {log=click log_console=true log_open=false}
+```html
+<button>Preview width</button>
+```
+:::
+
+:::example {log=click log_open=true viewport=desktop}
+```html
+<button>Clear the log</button>
+```
+:::
+MD);
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        $html = (string) file_get_contents($this->tmpPath('build_local/ru/example-controls/index.html'));
+        $doc = new \DOMDocument;
+        $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($doc);
+        $text = static fn (string $path): string => $xpath->evaluate('string(' . $path . ')');
+
+        self::assertSame('Ширина примера', $text('//*[@data-docara-example-viewports]/@aria-label'));
+        $items = json_decode($text('//*[@data-docara-example-viewports]/@items'), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame(['Десктоп', 'Планшет', 'Телефон & планшет'], array_column($items, 'label'));
+        self::assertSame(array_column($items, 'label'), array_column($items, 'aria-label'));
+        self::assertSame('Проверить адаптивность', $text('//*[@data-docara-example-viewer]/@aria-label'));
+        self::assertSame('1280 · 100 % · прокрутка', $text('//*[@data-docara-example-desktop-chip]'));
+        self::assertSame('Журнал примера', $text('//*[@data-docara-example-log]/@aria-label'));
+        self::assertSame('Журнал примера', $text('//*[@data-docara-example-log]//nav/@aria-label'));
+        self::assertSame('События', $text('//*[@data-docara-example-log-tab="events"]//*[@data-docara-example-log-label]'));
+        self::assertSame('Консоль', $text('//*[@data-docara-example-log-tab="console"]//*[@data-docara-example-log-label]'));
+        self::assertSame('Здесь появятся события примера', $text('//*[@data-docara-example-log-panel="events"]//*[@data-docara-example-log-empty]'));
+        self::assertSame('Консоль пуста', $text('//*[@data-docara-example-log-panel="console"]//*[@data-docara-example-log-empty]'));
+        foreach (['aria-label', 'title'] as $attribute) {
+            self::assertSame('Очистить "журнал" & консоль', $text('//*[@data-docara-example-log-clear]/@' . $attribute));
+            self::assertSame('Развернуть журнал', $text('//*[@data-docara-example-log-toggle and @aria-expanded="false"]/@' . $attribute));
+            self::assertSame('Свернуть журнал', $text('//*[@data-docara-example-log-toggle and @aria-expanded="true"]/@' . $attribute));
+        }
+        self::assertStringContainsString('Preview width', $text('//pre/code'));
+    }
+
+    #[Test]
     public function source_copy_buttons_use_the_same_page_messages_before_and_after_hydration(): void
     {
         $this->copyPortableFixture($this->tmp, legacyCompatibility: false);

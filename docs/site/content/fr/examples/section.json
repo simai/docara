@@ -1,0 +1,13 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Exemples pour les développeurs",
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "reading": {
+    "previous_next": false
+  }
+}

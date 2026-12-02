@@ -19,7 +19,7 @@
       "smart": "ui.dropdown",
       "slot": "controls",
       "preset": "default",
-      "props": {"label": "Plan del producto", "name": "product", "placeholder": "Elige un plan", "ariaLabel": "Plan del producto"},
+      "props": {"label": "Plan del producto", "name": "product", "placeholder": "Elige un plan", "searchPlaceholder": "Buscar un plan", "ariaLabel": "Plan del producto"},
       "children": {
         "starter": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Inicial", "selected": true}},
         "team": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Equipo"}},

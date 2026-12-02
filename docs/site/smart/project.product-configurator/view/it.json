@@ -23,6 +23,7 @@
         "label": "Piano",
         "name": "product",
         "placeholder": "Scegli un piano",
+        "searchPlaceholder": "Cerca un piano",
         "ariaLabel": "Piano"
       },
       "children": {

@@ -19,7 +19,7 @@
       "smart": "ui.dropdown",
       "slot": "controls",
       "preset": "default",
-      "props": {"label": "제품 요금제", "name": "product", "placeholder": "요금제 선택", "ariaLabel": "제품 요금제"},
+      "props": {"label": "제품 요금제", "name": "product", "placeholder": "요금제 선택", "searchPlaceholder": "요금제 검색", "ariaLabel": "제품 요금제"},
       "children": {
         "starter": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "기본", "selected": true}},
         "team": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "팀"}},

@@ -218,7 +218,7 @@ Les composants en ligne s’insèrent dans un paragraphe : `:icon[nom]{...}`, 
 
 | Code | Cause et solution |
 | --- | --- |
-| `CONTENT_COMPONENT_ICON_UNKNOWN` | Ce nom d’icône est absent du jeu Material Symbols distribué avec Docara. Il s’agit souvent d’une faute de frappe comme `:icon[setings]` au lieu de `:icon[settings]`. Retrouvez le nom dans la [liste des noms d’icônes](/fr/components/inline/icon/#les-3-926-noms-d-icônes) et corrigez-le. |
+| `CONTENT_COMPONENT_ICON_UNKNOWN` | Ce nom d’icône est absent du jeu Material Symbols distribué avec Docara. Il s’agit souvent d’une faute de frappe comme `:icon[setings]` au lieu de `:icon[settings]`. Retrouvez le nom dans la [liste des noms d’icônes](/fr/components/inline/icon/#liste-des-icônes) et corrigez-le. |
 | `CONTENT_COMPONENT_SLOT_INVALID` | Le nom de l’icône contient des majuscules, des espaces ou d’autres caractères interdits, par exemple `:icon[Search]`. Utilisez des lettres latines minuscules, des chiffres et `_`, comme dans `check_circle`. |
 | `CONTENT_COMPONENT_PROP_UNKNOWN` | Ce paramètre n’existe pas pour le composant, par exemple `:kbd[Esc]{size=1}`. Supprimez-le ou corrigez son nom d’après la page du composant. |
 | `CONTENT_COMPONENT_PROP_INVALID` | La valeur du paramètre n’est pas admise, comme dans `:icon[search]{weight=bold}`, ou le bouton ne possède pas de `href` sûr. Consultez les valeurs autorisées sur la page du composant. |

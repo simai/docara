@@ -59,7 +59,7 @@ description: "특정 포털 경로에 배포할 Docara 사이트를 빌드하고
 - `llms.txt`에 페이지와 `_docara/page-metadata.json`의 포털 주소가 기록됩니다. `sitemap.xml`과 `robots.txt`는 포털이 생성합니다.
 - 콘텐츠나 리소스가 빌드 루트에 `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml` 또는 `404.html`을 추가하려 하면 `PORTAL_FILE_COLLISION` 오류로 빌드가 중단됩니다.
 - 없는 주소에 대한 응답은 포털이 제공하므로 [404 페이지](/ko/build/hosting/#404-페이지)인 `404.html`을 만들지 않습니다. 포털용 빌드에서 `"not_found": {"enabled": true}`를 지정하면   `PORTAL_NOT_FOUND_PAGE_FORBIDDEN` 오류가 발생합니다. `404.md`는 일반 페이지 `404/`로 게시됩니다.
-- 언어 접두사가 있는 사이트용 링크는 포털 경로 아래의 접두사 없는 페이지로 연결됩니다. 예를 들어 `[시작](/ko/start/)`는 `/ko/acme/docs/`에서 `/ko/acme/docs/start/`로 연결됩니다. 루트 기준 링크(`/start/`)도 같은 방식으로 작동합니다.
+- 언어 접두사가 있는 사이트용 링크는 포털 경로 아래의 접두사 없는 페이지로 연결됩니다. 예를 들어 `[빠른 시작](/ko/start/quick-start/)`은 `/ko/acme/docs/`에서 `/ko/acme/docs/start/quick-start/`로 연결됩니다. 루트 기준 링크(`/start/`)도 같은 방식으로 작동합니다.
 - 검색 색인, 리소스, 미디어, 예제 프레임은 빌드 결과 안에 있으며 `base_url` 아래에서 제공됩니다.
 
 일반 빌드와 같은 방식으로 포털용 빌드를 생성하고 검증하세요.

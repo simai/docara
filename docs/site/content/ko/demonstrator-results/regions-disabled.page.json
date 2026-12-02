@@ -3,19 +3,11 @@
   "title": "API 이용 약관",
   "description": "메뉴와 목차를 숨긴 페이지 예제입니다.",
   "layout": {
-    "container": {
-      "max": 7
-    },
+    "container": {"max": 7},
     "regions": {
-      "sidebar": {
-        "enabled": false
-      },
-      "outline": {
-        "enabled": false
-      }
+      "sidebar": {"enabled": false},
+      "outline": {"enabled": false}
     }
   },
-  "navigation": {
-    "order": 110
-  }
+  "navigation": {"order": 110}
 }

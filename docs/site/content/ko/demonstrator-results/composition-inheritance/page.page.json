@@ -8,31 +8,13 @@
         "$reset": true,
         "enabled": true,
         "sections": [
-          {
-            "id": "page-outline",
-            "section": "docara.outline"
-          },
+          {"id": "page-outline", "section": "docara.outline"},
           {
             "id": "page-context",
             "section": "docara.shell",
-            "utilities": [
-              "flex",
-              "flex-col",
-              "gap-1"
-            ],
+            "utilities": ["flex", "flex-col", "gap-1"],
             "blocks": [
-              {
-                "id": "label",
-                "block": "shell.element",
-                "slot": "content",
-                "element": {
-                  "tag": "p",
-                  "text": "2026년 11월 2일 업데이트.",
-                  "utilities": [
-                    "m-0"
-                  ]
-                }
-              }
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "2026년 11월 2일 업데이트.", "utilities": ["m-0"]}}
             ]
           }
         ]
@@ -43,24 +25,9 @@
           {
             "id": "page-footer",
             "section": "docara.shell",
-            "utilities": [
-              "flex",
-              "flex-col",
-              "gap-1"
-            ],
+            "utilities": ["flex", "flex-col", "gap-1"],
             "blocks": [
-              {
-                "id": "label",
-                "block": "shell.element",
-                "slot": "content",
-                "element": {
-                  "tag": "p",
-                  "text": "결제 취소에 관해 궁금한 점은 Acme Pay 지원팀에 문의하세요.",
-                  "utilities": [
-                    "m-0"
-                  ]
-                }
-              }
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "결제 취소에 관해 궁금한 점은 Acme Pay 지원팀에 문의하세요.", "utilities": ["m-0"]}}
             ]
           }
         ]

@@ -10,34 +10,19 @@
           {
             "id": "site-footer",
             "section": "docara.shell",
-            "utilities": [
-              "flex",
-              "flex-col",
-              "gap-1"
-            ],
+            "utilities": ["flex", "flex-col", "gap-1"],
             "blocks": [
               {
                 "id": "copyright",
                 "block": "shell.element",
                 "slot": "content",
-                "element": {
-                  "tag": "p",
-                  "text": "© 2026 Acme Pay. 지원팀은 24시간 운영됩니다.",
-                  "utilities": [
-                    "m-0"
-                  ]
-                }
+                "element": {"tag": "p", "text": "© 2026 Acme Pay. 지원팀은 24시간 운영됩니다.", "utilities": ["m-0"]}
               },
               {
                 "id": "status",
                 "block": "shell.element",
                 "slot": "content",
-                "element": {
-                  "tag": "a",
-                  "text": "빠른 시작",
-                  "href": "/ko/demonstrator-results/preset-docs/",
-                  "aria_label": "Acme Pay 빠른 시작 열기"
-                }
+                "element": {"tag": "a", "text": "빠른 시작", "href": "/ko/demonstrator-results/preset-docs/", "aria_label": "Acme Pay 빠른 시작 열기"}
               }
             ]
           }
@@ -45,7 +30,5 @@
       }
     }
   },
-  "navigation": {
-    "order": 80
-  }
+  "navigation": {"order": 80}
 }

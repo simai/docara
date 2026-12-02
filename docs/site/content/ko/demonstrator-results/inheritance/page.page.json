@@ -3,8 +3,6 @@
   "title": "Payment 객체",
   "description": "섹션에서 좁게 설정한 열을 표가 있는 페이지에서 넓히는 예제입니다.",
   "layout": {
-    "container": {
-      "max": 7
-    }
+    "container": {"max": 7}
   }
 }

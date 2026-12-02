@@ -4,16 +4,11 @@
   "description": "머리글에 버튼이 있는 결제 API 문서 페이지 예제입니다.",
   "layout": {
     "regions": {
-      "sidebar": {
-        "enabled": false
-      },
+      "sidebar": {"enabled": false},
       "header": {
         "enabled": true,
         "sections": [
-          {
-            "id": "site-brand",
-            "section": "docara.header"
-          },
+          {"id": "site-brand", "section": "docara.header"},
           {
             "id": "header-action",
             "section": "docara.shell",
@@ -36,7 +31,5 @@
       }
     }
   },
-  "navigation": {
-    "order": 20
-  }
+  "navigation": {"order": 20}
 }

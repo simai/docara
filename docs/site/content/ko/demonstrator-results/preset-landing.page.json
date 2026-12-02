@@ -4,15 +4,11 @@
   "description": "결제 서비스의 랜딩 페이지 예제입니다.",
   "preset": "landing",
   "layout": {
-    "container": {
-      "max": 7
-    }
+    "container": {"max": 7}
   },
   "search": {
     "enabled": false,
     "indexed": false
   },
-  "navigation": {
-    "order": 1
-  }
+  "navigation": {"order": 1}
 }

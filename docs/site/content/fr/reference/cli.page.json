@@ -1,0 +1,7 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Commandes CLI",
+  "navigation": {
+    "order": 10
+  }
+}

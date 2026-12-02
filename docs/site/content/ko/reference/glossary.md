@@ -11,13 +11,13 @@ tags: [용어집, 용어, lock, manifest, preset]
 
 - **템플릿(template)** — `docara init`이 프로젝트를 생성할 때 사용하는 파일 모음입니다. `minimal`과 `showcase`가 있습니다. [템플릿과 환경](/ko/start/templates/)
 
-- **페이지 메타데이터(front matter)** — Markdown 파일 맨 앞에서 두 `---` 행 사이에 작성하는 블록입니다. 제목, 설명, 태그 등을 지정합니다. [Markdown](/en/authoring/markdown/#page-metadata)
+- **페이지 메타데이터(front matter)** — Markdown 파일 맨 앞에서 두 `---` 행 사이에 작성하는 블록입니다. 제목, 설명, 태그 등을 지정합니다. [Markdown](/ko/authoring/markdown/#페이지-메타데이터)
 
-- **페이지 설정 파일(sidecar, `<page>.page.json`)** — Markdown 파일 옆에 두는 선택적 JSON 파일입니다. 해당 페이지에만 적용할 설정을 담습니다. [사이트·섹션·페이지 설정](/en/settings/levels-and-inheritance/)
+- **페이지 설정 파일(sidecar, `<page>.page.json`)** — Markdown 파일 옆에 두는 선택적 JSON 파일입니다. 해당 페이지에만 적용할 설정을 담습니다. [사이트·섹션·페이지 설정](/ko/settings/levels-and-inheritance/)
 
-- **페이지 프리셋(preset)** — `docs`는 메뉴와 목차가 있는 문서 페이지를, `landing`은 문서 메뉴와 목차가 없는 랜딩 페이지를 만듭니다. [레이아웃 영역](/en/settings/layout-and-regions/#two-page-views)
+- **페이지 프리셋(preset)** — `docs`는 메뉴와 목차가 있는 문서 페이지를, `landing`은 문서 메뉴와 목차가 없는 랜딩 페이지를 만듭니다. [레이아웃 영역](/ko/settings/layout-and-regions/#두-가지-페이지-유형)
 
-- **초기화(`$reset`)** — 한 설정 그룹의 상속값을 지우는 키입니다. [상속과 초기화 예제](/en/settings/levels-and-inheritance/#inheritance-and-reset-examples)
+- **초기화(`$reset`)** — 한 설정 그룹의 상속값을 지우는 키입니다. [상속과 초기화 예제](/ko/settings/levels-and-inheritance/#상속과-초기화-예제)
 
 - **스키마(schema)** — 설정 파일이 따라야 하는 구조를 정의한 JSON 스키마입니다. 각 파일의 `schema` 필드가 스키마를 식별합니다. [JSON 스키마](/ko/reference/schemas/)
 
@@ -55,7 +55,7 @@ tags: [용어집, 용어, lock, manifest, preset]
 
 - **컴포넌트 사용 승인(admission)** — SIMAI Framework 컴포넌트의 설명, 매개변수, 템플릿과 예제를 고정된 Framework 버전과 대조하여 Docara에서 사용할 수 있도록 하는 절차입니다. 승인 전 상태는 `admission_pending`입니다.
 
-- **레이아웃(layout)** — 페이지의 영역과 각 영역에 배치할 요소를 정합니다. **영역(region)**은 `header`, `sidebar`, `main`, `outline`, `footer`의 다섯 부분입니다. 영역은 **섹션(section)**으로, 섹션은 **블록(block)**으로 구성됩니다. [레이아웃 영역](/en/settings/layout-and-regions/)
+- **레이아웃(layout)** — 페이지의 영역과 각 영역에 배치할 요소를 정합니다. **영역(region)**은 `header`, `sidebar`, `main`, `outline`, `footer`의 다섯 부분입니다. 영역은 **섹션(section)**으로, 섹션은 **블록(block)**으로 구성됩니다. [레이아웃 영역](/ko/settings/layout-and-regions/)
 
 - **View Tree** — 레이아웃이나 섹션을 구성하는 검증 가능한 마크업 트리입니다. 임의의 HTML 대신 허용된 태그, 속성, SIMAI Framework 유틸리티로 표현합니다. [인터페이스 구성](/ko/development/composition/)
 
@@ -87,7 +87,7 @@ tags: [용어집, 용어, lock, manifest, preset]
 
 - **최종 페이지 계획(resolved page plan)** — 상속 처리 후 페이지에 실제 적용하는 설정과 각 값의 출처입니다. [JSON 스키마](/ko/reference/schemas/#빌드-결과의-페이지-계획)
 
-- **설정값의 출처(provenance)** — 각 설정값을 어느 파일에서 지정했는지 기록한 정보입니다. [설정값의 출처](/en/settings/levels-and-inheritance/#where-a-value-came-from)
+- **설정값의 출처(provenance)** — 각 설정값을 어느 파일에서 지정했는지 기록한 정보입니다. [설정값의 출처](/ko/settings/levels-and-inheritance/#값의-출처-확인)
 
 - **Composition Recipe와 Composition Document** — 전자는 Docara가 SIMAI Framework 빌더에 전달하는 페이지 설명이고 후자는 빌더가 반환하는 완성된 페이지 트리입니다. [아키텍처](/ko/development/architecture/)
 

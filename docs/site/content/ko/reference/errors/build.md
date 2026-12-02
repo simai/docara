@@ -21,7 +21,7 @@ tags: [오류, build, 페이지, 경로, 빌드-폴더]
 
 ## 설정 단계
 
-설정은 `docara.json`, `section.json`, `<page>.page.json`의 값을 결합합니다. 상속된 설정을 초기화하는 방법은 [사이트·섹션·페이지 설정](/en/settings/levels-and-inheritance/#inheritance-order)을 참고하세요.
+설정은 `docara.json`, `section.json`, `<page>.page.json`의 값을 결합합니다. 상속된 설정을 초기화하는 방법은 [사이트·섹션·페이지 설정](/ko/settings/levels-and-inheritance/#상속-순서)을 참고하세요.
 
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |
@@ -77,4 +77,4 @@ Docara는 임시 폴더에서 빌드한 뒤 새 결과가 완성되면 기존 �
 
 - [오류 코드](/ko/reference/errors/)
 - [CLI 명령어](/ko/reference/cli/)
-- [사이트·섹션·페이지 설정](/en/settings/levels-and-inheritance/)
+- [사이트·섹션·페이지 설정](/ko/settings/levels-and-inheritance/)

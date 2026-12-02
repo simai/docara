@@ -5,7 +5,7 @@ tags: [오류, 레이아웃, 영역, smart, design, 레시피, 바인딩]
 
 # 화면 구성과 확장 오류
 
-메뉴와 레이아웃 영역, 사용자 지정 셸 섹션, `smart/`의 프로젝트 컴포넌트, `design/`의 레이아웃 및 섹션, 구성 레시피로 페이지 구조를 만들 때 발생하는 오류입니다. [레이아웃 영역](/en/settings/layout-and-regions/)과 [인터페이스 구성](/ko/development/composition/)을 참고하세요.
+메뉴와 레이아웃 영역, 사용자 지정 셸 섹션, `smart/`의 프로젝트 컴포넌트, `design/`의 레이아웃 및 섹션, 구성 레시피로 페이지 구조를 만들 때 발생하는 오류입니다. [레이아웃 영역](/ko/settings/layout-and-regions/)과 [인터페이스 구성](/ko/development/composition/)을 참고하세요.
 
 ## 메뉴와 레이아웃
 
@@ -25,7 +25,7 @@ tags: [오류, 레이아웃, 영역, smart, design, 레시피, 바인딩]
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |
 | `DECLARATIVE_REGION_UNKNOWN` | `layout.regions`에 레이아웃에 없는 영역이 있습니다. `header`, `sidebar`, `main`, `outline`, `footer`를 사용하세요. |
-| `DECLARATIVE_REGION_CONFIGURATION_INVALID`, `DECLARATIVE_REGION_SECTION_INVALID`, `DECLARATIVE_REGION_BLOCK_INVALID`, `DECLARATIVE_REGION_ELEMENT_INVALID` | 영역·섹션·블록 설명이 객체가 아니거나, `id` 또는 `section`이 없거나, 알 수 없는 필드가 있습니다. [영역 구성 예제](/en/settings/layout-and-regions/#your-own-region-composition)와 비교하세요. |
+| `DECLARATIVE_REGION_CONFIGURATION_INVALID`, `DECLARATIVE_REGION_SECTION_INVALID`, `DECLARATIVE_REGION_BLOCK_INVALID`, `DECLARATIVE_REGION_ELEMENT_INVALID` | 영역·섹션·블록 설명이 객체가 아니거나, `id` 또는 `section`이 없거나, 알 수 없는 필드가 있습니다. [영역 구성 예제](/ko/settings/layout-and-regions/#영역-직접-구성하기)와 비교하세요. |
 | `DECLARATIVE_REGION_SECTION_LIMIT_EXCEEDED`, `DECLARATIVE_REGION_BLOCK_LIMIT_EXCEEDED` | 영역에 섹션이 8개를 초과하거나 섹션에 블록이 12개를 초과합니다. 합치거나 불필요한 항목을 제거하세요. |
 | `DECLARATIVE_SECTION_INSTANCE_ID_DUPLICATED`, `DECLARATIVE_BLOCK_INSTANCE_ID_DUPLICATED`, `DECLARATIVE_DOCUMENT_NODE_ID_DUPLICATED` | 두 요소가 같은 `id`를 사용합니다. 각 섹션과 블록에 고유한 `id`를 지정하세요. |
 | `DECLARATIVE_DOCUMENT_REGION_MANAGED` | `main` 영역은 페이지가 직접 채우므로 섹션으로 구성할 수 없습니다. `main`의 `sections`를 제거하세요. |
@@ -92,7 +92,7 @@ tags: [오류, 레이아웃, 영역, smart, design, 레시피, 바인딩]
 
 ## 관련 문서
 
-- [레이아웃 영역](/en/settings/layout-and-regions/)
+- [레이아웃 영역](/ko/settings/layout-and-regions/)
 - [인터페이스 구성](/ko/development/composition/)
 - [Smart 컴포넌트](/ko/development/smart-components/)
 - [오류 코드](/ko/reference/errors/)

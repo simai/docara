@@ -80,7 +80,7 @@ tags: [오류, scaffold, preview, qa, documentation, mcp, sdk]
 
 ## 문서 추적
 
-문서 추적은 페이지를 SIMAI Framework 컴포넌트 설명 등의 소스와 비교합니다. [문서 최신성](/en/authoring/documentation-tracking/)
+문서 추적은 페이지를 SIMAI Framework 컴포넌트 설명 등의 소스와 비교합니다. [문서 최신성](/ko/authoring/documentation-tracking/)
 
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |
@@ -94,7 +94,7 @@ tags: [오류, scaffold, preview, qa, documentation, mcp, sdk]
 | `DOCUMENTATION_EXAMPLE_CASES_MISSING` | 소스에서 요구하는 예제가 페이지에 없습니다. 메시지에 명시된 예제를 추가하세요. |
 | `DOCUMENTATION_EXCLUSION_REASON_REQUIRED` | 제외 사유가 없습니다. 엔터티를 제외하는 이유를 작성하세요. |
 | `DOCUMENTATION_REVIEW_INVALID` | `--review`의 검토 유형을 인식하지 못합니다. `ai_verified` 또는 `human_reviewed`를 지정하세요. |
-| `DOCUMENTATION_STATUS_FILTER_INVALID` | `--status`가 알 수 없는 상태입니다. [상태 목록](/en/authoring/documentation-tracking/#statuses)을 확인하세요. |
+| `DOCUMENTATION_STATUS_FILTER_INVALID` | `--status`가 알 수 없는 상태입니다. [상태 목록](/ko/authoring/documentation-tracking/#상태)을 확인하세요. |
 | `DOCUMENTATION_LOCK_INVALID`, `DOCUMENTATION_LOCK_DUPLICATE`, `DOCUMENTATION_LOCK_SOURCE_LOCALE_MISMATCH` | `documentation.lock.json`이 손상됐거나 엔터티가 중복됐거나 언어가 설정과 다릅니다. 직접 편집하지 말고 이력에서 복원한 뒤 `docara documentation accept`로 변경을 승인하세요. |
 | `DOCUMENTATION_LINKAGE_NOT_CONFIGURED` | `docara documentation linkage`를 실행했지만 `linkage`가 있는 소스가 없습니다. `documentation_tracking.sources`에서 해당 소스에 `linkage`를 추가하세요. |
 | `DOCUMENTATION_LINKAGE_INVENTORY_INVALID`, `DOCUMENTATION_LINKAGE_CHANGES_INVALID`, `DOCUMENTATION_LINKAGE_JOURNAL_INVALID` | SIMAI Framework 컴포넌트 목록, 변경 보고서 또는 변경 이력의 형식이나 위치가 잘못됐거나 파일이 손상됐습니다. 릴리스의 `simai.framework.unit-inventory`, `simai.framework.unit-change-report` 또는 `simai.change-journal`을 수정 없이 복사하세요. |
@@ -118,5 +118,5 @@ tags: [오류, scaffold, preview, qa, documentation, mcp, sdk]
 
 - [개발자 및 AI 에이전트 SDK](/ko/development/developer-sdk/)
 - [CLI 명령어](/ko/reference/cli/)
-- [문서 최신성](/en/authoring/documentation-tracking/)
+- [문서 최신성](/ko/authoring/documentation-tracking/)
 - [오류 코드](/ko/reference/errors/)

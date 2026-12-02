@@ -11,7 +11,7 @@ tags: [docara-json, 설정, 필드, 스키마]
 
 빌드 시 Docara 코드와 JSON 스키마에서 표를 생성하므로 `docara.json`의 모든 필드가 표시됩니다. 설명 아래의 ‘기본값’은 필드를 생략했을 때 적용되는 값입니다. 이 줄이 없으면 필수 필드이거나, 값을 지정해야 해당 기능이 활성화됩니다. ‘기술 정보’에서 자료형, 검증 규칙 및 스키마 내 위치를 확인할 수 있습니다.
 
-화면 구성, 메뉴와 읽기 설정은 `section.json`과 `<page>.page.json`에서도 지정할 수 있습니다. [section.json과 page.json](/ko/reference/section-and-page/)에서 필드를, [사이트·섹션·페이지 설정](/en/settings/levels-and-inheritance/)에서 상속 규칙을 확인하세요.
+화면 구성, 메뉴와 읽기 설정은 `section.json`과 `<page>.page.json`에서도 지정할 수 있습니다. [section.json과 page.json](/ko/reference/section-and-page/)에서 필드를, [사이트·섹션·페이지 설정](/ko/settings/levels-and-inheritance/)에서 상속 규칙을 확인하세요.
 
 ## 기본 설정
 
@@ -34,7 +34,7 @@ tags: [docara-json, 설정, 필드, 스키마]
 
 ## 화면 구성
 
-[브랜드와 테마](/en/settings/branding-and-theme/) 및 [레이아웃 영역](/en/settings/layout-and-regions/)을 참고하세요.
+[브랜드와 테마](/ko/settings/branding-and-theme/) 및 [레이아웃 영역](/ko/settings/layout-and-regions/)을 참고하세요.
 
 :::schema_reference {schema=site scope=site fields=theme,branding,settings,layout,effects}
 :::

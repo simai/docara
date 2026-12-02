@@ -4,7 +4,7 @@ description: "Markdown 페이지의 메타데이터, 블록, 컴포넌트와 매
 
 # 페이지와 Markdown 오류
 
-이 오류는 한 페이지에 관한 것입니다. 대개 코드 뒤에 파일 경로와 행 번호가 표시됩니다. 블록 작성법은 [Markdown](/en/authoring/markdown/)과 [컴포넌트 참조](/ko/components/)를 참고하세요.
+이 오류는 한 페이지에 관한 것입니다. 대개 코드 뒤에 파일 경로와 행 번호가 표시됩니다. 블록 작성법은 [Markdown](/ko/authoring/markdown/)과 [컴포넌트 참조](/ko/components/)를 참고하세요.
 
 ## 페이지 메타데이터(front matter)
 

@@ -338,7 +338,7 @@ php vendor/bin/docara qa --verify=<plan-sha256> [--json]
 - `--html` — `build_<env>.docara/quality-report.html`도 생성합니다. 게시 대상에서는 제외됩니다.
 - `--min-score` — 점수가 지정한 수치보다 낮으면 종료 코드 1과 `QUALITY_SCORE_BELOW_MINIMUM`을 반환하는 엄격 모드입니다. 생략하면 `docara.authoring.json`의 `quality.min_score`를 사용합니다.
 
-`qa review-packet`은 특정 페이지(주소 지정) 또는 사이트 전체(주소 생략)의 검토 질문을 본문, 프로필, 출처와 함께 `build_<env>.docara/review-packets/`에 기록합니다. 답변은 사람이 직접 작성하거나 AI 보조 도구로 작성합니다. [문서 품질](/en/authoring/documentation-quality/)
+`qa review-packet`은 특정 페이지(주소 지정) 또는 사이트 전체(주소 생략)의 검토 질문을 본문, 프로필, 출처와 함께 `build_<env>.docara/review-packets/`에 기록합니다. 답변은 사람이 직접 작성하거나 AI 보조 도구로 작성합니다. [문서 품질](/ko/authoring/documentation-quality/)
 
 ```bash
 php vendor/bin/docara build production

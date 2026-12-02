@@ -58,7 +58,7 @@ description: "Docara 설정과 내부 파일이 따르는 JSON 스키마, 그리
 
 ## 필드와 설정 단계
 
-[사이트·섹션·페이지 설정](/en/settings/levels-and-inheritance/)에서 각 단계에 지정할 수 있는 필드, 상속 방식과 기본값을 확인할 수 있습니다. 각 필드의 자료형 및 검증 규칙은 [docara.json](/ko/reference/docara-json/)과 [section.json과 page.json](/ko/reference/section-and-page/)의 표를 참고하세요.
+[사이트·섹션·페이지 설정](/ko/settings/levels-and-inheritance/)에서 각 단계에 지정할 수 있는 필드, 상속 방식과 기본값을 확인할 수 있습니다. 각 필드의 자료형 및 검증 규칙은 [docara.json](/ko/reference/docara-json/)과 [section.json과 page.json](/ko/reference/section-and-page/)의 표를 참고하세요.
 
 화면 구성의 각 설정 그룹에는 하나 이상의 필드가 필요합니다. 빈 `{}`나 `[]`는 허용하지 않습니다. 명시적으로 상속값을 지우려면 `{"$reset": true}`를 사용하세요. 같은 그룹 안에 초기화와 새 필드를 함께 지정할 수 있습니다. 템플릿에서 검색이 활성화되는 등의 초기값은 제공된 `docara.json`에 명시되어 있습니다.
 

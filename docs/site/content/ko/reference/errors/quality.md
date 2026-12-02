@@ -5,7 +5,7 @@ tags: [품질, 점수, 오류]
 
 # 문서 품질 오류
 
-[`docara qa report`](/en/authoring/documentation-quality/)가 반환하는 코드입니다. `quality-report.json`의 페이지별 결과와 ‘Fix first’ 목록에서 확인할 수 있습니다. 이 항목들은 빌드를 중단하지 않습니다. warning은 독자가 이용 중 어려움을 겪을 가능성이 높다는 뜻이고, advice는 작성자가 검토할 항목입니다. 실패한 검사마다 해당 페이지의 그룹 점수에서 warning은 25점, advice는 10점을 뺍니다.
+[`docara qa report`](/ko/authoring/documentation-quality/)가 반환하는 코드입니다. `quality-report.json`의 페이지별 결과와 ‘Fix first’ 목록에서 확인할 수 있습니다. 이 항목들은 빌드를 중단하지 않습니다. warning은 독자가 이용 중 어려움을 겪을 가능성이 높다는 뜻이고, advice는 작성자가 검토할 항목입니다. 실패한 검사마다 해당 페이지의 그룹 점수에서 warning은 25점, advice는 10점을 뺍니다.
 
 ## 완성도
 
@@ -23,7 +23,7 @@ tags: [품질, 점수, 오류]
 
 | 코드 | 심각도 | 원인 및 해결 방법 |
 | --- | --- | --- |
-| `QUALITY_SOURCE_CHANGED` | warning | 마지막 대조 이후 추적 중인 원본이 변경됐습니다. [문서 추적](/en/authoring/documentation-tracking/)을 사용할 때만 적용됩니다. **해결 방법:** 페이지를 업데이트하고 `docara documentation plan`과 `apply`로 대조 결과를 승인하세요. |
+| `QUALITY_SOURCE_CHANGED` | warning | 마지막 대조 이후 추적 중인 원본이 변경됐습니다. [문서 추적](/ko/authoring/documentation-tracking/)을 사용할 때만 적용됩니다. **해결 방법:** 페이지를 업데이트하고 `docara documentation plan`과 `apply`로 대조 결과를 승인하세요. |
 
 ## 찾기 용이성
 
@@ -78,6 +78,6 @@ tags: [품질, 점수, 오류]
 
 ## 관련 문서
 
-- [문서 품질](/en/authoring/documentation-quality/) — 점수 계산 방법
+- [문서 품질](/ko/authoring/documentation-quality/) — 점수 계산 방법
 - [페이지 프로필](/en/authoring/page-profiles/)
 - [오류 코드](/ko/reference/errors/)

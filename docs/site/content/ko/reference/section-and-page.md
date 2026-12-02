@@ -5,7 +5,7 @@ tags: [section-json, page-json, front-matter, 설정, 필드]
 
 # section.json과 page.json
 
-`section.json`은 해당 섹션의 개요 페이지와 디렉터리 안의 모든 페이지에 적용됩니다. `<page>.page.json`에서는 한 페이지의 설정을 조정하고 `description`과 `slug`도 지정할 수 있습니다. 상속과 초기화 방법은 [사이트·섹션·페이지 설정](/en/settings/levels-and-inheritance/)을 참고하세요.
+`section.json`은 해당 섹션의 개요 페이지와 디렉터리 안의 모든 페이지에 적용됩니다. `<page>.page.json`에서는 한 페이지의 설정을 조정하고 `description`과 `slug`도 지정할 수 있습니다. 상속과 초기화 방법은 [사이트·섹션·페이지 설정](/ko/settings/levels-and-inheritance/)을 참고하세요.
 
 ## 필드 표 읽는 법
 
@@ -64,4 +64,4 @@ tags: [section-json, page-json, front-matter, 설정, 필드]
 
 ## Markdown 메타데이터
 
-Markdown 페이지 맨 앞의 메타데이터 블록(front matter)에는 `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `composition_recipe`만 사용할 수 있습니다. 각 키의 역할은 [Markdown 페이지 메타데이터](/en/authoring/markdown/#page-metadata)를 참고하세요.
+Markdown 페이지 맨 앞의 메타데이터 블록(front matter)에는 `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `composition_recipe`만 사용할 수 있습니다. 각 키의 역할은 [Markdown 페이지 메타데이터](/ko/authoring/markdown/#페이지-메타데이터)를 참고하세요.

@@ -1,0 +1,18 @@
+{
+    "schema": "docara.component_reference.v1",
+    "$comment": "Textes français des manifestes utilisés dans les blocs :::component_reference du site.",
+    "strings": {
+        "A number field with minus and plus buttons that keeps its value within the limits.": "Champ numérique avec des boutons moins et plus qui maintiennent la valeur dans les limites prévues.",
+        "The field's name for assistive technology.": "Nom du champ annoncé par les lecteurs d’écran.",
+        "The current value.": "La valeur actuelle.",
+        "How much one press of a button changes the value.": "Variation de la valeur à chaque pression sur un bouton.",
+        "A step of the Framework size scale.": "Échelon de l’échelle de tailles du Framework.",
+        "Text shown while the field is empty.": "Texte affiché lorsque le champ est vide.",
+        "The value changed after a press, a key or typing.": "La valeur a changé à la suite d’un clic, d’une pression sur une touche ou d’une saisie.",
+        "Adds the step, or the given amount, and returns the new value.": "Ajoute le pas ou la quantité indiquée et renvoie la nouvelle valeur.",
+        "Home sets the value to zero": "La touche Début remet la valeur à zéro.",
+        "The field takes focus; Tab skips the buttons.": "Le champ reçoit le focus. La touche Tab ignore les boutons.",
+        "css:--demo-counter-gap": "Espacement entre le champ et les boutons.",
+        "css:--demo-counter-accent": "Couleur des boutons au survol."
+    }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "기존 사이트 이전",
+  "description": "콘텐츠를 직접 옮기고 결과를 검증하여 기존 사이트를 Docara로 이전하는 방법입니다.",
+  "navigation": {
+    "order": 80
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "docara.page.v1",
+  "title": "홈페이지 구성",
+  "description": "Docara 제품 홈페이지를 구성하는 컴포넌트와 각각의 역할을 알아봅니다.",
+  "navigation": {
+    "hidden": true,
+    "order": 100
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  }
+}

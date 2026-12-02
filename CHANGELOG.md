@@ -8,6 +8,11 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Added
 
+- Configured redirects now write a v2 receipt. Each entry records the target
+  language, text direction, title, message and link label. Static verification
+  reproduces each redirect with those values. V1 receipts from earlier releases
+  continue to use the build language and its original wording.
+
 - **Portuguese, Spanish and Chinese field descriptions in the settings
   references.** A site in one of these languages shows the `docara.json`, page
   and lock field descriptions in its own language instead of English.

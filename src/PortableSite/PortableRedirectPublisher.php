@@ -130,7 +130,6 @@ final readonly class PortableRedirectPublisher
         $canonicalSource['redirects'] = $configured;
 
         $records = [];
-        $recordLocales = [];
         foreach ($configured as $redirect) {
             $from = (string) $redirect['from'];
             $to = (string) $redirect['to'];
@@ -180,13 +179,23 @@ final readonly class PortableRedirectPublisher
                 );
             }
 
-            $recordLocales[$from] = $pageLocales[$targetOutput] ?? $locale;
+            $recordLocale = $pageLocales[$targetOutput] ?? $locale;
+            [$recordCopy, $recordDirection] = $recordLocale !== $locale && $language !== null
+                ? $language($recordLocale)
+                : [$copy, $direction];
             $records[] = [
                 'from' => $from,
                 'to' => $fragment === null ? $to : $to . '#' . $fragment,
                 'url' => $baseUrl . $from . '/',
                 'target_url' => $fragment === null ? $targetUrl : $targetUrl . '#' . rawurlencode($fragment),
                 'output' => $output,
+                'locale' => $recordLocale,
+                'direction' => $recordDirection,
+                'copy' => [
+                    'redirect.title' => $recordCopy['redirect.title'] ?? '',
+                    'redirect.message' => $recordCopy['redirect.message'] ?? '',
+                    'redirect.link' => $recordCopy['redirect.link'] ?? '',
+                ],
             ];
         }
         usort(
@@ -195,41 +204,26 @@ final readonly class PortableRedirectPublisher
         );
 
         $receipt = [
-            'schema' => 'docara.redirect_receipt.v1',
-            'version' => 1,
+            'schema' => 'docara.redirect_receipt.v2',
+            'version' => 2,
             'source' => $source,
             'source_sha256' => hash('sha256', CanonicalJson::encode($canonicalSource)),
             'base_url' => $baseUrl,
             'locale' => $locale,
             'documentation_version' => $documentationVersion,
-            'direction' => $direction,
-            'copy' => [
-                'redirect.title' => (string) ($copy['redirect.title'] ?? ''),
-                'redirect.message' => (string) ($copy['redirect.message'] ?? ''),
-                'redirect.link' => (string) ($copy['redirect.link'] ?? ''),
-            ],
             'content_sha256' => hash('sha256', CanonicalJson::encode($records)),
             'redirects' => $records,
         ];
-        (new SchemaRepository)->assertValid($receipt, 'redirect-receipt.schema.json');
+        (new SchemaRepository)->assertValid($receipt, 'redirect-receipt-v2.schema.json');
         $origin = SiteDiscovery::fromSite($site)?->origin;
 
         return [
             'receipt' => $receipt,
             'pages' => array_map(
-                // A stub speaks the language of the page it leads to: its
-                // lang, direction and words, not the build's default locale.
-                static function (array $record) use ($recordLocales, $locale, $language, $documentationVersion, $copy, $direction, $origin): array {
-                    $recordLocale = $recordLocales[$record['from']] ?? $locale;
-                    [$recordCopy, $recordDirection] = $recordLocale !== $locale && $language !== null
-                        ? $language($recordLocale)
-                        : [$copy, $direction];
-
-                    return [
-                        'output' => $record['output'],
-                        'bytes' => self::renderPage($record, $recordLocale, $documentationVersion, $recordCopy, $recordDirection, $origin),
-                    ];
-                },
+                static fn (array $record): array => [
+                    'output' => $record['output'],
+                    'bytes' => self::renderPage($record, $record['locale'], $documentationVersion, $record['copy'], $record['direction'], $origin),
+                ],
                 $records,
             ),
         ];

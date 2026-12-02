@@ -14,7 +14,7 @@ description: "Схемы JSON файлов настроек и служебны�
 | `docara.section.v1` | `section.json` | Наследуемые настройки раздела |
 | `docara.page.v1` | `<page>.page.json` | Настройки одной страницы |
 | `docara.redirects.v1` | Файл из `redirects_file` | Внутренние перенаправления |
-| `docara.redirect_receipt.v1` | `build_<environment>.docara/redirects.json` | Проверяемый итог публикации перенаправлений |
+| `docara.redirect_receipt.v2` | `build_<environment>.docara/redirects.json` | Итог публикации перенаправлений с языком, направлением письма и подписями каждой цели. Для старых выпусков проверка поддерживает квитанции v1. |
 | `docara.component_call.v1` | Нормализованный вызов компонента | Форма идентификатора и параметров; что можно вызвать, решает допуск компонента |
 | `docara.framework_lock.v1` | `simai-framework.lock.json` | Закреплённые версии среды выполнения, описаний компонентов и ассетов |
 | `https://schemas.simai.io/docara/component-catalog-entry/v1` | Запись в исходниках пакета | Одна запись каталога компонентов |

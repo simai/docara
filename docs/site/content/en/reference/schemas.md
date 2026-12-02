@@ -14,7 +14,7 @@ and unsafe paths at once.
 | `docara.section.v1` | `section.json` | Inherited section settings |
 | `docara.page.v1` | `<page>.page.json` | Settings of one page |
 | `docara.redirects.v1` | The file from `redirects_file` | Internal redirects |
-| `docara.redirect_receipt.v1` | `build_<environment>.docara/redirects.json` | A checkable result of publishing the redirects |
+| `docara.redirect_receipt.v2` | `build_<environment>.docara/redirects.json` | Redirect output, with the language, direction and wording of each target. Verification also accepts v1 receipts from older releases. |
 | `docara.component_call.v1` | A normalised component call | The form of the identifier and parameters; what can be called is decided by component admission |
 | `docara.framework_lock.v1` | `simai-framework.lock.json` | Pinned versions of the runtime, the component descriptions and the assets |
 | `https://schemas.simai.io/docara/component-catalog-entry/v1` | An entry in the package sources | One entry of the component catalogue |

@@ -18,6 +18,7 @@ use Simai\Docara\Portable\CanonicalJson;
 use Simai\Docara\Portable\PortableConfigurationException;
 use Simai\Docara\PortableSite\PortableMarkdownRenderer;
 use Simai\Docara\PortableSite\PortablePagePublisher;
+use Simai\Docara\PortableSite\PortableRedirectPublisher;
 use Simai\Docara\PortableSite\PortableShellStylesheets;
 use Simai\Docara\PortableSite\PortableSiteBuilder;
 use Symfony\Component\Process\ExecutableFinder;
@@ -2358,23 +2359,76 @@ MD;
     {
         $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
         $site = $this->jsonFile($this->tmpPath('docara.json'));
-        $this->filesystem->ensureDirectoryExists($this->tmpPath('content/en'));
-        $site['locales']['en'] = $this->localeDefinition('en', 'ltr', 'content/en', 'en', []);
-        $this->installTestContentLanguage('en', $this->tmpPath('content/en/lang.json'));
-        file_put_contents($this->tmpPath('content/en/index.md'), "# Home\n\nText.\n");
-        file_put_contents($this->tmpPath('content/en/guide.md'), "# Guide\n\nText.\n");
-        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
         $redirects = $this->jsonFile($this->tmpPath('redirects.json'));
-        $redirects['redirects'][] = ['from' => 'en/guide-old', 'to' => 'en/guide'];
+        $redirects['redirects'][] = ['from' => 'old-start', 'to' => 'ru'];
+        foreach (['en' => 'ltr', 'ar' => 'rtl'] as $locale => $direction) {
+            $dir = 'content/' . $locale;
+            $this->filesystem->ensureDirectoryExists($this->tmpPath($dir));
+            $site['locales'][$locale] = $this->localeDefinition($locale, $direction, $dir, $locale, []);
+            $this->installTestContentLanguage($locale, $this->tmpPath("$dir/lang.json"));
+            if ($locale === 'ar') {
+                $lang = $this->jsonFile($this->tmpPath("$dir/lang.json"));
+                $lang['redirect'] = ['title' => 'انتقلت الصفحة', 'message' => 'تغير عنوان الصفحة.', 'link' => 'افتح الصفحة'];
+                file_put_contents($this->tmpPath("$dir/lang.json"), CanonicalJson::encodePretty($lang));
+            }
+            file_put_contents($this->tmpPath("$dir/index.md"), "# Home\n");
+            file_put_contents($this->tmpPath("$dir/guide.md"), "# Guide\n");
+            $redirects['redirects'][] = ['from' => "$locale/guide-old", 'to' => "$locale/guide"];
+        }
+        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
         file_put_contents($this->tmpPath('redirects.json'), CanonicalJson::encodePretty($redirects));
+        $build = $this->tmpPath('build_local');
+        $this->builder()->build($this->tmp, $build);
 
-        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+        $receipt = $this->jsonFile($build . '.docara/redirects.json');
+        foreach ($receipt['redirects'] as $record) {
+            $locale = explode('/', $record['to'])[0];
+            self::assertSame($locale, $record['locale']);
+            self::assertSame($locale === 'ar' ? 'rtl' : 'ltr', $record['direction']);
+            $lang = $this->jsonFile($this->tmpPath("content/$locale/lang.json"));
+            foreach ($lang['redirect'] as $key => $text) {
+                self::assertSame($text, $record['copy']['redirect.' . $key]);
+            }
+        }
+        $verify = new Process([PHP_BINARY, 'scripts/verify-static-build.php', $build], dirname(__DIR__));
+        $verify->run();
+        self::assertSame(0, $verify->getExitCode(), $verify->getOutput() . $verify->getErrorOutput());
 
-        $stub = (string) file_get_contents($this->tmpPath('build_local/en/guide-old/index.html'));
-        $english = $this->jsonFile($this->tmpPath('content/en/lang.json'))['redirect']['title'];
-        self::assertStringContainsString('<html lang="en"', $stub);
-        self::assertStringContainsString('<title>' . htmlspecialchars($english, ENT_QUOTES | ENT_HTML5) . '</title>', $stub);
-        self::assertStringNotContainsString('Страница перемещена', $stub);
+        $stub = $build . '/ar/guide-old/index.html';
+        $original = (string) file_get_contents($stub);
+        foreach (['انتقلت الصفحة' => 'Page moved', 'dir="rtl"' => 'dir="ltr"', 'lang="ar"' => 'lang="en"'] as $before => $after) {
+            self::assertStringContainsString($before, $original);
+            file_put_contents($stub, str_replace($before, $after, $original));
+            $verify->run();
+            self::assertSame(1, $verify->getExitCode(), $verify->getOutput());
+            self::assertStringContainsString('@redirect-contract', $verify->getOutput());
+        }
+
+        // Older releases rendered even foreign-language targets in the build locale.
+        $lang = $this->jsonFile($this->tmpPath('content/ru/lang.json'));
+        $receipt['schema'] = 'docara.redirect_receipt.v1';
+        $receipt['version'] = 1;
+        $receipt['direction'] = 'ltr';
+        $receipt['copy'] = [
+            'redirect.title' => $lang['redirect']['title'],
+            'redirect.message' => $lang['redirect']['message'],
+            'redirect.link' => $lang['redirect']['link'],
+        ];
+        foreach ($receipt['redirects'] as &$record) {
+            unset($record['locale'], $record['direction'], $record['copy']);
+            file_put_contents($build . '/' . $record['output'], PortableRedirectPublisher::renderPage(
+                $record, 'ru', $receipt['documentation_version'], $receipt['copy'], 'ltr',
+            ));
+        }
+        unset($record);
+        $receipt['content_sha256'] = hash('sha256', CanonicalJson::encode($receipt['redirects']));
+        file_put_contents($build . '.docara/redirects.json', CanonicalJson::encodePretty($receipt));
+        $verify->run();
+        self::assertSame(0, $verify->getExitCode(), $verify->getOutput());
+        file_put_contents($stub, $original);
+        $verify->run();
+        self::assertSame(1, $verify->getExitCode());
+        self::assertStringContainsString('@redirect-contract', $verify->getOutput());
     }
 
     #[Test]
@@ -2421,7 +2475,7 @@ MD;
         $receiptPath = $this->tmpPath('build_local.docara/redirects.json');
         self::assertFileExists($receiptPath);
         $receipt = $this->jsonFile($receiptPath);
-        self::assertSame('docara.redirect_receipt.v1', $receipt['schema']);
+        self::assertSame('docara.redirect_receipt.v2', $receipt['schema']);
         self::assertSame('/project~/docs/', $receipt['base_url']);
         self::assertSame('ru', $receipt['locale']);
         self::assertSame('2.4.0', $receipt['documentation_version']);

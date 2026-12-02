@@ -13,6 +13,7 @@ use Simai\Docara\Framework\FrameworkPortableAssetProjection;
 use Simai\Docara\Framework\ShellStylesheetBundler;
 use Simai\Docara\Framework\ShellStylesheetCascade;
 use Simai\Docara\I18n\LocaleInternalLinkProjector;
+use Simai\Docara\I18n\LocaleRegistry;
 use Simai\Docara\I18n\LocaleTag;
 use Simai\Docara\Portable\JsonSchemaValidator;
 use Simai\Docara\Portable\SchemaRepository;
@@ -412,7 +413,8 @@ function docaraRedirectOutputs(
         512,
         JSON_THROW_ON_ERROR,
     );
-    (new SchemaRepository)->assertValid($receipt, 'redirect-receipt.schema.json');
+    $perTargetLanguage = ($receipt['schema'] ?? null) === 'docara.redirect_receipt.v2';
+    (new SchemaRepository)->assertValid($receipt, $perTargetLanguage ? 'redirect-receipt-v2.schema.json' : 'redirect-receipt.schema.json');
     if (! is_array($receipt)
         || ($receipt['base_url'] ?? null) !== $deploymentBase
         || ($receipt['locale'] ?? null) !== $locale
@@ -433,12 +435,13 @@ function docaraRedirectOutputs(
         throw new RuntimeException('Redirect receipt content_sha256 does not match canonical records.');
     }
 
+    $targetLocales = $perTargetLanguage ? LocaleRegistry::fromSite($siteConfiguration) : null;
     $targets = [];
     foreach ($pageRecords as $page) {
         $output = $page['output'] ?? null;
         $url = $page['url'] ?? null;
         if (is_string($output) && is_string($url)) {
-            $targets[$output] = $url;
+            $targets[$output] = $page;
         }
     }
     $reservedOutputs = array_fill_keys($pageOutputs, true);
@@ -453,9 +456,7 @@ function docaraRedirectOutputs(
     $sourceDescriptorRecords = [];
     $previousFrom = null;
     foreach ($records as $index => $record) {
-        if (! is_array($record)
-            || ! docaraExactKeys($record, ['from', 'to', 'url', 'target_url', 'output'])
-        ) {
+        if (! is_array($record)) {
             throw new RuntimeException("Redirect receipt record [$index] has an invalid shape.");
         }
         foreach (['from', 'url', 'target_url', 'output'] as $field) {
@@ -501,7 +502,8 @@ function docaraRedirectOutputs(
         $targetOutput = $to === '' ? 'index.html' : $to . '/index.html';
         $expectedUrl = $deploymentBase . $from . '/';
         $expectedTargetRoute = $to === '' ? $deploymentBase : $deploymentBase . $to . '/';
-        $expectedTargetUrl = $targets[$targetOutput] ?? null;
+        $targetPage = $targets[$targetOutput] ?? [];
+        $expectedTargetUrl = $targetPage['url'] ?? null;
         if ($record['output'] !== $output
             || $record['url'] !== $expectedUrl
             || ! is_string($expectedTargetUrl)
@@ -524,13 +526,20 @@ function docaraRedirectOutputs(
         if (! docaraSafeRegularFile($root . '/' . $output)) {
             throw new RuntimeException("Redirect output [$output] is missing or unsafe.");
         }
+        // V1 rendered all stubs with the build's language. V2 binds the
+        // language, direction and exact words of each stub to its record.
+        $renderSettings = $perTargetLanguage ? $record : $receipt;
+        if ($targetLocales !== null && ($record['locale'] !== ($targetPage['locale'] ?? null)
+            || $record['direction'] !== $targetLocales->get($record['locale'])->direction)) {
+            throw new RuntimeException("Redirect [$from] language does not match its target page.");
+        }
         $actualBytes = file_get_contents($root . '/' . $output);
         $expectedBytes = PortableRedirectPublisher::renderPage(
             $record,
-            $locale,
+            $renderSettings['locale'],
             $documentationVersion,
-            is_array($receipt['copy'] ?? null) ? $receipt['copy'] : [],
-            is_string($receipt['direction'] ?? null) ? $receipt['direction'] : 'ltr',
+            $renderSettings['copy'],
+            $renderSettings['direction'],
             $siteOrigin,
         );
         if (! is_string($actualBytes) || ! hash_equals($expectedBytes, $actualBytes)) {

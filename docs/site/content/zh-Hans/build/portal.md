@@ -59,7 +59,7 @@ description: 为门户中的单个路径构建 Docara 站点，并生成发布�
 - 构建保留 `llms.txt`，其中的页面和 `_docara/page-metadata.json` 链接使用门户地址。`sitemap.xml` 和 `robots.txt` 由门户生成。
 - 如果内容或资源试图在输出根目录发布 `CNAME`、`.nojekyll`、`robots.txt`、`sitemap.xml` 或 `404.html`，构建会以 `PORTAL_FILE_COLLISION` 停止。
 - 门户负责处理未找到的地址，因此构建不生成 [404 页面](/zh-hans/build/hosting/#404-页面) `404.html`。在门户构建中设置 `"not_found": {"enabled": true}` 会触发 `PORTAL_NOT_FOUND_PAGE_FORBIDDEN`。`404.md` 则作为普通页面 `404/` 发布。
-- 为带语言前缀的独立站点编写的内容链接会指向无前缀的内部页面。例如，为 `/ru/acme/docs/` 构建时，`[快速入门](/ru/start/quick-start/)` 的目标变为 `/ru/acme/docs/start/`。从站点根目录开始的链接（如 `/start/`）同样适用。
+- 为带语言前缀的独立站点编写的内容链接会指向无前缀的内部页面。例如，为 `/ru/acme/docs/` 构建时，`[快速入门](/ru/start/quick-start/)` 的目标变为 `/ru/acme/docs/start/quick-start/`。从站点根目录开始的链接（如 `/start/`）同样适用。
 - 搜索索引、资源、媒体和示例框架文件都位于构建目录中，以 `base_url` 为地址前缀。
 
 门户站点使用与其他站点相同的构建和验证步骤：

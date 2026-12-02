@@ -59,7 +59,7 @@ Ohne den Abschnitt `portal` wird die Website wie gewohnt erstellt.
 - `llms.txt` wird mitgeliefert und verweist über Portaladressen auf die Seiten und auf `_docara/page-metadata.json`. Die Dateien `sitemap.xml` und `robots.txt` erzeugt das Portal selbst.
 - Würden Inhalte oder Assets eine Datei namens `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml` oder `404.html` im Stammverzeichnis des Builds veröffentlichen, bricht der Build mit `PORTAL_FILE_COLLISION` ab.
 - Fehlende Adressen beantwortet das Portal. Eine eigene [404-Seite](/de/build/hosting/#404-seite) als `404.html` wird daher nicht erzeugt. Bei `"not_found": {"enabled": true}` bricht der Portal-Build mit `PORTAL_NOT_FOUND_PAGE_FORBIDDEN` ab. Eine Quelldatei `404.md` erscheint als reguläre Seite unter `404/`.
-- Interne Links mit Sprachpräfix werden relativ zum Portalpfad aufgelöst. Beispielsweise führt `[Einstieg](/de/start/)` im Build für `/de/acme/docs/` zu `/de/acme/docs/start/`. Dasselbe gilt für einen Link ab der Websitewurzel wie `/start/`.
+- Interne Links mit Sprachpräfix werden relativ zum Portalpfad aufgelöst. Beispielsweise führt `[Schnellstart](/de/start/quick-start/)` im Build für `/de/acme/docs/` zu `/de/acme/docs/start/quick-start/`. Dasselbe gilt für einen Link ab der Websitewurzel wie `/start/`.
 - Suchindex, Assets, Medien und eingebettete Beispiele liegen innerhalb des Builds und sind unter `base_url` erreichbar.
 
 Erstellen und prüfen Sie den Portal-Build mit denselben Befehlen wie andere Builds:

@@ -59,7 +59,7 @@ Los sitios sin sección `portal` se compilan de la forma habitual.
 - `llms.txt` se mantiene y enlaza con las páginas y con `_docara/page-metadata.json` mediante direcciones del portal. El propio portal genera `sitemap.xml` y `robots.txt`.
 - Si el contenido o los recursos intentan publicar `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml` o `404.html` en la raíz, la compilación falla con `PORTAL_FILE_COLLISION`.
 - El portal responde a las direcciones inexistentes, por lo que no se genera la [página 404](/es/build/hosting/#página-404) `404.html`. Configurar `"not_found": {"enabled": true}` en este modo provoca `PORTAL_NOT_FOUND_PAGE_FORBIDDEN`. El archivo `404.md` se publica como una página normal en `404/`.
-- Los enlaces escritos para un sitio con prefijo de idioma apuntan a páginas internas sin ese prefijo. Por ejemplo, `[Inicio](/ru/start/quick-start/)` se convierte en `/ru/acme/docs/start/` al compilar para `/ru/acme/docs/`. Los enlaces desde la raíz del sitio (`/start/`) funcionan de la misma manera.
+- Los enlaces escritos para un sitio con prefijo de idioma apuntan a páginas internas sin ese prefijo. Por ejemplo, `[Inicio](/ru/start/quick-start/)` se convierte en `/ru/acme/docs/start/quick-start/` al compilar para `/ru/acme/docs/`. Los enlaces desde la raíz del sitio (`/start/`) funcionan de la misma manera.
 - El índice de búsqueda, los recursos, los medios y los marcos de los ejemplos quedan dentro de la compilación y sus direcciones parten de `base_url`.
 
 Compila y verifica el sitio del portal como cualquier otro:

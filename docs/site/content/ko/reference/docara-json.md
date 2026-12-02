@@ -27,7 +27,7 @@ tags: [docara-json, 설정, 필드, 스키마]
 
 ## 언어 및 번역
 
-[다국어 사이트](/en/authoring/multilingual-site/)에서 언어와 경로 설정을 확인하세요.
+[다국어 사이트](/ko/authoring/multilingual-site/)에서 언어와 경로 설정을 확인하세요.
 
 :::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
 :::
@@ -41,7 +41,7 @@ tags: [docara-json, 설정, 필드, 스키마]
 
 ## 메뉴, 읽기 및 검색
 
-[메뉴와 섹션](/en/authoring/navigation/), [읽기 설정](/ko/settings/reading/), [검색](/ko/settings/search/) 및 [독자 설정 패널](/ko/settings/reader-preferences/)을 참고하세요.
+[메뉴와 섹션](/ko/authoring/navigation/), [읽기 설정](/ko/settings/reading/), [검색](/ko/settings/search/) 및 [독자 설정 패널](/ko/settings/reader-preferences/)을 참고하세요.
 
 :::schema_reference {schema=site scope=site fields=navigation,header_navigation,header,reading,search,reader_preferences}
 :::

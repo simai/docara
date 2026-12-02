@@ -25,9 +25,9 @@ description: "Docara 설정과 내부 파일이 따르는 JSON 스키마, 그리
 | `docara.documentation_source.v1` | 프로젝트 소스의 JSON 또는 내장 공급자 | 문서가 설명하는 대상의 공개 규약 |
 | `docara.documentation_lock.v1` | `documentation.lock.json` | 페이지 및 예제와 원본 API 지문 간의 승인된 연결 |
 | `docara.documentation_status.v1` | `build_<environment>.docara/documentation-status.json` | 소스 코드에서 도출한 문서 최신성 보고서 |
-| `docara.authoring.v1` | `docara.authoring.json` | `docara validate page`에서 사용하는 [페이지 프로필](/en/authoring/page-profiles/) |
+| `docara.authoring.v1` | `docara.authoring.json` | `docara validate page`에서 사용하는 [페이지 프로필](/ko/authoring/page-profiles/) |
 
-`page-weight.json`에는 Docara 스키마가 없습니다. 이 파일은 `verify-page-weight.php`가 검사할 페이지 용량 한도를 정의합니다. [빌드 검증](/ko/build/verify/)을 참고하세요. `redirects.json` 형식은 [리디렉션](/en/authoring/redirects/)에, `lang.json` 형식은 [lang.json 인터페이스 문구](/ko/reference/lang-json/)에 설명되어 있습니다.
+`page-weight.json`에는 Docara 스키마가 없습니다. 이 파일은 `verify-page-weight.php`가 검사할 페이지 용량 한도를 정의합니다. [빌드 검증](/ko/build/verify/)을 참고하세요. `redirects.json` 형식은 [리디렉션](/ko/authoring/redirects/)에, `lang.json` 형식은 [lang.json 인터페이스 문구](/ko/reference/lang-json/)에 설명되어 있습니다.
 
 ## 검증 예제
 

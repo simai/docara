@@ -21,15 +21,15 @@ tags: [용어집, 용어, lock, manifest, preset]
 
 - **스키마(schema)** — 설정 파일이 따라야 하는 구조를 정의한 JSON 스키마입니다. 각 파일의 `schema` 필드가 스키마를 식별합니다. [JSON 스키마](/ko/reference/schemas/)
 
-- **경로(route)와 슬러그(slug)** — 사이트에서 페이지를 여는 경로입니다. 기본적으로 Markdown 파일 경로를 따르며, 페이지 설정의 `slug`로 다른 경로를 지정할 수 있습니다. [메뉴와 섹션](/en/authoring/navigation/)
+- **경로(route)와 슬러그(slug)** — 사이트에서 페이지를 여는 경로입니다. 기본적으로 Markdown 파일 경로를 따르며, 페이지 설정의 `slug`로 다른 경로를 지정할 수 있습니다. [메뉴와 섹션](/ko/authoring/navigation/)
 
 - **base_url과 site_url** — 각각 서버에서 사이트를 제공하는 경로와 사이트의 전체 공개 주소입니다. [사이트 주소와 검색 엔진](/ko/settings/site-address/)
 
-- **로캘(locale)** — `ko`, `en`, `fr-CA`와 같은 BCP 47 태그로 표시하는 사이트 언어입니다. **대체 로캘(fallback)**은 해당 언어에 없는 인터페이스 문구를 가져올 언어입니다. [다국어 사이트](/en/authoring/multilingual-site/)
+- **로캘(locale)** — `ko`, `en`, `fr-CA`와 같은 BCP 47 태그로 표시하는 사이트 언어입니다. **대체 로캘(fallback)**은 해당 언어에 없는 인터페이스 문구를 가져올 언어입니다. [다국어 사이트](/ko/authoring/multilingual-site/)
 
 - **파일 소유권(ownership)** — `.docara/engine/ownership.json`에 기록된 파일 소속입니다. Docara 패키지 소유(**package-owned**)와 프로젝트 소유(**project-owned**)로 구분합니다. Docara를 업데이트하면 패키지 소유 파일만 바뀝니다. [Docara 업데이트](/ko/build/update/)
 
-- **리디렉션(redirect)** — 이전 주소에서 새 주소로 독자를 보내는 페이지입니다. [리디렉션](/en/authoring/redirects/)
+- **리디렉션(redirect)** — 이전 주소에서 새 주소로 독자를 보내는 페이지입니다. [리디렉션](/ko/authoring/redirects/)
 
 ## 컴포넌트와 인터페이스
 

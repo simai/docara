@@ -12,7 +12,7 @@ tags: [품질, 점수, 오류]
 | 코드 | 심각도 | 원인 및 해결 방법 |
 | --- | --- | --- |
 | `QUALITY_PROFILE_PART_MISSING` | warning | 번호 매긴 단계처럼 프로필에 필요한 내용이 없습니다. 추정한 프로필이면 심각도는 advice입니다. **해결 방법:** 빠진 내용을 추가하거나 적절한 프로필을 지정하세요. 자세한 결과는 `docara validate page <주소>`에서 확인하세요. |
-| `QUALITY_TEMPLATE_MISMATCH` | warning | 페이지가 `docara.authoring.json`의 템플릿과 다릅니다. 필수 섹션이나 라이브 예제가 없거나, 섹션이 추가됐거나 순서가 다르거나, 자동 생성 영역을 직접 편집했습니다. **해결 방법:** 템플릿에 맞추고 의도적으로 생략한 섹션은 `template_omit`에 지정하세요. 생성 영역은 생성기를 다시 실행하세요. `docara validate page <주소>` 및 [페이지 템플릿](/en/authoring/page-templates/)을 참고하세요. |
+| `QUALITY_TEMPLATE_MISMATCH` | warning | 페이지가 `docara.authoring.json`의 템플릿과 다릅니다. 필수 섹션이나 라이브 예제가 없거나, 섹션이 추가됐거나 순서가 다르거나, 자동 생성 영역을 직접 편집했습니다. **해결 방법:** 템플릿에 맞추고 의도적으로 생략한 섹션은 `template_omit`에 지정하세요. 생성 영역은 생성기를 다시 실행하세요. `docara validate page <주소>` 및 [페이지 템플릿](/ko/authoring/page-templates/)을 참고하세요. |
 | `QUALITY_DESCRIPTION_MISSING` | warning | front matter와 `<page>.page.json` 모두에 `description`이 없습니다. 첫 단락에서 자동으로 가져온 설명은 집계하지 않습니다. **해결 방법:** 독자가 이 페이지에서 얻을 내용을 한 문장으로 작성하세요. |
 | `QUALITY_DESCRIPTION_LENGTH` | advice | 설명이 40자 미만이거나 160자를 초과합니다. **해결 방법:** 지정 범위 내의 한 문장으로 작성하세요. |
 | `QUALITY_PAGE_STUB` | warning | 코드 블록 밖의 본문이 80단어 미만입니다. **해결 방법:** 내용을 보완하거나 관련 페이지와 합치거나 `draft: true`로 표시하세요. |
@@ -79,5 +79,5 @@ tags: [품질, 점수, 오류]
 ## 관련 문서
 
 - [문서 품질](/ko/authoring/documentation-quality/) — 점수 계산 방법
-- [페이지 프로필](/en/authoring/page-profiles/)
+- [페이지 프로필](/ko/authoring/page-profiles/)
 - [오류 코드](/ko/reference/errors/)

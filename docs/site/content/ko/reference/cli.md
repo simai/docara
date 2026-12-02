@@ -168,7 +168,7 @@ php vendor/bin/docara validate project --json
 php vendor/bin/docara validate page /ko/start/ --json
 ```
 
-선택적 `docara.authoring.json`은 페이지에 `landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation` 중 하나의 프로필을 지정합니다. 이 파일이 없으면 프로필을 검사하지 않습니다. 검사는 측정 가능한 구조적 누락을 보고하고 의미상 검토할 항목을 `review_required`로 남깁니다. AI를 호출하거나 Markdown을 변경하지 않습니다. [페이지 프로필](/en/authoring/page-profiles/)
+선택적 `docara.authoring.json`은 페이지에 `landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation` 중 하나의 프로필을 지정합니다. 이 파일이 없으면 프로필을 검사하지 않습니다. 검사는 측정 가능한 구조적 누락을 보고하고 의미상 검토할 항목을 `review_required`로 남깁니다. AI를 호출하거나 Markdown을 변경하지 않습니다. [페이지 프로필](/ko/authoring/page-profiles/)
 
 ## `scaffold`
 
@@ -179,13 +179,13 @@ php vendor/bin/docara scaffold <kind> <id> [--locale=ko] [--title="..."] \
 php vendor/bin/docara scaffold --apply=<plan-sha256> [--json]
 ```
 
-파일 틀을 생성하는 계획을 해시에 연결하여 작성하고 명시적 요청으로 적용합니다. 유형은 `smart`, `design`, `page`이며 `id`는 산출물 ID 또는 언어별 루트 기준 페이지 경로입니다. 페이지는 `--dry-run`을 생략하면 유형별 템플릿으로 즉시 생성합니다. `<route>`가 없으면 유형과 제목으로 `how-to/rotate-the-keys` 같은 경로를 만듭니다. [유형별 페이지 만들기](/en/authoring/page-profiles/#a-new-page-of-a-type)
+파일 틀을 생성하는 계획을 해시에 연결하여 작성하고 명시적 요청으로 적용합니다. 유형은 `smart`, `design`, `page`이며 `id`는 산출물 ID 또는 언어별 루트 기준 페이지 경로입니다. 페이지는 `--dry-run`을 생략하면 유형별 템플릿으로 즉시 생성합니다. `<route>`가 없으면 유형과 제목으로 `how-to/rotate-the-keys` 같은 경로를 만듭니다. [유형별 페이지 만들기](/ko/authoring/page-profiles/#유형별-페이지-만들기)
 
 - `--locale` — 페이지에 사용할 등록된 언어입니다. 기본값은 사이트의 기본 언어입니다.
 - `--title` — 페이지 제목입니다.
 - `--type` — 페이지 유형입니다. `--profile`과 같습니다.
 - `--profile` — 내장 페이지 프로필입니다.
-- `--template` — `docara.authoring.json`의 템플릿입니다. 지정된 순서대로 페이지 섹션을 생성합니다. [페이지 템플릿](/en/authoring/page-templates/)
+- `--template` — `docara.authoring.json`의 템플릿입니다. 지정된 순서대로 페이지 섹션을 생성합니다. [페이지 템플릿](/ko/authoring/page-templates/)
 - `--source` — 설정에 등록한 문서 소스 ID입니다.
 - `--entity` — 소스 엔터티의 고정 키입니다.
 - `--dry-run` — 검토할 재현 가능한 계획을 생성합니다.
@@ -269,7 +269,7 @@ php vendor/bin/docara translations accept --apply=<plan-sha256> --json
 
 `--prefix`나 `--status` 없이 `--key` 하나만 지정하면 단일 키 계획을 만듭니다. 이 계획에는 `--exclude-reason`을 사용할 수 있습니다. 여러 키, 접두사 또는 상태를 지정하면 집합 계획을 만듭니다. `accepted`에는 승인할 `unverified`, `stale` 항목이, `skipped`에는 다른 상태여서 변경하지 않을 항목이 들어갑니다.
 
-`translation_tracking.mode: "publish-current"`이면 최신 번역만 게시하고 보류한 페이지와 문구를 나열합니다. [다국어 사이트](/en/authoring/multilingual-site/)
+`translation_tracking.mode: "publish-current"`이면 최신 번역만 게시하고 보류한 페이지와 문구를 나열합니다. [다국어 사이트](/ko/authoring/multilingual-site/)
 
 `status`는 원본과 잠금 파일을 읽기만 합니다. `translation_tracking`이 활성화된 일반 빌드는 `build_<environment>.docara/translation-status.json`도 생성합니다. 발견한 문제는 경고로 표시하며 빌드를 실패시키지 않습니다. `--apply`는 지정된 잠금 파일만 변경합니다.
 
@@ -287,7 +287,7 @@ php vendor/bin/docara locale add <코드> [--default] [--label=<레이블>] [--d
 - `--dry-run` — 파일을 쓰지 않고 모든 변경 사항을 미리 표시합니다.
 - `--json` — 결과를 JSON으로 출력합니다.
 
-`docara.json`에 언어를 추가하고 `content/<코드>/lang.json`을 생성합니다. 기존 페이지가 없으면 홈페이지 초안도 만들며 `translation_tracking`을 활성화합니다. `--default`를 지정하면 접두사가 있는 주소로 전환하고 이전 기본 언어의 옛 주소를 `redirects.json`에 기록해 리디렉션합니다. 파일은 모두 함께 기록되며 일부만 적용되지 않습니다. [다국어 사이트](/en/authoring/multilingual-site/)
+`docara.json`에 언어를 추가하고 `content/<코드>/lang.json`을 생성합니다. 기존 페이지가 없으면 홈페이지 초안도 만들며 `translation_tracking`을 활성화합니다. `--default`를 지정하면 접두사가 있는 주소로 전환하고 이전 기본 언어의 옛 주소를 `redirects.json`에 기록해 리디렉션합니다. 파일은 모두 함께 기록되며 일부만 적용되지 않습니다. [다국어 사이트](/ko/authoring/multilingual-site/)
 
 ## `atlas`
 

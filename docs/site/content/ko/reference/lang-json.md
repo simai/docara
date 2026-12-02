@@ -273,6 +273,6 @@ Docara에는 별도의 언어 팩이나 `language_pack` 필드, `languages/` 디
 
 ## 관련 문서
 
-- [다국어 사이트](/en/authoring/multilingual-site/) — 언어 및 대체 언어 구성
+- [다국어 사이트](/ko/authoring/multilingual-site/) — 언어 및 대체 언어 구성
 - [lang.json 오류 코드](/ko/reference/errors/site/#인터페이스-문구-lang-json)
 - [배경 효과](/ko/components/layout/effects/) — 일시 정지 버튼 문구

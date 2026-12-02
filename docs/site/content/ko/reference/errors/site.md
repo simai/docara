@@ -8,7 +8,7 @@ description: "리디렉션, 언어, lang.json, 검색, 효과, 404 페이지, �
 
 ## 리디렉션
 
-`redirects_file`에 지정한 파일(보통 `redirects.json`)에서 리디렉션을 설정합니다. 각 항목은 `{"from": "old/path", "to": "new/path"}` 형식이며 경로 앞에 `/`를 붙이지 않습니다. [리디렉션](/en/authoring/redirects/)
+`redirects_file`에 지정한 파일(보통 `redirects.json`)에서 리디렉션을 설정합니다. 각 항목은 `{"from": "old/path", "to": "new/path"}` 형식이며 경로 앞에 `/`를 붙이지 않습니다. [리디렉션](/ko/authoring/redirects/)
 
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |
@@ -29,7 +29,7 @@ description: "리디렉션, 언어, lang.json, 검색, 효과, 404 페이지, �
 
 ## 언어
 
-언어 목록은 `locales`, 언어별 주소는 `locale_routing`에서 설정합니다. [다국어 사이트](/en/authoring/multilingual-site/)
+언어 목록은 `locales`, 언어별 주소는 `locale_routing`에서 설정합니다. [다국어 사이트](/ko/authoring/multilingual-site/)
 
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |
@@ -109,7 +109,7 @@ description: "리디렉션, 언어, lang.json, 검색, 효과, 404 페이지, �
 
 ## 언어 추가(`locale add`)
 
-다음 코드는 `docara locale add`에서 반환합니다. 오류가 발생하면 아무 파일도 쓰지 않습니다. [다국어 사이트](/en/authoring/multilingual-site/)
+다음 코드는 `docara locale add`에서 반환합니다. 오류가 발생하면 아무 파일도 쓰지 않습니다. [다국어 사이트](/ko/authoring/multilingual-site/)
 
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |

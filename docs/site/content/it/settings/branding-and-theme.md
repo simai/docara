@@ -114,9 +114,9 @@ Gli altri campi rimangono ereditati da `docara.json`. Per sostituire l'intero in
 
 ## Dicitura «Realizzato con Docara»
 
-In fondo al menu laterale, nelle pagine che lo prevedono, Docara mostra una breve dicitura con il proprio logo alto 14 px. Il testo segue la lingua della pagina, ad esempio «Made with» in inglese. L'intera dicitura è un unico link a
+In fondo al menu laterale, nelle pagine che lo prevedono, Docara mostra una breve dicitura con il proprio logo alto 14 px. Il testo segue la lingua della pagina, ad esempio «Realizzato con» in italiano e «Made with» in inglese. L'intera dicitura è un unico link a
 <https://docara.io/>, che si apre nella stessa scheda. I lettori di schermo
-annunciano il testo insieme al nome Docara («Made with Docara» in inglese). La stessa frase compare nel suggerimento al passaggio del puntatore.
+annunciano «Realizzato con Docara» nella versione italiana. La stessa frase compare nel suggerimento al passaggio del puntatore.
 
 Il logo è un SVG incorporato: un quadrato grigio con un anello chiaro e lettere nel colore del testo (`on-surface-variant`). È leggibile sia sul tema chiaro sia su quello scuro. Al passaggio del puntatore le lettere acquistano contrasto e il quadrato diventa rosso.
 

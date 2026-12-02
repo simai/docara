@@ -11,7 +11,7 @@
     "page.schema.json#/properties/version": "Versione del formato del file. L’unico valore ammesso è `1`.",
     "presentation.schema.json#/$defs/branding": "Identità del sito nell’intestazione: nome, etichetta, logo, icona della scheda e immagine per i social network.",
     "presentation.schema.json#/$defs/branding/properties/$reset": "Azzera le impostazioni ereditate da questo gruppo e applica solo i campi specificati allo stesso livello.",
-    "presentation.schema.json#/$defs/branding/properties/credit": "Dicitura «Creato con Docara» in fondo al menu. Configurabile solo in `docara.json`.",
+    "presentation.schema.json#/$defs/branding/properties/credit": "Dicitura «Realizzato con Docara» in fondo al menu. Configurabile solo in `docara.json`.",
     "presentation.schema.json#/$defs/branding/properties/favicon": "Icona del sito nella scheda del browser.",
     "presentation.schema.json#/$defs/branding/properties/label": "Breve etichetta accanto al nome, ad esempio «Documentazione».",
     "presentation.schema.json#/$defs/branding/properties/logo": "Percorso del file del logo nell’intestazione, relativo alla radice del progetto.",

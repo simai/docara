@@ -1,0 +1,38 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Notifications de paiement",
+  "description": "Exemple de page avec un avertissement à côté du sommaire.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "aside-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "signature",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.alert",
+                "view": "default",
+                "props": {
+                  "type": "warning",
+                  "variant": "outlined",
+                  "title": "Vérifiez la signature",
+                  "supporting-text": "Sans cette vérification, n’importe qui peut falsifier une notification.",
+                  "closable": false,
+                  "aria-label": "Vérifiez la signature des notifications"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 60}
+}

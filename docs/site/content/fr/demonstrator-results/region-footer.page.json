@@ -1,0 +1,34 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Codes d’erreur de l’API",
+  "description": "Exemple de page dont le pied de page contient un texte et un lien.",
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "© 2026 Acme Pay. L’assistance est disponible 24 h/24.", "utilities": ["m-0"]}
+              },
+              {
+                "id": "status",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "Démarrage rapide", "href": "/fr/demonstrator-results/preset-docs/", "aria_label": "Ouvrir le guide de démarrage rapide d’Acme Pay"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 80}
+}

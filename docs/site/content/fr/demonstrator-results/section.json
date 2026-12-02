@@ -1,0 +1,23 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Démonstration Acme Pay",
+  "branding": {"title": "Acme Pay", "label": "Documentation de l’API", "mode": "text"},
+  "header_navigation": {
+    "items": [
+      {"id": "guide", "label": "Guide", "href": "/fr/demonstrator-results/preset-docs/"},
+      {"id": "api", "label": "API", "href": "/fr/demonstrator-results/inheritance/page/"},
+      {"id": "sdk", "label": "SDK", "href": "/fr/demonstrator-results/region-sidebar/"}
+    ]
+  },
+  "navigation": {
+    "hidden": true,
+    "scope": "section"
+  },
+  "search": {
+    "indexed": false
+  },
+  "reading": {
+    "breadcrumbs": false,
+    "previous_next": false
+  }
+}

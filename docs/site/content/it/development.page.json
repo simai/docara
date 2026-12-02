@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Sviluppare Docara",
+  "description": "Per chi sviluppa il motore: repository, architettura, composizione dell’interfaccia, componenti Smart, SDK, test ed esempi.",
+  "navigation": {
+    "order": 90
+  }
+}

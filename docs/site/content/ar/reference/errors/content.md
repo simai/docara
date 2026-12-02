@@ -65,24 +65,24 @@ description: "رموز أخطاء صفحات Markdown وأسبابها وطرق 
 | --- | --- |
 | `MARKDOWN_ALERT_CONTENT_REQUIRED` | كتلة التنبيه خالية من النص. **الإصلاح:** أضف نصا يشرح التنبيه. |
 | `MARKDOWN_BANNER_CONTENT_REQUIRED` | الكتلة القديمة `:::banner` فارغة. **الإصلاح:** استبدلها بكتلة [alert](/ar/components/blocks/alert/) بلا عنوان وأضف النص. |
-| `MARKDOWN_DETAILS_HEADING_REQUIRED` | لا تبدأ كتلة [Details](/ar/components/blocks/details/) بعنوان من المستوى 2 إلى 4. **الإصلاح:** ضع عنوانا في السطر الأول ليصبح تسمية القسم القابل للطي. |
+| `MARKDOWN_DETAILS_HEADING_REQUIRED` | لا تبدأ كتلة [قسم قابل للطي](/ar/components/blocks/details/) بعنوان من المستوى 2 إلى 4. **الإصلاح:** ضع عنوانا في السطر الأول ليصبح تسمية القسم القابل للطي. |
 | `MARKDOWN_DETAILS_CONTENT_REQUIRED` | لا يوجد نص بعد عنوان كتلة التفاصيل. **الإصلاح:** أضف المحتوى. |
-| `MARKDOWN_STEPS_ORDERED_LIST_REQUIRED` | لا تحتوي كتلة [Steps](/ar/components/blocks/steps/) على قائمة مرقّمة واحدة بالضبط. **الإصلاح:** اجعل الكتلة تضم قائمة واحدة بالترقيم `1.` ثم `2.` ثم `3.`. |
+| `MARKDOWN_STEPS_ORDERED_LIST_REQUIRED` | لا تحتوي كتلة [الخطوات](/ar/components/blocks/steps/) على قائمة مرقّمة واحدة بالضبط. **الإصلاح:** اجعل الكتلة تضم قائمة واحدة بالترقيم `1.` ثم `2.` ثم `3.`. |
 | `MARKDOWN_TABS_ITEMS_REQUIRED` | تضم كتلة [tabs](/ar/components/blocks/tabs/) أقل من علامتي تبويب. تتكوّن كل علامة من عنوان من المستوى 3 يليه نص. **الإصلاح:** أضف عنوانين `###` على الأقل مع محتوى لكل منهما. |
 | `MARKDOWN_TABS_ITEM_INVALID` | تفتقر علامة التبويب إلى تسمية أو محتوى. **الإصلاح:** أعط كل عنوان `###` تسمية واكتب النص تحته. |
 | `MARKDOWN_TABS_DEFAULT_NOT_FOUND` | يشير المعامل `default` في [tabs](/ar/components/blocks/tabs/) إلى علامة تبويب غير موجودة. تسرد الرسالة أسماء العلامات المتاحة. **الإصلاح:** أدخل تسمية إحدى العلامات أو اسمها المشتق من التسمية بأحرف صغيرة مع استبدال الرموز بشرطات. |
-| `MARKDOWN_TREE_LIST_REQUIRED` | لا تضم كتلة [Tree](/ar/components/blocks/tree/) قائمة نقطية متداخلة واحدة. **الإصلاح:** احتفظ بقائمة `-` واحدة ذات عناصر فرعية. |
-| `MARKDOWN_FIGURE_IMAGE_REQUIRED` | تحتوي كتلة [Figure](/ar/components/images-and-files/figure/) على عدد صور غير صحيح أو نص زائد. **الإصلاح:** اترك صورة واحدة، ويمكنك إضافة فقرة واحدة للتعليق عليها. |
+| `MARKDOWN_TREE_LIST_REQUIRED` | لا تضم كتلة [شجرة الملفات](/ar/components/blocks/tree/) قائمة نقطية متداخلة واحدة. **الإصلاح:** احتفظ بقائمة `-` واحدة ذات عناصر فرعية. |
+| `MARKDOWN_FIGURE_IMAGE_REQUIRED` | تحتوي كتلة [رسم توضيحي](/ar/components/images-and-files/figure/) على عدد صور غير صحيح أو نص زائد. **الإصلاح:** اترك صورة واحدة، ويمكنك إضافة فقرة واحدة للتعليق عليها. |
 | `MARKDOWN_MEDIA_CONTENT_REQUIRED` | تنقص كتلة [media](/ar/components/images-and-files/media/) صورة أو نص. **الإصلاح:** أضف صورة واحدة ونصا بجوارها. |
 | `MARKDOWN_GRID_CARD_REQUIRED` | تحتوي كتلة [grid](/ar/components/layout/grid/) على عناصر غير كتل `card`. **الإصلاح:** ضع المحتوى داخل كتل [card](/ar/components/layout/card/). |
 | `MARKDOWN_GRID_COLUMNS_MIN_CONFLICT` | تحدّد كتلة [grid](/ar/components/layout/grid/) كلا المعاملين `columns` و`min`. **الإصلاح:** اختر `columns` لعدد أعمدة ثابت أو `min` ليتكيّف عدد البطاقات مع المساحة المتاحة. |
-| `MARKDOWN_DOWNLOAD_LINK_REQUIRED` | لا تحتوي كتلة [Download](/ar/components/images-and-files/download/) على رابط واحد بالضبط. **الإصلاح:** اترك رابطا واحدا يشير إلى الملف. |
+| `MARKDOWN_DOWNLOAD_LINK_REQUIRED` | لا تحتوي كتلة [تنزيل ملف](/ar/components/images-and-files/download/) على رابط واحد بالضبط. **الإصلاح:** اترك رابطا واحدا يشير إلى الملف. |
 | `MARKDOWN_QUOTE_ATTRIBUTION_REQUIRED` | لا يذكر سطر إسناد الاقتباس مؤلفا أو مصدرا. **الإصلاح:** أضف اسم المؤلف أو المصدر. |
-| `MARKDOWN_MATH_SOURCE_REQUIRED` | كتلة [Math](/ar/components/code-and-data/math/) فارغة. **الإصلاح:** أضف صيغة رياضية مكتوبة بترميز TeX. |
-| `MARKDOWN_DIAGRAM_SOURCE_REQUIRED` | كتلة [Diagram](/ar/components/code-and-data/diagram/) فارغة. **الإصلاح:** أضف وصف المخطط. |
+| `MARKDOWN_MATH_SOURCE_REQUIRED` | كتلة [الصيغ الرياضية](/ar/components/code-and-data/math/) فارغة. **الإصلاح:** أضف صيغة رياضية مكتوبة بترميز TeX. |
+| `MARKDOWN_DIAGRAM_SOURCE_REQUIRED` | كتلة [المخططات](/ar/components/code-and-data/diagram/) فارغة. **الإصلاح:** أضف وصف المخطط. |
 | `MARKDOWN_DIAGRAM_LABEL_EMPTY` | قيمة `label` فارغة في [المخطط](/ar/components/code-and-data/diagram/)، وهي النص البديل الذي تقرؤه قارئات الشاشة. **الإصلاح:** اكتب في `label` ما يوضحه المخطط، أو احذف المعامل ليُقرأ العنوان من `title`. |
 | `MARKDOWN_DIAGRAM_SOURCE_FENCED` | أُحيطت الشيفرة داخل [المخطط](/ar/components/code-and-data/diagram/) بسياج ```` ```mermaid ````. تعرّف الكتلة المخطط بنفسها، فيتلقى المتصفح السياج كنص ويعرض خطأ Mermaid مكان الرسم. **الإصلاح:** احذف سطري ```` ``` ```` واترك تعريف المخطط وحده داخل الكتلة. |
-| `MARKDOWN_HTML_FENCE_REQUIRED` | لا تحتوي كتلة [Html](/ar/components/code-and-data/html/) على كتلة شيفرة HTML واحدة بالضبط. **الإصلاح:** احتفظ بكتلة شيفرة واحدة لغتها `html`. |
+| `MARKDOWN_HTML_FENCE_REQUIRED` | لا تحتوي كتلة [HTML معزول](/ar/components/code-and-data/html/) على كتلة شيفرة HTML واحدة بالضبط. **الإصلاح:** احتفظ بكتلة شيفرة واحدة لغتها `html`. |
 | `MARKDOWN_BACKLINKS_LIMIT_INVALID` | قيمة `limit` في [backlinks](/ar/components/blocks/backlinks/) خارج النطاق 1–50. **الإصلاح:** أدخل عددا من 1 إلى 50. |
 | `MARKDOWN_SCHEMA_REFERENCE_FIELDS_INVALID` | يذكر `fields` في `schema_reference` حقلا غير موجود في المخطط، أو يحتوي على مسافات. **الإصلاح:** افصل أسماء حقول المستوى الأعلى بفواصل من دون مسافات، مثل `fields=reading,search`. |
 | `MARKDOWN_INLINE_COMPONENT_LABEL_REQUIRED` | المكوّن المضمّن في النص، مثل `:badge[...]` أو `:kbd[...]`، فارغ. **الإصلاح:** اكتب النص بين القوسين المربعين، مثل `:kbd[Esc]`. |
@@ -117,7 +117,7 @@ description: "رموز أخطاء صفحات Markdown وأسبابها وطرق 
 
 | الرمز | السبب وطريقة الإصلاح |
 | --- | --- |
-| `MARKDOWN_EMBED_LINK_REQUIRED` | لا تحتوي كتلة [Embed](/ar/components/images-and-files/embed/) على رابط واحد بالضبط. **الإصلاح:** احتفظ برابط واحد للمحتوى المراد تضمينه. |
+| `MARKDOWN_EMBED_LINK_REQUIRED` | لا تحتوي كتلة [محتوى مضمّن](/ar/components/images-and-files/embed/) على رابط واحد بالضبط. **الإصلاح:** احتفظ برابط واحد للمحتوى المراد تضمينه. |
 | `MARKDOWN_EMBED_LABEL_REQUIRED` | رابط التضمين بلا نص. **الإصلاح:** اكتب نص الرابط ليظهر قبل تحميل المحتوى. |
 | `MARKDOWN_EMBED_URL_UNSAFE` | يستخدم رابط التضمين مخطط عنوان غير آمن. **الإصلاح:** استخدم عنوانا يبدأ بـ `https://`. |
 | `MARKDOWN_EMBED_ORIGIN_FORBIDDEN` | لا يتوافق العنوان مع المزوّد المختار أو وضع الموافقة. **الإصلاح:** استخدم عنوانا للخدمة المحددة في `provider`. تجد العناوين المقبولة في صفحة [embed](/ar/components/images-and-files/embed/). |
@@ -154,7 +154,7 @@ description: "رموز أخطاء صفحات Markdown وأسبابها وطرق 
 
 | الرمز | السبب وطريقة الإصلاح |
 | --- | --- |
-| `MARKDOWN_HERO_H1_REQUIRED` | لا تبدأ كتلة [Hero](/ar/components/layout/hero/) بعنوان من المستوى الأول. **الإصلاح:** اكتب `# العنوان` في السطر الأول. |
+| `MARKDOWN_HERO_H1_REQUIRED` | لا تبدأ كتلة [الواجهة الافتتاحية](/ar/components/layout/hero/) بعنوان من المستوى الأول. **الإصلاح:** اكتب `# العنوان` في السطر الأول. |
 | `MARKDOWN_HERO_DESCRIPTION_REQUIRED` | لا يوجد وصف يتكوّن من فقرة واحدة أو فقرتين. **الإصلاح:** أضف فقرة أو فقرتين بعد العنوان. |
 | `MARKDOWN_HERO_STRUCTURE_INVALID` | تحتوي كتلة المقدمة على محتوى غير العنوان والفقرات وروابط الأزرار والصورة. **الإصلاح:** احذف القوائم والجداول والكتل الأخرى. |
 | `MARKDOWN_HERO_LINK_REQUIRED` | الزر بلا نص. **الإصلاح:** اكتب نص الرابط. |
@@ -207,7 +207,7 @@ description: "رموز أخطاء صفحات Markdown وأسبابها وطرق 
 | `MARKDOWN_CONTAINER_WIDTH_REQUIRED` | تفتقر كتلة [container](/ar/components/layout/columns/#عرض-الكتلة) إلى `width`. **الإصلاح:** عيّن جزءا من العرض، مثل `width=1/2`، أو استخدم `width=full`. |
 | `MARKDOWN_CONTAINER_ALIGN_INVALID` | يتعذر توسيط كتلة `container` بعرض `1/4` أو `3/4` لأن المساحة المتبقية من الأعمدة الاثني عشر لا تنقسم بالتساوي. **الإصلاح:** اختر `1/3` أو `1/2` أو `2/3`، أو حاذ الكتلة إلى بداية السطر أو نهايته باستخدام `align=start` أو `align=end`. |
 | `MARKDOWN_CONTAINER_CONTENT_REQUIRED` | لا تحتوي كتلة `container` على محتوى ظاهر. **الإصلاح:** أضف نصا أو كتلة بداخلها، أو احذف الكتلة الفارغة. |
-| `MARKDOWN_SURFACE_CONTENT_REQUIRED` | كتلة [Surface](/ar/components/layout/surface/) فارغة. **الإصلاح:** أضف محتوى. |
+| `MARKDOWN_SURFACE_CONTENT_REQUIRED` | كتلة [السطح](/ar/components/layout/surface/) فارغة. **الإصلاح:** أضف محتوى. |
 | `MARKDOWN_SURFACE_BACKGROUND_REQUIRED` | حُدد موضع الخلفية من دون `background_image`. **الإصلاح:** أضف `background_image` أو احذف إعدادات الموضع. |
 | `MARKDOWN_SURFACE_OVERLAY_REQUIRED` | استُخدم `overlay_strength` مع `overlay=none`. **الإصلاح:** عيّن `overlay=light` أو `overlay=dark`. |
 | `MARKDOWN_SURFACE_BACKGROUND_UNSAFE`, `MARKDOWN_SURFACE_BACKGROUND_CASE_MISMATCH`, `MARKDOWN_SURFACE_BACKGROUND_CONTEXT_INVALID` | تعذّر العثور على صورة الخلفية في `assets/`، أو اختلفت حالة الأحرف في المسار، أو كانت الصفحة خارج `content/<locale>/`. **الإصلاح:** ضع الملف في `assets/` وحدّد مساره الدقيق بالصيغة `/assets/...`. |

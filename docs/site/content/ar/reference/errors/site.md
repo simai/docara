@@ -142,7 +142,7 @@ description: "رموز أخطاء إعدادات الموقع وأسبابها �
 
 ## تأثيرات الخلفية
 
-تُربط التأثيرات بالحقل `effects` في `docara.json` والمعامل `effect` في كتلة [Hero](/ar/components/layout/hero/).
+تُربط التأثيرات بالحقل `effects` في `docara.json` والمعامل `effect` في كتلة [الواجهة الافتتاحية](/ar/components/layout/hero/).
 
 | الرمز | السبب وطريقة الإصلاح |
 | --- | --- |

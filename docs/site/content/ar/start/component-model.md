@@ -63,7 +63,7 @@
 ::::
 ```
 
-استخدم [Surface](/ar/components/layout/surface/) لتخصيص مساحة مشتركة للمحتوى. تأتي كتل Hero وShowcase وPromo بالتنسيق نفسه، فلا تحتاج إلى تغليفها بحاوية إضافية.
+استخدم [السطح](/ar/components/layout/surface/) لتخصيص مساحة مشتركة للمحتوى. تأتي كتل Hero وShowcase وPromo بالتنسيق نفسه، فلا تحتاج إلى تغليفها بحاوية إضافية.
 
 ## SIMAI Framework
 
@@ -114,7 +114,7 @@
 | --- | --- | --- |
 | [الشارة](/ar/components/inline/badge/) و[الرابط بهيئة زر](/ar/components/inline/button/) | `type` | `variant` |
 | [الكتلة القابلة للتوسيع](/ar/components/blocks/details/) و[الخطوات](/ar/components/blocks/steps/) | `view` | `layout` |
-| [Hero](/ar/components/layout/hero/) | `variant` | `layout` |
+| [الواجهة الافتتاحية](/ar/components/layout/hero/) | `variant` | `layout` |
 | [تنزيل ملف](/ar/components/images-and-files/download/) | `name`، `size` | `title`، `file_size` |
 | [المحتوى المضمّن](/ar/components/images-and-files/embed/) | `title` | `label` |
 | [اقتباس منسوب إلى مصدر](/ar/authoring/markdown/) | `url` | `href` |

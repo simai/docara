@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.product-configurator",
+  "code": "it",
+  "template": "default",
+  "props": {
+    "legend": "Piano e funzionalità",
+    "selected_label": "Selezione:",
+    "total_label": "Totale di esempio:",
+    "no_options": "nessuna funzionalità aggiuntiva",
+    "unavailable": "Non disponibile",
+    "disclaimer": "Questa interfaccia dimostrativa non crea ordini, non accetta pagamenti e non invia dati.",
+    "error_variant": "Scegli uno dei piani disponibili.",
+    "error_option": "I parametri di configurazione non sono validi."
+  },
+  "children": {
+    "product": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Piano",
+        "name": "product",
+        "placeholder": "Scegli un piano",
+        "ariaLabel": "Piano"
+      },
+      "children": {
+        "starter": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Base",
+            "selected": true
+          }
+        },
+        "team": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Team"
+          }
+        },
+        "business": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Business"
+          }
+        }
+      }
+    },
+    "analytics": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Analisi avanzata",
+        "name": "features",
+        "value": "1200"
+      }
+    },
+    "teamwork": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Collaborazione in team",
+        "name": "features",
+        "value": "800"
+      }
+    },
+    "export": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Esportazione dei dati",
+        "name": "features",
+        "value": "500"
+      }
+    }
+  }
+}

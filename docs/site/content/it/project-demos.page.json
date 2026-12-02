@@ -1,0 +1,36 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Componenti del progetto",
+  "description": "Tre esempi di componenti dalla directory smart/ del sito per preparare un comando di installazione, configurare un prodotto e mostrare link nel piè di pagina.",
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "project-footer",
+            "section": "project.footer",
+            "blocks": [
+              {
+                "id": "project-footer-notice",
+                "block": "project.footer-smart",
+                "slot": "content",
+                "smart": "project.footer-links",
+                "view": "it",
+                "props": {
+                  "title": "Link utili"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

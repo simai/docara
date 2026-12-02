@@ -104,7 +104,7 @@ apt install docara
 
 :::example {label=텍스트}
 ```markdown
-**완료.** 사이트를 빌드하고 검증했습니다.
+**완료.** 사이트 빌드 및 검사 완료.
 ```
 :::
 ::::
@@ -125,7 +125,7 @@ apt install docara
 
 :::example {label=텍스트}
 ```markdown
-**완료.** 사이트를 빌드하고 검증했습니다.
+**완료.** 사이트 빌드 및 검사 완료.
 ```
 :::
 ::::

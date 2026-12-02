@@ -79,5 +79,5 @@ Al caricamento sono aperte tutte le cartelle, così l’intera struttura rimane 
 ## Vedi anche
 
 - [File del progetto](/it/start/project-files/) per la struttura di un progetto Docara
-- [Elenchi e citazioni](/it/authoring/markdown/)
+- [Elenchi e citazioni](/it/authoring/markdown/#elenchi-e-citazioni)
 - [Codice](../../code-and-data/code/)

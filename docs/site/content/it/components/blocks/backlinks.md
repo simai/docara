@@ -62,5 +62,5 @@ Se nessuna pagina rimanda ancora al contenuto, il blocco mostra un breve messagg
 
 ## Vedi anche
 
-- [Link e immagini](/it/authoring/markdown/)
+- [Link e immagini](/it/authoring/markdown/#link-e-immagini)
 - [Menu e sezioni](/it/authoring/navigation/)

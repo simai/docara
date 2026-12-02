@@ -6,7 +6,7 @@ description: "Presenta le istruzioni come elenco numerato o come sequenza tempor
 
 I passaggi mostrano una breve sequenza di azioni da eseguire nell’ordine indicato. La sequenza temporale distingue i passaggi completati, quello corrente e quelli successivi. Per una procedura senza stato è sufficiente un elenco numerato.
 
-Usa i passaggi per processi reali. Per le pagine di una sezione o le attività eseguibili in qualsiasi ordine, scegli un elenco semplice o un [elenco di definizioni](/it/authoring/markdown/) con il link nella riga del termine e la descrizione sotto.
+Usa i passaggi per processi reali. Per le pagine di una sezione o le attività eseguibili in qualsiasi ordine, scegli un elenco semplice o un [elenco di definizioni](/it/authoring/markdown/#liste-di-controllo-e-definizioni) con il link nella riga del termine e la descrizione sotto.
 
 ## Esempio
 
@@ -86,5 +86,5 @@ Usa i passaggi per processi reali. Per le pagine di una sezione o le attività e
 ## Vedi anche
 
 - [Schede](../tabs/) per presentare alternative equivalenti
-- [Elenchi e citazioni](/it/authoring/markdown/)
+- [Elenchi e citazioni](/it/authoring/markdown/#elenchi-e-citazioni)
 - [Blocco espandibile](../details/)

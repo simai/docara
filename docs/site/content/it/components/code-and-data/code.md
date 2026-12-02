@@ -151,5 +151,5 @@ Il pulsante «Copia» copia il codice riutilizzabile:
 ## Vedi anche
 
 - [Codice da file](../code-from-file/) per inserire un frammento del progetto con gli stessi parametri
-- [Codice in Markdown](/it/authoring/markdown/)
+- [Codice in Markdown](/it/authoring/markdown/#codice)
 - [Esempio interattivo](../../blocks/example/)

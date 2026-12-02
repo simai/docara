@@ -345,7 +345,7 @@ Risultato:
 ## Altri componenti
 
 - Docara include anche `ui.input`, `ui.checkbox`, `ui.dropdown` e `ui.list-item` (solo testo, all’interno di `ui.dropdown`). Li usano i componenti personalizzati del sito, ad esempio il generatore del comando di installazione negli [esempi di estensioni](/it/examples/extensions/). Si possono richiamare direttamente in Markdown solo se il file di lock del sito lo consente.
-- Le [schede di Docara](/it/components/blocks/tabs/) inseriscono nella pagina il componente Framework `sf-tabs`. La chiamata diretta a `ui.tabs` non è supportata. Anche `ui.dataview` non è ancora disponibile: usa una [tabella Markdown](/it/authoring/markdown/).
+- Le [schede di Docara](/it/components/blocks/tabs/) inseriscono nella pagina il componente Framework `sf-tabs`. La chiamata diretta a `ui.tabs` non è supportata. Anche `ui.dataview` non è ancora disponibile: usa una [tabella Markdown](/it/authoring/markdown/#tabelle).
 
 Esegui `php vendor/bin/docara atlas --json` per elencare i componenti disponibili per il sito. Per i dettagli di un componente esegui `php vendor/bin/docara inspect smart ui.button --json`. Per la struttura interna e lo sviluppo di componenti personalizzati, vedi [Componenti Smart di Docara](/it/development/smart-components/).
 

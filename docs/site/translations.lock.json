@@ -1350,10 +1350,10 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/build/update.md",
-            "source_sha256": "b19aa03236f378e4ad3de10885cfa84c79ad31a4a45db7bceb2ccd75ff010056",
+            "source_sha256": "bec638c8751406f1690e1c9cee0b09c032cb79ff1e59f1931d5108d909464c02",
             "source_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3",
             "target_path": "content/en/build/update.md",
-            "target_sha256": "aedec2993736c8ae5cbe5e98ccff2db48a50105109b16134d64cc746b302b4d3",
+            "target_sha256": "ee5601885aee129c9a7c1e5c4d8e8127da99f75c295e8735048826b3ccb4a84b",
             "target_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3"
         },
         {
@@ -1434,11 +1434,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/blocks/example.md",
-            "source_sha256": "cc5958dcff46079d0416715e5d58692af9b3fcdcab1b1c8a077fa0416dcc401a",
-            "source_structure_sha256": "7f57e44aa04b40d1182f70f4b02edcf846e83e1c7ba73b0313445ed90289f5c8",
+            "source_sha256": "d8d75b1796af52d0306478d7b9352ad90fbf2b223c300951c040c165dcd70006",
+            "source_structure_sha256": "0f19220426d441d126af255949086fedba8b54cc1852e73196eab3022e747827",
             "target_path": "content/en/components/blocks/example.md",
-            "target_sha256": "917fa8e741b3785239f3b5bdcd66262a8cb3d8481c3bdde7d2851a54018b78cd",
-            "target_structure_sha256": "7f57e44aa04b40d1182f70f4b02edcf846e83e1c7ba73b0313445ed90289f5c8"
+            "target_sha256": "9d721ba8b0bd42fda0f30ef9f167bc299838d121999b221f6fbb63a6fcd579e6",
+            "target_structure_sha256": "0f19220426d441d126af255949086fedba8b54cc1852e73196eab3022e747827"
         },
         {
             "key": "components/blocks/steps.md",
@@ -2370,11 +2370,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/content.md",
-            "source_sha256": "30c891b0f5386658d6dafb5f2dec18464cc52bf8ade1b0250f669827cbb64f25",
-            "source_structure_sha256": "0bc03241437f482565c552d3dc44ec317e0903acead86ceaf57eab86c0ddeac3",
+            "source_sha256": "0b30f68f5dd0e8cf20f058acfb8129c2834e40a3627eb6156748a79f75e0c749",
+            "source_structure_sha256": "6c5c688b193e39dfd2717d193bfb15c7031c2f76fc0f57be8ba872de364f1f6b",
             "target_path": "content/en/reference/errors/content.md",
-            "target_sha256": "cee9680733a68463c581ee956e41e4b5ce5656ef1f09e4c735a61b243981a296",
-            "target_structure_sha256": "0bc03241437f482565c552d3dc44ec317e0903acead86ceaf57eab86c0ddeac3"
+            "target_sha256": "01ca7be25091cb3befe57e15a11a316d3a03dbe8c7759fd7c0a632753aaec29b",
+            "target_structure_sha256": "6c5c688b193e39dfd2717d193bfb15c7031c2f76fc0f57be8ba872de364f1f6b"
         },
         {
             "key": "reference/errors/developer.md",
@@ -2502,11 +2502,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/lang-json.md",
-            "source_sha256": "3b2a8fd91649aaef06d23494c6f642414b0351c0b09d13e462439a67d37d9cfe",
-            "source_structure_sha256": "64fc693d29828f26c493e898a1a677b282e4102c0aa62a2d82b99c6f2b5501c8",
+            "source_sha256": "7987431d2ccd8269d319876feba30cfa0446d049ef07612d0a8fa7df0c0aea5e",
+            "source_structure_sha256": "3428c534c760acb59869a7d0e4f96d78abd434dc56ca4ad7492c928140d7a19d",
             "target_path": "content/en/reference/lang-json.md",
-            "target_sha256": "df695ccad2bfbeb610facdbe842267a5f8f0378791aa9ac767f30fbefd1c78d4",
-            "target_structure_sha256": "64fc693d29828f26c493e898a1a677b282e4102c0aa62a2d82b99c6f2b5501c8"
+            "target_sha256": "cdfef3cbbbb52ea9f3c96ca381b57333beb715cbd7f7d2c32fc2fc934cec0f81",
+            "target_structure_sha256": "3428c534c760acb59869a7d0e4f96d78abd434dc56ca4ad7492c928140d7a19d"
         },
         {
             "key": "reference/schemas.md",

@@ -86,7 +86,8 @@
             && tagsValid
             && /^[a-f0-9]{64}$/.test(record.id || '')
             && isSafeLocalPageUrl(record.url)
-            && /^[a-z]{2}(?:-[A-Z]{2})?$/.test(record.locale || '')
+            // A language tag as Docara writes it: zh-Hans, pt-BR, sr-Latn-RS.
+            && /^[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*$/.test(record.locale || '')
             && typeof record.title === 'string'
             && record.title.length > 0
             && typeof record.description === 'string'

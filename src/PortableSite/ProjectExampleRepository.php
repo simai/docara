@@ -7,6 +7,7 @@ namespace Simai\Docara\PortableSite;
 use FilesystemIterator;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
+use Simai\Docara\I18n\LocaleRegistry;
 use Simai\Docara\Portable\CanonicalJson;
 use Simai\Docara\Portable\FilesystemPath;
 use Simai\Docara\Portable\PortableConfigurationException;
@@ -16,6 +17,9 @@ final class ProjectExampleRepository
     private const SOURCE_LIMIT = 1048576;
 
     private const ASSET_LIMIT = 10485760;
+
+    /** @var array<string,string> file extension => source tab */
+    private const SOURCE_FILES = ['html' => 'HTML', 'css' => 'CSS', 'js' => 'JavaScript'];
 
     private const TOTAL_ASSET_LIMIT = 52428800;
 
@@ -38,6 +42,9 @@ final class ProjectExampleRepository
     public function __construct(
         private readonly string $root,
         private readonly string $baseUrl = '/',
+        // The site's languages: a page in a language uses
+        // index.<lang>.html/.css/.js when the example has them.
+        private readonly ?LocaleRegistry $locales = null,
     ) {}
 
     /** @return array{sources:array<string,string>,base_href:string,assets:list<string>} */
@@ -55,7 +62,7 @@ final class ProjectExampleRepository
         }
 
         return [
-            'sources' => $record['source_contents'],
+            'sources' => $this->sourcesFor($record, $consumer),
             'base_href' => $this->publicBase($id),
             // Paths relative to the example folder ("assets/photo.svg"); an
             // inline preview rebases them to base_href.
@@ -205,6 +212,43 @@ final class ProjectExampleRepository
         return $id;
     }
 
+    /**
+     * A page in a language with its own file gets that file; any other
+     * source falls back to the base index file. Assets stay shared.
+     *
+     * @param  array<string,mixed>  $record
+     * @return array<string,string>
+     */
+    private function sourcesFor(array $record, ?string $consumer): array
+    {
+        $locale = $this->consumerLocale($consumer);
+        $localized = $locale === null ? [] : ($record['locale_source_contents'][$locale] ?? []);
+        if ($localized === []) {
+            return $record['source_contents'];
+        }
+        $sources = [];
+        foreach (self::SOURCE_FILES as $language) {
+            $source = $localized[$language] ?? $record['source_contents'][$language] ?? null;
+            if ($source !== null) {
+                $sources[$language] = $source;
+            }
+        }
+
+        return $sources;
+    }
+
+    private function consumerLocale(?string $consumer): ?string
+    {
+        if (! $this->locales instanceof LocaleRegistry || ! is_string($consumer) || $consumer === '') {
+            return null;
+        }
+        try {
+            return $this->locales->forPage($this->relativeConsumer($consumer))->tag->value();
+        } catch (PortableConfigurationException) {
+            return null;
+        }
+    }
+
     private function relativeConsumer(string $consumer): string
     {
         $relative = str_replace('\\', '/', $consumer);
@@ -232,11 +276,18 @@ final class ProjectExampleRepository
         if (! FilesystemPath::isWithin($realDirectory, $realRoot)) {
             throw new PortableConfigurationException('PROJECT_EXAMPLE_PATH_ESCAPE', "Example [$id] escapes examples/.");
         }
-        $this->assertKnownRootEntries($directory);
+        $localeFiles = $this->assertKnownRootEntries($directory);
+        if ($localeFiles !== [] && ! file_exists($directory . '/index.html') && ! is_link($directory . '/index.html')) {
+            throw new PortableConfigurationException(
+                'PROJECT_EXAMPLE_BASE_SOURCE_MISSING',
+                "Example [$id] has a language file but no base index.html.",
+            );
+        }
 
         $sources = [];
         $sourceContents = [];
-        foreach (['index.html' => 'HTML', 'index.css' => 'CSS', 'index.js' => 'JavaScript'] as $name => $language) {
+        foreach (self::SOURCE_FILES as $extension => $language) {
+            $name = 'index.' . $extension;
             $path = $directory . '/' . $name;
             if ($name === 'index.html' || file_exists($path) || is_link($path)) {
                 $contents = $this->readFile($path, self::SOURCE_LIMIT, true, 'PROJECT_EXAMPLE_SOURCE_INVALID');
@@ -247,6 +298,25 @@ final class ProjectExampleRepository
                     'sha256' => hash('sha256', $contents),
                 ];
                 $sourceContents[$language] = rtrim(str_replace(["\r\n", "\r"], "\n", $contents));
+            }
+        }
+        // Language files join the record only when present, so an example
+        // without them keeps its receipt and hash.
+        $localeSourceContents = [];
+        foreach ($localeFiles as $locale => $extensions) {
+            foreach (self::SOURCE_FILES as $extension => $language) {
+                if (! isset($extensions[$extension])) {
+                    continue;
+                }
+                $name = 'index.' . $locale . '.' . $extension;
+                $contents = $this->readFile($directory . '/' . $name, self::SOURCE_LIMIT, true, 'PROJECT_EXAMPLE_SOURCE_INVALID');
+                $sources[] = [
+                    'path' => 'examples/' . $id . '/' . $name,
+                    'language' => $language,
+                    'size' => strlen($contents),
+                    'sha256' => hash('sha256', $contents),
+                ];
+                $localeSourceContents[$locale][$language] = rtrim(str_replace(["\r\n", "\r"], "\n", $contents));
             }
         }
 
@@ -302,6 +372,7 @@ final class ProjectExampleRepository
 
         return [
             'source_contents' => $sourceContents,
+            'locale_source_contents' => $localeSourceContents,
             'sources' => $sources,
             'assets' => $assets,
             'content_sha256' => hash('sha256', CanonicalJson::encode($hashInput)),
@@ -350,13 +421,16 @@ final class ProjectExampleRepository
         }
     }
 
-    private function assertKnownRootEntries(string $directory): void
+    /** @return array<string,array<string,true>> locale => extensions of its language files */
+    private function assertKnownRootEntries(string $directory): array
     {
         $entries = scandir($directory);
         if (! is_array($entries)) {
             throw new PortableConfigurationException('PROJECT_EXAMPLE_PATH_INVALID', "Example directory [$directory] cannot be inspected.");
         }
         $allowed = ['index.html', 'index.css', 'index.js', 'assets'];
+        $languages = $this->locales instanceof LocaleRegistry ? array_keys($this->locales->all()) : [];
+        $localeFiles = [];
         $case = [];
         foreach ($entries as $entry) {
             if ($entry === '.' || $entry === '..') {
@@ -367,10 +441,24 @@ final class ProjectExampleRepository
                 throw new PortableConfigurationException('PROJECT_EXAMPLE_CASE_COLLISION', "Example entries [{$case[$folded]}] and [$entry] collide by case.");
             }
             $case[$folded] = $entry;
-            if (! in_array($entry, $allowed, true)) {
-                throw new PortableConfigurationException('PROJECT_EXAMPLE_FILE_FORBIDDEN', "Example entry [$entry] is not part of the project example contract.");
+            if (in_array($entry, $allowed, true)) {
+                continue;
             }
+            if (preg_match('/\Aindex\.(?<locale>[A-Za-z0-9-]+)\.(?<extension>html|css|js)\z/D', $entry, $match) === 1
+                && in_array($match['locale'], $languages, true)
+            ) {
+                $localeFiles[$match['locale']][$match['extension']] = true;
+
+                continue;
+            }
+            $hint = $languages === []
+                ? ''
+                : ' Language files are index.<lang>.html, .css or .js for a site language: ' . implode(', ', $languages) . '.';
+            throw new PortableConfigurationException('PROJECT_EXAMPLE_FILE_FORBIDDEN', "Example entry [$entry] is not part of the project example contract.$hint");
         }
+        ksort($localeFiles, SORT_STRING);
+
+        return $localeFiles;
     }
 
     private function publicBase(string $id): string

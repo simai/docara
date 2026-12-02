@@ -151,7 +151,7 @@ final readonly class PortableSiteBuilder
             designs: $designRegistry,
             bindings: BindingRegistry::bundled(),
         );
-        $projectExamples = new ProjectExampleRepository($root, (string) ($site['base_url'] ?? '/'));
+        $projectExamples = new ProjectExampleRepository($root, (string) ($site['base_url'] ?? '/'), LocaleRegistry::fromSite($site));
         $markdown = new PortableMarkdownRenderer(
             components: $gateway,
             smartRenderer: $smartRenderer,
@@ -409,6 +409,7 @@ final readonly class PortableSiteBuilder
                 $plan->frameworkLock,
                 $this->frameworkAssetBase($plan->frameworkLock, (string) ($site['base_url'] ?? '/')),
             );
+            $pageCopy = $uiCopy->forLocale($pageLocale);
             try {
                 $compositionRecipe = $this->compositionRecipe($recipeCompiler, $root, $plan);
                 $pageResult = $pageBuilder->build(
@@ -417,6 +418,7 @@ final readonly class PortableSiteBuilder
                     $runtime,
                     (int) data_get($plan->configuration, 'reading.toc_depth', 3),
                     $compositionRecipe,
+                    $pageCopy,
                 );
             } catch (\Throwable $exception) {
                 throw new PortableConfigurationException(
@@ -469,6 +471,7 @@ final readonly class PortableSiteBuilder
                 'description' => $this->pageDescription($plan),
                 'locale' => $pageLocale,
                 'direction' => $localeDefinition->direction,
+                'ui_copy' => $pageCopy,
                 'translation_key' => $translationKey,
                 ...($translationFallback === null ? [] : ['translation_fallback' => $translationFallback]),
                 ...(($plan->frontMatter['noindex'] ?? false) === true || $translationFallback !== null
@@ -567,7 +570,6 @@ final readonly class PortableSiteBuilder
         foreach ($pages as &$page) {
             $pageLocale = (string) $page['locale'];
             $page['direction'] = $localeRegistry->get($pageLocale)->direction;
-            $page['ui_copy'] = $uiCopy->forLocale($pageLocale);
             $buildCopy = $uiCopy->buildCopy($pageLocale);
             $page['content_html'] = str_replace(
                 ' title="' . PortableMarkdownRenderer::INTERNAL_PREVIEW_DEFAULT_TITLE . '" ' . PortableMarkdownRenderer::INTERNAL_PREVIEW_DEFAULT_TITLE_MARKER,
@@ -590,6 +592,38 @@ final readonly class PortableSiteBuilder
                 },
                 (string) $page['content_html'],
             );
+            // An html frame inside an example document sits escaped in that
+            // document's srcdoc (once per level of nesting), out of reach of
+            // the pattern above; its title gets the same word there.
+            $nestedFrom = PortableMarkdownRenderer::DEFAULT_LABEL_MARKER . '="html" title="'
+                . htmlspecialchars(PortableMarkdownRenderer::DEFAULT_LABELS['html'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') . '"';
+            $nestedTo = PortableMarkdownRenderer::DEFAULT_LABEL_MARKER . '="html" title="'
+                . htmlspecialchars($buildCopy['blocks.html'], ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8') . '"';
+            for ($level = 0; $level < 3 && $nestedFrom !== $nestedTo; $level++) {
+                $nestedFrom = htmlspecialchars($nestedFrom, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+                $nestedTo = htmlspecialchars($nestedTo, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+                $page['content_html'] = str_replace($nestedFrom, $nestedTo, (string) $page['content_html']);
+            }
+            // An example without its own label is named "Example" in the
+            // page language at build time, not only once the shell script
+            // runs: the frame's title, its first tab and its tab list.
+            $exampleWord = htmlspecialchars((string) ($page['ui_copy']['examples.example'] ?? 'Example'), ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML5, 'UTF-8');
+            if ($exampleWord !== 'Example') {
+                $exampleWord = str_replace(['\\', '$'], ['\\\\', '\\$'], $exampleWord);
+                $page['content_html'] = (string) preg_replace(
+                    [
+                        '/(<iframe(?: [a-z-]+(?:="[^"]*")?)*?) title="Example"( data-docara-example-default-label)/',
+                        '/( data-docara-example-default-label[^>]*><span class="sf-button-text-container">)Example(<\\/span>)/',
+                        '/(<nav role="tablist" )aria-label="Example"( class="sf-tabs-top docara-example-preview__tabs)/',
+                    ],
+                    [
+                        '$1 title="' . $exampleWord . '"$2',
+                        '$1' . $exampleWord . '$2',
+                        '$1aria-label="' . $exampleWord . '"$2',
+                    ],
+                    (string) $page['content_html'],
+                );
+            }
             // Both standalone code blocks and example source tabs expose their
             // wrap control before the client-side toolbar is initialized.
             $page['content_html'] = (string) preg_replace_callback(
@@ -957,6 +991,7 @@ final readonly class PortableSiteBuilder
             $documentationVersion,
             $uiCopy->forLocale($buildLocale),
             $localeRegistry->default()->direction,
+            static fn (string $locale): array => [$uiCopy->forLocale($locale), $localeRegistry->get($locale)->direction],
         );
         $localeRoutePublisher = new PortableLocaleRoutePublisher($this->files);
         $localeRoutePlan = $localeRoutePublisher->plan(

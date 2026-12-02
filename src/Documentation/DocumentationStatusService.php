@@ -8,6 +8,7 @@ use JsonException;
 use Simai\Docara\Application\PageInspectionService;
 use Simai\Docara\Application\ProjectRuntime;
 use Simai\Docara\File\ProjectFilesystemGuard;
+use Simai\Docara\I18n\LocaleRegistry;
 use Simai\Docara\Portable\CanonicalJson;
 use Simai\Docara\Portable\FilesystemPath;
 use Simai\Docara\Portable\PortableConfigurationException;
@@ -96,7 +97,7 @@ final class DocumentationStatusService
                 $exampleHash = null;
                 if ($missingCases === []) {
                     try {
-                        $exampleHash = $this->examplesHash($runtime->root, $entry['examples']);
+                        $exampleHash = $this->examplesHash($runtime, $entry['examples']);
                     } catch (PortableConfigurationException) {
                         $missingCases = array_values($entity['example_cases']);
                     }
@@ -189,12 +190,12 @@ final class DocumentationStatusService
             $pagePath = (string) $page['source'];
             $inputHashes[$pagePath] = $this->fileHashOrAbsent($runtime->root, $pagePath);
             foreach ($examples as $exampleId) {
-                $inputHashes['examples/' . $exampleId] = $this->exampleHash($runtime->root, $exampleId);
+                $inputHashes['examples/' . $exampleId] = $this->exampleHash($runtime, $exampleId);
             }
             $lock['entries'][] = [
                 'source' => $sourceId, 'key' => $key, 'kind' => $entity['kind'], 'route' => $page['route'], 'page_path' => $pagePath,
                 'examples' => $examples, 'source_sha256' => $entity['source_sha256'],
-                'page_sha256' => $this->normalizedFileHash($runtime->root, $pagePath), 'examples_sha256' => $this->examplesHash($runtime->root, $examples),
+                'page_sha256' => $this->normalizedFileHash($runtime->root, $pagePath), 'examples_sha256' => $this->examplesHash($runtime, $examples),
                 'review' => $review,
             ];
         }
@@ -239,7 +240,7 @@ final class DocumentationStatusService
         }
         foreach ($plan['input_hashes'] as $relative => $expected) {
             $actual = str_starts_with($relative, 'examples/')
-                ? $this->exampleHash($runtime->root, substr($relative, 9))
+                ? $this->exampleHash($runtime, substr($relative, 9))
                 : $this->fileHashOrAbsent($runtime->root, $relative);
             if (! hash_equals((string) $expected, $actual)) {
                 throw new PortableConfigurationException('DOCUMENTATION_PLAN_STALE', "Input [$relative] changed after dry-run.");
@@ -332,20 +333,20 @@ final class DocumentationStatusService
     }
 
     /** @param array<string,string> $examples */
-    private function examplesHash(string $root, array $examples): string
+    private function examplesHash(ProjectRuntime $runtime, array $examples): string
     {
         ksort($examples, SORT_STRING);
         $hashes = [];
         foreach ($examples as $case => $id) {
-            $hashes[$case] = ['id' => $id, 'sha256' => $this->exampleHash($root, $id)];
+            $hashes[$case] = ['id' => $id, 'sha256' => $this->exampleHash($runtime, $id)];
         }
 
         return hash('sha256', CanonicalJson::encode($hashes));
     }
 
-    private function exampleHash(string $root, string $id): string
+    private function exampleHash(ProjectRuntime $runtime, string $id): string
     {
-        $repository = new ProjectExampleRepository($root);
+        $repository = new ProjectExampleRepository($runtime->root, locales: LocaleRegistry::fromSite($runtime->site));
         $repository->load($id, 'documentation-tracking');
         $receipt = $repository->receipt();
 

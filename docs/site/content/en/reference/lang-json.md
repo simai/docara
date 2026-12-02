@@ -152,6 +152,7 @@ If a string is missing from `lang.json`, Docara takes the built-in text: Russian
 | --- | --- | --- |
 | `code.copy` — The copy code button | Copy | — |
 | `code.copied` — The confirmation after copying | Copied | — |
+| `code.plain` — Label for a code block with no specified language | Code | — |
 | `code.wrap` — The button that turns on wrapping of long code lines | Wrap source lines | — |
 | `code.unwrap` — The button that turns off wrapping of long code lines | Keep original source lines | — |
 | `code.added` — The word a screen reader says before an added code line | added | — |
@@ -268,7 +269,7 @@ You can also set them in `lang.json`, in the groups `error`, `language`, `blocks
 
 ### Built-in strings that do not change
 
-Docara writes these strings at build time in English or Russian. You cannot change them through `lang.json`: the `schema` key in `lang.json` is taken by the schema of the file itself, and the "made with Docara" line belongs to the branding check.
+Docara writes these strings at build time in English or Russian; the schema table labels (`schema.*`) and `branding.credit` are also built in for Chinese, Spanish, Portuguese, Japanese, German, French, Italian, Korean and Arabic. You cannot change them through `lang.json`: the `schema` key in `lang.json` is taken by the schema of the file itself, and the "made with Docara" line belongs to the branding check.
 
 | Key and where it shows | English | Placeholders |
 | --- | --- | --- |

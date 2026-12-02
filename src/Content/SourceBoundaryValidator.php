@@ -20,7 +20,7 @@ final readonly class SourceBoundaryValidator
 
     private const LANG_NAMESPACES = [
         'accessibility', 'atlas', 'blocks', 'code', 'common', 'copy', 'effects', 'error', 'examples', 'language', 'navigation', 'reference',
-        'reader', 'redirect', 'search', 'shell', 'toc', 'transitions',
+        'reader', 'redirect', 'search', 'set', 'shell', 'toc', 'transitions',
     ];
 
     public function __construct(private SchemaRepository $schemas = new SchemaRepository) {}

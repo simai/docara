@@ -79,6 +79,8 @@ final class PortableAtlasIndexHydrator
                 . '"><p>' . $this->escape($copy['atlas.empty']) . '</p></section>';
         }
         $items = '';
+        // The kind and the support level are registry IDs, the same words a
+        // reader types in `docara list binding`, so they show as code.
         foreach ($entries as $entry) {
             $capabilities = array_values(array_filter($entry['capabilities'] ?? [], 'is_string'));
             $container = is_array($entry['container_contract'] ?? null)
@@ -86,8 +88,8 @@ final class PortableAtlasIndexHydrator
                 : '';
             $items .= '<li class="p-y-2 border-bottom-1 border-bottom-solid border-outline-variant">'
                 . '<div class="flex flex-wrap gap-1 items-cross-center">' . $this->code((string) $entry['id'])
-                . '<span class="label-small">' . $this->escape((string) $entry['kind']) . '</span>'
-                . '<span class="label-small">' . $this->escape((string) $entry['support']) . '</span></div>'
+                . $this->code((string) $entry['kind'])
+                . $this->code((string) $entry['support']) . '</div>'
                 . '<p class="m-top-1 m-bottom-0 color-on-surface-variant">' . $this->escape($copy['atlas.owner']) . ': '
                 . $this->code((string) $entry['owner_package']) . '; ' . $this->escape($copy['atlas.namespace']) . ': '
                 . $this->code((string) $entry['namespace']) . '; ' . $this->escape($copy['atlas.origin']) . ': '

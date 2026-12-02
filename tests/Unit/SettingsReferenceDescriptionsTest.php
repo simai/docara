@@ -39,7 +39,9 @@ final class SettingsReferenceDescriptionsTest extends TestCase
     public function the_catalogue_names_only_fields_that_exist(): void
     {
         $pointers = [];
-        foreach (self::DESCRIBED as $schema => $scope) {
+        // The Framework lock reference shows lock fields too; only some of
+        // them have a Russian description yet.
+        foreach ([...self::DESCRIBED, 'framework-lock' => 'lock'] as $schema => $scope) {
             foreach ((new PortableSchemaReferenceProjector)->project($schema, $scope) as $record) {
                 $pointers[substr($record['provenance'], strlen('resources/schemas/'))] = true;
             }

@@ -18,6 +18,7 @@ use Simai\Docara\Portable\CanonicalJson;
 use Simai\Docara\Portable\PortableConfigurationException;
 use Simai\Docara\PortableSite\PortableMarkdownRenderer;
 use Simai\Docara\PortableSite\PortablePagePublisher;
+use Simai\Docara\PortableSite\PortableRedirectPublisher;
 use Simai\Docara\PortableSite\PortableShellStylesheets;
 use Simai\Docara\PortableSite\PortableSiteBuilder;
 use Symfony\Component\Process\ExecutableFinder;
@@ -659,6 +660,35 @@ MD);
     }
 
     #[Test]
+    public function an_example_without_a_label_is_named_in_the_page_language_at_build_time(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        file_put_contents($this->tmpPath('content/ru/unlabelled.md'), "# Без подписи\n\n:::example\n```html\n<p>Привет</p>\n```\n:::\n");
+
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        $html = (string) file_get_contents($this->tmpPath('build_local/ru/unlabelled/index.html'));
+        self::assertMatchesRegularExpression('/<iframe[^>]* title="Пример" data-docara-example-default-label/', $html);
+        self::assertStringContainsString('<span class="sf-button-text-container">Пример</span>', $html);
+        self::assertStringContainsString('<nav role="tablist" aria-label="Пример"', $html);
+        self::assertStringNotContainsString(' title="Example" data-docara-example-default-label', $html);
+    }
+
+    #[Test]
+    public function an_html_block_inside_an_example_document_gets_its_label_in_the_page_language(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        file_put_contents($this->tmpPath('content/ru/nested.md'), "# Вложенный\n\n:::example {label=\"Изолированный HTML\"}\n````markdown\n:::html\n```html\n<p>Привет</p>\n```\n:::\n````\n:::\n");
+
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        $html = (string) file_get_contents($this->tmpPath('build_local/ru/nested/index.html'));
+        // The html frame sits escaped in the example document's srcdoc.
+        self::assertStringContainsString('data-docara-default-label=&quot;html&quot; title=&quot;Пример HTML&quot;', $html);
+        self::assertStringNotContainsString('title=&quot;HTML example&quot;', $html);
+    }
+
+    #[Test]
     public function code_and_example_wrap_controls_use_the_site_copy_before_javascript_runs(): void
     {
         $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
@@ -689,6 +719,184 @@ MD);
         }
         self::assertStringNotContainsString('aria-label="Wrap source lines"', $html);
         self::assertMatchesRegularExpression('/<code\b[^>]*>Wrap source lines\s*<\/code>/', $html);
+    }
+
+    #[Test]
+    public function example_controls_and_log_use_page_messages_in_static_html(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $path = $this->tmpPath('content/ru/lang.json');
+        $lang = $this->jsonFile($path);
+        $lang['examples']['log_clear'] = 'Очистить "журнал" & консоль';
+        $lang['examples']['viewport_mobile'] = 'Телефон & планшет';
+        file_put_contents($path, CanonicalJson::encodePretty($lang));
+        file_put_contents($this->tmpPath('content/ru/example-controls.md'), <<<'MD'
+# Примеры
+
+:::example {log=click log_console=true log_open=false}
+```html
+<button>Preview width</button>
+```
+:::
+
+:::example {log=click log_open=true viewport=desktop}
+```html
+<button>Clear the log</button>
+```
+:::
+MD);
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        $html = (string) file_get_contents($this->tmpPath('build_local/ru/example-controls/index.html'));
+        $doc = new \DOMDocument;
+        $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($doc);
+        $text = static fn (string $path): string => $xpath->evaluate('string(' . $path . ')');
+
+        self::assertSame('Ширина примера', $text('//*[@data-docara-example-viewports]/@aria-label'));
+        $items = json_decode($text('//*[@data-docara-example-viewports]/@items'), true, flags: JSON_THROW_ON_ERROR);
+        self::assertSame(['Десктоп', 'Планшет', 'Телефон & планшет'], array_column($items, 'label'));
+        self::assertSame(array_column($items, 'label'), array_column($items, 'aria-label'));
+        self::assertSame('Проверить адаптивность', $text('//*[@data-docara-example-viewer]/@aria-label'));
+        self::assertSame('1280 · 100 % · прокрутка', $text('//*[@data-docara-example-desktop-chip]'));
+        self::assertSame('Журнал примера', $text('//*[@data-docara-example-log]/@aria-label'));
+        self::assertSame('Журнал примера', $text('//*[@data-docara-example-log]//nav/@aria-label'));
+        self::assertSame('События', $text('//*[@data-docara-example-log-tab="events"]//*[@data-docara-example-log-label]'));
+        self::assertSame('Консоль', $text('//*[@data-docara-example-log-tab="console"]//*[@data-docara-example-log-label]'));
+        self::assertSame('Здесь появятся события примера', $text('//*[@data-docara-example-log-panel="events"]//*[@data-docara-example-log-empty]'));
+        self::assertSame('Консоль пуста', $text('//*[@data-docara-example-log-panel="console"]//*[@data-docara-example-log-empty]'));
+        foreach (['aria-label', 'title'] as $attribute) {
+            self::assertSame('Очистить "журнал" & консоль', $text('//*[@data-docara-example-log-clear]/@' . $attribute));
+            self::assertSame('Развернуть журнал', $text('//*[@data-docara-example-log-toggle and @aria-expanded="false"]/@' . $attribute));
+            self::assertSame('Свернуть журнал', $text('//*[@data-docara-example-log-toggle and @aria-expanded="true"]/@' . $attribute));
+        }
+        self::assertStringContainsString('Preview width', $text('//pre/code'));
+    }
+
+    #[Test]
+    public function source_copy_buttons_use_the_same_page_messages_before_and_after_hydration(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $site = $this->jsonFile($this->tmpPath('docara.json'));
+        $labels = [
+            'ru' => ['Скопировать', 'Скопировано'],
+            'en' => ['Copy', 'Copied'],
+            'zh-Hans' => ['复制', '已复制'],
+        ];
+        foreach ($labels as $locale => [$copy, $copied]) {
+            $dir = 'content/' . $locale;
+            $this->filesystem->ensureDirectoryExists($this->tmpPath($dir));
+            $site['locales'][$locale] = $this->localeDefinition($locale, 'ltr', $dir, strtolower($locale), []);
+            $path = $this->tmpPath($dir . '/lang.json');
+            $this->installTestContentLanguage($locale, $path);
+            $lang = $this->jsonFile($path);
+            unset($lang['code']);
+            if ($locale === 'zh-Hans') {
+                $lang['code']['copy'] = $copy;
+                $lang['code']['copied'] = $copied;
+            }
+            file_put_contents($path, CanonicalJson::encodePretty($lang));
+            file_put_contents($this->tmpPath($dir . '/index.md'), <<<'MD'
+# Copy controls
+
+```text
+Copy code
+```
+
+:::example
+```html
+<button>Copy code</button>
+```
+:::
+
+::::example {src="/ru/copy-preview/"}
+### HTML
+
+```html
+<p>Copy code</p>
+```
+::::
+MD);
+        }
+        file_put_contents($this->tmpPath('content/ru/copy-preview.md'), "# Preview\n");
+        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        foreach ($labels as $locale => [$copy, $copied]) {
+            $html = (string) file_get_contents($this->tmpPath('build_local/' . strtolower($locale) . '/index.html'));
+            $doc = new \DOMDocument;
+            $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($doc);
+            $buttons = $xpath->query('//button[@data-docara-example-copy]');
+            self::assertCount(2, $buttons);
+            foreach ($buttons as $button) {
+                self::assertSame($copy, $button->getAttribute('aria-label'));
+                self::assertSame($copy, $button->getAttribute('data-copy-label'));
+                self::assertSame($copied, $button->getAttribute('data-copied-label'));
+            }
+            $standalone = $xpath->query('//button[@data-docara-code-copy]');
+            self::assertGreaterThan(0, $standalone->length);
+            foreach ($standalone as $button) {
+                self::assertSame($copy, $button->getAttribute('aria-label'));
+            }
+            $messages = json_decode($xpath->evaluate('string(//script[@id="docara-runtime-copy"])'), true, flags: JSON_THROW_ON_ERROR);
+            self::assertSame($copy, $messages['code.copy']);
+            self::assertSame($copied, $messages['code.copied']);
+            self::assertStringContainsString('Copy code', $xpath->evaluate('string(//pre/code)'));
+        }
+    }
+
+    #[Test]
+    public function plain_code_labels_and_example_controls_carry_the_page_language_before_the_script_runs(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $site = $this->jsonFile($this->tmpPath('docara.json'));
+        $labels = [
+            'ru' => ['Код', 'Ширина примера', 'Проверить адаптивность', 'Журнал примера', 'События', 'Консоль', 'Консоль пуста', 'Очистить журнал'],
+            'en' => ['Code', 'Preview width', 'Check responsive preview', 'Example log', 'Events', 'Console', 'The console is empty', 'Clear the log'],
+        ];
+        foreach (array_keys($labels) as $locale) {
+            $dir = 'content/' . $locale;
+            $this->filesystem->ensureDirectoryExists($this->tmpPath($dir));
+            $site['locales'][$locale] = $this->localeDefinition($locale, 'ltr', $dir, $locale, []);
+            $path = $this->tmpPath($dir . '/lang.json');
+            $this->installTestContentLanguage($locale, $path);
+            $lang = $this->jsonFile($path);
+            unset($lang['code'], $lang['examples']);
+            file_put_contents($path, CanonicalJson::encodePretty($lang));
+            file_put_contents($this->tmpPath($dir . '/index.md'), <<<'MD'
+# Labels
+
+```text
+plain words
+```
+
+:::example {log="click" log_console=true}
+```html
+<button type="button">Go</button>
+```
+:::
+MD);
+        }
+        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        foreach ($labels as $locale => [$plain, $width, $viewer, $logTitle, $events, $console, $consoleEmpty, $clear]) {
+            $html = (string) file_get_contents($this->tmpPath('build_local/' . $locale . '/index.html'));
+            $doc = new \DOMDocument;
+            $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($doc);
+            self::assertSame($plain, trim($xpath->evaluate('string(//*[@data-docara-code-block]/*[contains(@class,"sf-highlight__head")]/*[contains(@class,"sf-highlight__language")])')), $locale);
+            self::assertSame($width, $xpath->evaluate('string(//sf-segmented[@data-docara-example-viewports]/@aria-label)'), $locale);
+            self::assertSame($viewer, $xpath->evaluate('string(//button[@data-docara-example-viewer]/@aria-label)'), $locale);
+            self::assertSame($logTitle, $xpath->evaluate('string(//section[@data-docara-example-log]/@aria-label)'), $locale);
+            self::assertSame($events, $xpath->evaluate('string(//button[@data-docara-example-log-tab="events"]/span[@data-docara-example-log-label])'), $locale);
+            self::assertSame($console, $xpath->evaluate('string(//button[@data-docara-example-log-tab="console"]/span[@data-docara-example-log-label])'), $locale);
+            self::assertSame($consoleEmpty, $xpath->evaluate('string(//*[@data-docara-example-log-panel="console"]/p[@data-docara-example-log-empty])'), $locale);
+            self::assertSame($clear, $xpath->evaluate('string(//button[@data-docara-example-log-clear]/@aria-label)'), $locale);
+            $messages = json_decode($xpath->evaluate('string(//script[@id="docara-runtime-copy"])'), true, flags: JSON_THROW_ON_ERROR);
+            self::assertSame($plain, $messages['code.plain'], $locale);
+        }
     }
 
     #[Test]
@@ -2147,6 +2355,83 @@ MD;
     }
 
     #[Test]
+    public function a_redirect_stub_speaks_the_language_of_the_page_it_leads_to(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $site = $this->jsonFile($this->tmpPath('docara.json'));
+        $redirects = $this->jsonFile($this->tmpPath('redirects.json'));
+        $redirects['redirects'][] = ['from' => 'old-start', 'to' => 'ru'];
+        foreach (['en' => 'ltr', 'ar' => 'rtl'] as $locale => $direction) {
+            $dir = 'content/' . $locale;
+            $this->filesystem->ensureDirectoryExists($this->tmpPath($dir));
+            $site['locales'][$locale] = $this->localeDefinition($locale, $direction, $dir, $locale, []);
+            $this->installTestContentLanguage($locale, $this->tmpPath("$dir/lang.json"));
+            if ($locale === 'ar') {
+                $lang = $this->jsonFile($this->tmpPath("$dir/lang.json"));
+                $lang['redirect'] = ['title' => 'انتقلت الصفحة', 'message' => 'تغير عنوان الصفحة.', 'link' => 'افتح الصفحة'];
+                file_put_contents($this->tmpPath("$dir/lang.json"), CanonicalJson::encodePretty($lang));
+            }
+            file_put_contents($this->tmpPath("$dir/index.md"), "# Home\n");
+            file_put_contents($this->tmpPath("$dir/guide.md"), "# Guide\n");
+            $redirects['redirects'][] = ['from' => "$locale/guide-old", 'to' => "$locale/guide"];
+        }
+        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
+        file_put_contents($this->tmpPath('redirects.json'), CanonicalJson::encodePretty($redirects));
+        $build = $this->tmpPath('build_local');
+        $this->builder()->build($this->tmp, $build);
+
+        $receipt = $this->jsonFile($build . '.docara/redirects.json');
+        foreach ($receipt['redirects'] as $record) {
+            $locale = explode('/', $record['to'])[0];
+            self::assertSame($locale, $record['locale']);
+            self::assertSame($locale === 'ar' ? 'rtl' : 'ltr', $record['direction']);
+            $lang = $this->jsonFile($this->tmpPath("content/$locale/lang.json"));
+            foreach ($lang['redirect'] as $key => $text) {
+                self::assertSame($text, $record['copy']['redirect.' . $key]);
+            }
+        }
+        $verify = new Process([PHP_BINARY, 'scripts/verify-static-build.php', $build], dirname(__DIR__));
+        $verify->run();
+        self::assertSame(0, $verify->getExitCode(), $verify->getOutput() . $verify->getErrorOutput());
+
+        $stub = $build . '/ar/guide-old/index.html';
+        $original = (string) file_get_contents($stub);
+        foreach (['انتقلت الصفحة' => 'Page moved', 'dir="rtl"' => 'dir="ltr"', 'lang="ar"' => 'lang="en"'] as $before => $after) {
+            self::assertStringContainsString($before, $original);
+            file_put_contents($stub, str_replace($before, $after, $original));
+            $verify->run();
+            self::assertSame(1, $verify->getExitCode(), $verify->getOutput());
+            self::assertStringContainsString('@redirect-contract', $verify->getOutput());
+        }
+
+        // Older releases rendered even foreign-language targets in the build locale.
+        $lang = $this->jsonFile($this->tmpPath('content/ru/lang.json'));
+        $receipt['schema'] = 'docara.redirect_receipt.v1';
+        $receipt['version'] = 1;
+        $receipt['direction'] = 'ltr';
+        $receipt['copy'] = [
+            'redirect.title' => $lang['redirect']['title'],
+            'redirect.message' => $lang['redirect']['message'],
+            'redirect.link' => $lang['redirect']['link'],
+        ];
+        foreach ($receipt['redirects'] as &$record) {
+            unset($record['locale'], $record['direction'], $record['copy']);
+            file_put_contents($build . '/' . $record['output'], PortableRedirectPublisher::renderPage(
+                $record, 'ru', $receipt['documentation_version'], $receipt['copy'], 'ltr',
+            ));
+        }
+        unset($record);
+        $receipt['content_sha256'] = hash('sha256', CanonicalJson::encode($receipt['redirects']));
+        file_put_contents($build . '.docara/redirects.json', CanonicalJson::encodePretty($receipt));
+        $verify->run();
+        self::assertSame(0, $verify->getExitCode(), $verify->getOutput());
+        file_put_contents($stub, $original);
+        $verify->run();
+        self::assertSame(1, $verify->getExitCode());
+        self::assertStringContainsString('@redirect-contract', $verify->getOutput());
+    }
+
+    #[Test]
     public function redirects_are_deterministic_scoped_to_the_build_and_bound_to_exact_generated_pages(): void
     {
         $this->copyPortableFixture($this->tmp);
@@ -2190,7 +2475,7 @@ MD;
         $receiptPath = $this->tmpPath('build_local.docara/redirects.json');
         self::assertFileExists($receiptPath);
         $receipt = $this->jsonFile($receiptPath);
-        self::assertSame('docara.redirect_receipt.v1', $receipt['schema']);
+        self::assertSame('docara.redirect_receipt.v2', $receipt['schema']);
         self::assertSame('/project~/docs/', $receipt['base_url']);
         self::assertSame('ru', $receipt['locale']);
         self::assertSame('2.4.0', $receipt['documentation_version']);

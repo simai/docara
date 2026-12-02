@@ -6,8 +6,53 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+## [3.21.0] - 2026-12-02
+
 ### Added
 
+- Configured redirects now write a v2 receipt. Each entry records the target
+  language, text direction, title, message and link label. Static verification
+  reproduces each redirect with those values. V1 receipts from earlier releases
+  continue to use the build language and its original wording.
+
+- **Portuguese, Spanish and Chinese field descriptions in the settings
+  references.** A site in one of these languages shows the `docara.json`, page
+  and lock field descriptions in its own language instead of English.
+- **Arabic field descriptions in the settings references.** An Arabic site
+  shows the `docara.json`, page and lock field descriptions in Arabic.
+- **Schema tables and the footer credit in nine more languages.** A site in
+  Chinese, Spanish, Portuguese, Japanese, German, French, Italian, Korean or
+  Arabic gets the schema table labels and the “Made with Docara” credit in its
+  own language instead of English; other build strings still fall back to
+  English.
+- **A shared example can have per-language files.** Beside the base
+  `examples/<id>/index.html` an example may keep `index.<lang>.html`, and if
+  needed `index.<lang>.css` and `index.<lang>.js`, for a language declared in
+  `locales`. A page in that language shows and lists the language file in the
+  result and the code tabs; any file it lacks falls back to the base one. The
+  id stays the same for all languages, so the translation check by example id
+  does not change, and the shared `assets/` folder keeps its public path
+  `_docara/examples/<id>/`. A language file for an undeclared language stops
+  the build with `PROJECT_EXAMPLE_FILE_FORBIDDEN`, and a language file without
+  the base `index.html` with the new `PROJECT_EXAMPLE_BASE_SOURCE_MISSING`.
+- **A page can name the code files it describes, and the documentation report
+  says when they change.** The new `documentation_tracking` provider
+  `page_sources` (docs freshness Level 1) reads the front matter key
+  `sources: [ui-source:src/smart/settings/index.js, docara.json]` on
+  source-locale pages: `root:path` items start from a folder named in the
+  provider's `roots` (`{"ui-source": "../ui-source"}`), plain paths from the
+  site, and `*`/`?` may stand in the last segment. Status and build hash the
+  raw bytes (SHA-256) and compare them with the digests `docara documentation
+  accept --source=pages --key=/ru/guide/settings/ --dry-run` / `--apply`
+  recorded in the same `documentation.lock.json`: `current`, `changed` with
+  `changed_sources`, `missing` with `missing_sources`, and the new `unbound`
+  for a page in the provider's `routes` without `sources`. The new
+  `documentation_tracking.strict_sections` (for example `["/guide/"]`) stops
+  the build and makes `docara documentation status` exit 1 when a page under
+  it is `changed` or `missing` (`DOCUMENTATION_STRICT_SECTION_BLOCKED`);
+  without it everything stays a report. No AI and no network at build time;
+  absolute paths, `..` and links leading out of a root are refused
+  (`FRONT_MATTER_SOURCE_PATH_INVALID`, `DOCUMENTATION_PAGE_SOURCE_UNSAFE`).
 - **A badge can carry a value: `:badge[@simai-studio/view]{value=1.19.1}`.**
   The badge draws the SIMAI Framework name and value badge (sf-badge,
   decisions C317-C319): after the name a `.sf-badge-divider` as high as the
@@ -102,6 +147,51 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **Search no longer glues a code block's label to its code.** The search
+  preview showed `Bashmkdir /path/to/my-docara`; the label and the code are now
+  separate words.
+- **The Design Atlas index shows kind and support as code.** The registry IDs
+  `binding`, `supported` or `block` read as untranslated English words on a
+  Russian page; they are the IDs a reader types in `docara list`, so they now
+  show as code like the owner, namespace and origin beside them.
+- **Inline code reads left to right on right-to-left pages.** On an Arabic
+  page a path such as `.git/` or `<page>.page.json` inside inline code no
+  longer shows mirrored; inline code is isolated as left-to-right text.
+- **A redirect page speaks the language of the page it leads to.** Every
+  redirect stub was written in the build's default language, so an old
+  English address showed `lang="ru"` and the Russian “page moved” text; it
+  now takes the target page's language, direction and words.
+- **A plain code block and an example's controls speak the page language in
+  the built page.** A code block without a language read “Code” in every
+  language, and an example's width switcher, responsive check button, log
+  tabs, empty-log text and log buttons kept their English names until the
+  script ran; the build now writes the page language's text (`code.plain`,
+  a new optional `lang.json` string, “Код” in Russian, and the existing
+  `examples.*` strings).
+- **Copy buttons are named in the page language in the built page.** The
+  copy button of a code block and of an example's source tabs read “Copy
+  code” or “Copy” in every language until the script ran; the build now
+  writes the page language's `code.copy` and `code.copied` texts.
+- **Wrap buttons are named in the page language in the built page.** The
+  hidden “Wrap source lines” button of a code block and of an example's
+  source tabs now carries the page language's `code.wrap` text before the
+  script runs.
+- **An example without a label is named in the page language in the built
+  page.** Its frame title, first tab and tab list read “Example” until the
+  shell script ran; the build now writes the page language's
+  `examples.example` text, so a reader without the script hears it too.
+- **An HTML block inside an example is labelled in the page language.** The
+  screen-reader title of an `:::html` frame written inside an `:::example`
+  stayed “HTML example” on every language; it now takes the page language's
+  `blocks.html` text, as a frame on the page itself already did.
+- **Search works on a site with a script or region language tag.** The
+  search script accepted only tags such as `ru` or `en-US`, so one page in
+  `zh-Hans` (or `sr-Latn`) made it reject the whole index and search stopped
+  answering in every language. It now accepts any language tag Docara writes.
+- **A site's `lang.json` can translate the build details.** Docara lets a
+  site override the `set` group (version, build, Framework, licence, source
+  and history labels), but the `lang.json` schema and the allowed-group list
+  rejected that group, so a translated site that used it failed to build.
 - **A phone sheet opened in a sandbox example shows whole.** On a narrow
   screen a SIMAI Framework menu or settings sheet docks to the bottom of the
   example frame, and the Framework caps the sheet and the list inside it at

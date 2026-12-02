@@ -2,6 +2,11 @@
   "schema": "docara.schema_descriptions.v1",
   "locale": "ru",
   "fields": {
+    "framework-lock.schema.json#/properties/package_projections": "Пакеты продуктовых компонентов, которые подаются рядом с Framework, каждый в своей точке подключения. Ключ — имя пакета; квитанция пакета указывает, какая версия использована.",
+    "framework-lock.schema.json#/$defs/package_projection": "Пакет продуктовых компонентов, опознаваемый по квитанции пакета (simai.framework.product-package-receipt, версия 1).",
+    "framework-lock.schema.json#/$defs/package_projection/properties/requires": "Бесплатная версия Framework, с которой собран пакет. Соответствует framework.release в квитанции и должна совпадать с runtime.pair_id.",
+    "framework-lock.schema.json#/$defs/package_projection/properties/mount": "Точка подключения: _docara/framework-packages/<пакет>/<ревизия исходников пакета>.",
+    "framework-lock.schema.json#/$defs/ui_smart_source/properties/tree": "smart указывает на отдельный репозиторий simai/ui-smart (фиксация версии v1). distr/smart указывает на папку в самом выпуске ui и берёт тот же коммит ui (фиксация версии v2).",
     "page.schema.json#/properties/description": "Краткое описание страницы для поисковых систем, соцсетей и результатов поиска по сайту.",
     "page.schema.json#/properties/locale": "Язык страницы. Должен совпадать с языком каталога, в котором лежит файл; иначе сборка остановится.",
     "page.schema.json#/properties/preset": "Тип страницы: `docs` — страница документации с меню слева, `landing` — лендинг без меню документации.",

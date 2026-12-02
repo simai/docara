@@ -37,7 +37,7 @@
     "presentation.schema.json#/$defs/header_navigation/allOf/0/if/properties/enabled": "شرط التحقق. تصبح قائمة `items` إلزامية عند تحديد `enabled: true`.",
     "presentation.schema.json#/$defs/header_navigation/properties/$reset": "يلغي القيم الموروثة لهذه المجموعة بحيث تُطبّق فقط الحقول المحددة هنا.",
     "presentation.schema.json#/$defs/header_navigation/properties/enabled": "يحدد ما إذا كانت القائمة العلوية ظاهرة. تتطلب القيمة `true` وجود قائمة `items`.",
-    "presentation.schema.json#/$defs/header_navigation/properties/repository": "عنوان مستودع المشروع باستخدام HTTPS. تظهر في نهاية الترويسة أيقونة تربط بالمستودع. يُستخدم شعار GitHub لعناوين github.com ورمز الشيفرة للعناوين الأخرى.",
+    "presentation.schema.json#/$defs/header_navigation/properties/repository": "عنوان مستودع المشروع باستخدام HTTPS. تظهر في طرف الترويسة أيقونة تربط بالمستودع. يُستخدم شعار GitHub لعناوين github.com ورمز الشيفرة للعناوين الأخرى.",
     "presentation.schema.json#/$defs/header_navigation/properties/items": "روابط القائمة العلوية، من رابط واحد إلى ثمانية. تحل القائمة بكاملها محل القائمة الموروثة.",
     "presentation.schema.json#/$defs/header_navigation/properties/items/items": "رابط واحد يتضمن `id` و`label` و`href`، ويمكن أن يتضمن `sections`.",
     "presentation.schema.json#/$defs/header_navigation/properties/items/items/properties/href": "وجهة الرابط. يقبل مرساة مثل `#install` أو مسارًا في الموقع يبدأ بـ `/` أو عنوانًا يبدأ بـ `https://`.",

@@ -14,6 +14,7 @@ use Simai\Docara\File\Filesystem;
 use Simai\Docara\I18n\ContentLanguageRepository;
 use Simai\Docara\I18n\LocaleRegistry;
 use Simai\Docara\I18n\Translator;
+use Simai\Docara\I18n\UiCopy;
 use Simai\Docara\Portable\SchemaRepository;
 use Simai\Docara\PortableSite\PortableMarkdownRenderer;
 use Simai\Docara\PortableSite\PortableSiteBuilder;
@@ -139,8 +140,12 @@ final class DocumentationContractTest extends TestCase
         );
         self::assertSame([
             'accessibility', 'atlas', 'blocks', 'code', 'common', 'copy', 'effects', 'error', 'examples', 'language',
-            'navigation', 'reader', 'redirect', 'reference', 'search', 'shell', 'toc', 'transitions',
+            'navigation', 'reader', 'redirect', 'reference', 'search', 'set', 'shell', 'toc', 'transitions',
         ], $this->langNamespaces($langSchema));
+        // Every text a site may override in lang.json needs its group in the schema.
+        foreach (UiCopy::OVERRIDABLE_BUILD_IDS as $id) {
+            self::assertContains(explode('.', $id)[0], $this->langNamespaces($langSchema), $id);
+        }
 
         foreach ([$this->repositoryRoot() . '/README.md', ...$this->markdownDocuments()] as $path) {
             $contents = (string) file_get_contents($path);
@@ -270,7 +275,7 @@ final class DocumentationContractTest extends TestCase
     public function portable_installation_surfaces_use_the_stable_package_after_release(): void
     {
         self::assertSame(
-            '3.20.0',
+            '3.21.0',
             trim((string) file_get_contents($this->repositoryRoot() . '/VERSION')),
         );
 

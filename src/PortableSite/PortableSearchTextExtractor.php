@@ -75,6 +75,14 @@ final readonly class PortableSearchTextExtractor
             }
         }
 
+        // A code block's head (language label or file name) sits right
+        // before the code; a space keeps "Bash" apart from "mkdir".
+        foreach ($xpath->query('//*[@id="docara-search-root"]//*[@data-docara-code-head]') ?: [] as $head) {
+            if ($head instanceof DOMElement) {
+                $head->appendChild($document->createTextNode(' '));
+            }
+        }
+
         $headings = [];
         foreach ($xpath->query(
             '//*[@id="docara-search-root"]//*[self::h1 or self::h2 or self::h3 or self::h4 or self::h5 or self::h6]',

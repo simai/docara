@@ -140,6 +140,13 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **Search no longer glues a code block's label to its code.** The search
+  preview showed `Bashmkdir /path/to/my-docara`; the label and the code are now
+  separate words.
+- **The Design Atlas index shows kind and support as code.** The registry IDs
+  `binding`, `supported` or `block` read as untranslated English words on a
+  Russian page; they are the IDs a reader types in `docara list`, so they now
+  show as code like the owner, namespace and origin beside them.
 - **Inline code reads left to right on right-to-left pages.** On an Arabic
   page a path such as `.git/` or `<page>.page.json` inside inline code no
   longer shows mirrored; inline code is isolated as left-to-right text.

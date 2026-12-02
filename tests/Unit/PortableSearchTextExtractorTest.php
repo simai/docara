@@ -85,4 +85,18 @@ final class PortableSearchTextExtractorTest extends TestCase
         self::assertSame('Local title Local description', $result['text']);
         self::assertStringNotContainsString('not projected', $result['text']);
     }
+
+    #[Test]
+    public function a_code_block_label_stays_apart_from_its_code(): void
+    {
+        $result = (new PortableSearchTextExtractor)->extract(
+            '<div data-docara-code-block><div data-docara-code-head class="sf-highlight__head">'
+            . '<span class="sf-highlight__language">Bash</span><button type="button" aria-label="Copy">'
+            . '<span aria-hidden="true">content_copy</span></button></div>'
+            . '<pre><code>mkdir /path/to/my-docara</code></pre></div>',
+            [],
+        );
+
+        self::assertSame('Bash mkdir /path/to/my-docara', $result['text']);
+    }
 }

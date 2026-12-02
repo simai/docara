@@ -30,6 +30,8 @@ final class PortableAtlasIndexHydratorTest extends TestCase
 
         self::assertStringContainsString('data-atlas-fingerprint="' . str_repeat('a', 64) . '"', $html);
         self::assertStringContainsString('<code>ui.input</code>', $html);
+        // Kind and support are registry IDs, shown as code like the other IDs.
+        self::assertStringContainsString('<code>ui.input</code><code>smart</code><code>supported</code></div>', $html);
         self::assertStringNotContainsString('project.notice', $html);
         self::assertStringNotContainsString('docara.docs', $html);
     }

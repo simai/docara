@@ -126,6 +126,7 @@ Si falta un texto en `lang.json`, Docara emplea el valor integrado en ruso para 
 | --- | --- | --- |
 | `code.copy` — Botón para copiar el código | Copy | Copiar |
 | `code.copied` — Confirmación de que se ha copiado el código | Copied | Copiado |
+| `code.plain` — Etiqueta de un bloque de código sin lenguaje especificado | Code | Código |
 | `code.wrap` — Botón que ajusta las líneas largas de código al ancho disponible | Wrap source lines | Ajustar líneas largas |
 | `code.unwrap` — Botón que restaura las líneas de código originales | Keep original source lines | Desactivar el ajuste de líneas |
 | `code.added` — Palabra que el lector de pantalla anuncia antes de una línea añadida | added | Añadido |

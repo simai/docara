@@ -126,6 +126,7 @@ Docara에는 별도의 언어 팩이나 `language_pack` 필드, `languages/` 디
 | --- | --- | --- |
 | `code.copy` — 코드 복사 버튼 | Copy | 복사 |
 | `code.copied` — 복사 완료 알림 | Copied | 복사됨 |
+| `code.plain` — 언어를 지정하지 않은 코드 블록의 레이블 | Code | 코드 |
 | `code.wrap` — 긴 코드 줄 바꿈 켜기 | Wrap source lines | 긴 코드 줄 바꿈 |
 | `code.unwrap` — 긴 코드 줄 바꿈 끄기 | Keep original source lines | 줄 바꿈 없이 코드 표시 |
 | `code.added` — 추가된 코드 줄의 접근성 문구 | added | 추가됨 |

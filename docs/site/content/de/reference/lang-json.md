@@ -126,6 +126,7 @@ Fehlt ein Text in `lang.json`, verwendet Docara für Russisch den eingebauten ru
 | --- | --- | --- |
 | `code.copy` – Schaltfläche zum Kopieren des Codes | Copy | Kopieren |
 | `code.copied` – Bestätigung nach dem Kopieren | Copied | Kopiert |
+| `code.plain` — Beschriftung eines Codeblocks ohne Sprachangabe | Code | Code |
 | `code.wrap` – Schaltfläche zum Umbrechen langer Codezeilen | Wrap source lines | Lange Codezeilen umbrechen |
 | `code.unwrap` – Schaltfläche zum Ausschalten des Zeilenumbruchs | Keep original source lines | Code ohne Zeilenumbruch anzeigen |
 | `code.added` – Wort, das Screenreader vor einer hinzugefügten Zeile vorlesen | added | Hinzugefügt |

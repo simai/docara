@@ -94,6 +94,7 @@
   "code": {
     "copy": "Copiar",
     "copied": "Copiado",
+    "plain": "Código",
     "wrap": "Quebrar linhas longas",
     "unwrap": "Desativar quebra de linha",
     "removed": "Removido",

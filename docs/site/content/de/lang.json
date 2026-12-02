@@ -94,6 +94,7 @@
   "code": {
     "copy": "Kopieren",
     "copied": "Kopiert",
+    "plain": "Code",
     "wrap": "Lange Codezeilen umbrechen",
     "unwrap": "Code ohne Zeilenumbruch anzeigen",
     "removed": "Entfernt",

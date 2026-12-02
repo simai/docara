@@ -93,6 +93,7 @@
   "code": {
     "copy": "Copiar",
     "copied": "Copiado",
+    "plain": "Código",
     "wrap": "Ajustar líneas largas",
     "unwrap": "Desactivar el ajuste de líneas",
     "added": "Añadido",

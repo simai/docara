@@ -94,6 +94,7 @@
   "code": {
     "copy": "복사",
     "copied": "복사됨",
+    "plain": "코드",
     "wrap": "긴 코드 줄 바꿈",
     "unwrap": "줄 바꿈 없이 코드 표시",
     "removed": "삭제됨",

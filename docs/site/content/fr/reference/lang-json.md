@@ -126,6 +126,7 @@ Lorsqu’une chaîne manque dans `lang.json`, Docara utilise son texte intégré
 | --- | --- | --- |
 | `code.copy` — Bouton de copie du code | Copy | Copier |
 | `code.copied` — Confirmation après la copie | Copied | Copié |
+| `code.plain` — Libellé d’un bloc de code sans langage indiqué | Code | Code |
 | `code.wrap` — Bouton qui active le retour à la ligne dans le code | Wrap source lines | Activer le retour à la ligne |
 | `code.unwrap` — Bouton qui rétablit les lignes d’origine | Keep original source lines | Désactiver le retour à la ligne |
 | `code.added` — Mot annoncé avant une ligne de code ajoutée | added | Ajouté |

@@ -126,6 +126,7 @@ php vendor/bin/docara verify-static build_production
 | --- | --- | --- |
 | `code.copy` — زر نسخ الشيفرة | Copy | نسخ |
 | `code.copied` — تأكيد نجاح النسخ | Copied | تم النسخ |
+| `code.plain` — تسمية كتلة الشيفرة عندما لا تُحدَّد لغة البرمجة | Code | شيفرة |
 | `code.wrap` — زر تفعيل التفاف أسطر الشيفرة الطويلة | Wrap source lines | التفاف أسطر الشيفرة |
 | `code.unwrap` — زر إلغاء التفاف أسطر الشيفرة | Keep original source lines | عرض أسطر الشيفرة بطولها الأصلي |
 | `code.added` — وصف ينطقه قارئ الشاشة قبل سطر مضاف | added | سطر مضاف |

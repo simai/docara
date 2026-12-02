@@ -126,6 +126,7 @@ Docara が認識する文字列の一覧です。表のキーは `lang.json` で
 | --- | --- | --- |
 | `code.copy` — コードをコピーするボタン | Copy | コピー |
 | `code.copied` — コードのコピー完了メッセージ | Copied | コピーしました |
+| `code.plain` — 言語を指定していないコードブロックのラベル | Code | コード |
 | `code.wrap` — コードの長い行を折り返すボタン | Wrap source lines | 長い行を折り返す |
 | `code.unwrap` — コードの行の折り返しを解除するボタン | Keep original source lines | 行の折り返しを解除 |
 | `code.added` — 追加された行の前にスクリーンリーダーが読み上げる語 | added | 追加 |

@@ -126,6 +126,7 @@ Quando manca una stringa in `lang.json`, Docara usa il testo integrato: russo pe
 | --- | --- | --- |
 | `code.copy` — Pulsante per copiare il codice | Copy | Copia |
 | `code.copied` — Conferma della copia | Copied | Copiato |
+| `code.plain` — Etichetta di un blocco di codice senza indicazione del linguaggio | Code | Codice |
 | `code.wrap` — Pulsante per mandare a capo le righe di codice lunghe | Wrap source lines | Manda a capo le righe lunghe |
 | `code.unwrap` — Pulsante per disattivare il ritorno a capo del codice | Keep original source lines | Mantieni le righe originali |
 | `code.added` — Parola letta dal lettore di schermo prima di una riga aggiunta | added | Riga aggiunta |

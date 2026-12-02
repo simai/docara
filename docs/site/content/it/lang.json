@@ -94,6 +94,7 @@
   "code": {
     "copy": "Copia",
     "copied": "Copiato",
+    "plain": "Codice",
     "wrap": "Manda a capo le righe lunghe",
     "unwrap": "Mantieni le righe originali",
     "removed": "Riga rimossa",

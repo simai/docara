@@ -126,6 +126,7 @@ Docara 没有独立的语言包、`language_pack` 字段或 `languages/` 目录�
 | --- | --- | --- |
 | `code.copy` — 复制代码按钮 | Copy | 复制 |
 | `code.copied` — 复制成功的提示 | Copied | 已复制 |
+| `code.plain` — 未指定语言时显示的代码块标签 | Code | 代码 |
 | `code.wrap` — 启用长代码行自动换行的按钮 | Wrap source lines | 长行自动换行 |
 | `code.unwrap` — 关闭长代码行自动换行的按钮 | Keep original source lines | 长行不换行 |
 | `code.added` — 屏幕阅读器在新增代码行之前播报的文字 | added | 新增 |

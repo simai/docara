@@ -47,7 +47,7 @@ php vendor/bin/docara init . --template=set --set=view --lang=ru
 
 `--set`에 해당 세트의 `set.json`에 있는 ID(예: `view`)를 전달합니다. 템플릿은 이 ID를 `data-sf-sets` 연결 코드와 `SF_BOOT_CONFIG` 설정, 제목에 넣습니다. 옵션을 생략하면 `my-set`이 들어갑니다. 대문자나 공백이 있는 ID는 거부되며 파일도 생성되지 않습니다. 네 가지 페이지 유형별 폴더를 만드는 대신 `docara.authoring.json`에서 섹션별 유형을 지정합니다. 개요는 랜딩 페이지, 컴포넌트와 변경 사항은 참고 문서, 연결과 데모는 일반 문서입니다.
 
-세트의 패키지 버전을 `simai-framework.lock.json`에 고정하면 각 페이지 하단의 `footer` 영역에 있는 `shell.set-passport` 블록이 릴리스 정보를 표시합니다. [바닥글에 컴포넌트 세트 정보 표시하기](/ko/settings/layout-and-regions/#바닥글에-컴포넌트-세트-정보-표시하기)를 참고하세요.
+세트의 패키지 버전을 `simai-framework.lock.json`에 고정하면 각 페이지 하단의 `footer` 영역에 있는 `shell.set-passport` 블록이 릴리스 정보를 표시합니다. [바닥글에 컴포넌트 세트 정보 표시하기](/ko/settings/layout-and-regions/#바닥글에-컴포넌트-세트-정보-표시)를 참고하세요.
 
 ## 빌드 환경
 

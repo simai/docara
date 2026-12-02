@@ -55,7 +55,7 @@ Server started on http://127.0.0.1:8000
 
 ## 페이지 수정하기
 
-1. `content/en/index.md`를 엽니다. 러시아어 템플릿을 사용했다면 `content/ru/index.md`를 엽니다.
+1. 기본 영어 템플릿으로 만든 프로젝트에서는 `content/en/index.md`를 엽니다. 러시아어 템플릿을 선택했다면 `content/ru/index.md`를 엽니다.
 2. 제목이나 본문을 수정합니다.
 3. 전체 빌드를 한 번 실행한 뒤에는 `php vendor/bin/docara build production --page=/`로 해당 페이지만 다시 빌드합니다.
 4. `verify-static`을 다시 실행합니다.
@@ -65,7 +65,7 @@ Server started on http://127.0.0.1:8000
 
 `--page`는 기존 Markdown 페이지 하나를 다시 빌드합니다. `.md` 파일을 추가하거나 이름을 바꾸거나 삭제한 경우, 라우팅·메뉴·사이트 설정·Framework 잠금 파일을 변경한 경우에는 `php vendor/bin/docara build production`으로 전체 사이트를 빌드하세요.
 
-템플릿은 `default_locale`, 명시적인 언어 목록 `locales`, 언어 접두사를 사용하지 않는 `locale_routing`, `redirects_file`을 설정합니다. 두 번째 언어를 추가하는 방법은 [다국어 사이트](/ko/authoring/multilingual-site/)를 참고하세요. 문서의 다른 버전을 제공하려면 별도의 사이트 변형과 출력 폴더를 사용하세요.
+템플릿은 `default_locale`, 명시적인 언어 목록 `locales`, 언어 접두사를 사용하지 않는 `locale_routing`, `redirects_file`을 설정합니다. 이 프로젝트에 한국어 페이지를 추가하고 `/ko/` 경로로 제공하려면 [다국어 사이트](/ko/authoring/multilingual-site/)의 언어 등록 및 라우팅 설정을 따르세요. 문서의 다른 버전을 제공하려면 별도의 사이트 변형과 출력 폴더를 사용하세요.
 
 ## Git에 보관할 파일
 

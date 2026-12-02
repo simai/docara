@@ -25,7 +25,7 @@ Docara는 Markdown을 읽을 때 타입이 지정된 `DocumentIr`를 사용합�
 
 ```markdown
 빌드 상태: :badge[완료]{variant=main scheme=success size=1/2}.
-:kbd[⌘ K]를 누르거나 :button[카탈로그 열기]{href=/ko/components/ variant=link}를 선택하세요.
+:kbd[⌘] + :kbd[K]를 누르거나 :button[카탈로그 열기]{href=/ko/components/ variant=link}를 선택하세요.
 ```
 
 `badge`, `button`, `icon`, `kbd`를 지원합니다. 알 수 없는 이름이나 매개변수, 안전하지 않은 값은 HTML을 출력하기 전에 거부됩니다.

@@ -263,7 +263,7 @@ Docara는 게시 전에 링크와 파일, 검색 기능을 검사합니다. 문�
 :::card
 :icon[package_2]{size=2 container=square variant=tonal scheme=primary}
 
-#### [Composer로 설치하기](/ko/build/update/)
+#### [Composer로 업데이트하기](/ko/build/update/)
 
 `simai/docara`는 일반 PHP 패키지이며 버전은 `composer.lock`에 고정됩니다. 명령 하나로 업데이트할 수 있고, 실패하면 이전 버전으로 자동 복구됩니다.
 :::

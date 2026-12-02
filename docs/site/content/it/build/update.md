@@ -143,7 +143,7 @@ php vendor/bin/docara update --dry-run
 php vendor/bin/docara update --apply
 ```
 
-`--verify` verifica la titolarità dei file. `--dry-run` elenca le operazioni esatte. `--apply` aggiorna atomicamente `.docara/engine`, gestito dal pacchetto, secondo il piano. Contenuti, `docara.json` e impostazioni di pagine e sezioni restano intatti. Per un [progetto esistente senza manifest di titolarità](#progetto-esistente-senza-manifest-di-titolarita), esegui il dry-run con `--adopt`.
+`--verify` verifica la titolarità dei file. `--dry-run` elenca le operazioni esatte. `--apply` aggiorna atomicamente `.docara/engine`, gestito dal pacchetto, secondo il piano. Contenuti, `docara.json` e impostazioni di pagine e sezioni restano intatti. Per un [progetto esistente senza manifest di titolarità](#progetto-esistente-senza-manifest-di-titolarità), esegui il dry-run con `--adopt`.
 
 #### 4. Verificare il file di blocco del Framework
 

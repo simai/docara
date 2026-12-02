@@ -1,7 +1,7 @@
 {
   "schema": "docara.page.v1",
-  "title": "Компоненты",
-  "description": "Smart-компоненты и семантические Markdown-блоки, доступные в переносимом Docara.",
+  "title": "컴포넌트",
+  "description": "이식 가능한 Docara 사이트에서 사용할 수 있는 Smart 컴포넌트와 의미 기반 Markdown 블록을 소개합니다.",
   "navigation": {
     "order": 30
   }

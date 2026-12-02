@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.install-builder",
+  "code": "ko",
+  "template": "default",
+  "props": {
+    "copy_label": "복사",
+    "status_ready": "이 페이지는 명령을 생성하기만 하며 실행하지 않습니다.",
+    "status_copied": "명령을 복사했습니다.",
+    "status_copy_failed": "명령을 선택한 후 직접 복사하세요.",
+    "command_unavailable": "명령을 만들 수 없습니다. 설정을 확인하세요.",
+    "error_selection": "지원되는 운영체제와 설치 방식을 선택하세요.",
+    "error_input": "패키지와 버전을 확인하세요. Composer에서 안전하게 사용할 수 있는 값만 허용됩니다."
+  },
+  "children": {
+    "operating-system": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "운영체제", "name": "operating-system", "placeholder": "운영체제 선택", "ariaLabel": "운영체제", "search": false},
+      "children": {
+        "macos": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "macOS", "selected": true}},
+        "linux": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Linux"}},
+        "windows": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Windows PowerShell"}}
+      }
+    },
+    "method": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Composer 실행 방식", "name": "install-method", "placeholder": "방식 선택", "ariaLabel": "Composer 실행 방식", "search": false},
+      "children": {
+        "composer": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Composer", "selected": true}},
+        "phar": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Composer PHAR"}}
+      }
+    },
+    "package": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Composer package", "name": "package", "value": "simai/docara", "hint": "vendor/package 형식"}
+    },
+    "version": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "버전", "name": "version", "value": "^3.0", "hint": "예: ^3.0"}
+    },
+    "development": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "개발 의존성으로 추가 (--dev)", "name": "development", "value": "--dev"}
+    },
+    "prefer-dist": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "배포 아카이브 우선 사용 (--prefer-dist)", "name": "prefer-dist", "value": "--prefer-dist"}
+    }
+  }
+}

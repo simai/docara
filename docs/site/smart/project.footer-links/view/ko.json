@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.footer-links",
+  "code": "ko",
+  "template": "default",
+  "props": {
+    "docs_link": "문서",
+    "components_link": "프로젝트 컴포넌트"
+  }
+}

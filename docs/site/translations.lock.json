@@ -2502,11 +2502,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/lang-json.md",
-            "source_sha256": "0807bd931651195902bd560efaf25acc1dac0b7eb7b42745d81cd57944955023",
-            "source_structure_sha256": "64fc693d29828f26c493e898a1a677b282e4102c0aa62a2d82b99c6f2b5501c8",
+            "source_sha256": "7987431d2ccd8269d319876feba30cfa0446d049ef07612d0a8fa7df0c0aea5e",
+            "source_structure_sha256": "3428c534c760acb59869a7d0e4f96d78abd434dc56ca4ad7492c928140d7a19d",
             "target_path": "content/en/reference/lang-json.md",
-            "target_sha256": "ec0697d7d9dff70408b0d4a82b6462ef5bcc2defcc1ed3bc6abd74625149b602",
-            "target_structure_sha256": "64fc693d29828f26c493e898a1a677b282e4102c0aa62a2d82b99c6f2b5501c8"
+            "target_sha256": "cdfef3cbbbb52ea9f3c96ca381b57333beb715cbd7f7d2c32fc2fc934cec0f81",
+            "target_structure_sha256": "3428c534c760acb59869a7d0e4f96d78abd434dc56ca4ad7492c928140d7a19d"
         },
         {
             "key": "reference/schemas.md",

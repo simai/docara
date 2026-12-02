@@ -65,6 +65,7 @@ final readonly class UiCopy
         'en' => [
             'code.copy' => 'Copy',
             'code.copied' => 'Copied',
+            'code.plain' => 'Code',
             'code.wrap' => 'Wrap source lines',
             'code.unwrap' => 'Keep original source lines',
             'code.added' => 'added',
@@ -117,6 +118,7 @@ final readonly class UiCopy
         'ru' => [
             'code.copy' => 'Скопировать',
             'code.copied' => 'Скопировано',
+            'code.plain' => 'Код',
             'code.wrap' => 'Переносить длинные строки',
             'code.unwrap' => 'Не переносить длинные строки',
             'code.added' => 'добавлено',

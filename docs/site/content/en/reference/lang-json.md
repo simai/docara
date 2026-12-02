@@ -151,6 +151,7 @@ If a string is missing from `lang.json`, Docara takes the built-in text: Russian
 | --- | --- | --- |
 | `code.copy` — The copy code button | Copy | Скопировать |
 | `code.copied` — The confirmation after copying | Copied | Скопировано |
+| `code.plain` — The label of a code block without a stated language | Code | Код |
 | `code.wrap` — The button that turns on wrapping of long code lines | Wrap source lines | Переносить длинные строки |
 | `code.unwrap` — The button that turns off wrapping of long code lines | Keep original source lines | Не переносить длинные строки |
 | `code.added` — The word a screen reader says before an added code line | added | добавлено |

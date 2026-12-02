@@ -794,6 +794,59 @@ MD);
     }
 
     #[Test]
+    public function plain_code_labels_and_example_controls_carry_the_page_language_before_the_script_runs(): void
+    {
+        $this->copyPortableFixture($this->tmp, legacyCompatibility: false);
+        $site = $this->jsonFile($this->tmpPath('docara.json'));
+        $labels = [
+            'ru' => ['Код', 'Ширина примера', 'Проверить адаптивность', 'Журнал примера', 'События', 'Консоль', 'Консоль пуста', 'Очистить журнал'],
+            'en' => ['Code', 'Preview width', 'Check responsive preview', 'Example log', 'Events', 'Console', 'The console is empty', 'Clear the log'],
+        ];
+        foreach (array_keys($labels) as $locale) {
+            $dir = 'content/' . $locale;
+            $this->filesystem->ensureDirectoryExists($this->tmpPath($dir));
+            $site['locales'][$locale] = $this->localeDefinition($locale, 'ltr', $dir, $locale, []);
+            $path = $this->tmpPath($dir . '/lang.json');
+            $this->installTestContentLanguage($locale, $path);
+            $lang = $this->jsonFile($path);
+            unset($lang['code'], $lang['examples']);
+            file_put_contents($path, CanonicalJson::encodePretty($lang));
+            file_put_contents($this->tmpPath($dir . '/index.md'), <<<'MD'
+# Labels
+
+```text
+plain words
+```
+
+:::example {log="click" log_console=true}
+```html
+<button type="button">Go</button>
+```
+:::
+MD);
+        }
+        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
+        $this->builder()->build($this->tmp, $this->tmpPath('build_local'));
+
+        foreach ($labels as $locale => [$plain, $width, $viewer, $logTitle, $events, $console, $consoleEmpty, $clear]) {
+            $html = (string) file_get_contents($this->tmpPath('build_local/' . $locale . '/index.html'));
+            $doc = new \DOMDocument;
+            $doc->loadHTML('<?xml encoding="UTF-8">' . $html, LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($doc);
+            self::assertSame($plain, trim($xpath->evaluate('string(//*[@data-docara-code-block]/*[contains(@class,"sf-highlight__head")]/*[contains(@class,"sf-highlight__language")])')), $locale);
+            self::assertSame($width, $xpath->evaluate('string(//sf-segmented[@data-docara-example-viewports]/@aria-label)'), $locale);
+            self::assertSame($viewer, $xpath->evaluate('string(//button[@data-docara-example-viewer]/@aria-label)'), $locale);
+            self::assertSame($logTitle, $xpath->evaluate('string(//section[@data-docara-example-log]/@aria-label)'), $locale);
+            self::assertSame($events, $xpath->evaluate('string(//button[@data-docara-example-log-tab="events"]/span[@data-docara-example-log-label])'), $locale);
+            self::assertSame($console, $xpath->evaluate('string(//button[@data-docara-example-log-tab="console"]/span[@data-docara-example-log-label])'), $locale);
+            self::assertSame($consoleEmpty, $xpath->evaluate('string(//*[@data-docara-example-log-panel="console"]/p[@data-docara-example-log-empty])'), $locale);
+            self::assertSame($clear, $xpath->evaluate('string(//button[@data-docara-example-log-clear]/@aria-label)'), $locale);
+            $messages = json_decode($xpath->evaluate('string(//script[@id="docara-runtime-copy"])'), true, flags: JSON_THROW_ON_ERROR);
+            self::assertSame($plain, $messages['code.plain'], $locale);
+        }
+    }
+
+    #[Test]
     public function incomplete_locale_ui_copy_borrows_missing_strings_from_its_declared_fallback(): void
     {
         $this->copyPortableFixture($this->tmp, legacyCompatibility: false);

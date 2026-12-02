@@ -4,8 +4,25 @@ declare(strict_types=1);
 
 namespace Simai\Docara\PortableSite;
 
+use Simai\Docara\I18n\UiCopy;
+
 final class PortableExampleRenderer
 {
+    /**
+     * The frame's control names in the page's language (code.* and
+     * examples.* of UiCopy), written into the static HTML so a reader meets
+     * them before the shell script runs; English when no copy is given.
+     *
+     * @var array<string, string>
+     */
+    private array $copy;
+
+    /** @param  array<string, string>  $copy */
+    public function __construct(array $copy = [])
+    {
+        $this->copy = $copy + UiCopy::optionalDefaults('en');
+    }
+
     /**
      * @param  array<string, string>  $sources  Rendered code blocks keyed by their
      *                                          human-readable language label.
@@ -35,8 +52,8 @@ final class PortableExampleRenderer
         // A desktop example (owner decision C111) draws at 1280 at full
         // scale: in a column of 512 or more the shell sets that width and the
         // body under the frame scrolls sideways, with a fade on a side that
-        // still hides content. The words are the English defaults the shell
-        // replaces from lang.json (examples.desktop_*).
+        // still hides content. The chip's words come from
+        // examples.desktop_scroll in the page's language.
         if ($desktop) {
             $preview = '<div data-docara-example-scroll class="docara-example-scroll">'
                 . '<div data-docara-example-scroll-body data-docara-example-scrolling="false" class="docara-example-scroll__body">'
@@ -114,24 +131,24 @@ final class PortableExampleRenderer
             . ($caption === null ? 'aria-label="' . $this->escape($exampleLabel) . '"' : 'aria-labelledby="' . $captionId . '"')
             . ' class="sf-tabs-top docara-example-preview__tabs flex">' . implode('', $tabs) . '</nav>'
             . '<div class="docara-example-preview__actions">'
-            . ($desktop ? '<span data-docara-example-desktop-chip hidden class="docara-example-preview__chip">1280 · 100 % · scroll</span>' : '')
+            . ($desktop ? '<span data-docara-example-desktop-chip hidden class="docara-example-preview__chip">' . $this->escape($this->copy['examples.desktop_scroll']) . '</span>' : '')
             // The width switcher is one choice of three, so it is a Framework
             // sf-segmented with icon-only items (owner decision C211), not
             // three pressed toggles: the selected width takes the plate and
             // its icon keeps the regular weight. An inline Markdown example
             // gets the switcher when its preview carries a hidden responsive
             // frame.
-            . ($fullscreen && ($resolvedPreview === 'sandbox' || $responsive) ? '<sf-segmented data-docara-example-viewports hidden size="1" aria-label="Preview width" value="desktop" class="docara-example-preview__viewports" items="'
+            . ($fullscreen && ($resolvedPreview === 'sandbox' || $responsive) ? '<sf-segmented data-docara-example-viewports hidden size="1" aria-label="' . $this->escape($this->copy['examples.viewport_group']) . '" value="desktop" class="docara-example-preview__viewports" items="'
                 . $this->escape(json_encode([
-                    ['value' => 'desktop', 'label' => 'Desktop', 'aria-label' => 'Desktop', 'icon' => 'desktop_windows', 'icon-only' => true],
-                    ['value' => 'tablet', 'label' => 'Tablet', 'aria-label' => 'Tablet', 'icon' => 'tablet', 'icon-only' => true],
-                    ['value' => 'mobile', 'label' => 'Mobile', 'aria-label' => 'Mobile', 'icon' => 'smartphone', 'icon-only' => true],
-                ], JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR))
-                . '"></sf-segmented><button type="button" data-docara-example-viewer hidden aria-pressed="false" aria-label="Check responsive preview"'
+                    $this->viewport('desktop', 'desktop_windows'),
+                    $this->viewport('tablet', 'tablet'),
+                    $this->viewport('mobile', 'smartphone'),
+                ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR))
+                . '"></sf-segmented><button type="button" data-docara-example-viewer hidden aria-pressed="false" aria-label="' . $this->escape($this->copy['examples.viewer']) . '"'
                 . ' data-viewer-icon="devices" data-viewer-exit-icon="close"'
                 . ' class="docara-example-preview__action sf-icon-button sf-icon-button--icon sf-icon-button--on-surface sf-icon-button--ghost sf-icon-button--size-1 inline-grid items-cross-center content-main-center m-0">'
                 . '<sf-icon icon="devices" aria-hidden="true"></sf-icon></button>' : '')
-            . ($wrap ? '<button type="button" data-docara-example-wrap hidden aria-pressed="false" aria-label="Wrap source lines"'
+            . ($wrap ? '<button type="button" data-docara-example-wrap hidden aria-pressed="false" aria-label="' . $this->escape($this->copy['code.wrap']) . '"'
                 . ' data-wrap-icon="wrap_text" data-unwrap-icon="format_text_overflow"'
                 . ' class="docara-example-preview__action sf-icon-button sf-icon-button--icon sf-icon-button--on-surface sf-icon-button--ghost sf-icon-button--size-1 inline-grid items-cross-center content-main-center m-0">'
                 . '<sf-icon icon="wrap_text" aria-hidden="true"></sf-icon></button>' : '')
@@ -160,20 +177,22 @@ final class PortableExampleRenderer
     /**
      * The example log is part of the example's frame, not of its content: a
      * bottom section under a line whose head repeats the top tab bar (the
-     * same tab classes and an indicator on the line). The texts are the
-     * English defaults; the shell replaces them with the page's language
-     * from lang.json (examples.log_*) and writes the rows.
+     * same tab classes and an indicator on the line). The texts are in the
+     * page's language (examples.log_*); the shell writes the rows.
      */
     private function log(string $id, ExampleLog $log, ?string $caption = null): string
     {
-        $tabs = ['events' => 'Events'];
+        $tabs = ['events' => $this->copy['examples.log_events']];
         if ($log->console) {
-            $tabs['console'] = 'Console';
+            $tabs['console'] = $this->copy['examples.log_console'];
         }
         $empty = [
-            'events' => 'The example\'s events appear here',
-            'console' => 'The console is empty',
+            'events' => $this->copy['examples.log_events_empty'],
+            'console' => $this->copy['examples.log_console_empty'],
         ];
+        $title = $this->escape($this->copy['examples.log_title']);
+        $clear = $this->escape($this->copy['examples.log_clear']);
+        $toggle = $this->escape($this->copy[$log->collapsed ? 'examples.log_expand' : 'examples.log_collapse']);
         $panelsId = $id . '-log-panels';
         $buttons = '';
         $panels = '';
@@ -185,7 +204,7 @@ final class PortableExampleRenderer
                 . '" aria-selected="' . ($selected ? 'true' : 'false') . '" tabindex="' . ($selected ? '0' : '-1')
                 . '" data-docara-example-log-tab="' . $key . '"'
                 . ' class="docara-example-log__tab sf-button sf-button--default sf-button--primary sf-button--size-1' . ($selected ? ' selected' : '') . '">'
-                . '<span data-docara-example-log-label class="sf-button-text-container">' . $tabs[$key] . '</span>'
+                . '<span data-docara-example-log-label class="sf-button-text-container">' . $this->escape($tabs[$key]) . '</span>'
                 . '<span data-docara-example-log-count class="sf-tabs-count">0</span></button>';
             $panels .= '<div role="tabpanel" id="' . $panelId . '" aria-labelledby="' . $tabId . '" tabindex="0"'
                 . ' data-docara-example-log-panel="' . $key . '"' . ($selected ? '' : ' hidden')
@@ -198,25 +217,32 @@ final class PortableExampleRenderer
         return '<section data-docara-example-log data-docara-example-log-events="' . $this->escape(implode(' ', $log->events))
             . '" data-docara-example-log-console="' . ($log->console ? 'true' : 'false')
             . '" data-docara-example-log-state="' . ($log->collapsed ? 'collapsed' : 'expanded')
-            . '" aria-label="Example log"'
+            . '" aria-label="' . $title . '"'
             // The log belongs to the captioned example: a screen reader hears
             // the caption with the log's name.
             . ($caption === null ? '' : ' aria-describedby="' . $id . '-caption"')
             . ' class="docara-example-log">'
             . '<div class="docara-example-log__head sf-tabs sf-tabs--underline sf-tabs--size-1">'
             . '<div class="sf-tabs-top-container flex items-cross-center content-main-between gap-1">'
-            . '<nav role="tablist" aria-label="Example log" class="sf-tabs-top docara-example-log__tabs flex">' . $buttons . '</nav>'
+            . '<nav role="tablist" aria-label="' . $title . '" class="sf-tabs-top docara-example-log__tabs flex">' . $buttons . '</nav>'
             . '<div class="docara-example-log__actions">'
-            . '<button type="button" data-docara-example-log-clear aria-label="Clear the log" title="Clear the log"' . $button . '>'
+            . '<button type="button" data-docara-example-log-clear aria-label="' . $clear . '" title="' . $clear . '"' . $button . '>'
             . '<sf-icon icon="delete" aria-hidden="true"></sf-icon></button>'
             . '<button type="button" data-docara-example-log-toggle aria-controls="' . $panelsId . '" aria-expanded="'
-            . ($log->collapsed ? 'false' : 'true') . '" aria-label="' . ($log->collapsed ? 'Expand the log' : 'Collapse the log')
-            . '" title="' . ($log->collapsed ? 'Expand the log' : 'Collapse the log') . '"'
+            . ($log->collapsed ? 'false' : 'true') . '" aria-label="' . $toggle . '" title="' . $toggle . '"'
             . ' data-collapse-icon="expand_less" data-expand-icon="expand_more"' . $button . '>'
             . '<sf-icon icon="' . ($log->collapsed ? 'expand_more' : 'expand_less') . '" aria-hidden="true"></sf-icon></button>'
             . '</div></div></div>'
             . '<div id="' . $panelsId . '"' . ($log->collapsed ? ' hidden' : '') . ' class="docara-example-log__panels">' . $panels . '</div>'
             . '</section>';
+    }
+
+    /** @return array<string, string|bool> */
+    private function viewport(string $value, string $icon): array
+    {
+        $label = $this->copy['examples.viewport_' . $value];
+
+        return ['value' => $value, 'label' => $label, 'aria-label' => $label, 'icon' => $icon, 'icon-only' => true];
     }
 
     private function escape(string $value): string

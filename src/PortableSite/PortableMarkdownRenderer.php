@@ -133,6 +133,7 @@ final class PortableMarkdownRenderer
     {
         $renderer = clone $this;
         $renderer->uiCopy = $uiCopy + $this->uiCopy;
+        $renderer->examples = new PortableExampleRenderer($renderer->uiCopy);
 
         return $renderer;
     }
@@ -4446,7 +4447,8 @@ HTML;
             'html' => 'HTML', 'xhtml' => 'HTML', 'css' => 'CSS', 'js' => 'JavaScript',
             'javascript' => 'JavaScript', 'json' => 'JSON', 'php' => 'PHP', 'bash' => 'Bash',
             'shell' => 'Shell', 'markdown' => 'Markdown', 'md' => 'Markdown',
-            'text' => 'Code', 'plaintext' => 'Code', 'code' => 'Code',
+            'text' => $this->uiCopy['code.plain'], 'plaintext' => $this->uiCopy['code.plain'],
+            'code' => $this->uiCopy['code.plain'],
         ];
         $title = trim($options['title'] ?? '');
         $label = $title !== '' ? $title : ($labels[$language] ?? $language);
@@ -4499,7 +4501,7 @@ HTML;
             . ' class="sf-highlight sf-code-surface init docara-code-block' . $blockClasses . ' m-bottom-1">'
             . '<div data-docara-code-head class="sf-highlight__head">'
             . '<span class="sf-highlight__language sf-text-1/2 weight-medium">' . $this->escapeHtml($label) . '</span>'
-            . ($wrap ? '<button type="button" data-docara-code-wrap-toggle hidden data-wrap-icon="wrap_text" data-unwrap-icon="format_text_overflow" class="sf-highlight__wrap-toggle sf-icon-button sf-icon-button--size-1/2 sf-icon-button--icon sf-icon-button--ghost sf-icon-button--on-surface flex items-cross-center" aria-label="Wrap source lines" aria-pressed="false">'
+            . ($wrap ? '<button type="button" data-docara-code-wrap-toggle hidden data-wrap-icon="wrap_text" data-unwrap-icon="format_text_overflow" class="sf-highlight__wrap-toggle sf-icon-button sf-icon-button--size-1/2 sf-icon-button--icon sf-icon-button--ghost sf-icon-button--on-surface flex items-cross-center" aria-label="' . $this->escapeHtml($this->uiCopy['code.wrap']) . '" aria-pressed="false">'
                 . '<span aria-hidden="true" class="sf-icon">wrap_text</span></button>' : '')
             . '<button type="button" data-docara-code-copy class="sf-highlight__copy sf-icon-button sf-icon-button--size-1/2 sf-icon-button--icon sf-icon-button--ghost sf-icon-button--on-surface flex items-cross-center" aria-label="' . $this->escapeHtml($this->uiCopy['code.copy']) . '">'
             . '<span aria-hidden="true" class="sf-icon">content_copy</span></button></div>'

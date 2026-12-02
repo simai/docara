@@ -112,8 +112,8 @@
         var language=(code&&code.dataset.requestedLang||classLanguage&&classLanguage[1]||'').trim().toLowerCase();
         var head=block.querySelector(':scope > .sf-highlight__head');
         var title=head&&head.querySelector(':scope > .sf-highlight__language');
-        var languageLabels={html:'HTML',xhtml:'HTML',css:'CSS',js:'JavaScript',javascript:'JavaScript',json:'JSON',php:'PHP',bash:'Bash',shell:'Shell',markdown:'Markdown',md:'Markdown',text:'Code',plaintext:'Code'};
-        var languageLabel=block.dataset.docaraCodeTitle||languageLabels[language]||language||(title&&title.textContent.trim())||'Code';
+        var languageLabels={html:'HTML',xhtml:'HTML',css:'CSS',js:'JavaScript',javascript:'JavaScript',json:'JSON',php:'PHP',bash:'Bash',shell:'Shell',markdown:'Markdown',md:'Markdown',text:message('code.plain'),plaintext:message('code.plain')};
+        var languageLabel=block.dataset.docaraCodeTitle||languageLabels[language]||language||(title&&title.textContent.trim())||message('code.plain');
         if(title&&title.textContent!==languageLabel){title.textContent=languageLabel}
         block.dataset.docaraCodeLanguage=language||'code';
         var wrapButton=head&&block.dataset.docaraCodeWrap!=='false'?head.querySelector(':scope > [data-docara-code-wrap-toggle]'):null;

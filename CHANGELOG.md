@@ -154,6 +154,13 @@ All notable changes to Docara are recorded here. The format follows
   redirect stub was written in the build's default language, so an old
   English address showed `lang="ru"` and the Russian “page moved” text; it
   now takes the target page's language, direction and words.
+- **A plain code block and an example's controls speak the page language in
+  the built page.** A code block without a language read “Code” in every
+  language, and an example's width switcher, responsive check button, log
+  tabs, empty-log text and log buttons kept their English names until the
+  script ran; the build now writes the page language's text (`code.plain`,
+  a new optional `lang.json` string, “Код” in Russian, and the existing
+  `examples.*` strings).
 - **Copy buttons are named in the page language in the built page.** The
   copy button of a code block and of an example's source tabs read “Copy
   code” or “Copy” in every language until the script ran; the build now

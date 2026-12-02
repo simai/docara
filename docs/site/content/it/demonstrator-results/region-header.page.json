@@ -4,16 +4,11 @@
   "description": "Pagina dimostrativa della documentazione dell’API di pagamento con un pulsante nell’intestazione.",
   "layout": {
     "regions": {
-      "sidebar": {
-        "enabled": false
-      },
+      "sidebar": {"enabled": false},
       "header": {
         "enabled": true,
         "sections": [
-          {
-            "id": "site-brand",
-            "section": "docara.header"
-          },
+          {"id": "site-brand", "section": "docara.header"},
           {
             "id": "header-action",
             "section": "docara.shell",
@@ -36,7 +31,5 @@
       }
     }
   },
-  "navigation": {
-    "order": 20
-  }
+  "navigation": {"order": 20}
 }

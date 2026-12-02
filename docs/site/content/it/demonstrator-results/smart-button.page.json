@@ -2,7 +2,5 @@
   "schema": "docara.page.v1",
   "title": "SDK per applicazioni mobili",
   "description": "Pagina dimostrativa con un pulsante di SIMAI Framework nel testo.",
-  "navigation": {
-    "order": 100
-  }
+  "navigation": {"order": 100}
 }

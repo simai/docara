@@ -3,7 +3,5 @@
   "title": "Guida rapida",
   "description": "Pagina dimostrativa di documentazione con menu e indice.",
   "preset": "docs",
-  "navigation": {
-    "order": 10
-  }
+  "navigation": {"order": 10}
 }

@@ -1,49 +1,24 @@
 {
   "schema": "docara.section.v1",
   "title": "Pagamenti",
-  "navigation": {
-    "hidden": true,
-    "order": 50
-  },
-  "search": {
-    "indexed": false
-  },
+  "navigation": {"hidden": true, "order": 50},
+  "search": {"indexed": false},
   "layout": {
     "regions": {
       "sidebar": {
         "sections": [
-          {
-            "id": "docs-navigation",
-            "section": "docara.navigation"
-          },
+          {"id": "docs-navigation", "section": "docara.navigation"},
           {
             "id": "section-context",
             "section": "docara.shell",
-            "utilities": [
-              "flex",
-              "flex-col",
-              "gap-1"
-            ],
+            "utilities": ["flex", "flex-col", "gap-1"],
             "blocks": [
-              {
-                "id": "label",
-                "block": "shell.element",
-                "slot": "content",
-                "element": {
-                  "tag": "p",
-                  "text": "La sezione «Pagamenti» descrive l’API nella versione 2026-10.",
-                  "utilities": [
-                    "m-0"
-                  ]
-                }
-              }
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "La sezione «Pagamenti» descrive l’API nella versione 2026-10.", "utilities": ["m-0"]}}
             ]
           }
         ]
       },
-      "outline": {
-        "enabled": false
-      }
+      "outline": {"enabled": false}
     }
   }
 }

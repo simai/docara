@@ -4,15 +4,11 @@
   "description": "Pagina di presentazione dimostrativa di un servizio di pagamento.",
   "preset": "landing",
   "layout": {
-    "container": {
-      "max": 7
-    }
+    "container": {"max": 7}
   },
   "search": {
     "enabled": false,
     "indexed": false
   },
-  "navigation": {
-    "order": 1
-  }
+  "navigation": {"order": 1}
 }

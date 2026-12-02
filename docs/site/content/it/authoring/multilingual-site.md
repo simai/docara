@@ -406,4 +406,3 @@ Per aggiungere una lingua manualmente:
 - [Testi dell’interfaccia in lang.json](/it/reference/lang-json/) per l’elenco completo delle chiavi
 - [Reindirizzamenti](/it/authoring/redirects/)
 - [Menu e sezioni](/it/authoring/navigation/) per il menu di intestazione di ogni lingua
-

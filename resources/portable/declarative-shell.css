@@ -121,6 +121,9 @@ html[data-docara-content-width="wide"] .docara-docs-layout .docara-prose p:not(:
 .docara-prose dt{font-weight:var(--sf-weight--medium)}
 /* Inline code wraps as the Framework sets it: a table cell breaks a long run only where it cannot fit a line, so a table no longer grows past a phone. Docara only stops hyphens inside a token such as on-surface-variant. */
 .docara-prose :not(pre)>code:not(:where(.docara-example-inline *)){hyphens:none}
+/* Keep code in reading order in RTL prose. A short token moves to the next line as a unit; longer snippets and table cells retain their own wrapping rules. */
+.docara-prose:dir(rtl) :not(pre)>code:not(:where(.docara-example-inline *)){direction:ltr;unicode-bidi:isolate}
+.docara-prose:dir(rtl) :not(pre)>code:not([data-docara-code-wrap]):not(:where(.docara-example-inline *,table *)){display:inline-block;max-inline-size:100%;overflow-wrap:anywhere}
 /* A long piece the build marks with data-docara-code-wrap (a path, a URN or a class name longer than 32 characters, 16 in a heading) would make the page wider than a phone on one line: it wraps where a line allows and, where a part is still too long, inside the token. In a table cell the Framework breaks it where it cannot fit. */
 .docara-prose :not(pre)>code[data-docara-code-wrap]:not(:where(.docara-example-inline *,table *)){white-space:normal;overflow-wrap:anywhere}
 /* A bullet between spaces in prose separates parts of a meta line: smaller, in the caption colour, centred on the line. The spaces around it stay, so the margin only tops them up to the gap the prototype drew. */

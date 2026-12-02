@@ -9,7 +9,7 @@ Trois lignes de Markdown suffisent pour insérer un bouton aux couleurs de SIMAI
 ::::example {src="/fr/demonstrator-results/smart-button/" label="Résultat"}
 ### Source Markdown de la page
 
-:::code {src="../demonstrator-results/smart-button.md" lang=markdown highlight="9-11"}
+:::code {src="../demonstrator-results/smart-button.md" lang=markdown highlight="10-12"}
 :::
 ::::
 

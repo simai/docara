@@ -9,7 +9,7 @@ Une alerte attire l’attention sur une information au fil de la lecture. Ici, e
 ::::example {src="/fr/demonstrator-results/smart-alert/" label="Résultat"}
 ### Source Markdown de la page
 
-:::code {src="../demonstrator-results/smart-alert.md" lang=markdown highlight="9-11"}
+:::code {src="../demonstrator-results/smart-alert.md" lang=markdown highlight="10-12"}
 :::
 ::::
 

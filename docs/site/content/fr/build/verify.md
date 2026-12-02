@@ -108,4 +108,4 @@ Les options `--max-page-bytes`, `--max-image-bytes`, `--image-oversize-ratio` et
 
 Pour une version candidate, générez deux fois le site depuis les mêmes sources figées, chaque fois dans un répertoire vide. Comparez les empreintes canoniques des deux arborescences. Un répertoire de travail modifiable ou un ancien `build_*` ignoré par Git ne permet pas d’établir cette preuve.
 
-[Pourquoi la génération doit être déterministe](/fr/build/php-only/#reproductibilite).
+[Pourquoi la génération doit être déterministe](/fr/build/php-only/#reproductibilité).

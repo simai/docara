@@ -59,7 +59,7 @@ Les sites dépourvus de section `portal` se génèrent comme d’habitude.
 - Le fichier `llms.txt` contient les adresses sur le portail des pages et de `_docara/page-metadata.json`. Le portail produit lui-même `sitemap.xml` et `robots.txt`.
 - Si les contenus ou les ressources ajoutent `CNAME`, `.nojekyll`, `robots.txt`, `sitemap.xml` ou `404.html` à la racine du site généré, la génération échoue avec `PORTAL_FILE_COLLISION`.
 - La génération omet la [page 404](/fr/build/hosting/#page-404) `404.html`, car le portail répond aux requêtes vers une adresse inconnue. Le réglage `"not_found": {"enabled": true}` provoque l’erreur `PORTAL_NOT_FOUND_PAGE_FORBIDDEN`. Un fichier `404.md` est publié comme une page ordinaire à l’adresse `404/`.
-- Les liens initialement rédigés avec un préfixe de langue sont résolus dans le chemin du produit. Par exemple, un lien vers `/fr/start/` devient `/fr/acme/docs/start/` sur le portail. Un lien partant de la racine du site (`/start/`) fonctionne de la même manière.
+- Les liens initialement rédigés avec un préfixe de langue sont résolus dans le chemin du produit. Par exemple, le lien Markdown `[Démarrage rapide](/fr/start/quick-start/)` devient `/fr/acme/docs/start/quick-start/` sur le portail. Un lien partant de la racine du site (`/start/`) fonctionne de la même manière.
 - L’index de recherche, les ressources, les médias et les cadres des exemples sont inclus dans le site généré. Leurs adresses commencent par `base_url`.
 
 Utilisez les commandes habituelles pour générer et vérifier le site :

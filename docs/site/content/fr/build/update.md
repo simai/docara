@@ -87,20 +87,13 @@ Docara 3.0 inaugure une nouvelle version majeure. Pour mettre à jour un projet 
 
 #### SIMAI Framework est inclus dans le paquet
 
-Docara 3.0 embarque une révision précise de SIMAI Framework issue du dépôt public `simai/ui`, avec l’environnement d’exécution Composition Recipe. Core provient de `distr/` et Smart de `distr/smart/` dans le même commit. Voici les révisions livrées :
+Docara 3.0 embarque une révision précise de SIMAI Framework issue du dépôt public `simai/ui`, avec l’environnement d’exécution Composition Recipe. Core provient de `distr/` et Smart de `distr/smart/` dans le même commit. Les révisions livrées sont les suivantes.
 
-- `ui-82fc0ba882ba` pour Docara 3.0.0 à 3.0.5 ;
-- `ui-25beeb814ae8` pour Docara 3.1.0 à 3.5.0 ;
-- `ui-32c7a64e4575` pour Docara 3.6.0 à 3.9.1 ;
-- `ui-7153f7a9c092` pour Docara 3.10.0 à 3.11.1 ;
-- `ui-c3015f76bcc2` pour Docara 3.12.0 à 3.12.2 ;
-- `ui-2a671352d67b` pour Docara 3.13.0 à 3.13.1 ;
-- `ui-b4a77681f0a7` pour Docara 3.14.0 à 3.14.2 ;
-- `ui-7fb26d395af2` pour Docara 3.14.3 ;
-- `ui-141822273efe` pour Docara 3.15.0 à 3.17.0 ;
-- `ui-dc9fc39aeb26` pour Docara 3.18.0 à 3.19.0 ;
-- `ui-73df5d1b4d4c` pour Docara 3.20.0 ;
-- `ui-da57c86bfa12` pour les versions ultérieures.
+`ui-82fc0ba882ba` pour Docara 3.0.0 à 3.0.5, `ui-25beeb814ae8` pour Docara 3.1.0 à 3.5.0, `ui-32c7a64e4575` pour Docara 3.6.0 à 3.9.1, `ui-7153f7a9c092` pour Docara 3.10.0 à 3.11.1.
+
+`ui-c3015f76bcc2` pour Docara 3.12.0 à 3.12.2, `ui-2a671352d67b` pour Docara 3.13.0 à 3.13.1, `ui-b4a77681f0a7` pour Docara 3.14.0 à 3.14.2, `ui-7fb26d395af2` pour Docara 3.14.3.
+
+`ui-141822273efe` pour Docara 3.15.0 à 3.17.0, `ui-dc9fc39aeb26` pour Docara 3.18.0 à 3.19.0, `ui-73df5d1b4d4c` pour Docara 3.20.0, `ui-da57c86bfa12` pour les versions ultérieures.
 
 Vous pouvez retirer `DOCARA_SIMAI_UI_ROOT` et `SIMAI_UI_ROOT` de l’environnement de génération et de la CI. Une copie externe du framework est désormais facultative. Ces variables servent à sélectionner une autre distribution qui implémente la même spécification Recipe.
 

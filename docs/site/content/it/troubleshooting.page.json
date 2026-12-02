@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Risoluzione dei problemi",
+  "description": "Individua il problema a partire dal sintomo: build, anteprima locale, indirizzi delle pagine, componenti, ricerca e temi.",
+  "navigation": {
+    "order": 70
+  }
+}

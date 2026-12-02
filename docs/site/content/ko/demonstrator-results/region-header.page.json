@@ -1,0 +1,42 @@
+{
+  "schema": "docara.page.v1",
+  "title": "첫 결제 받기",
+  "description": "머리글에 버튼이 있는 결제 API 문서 페이지 예제입니다.",
+  "layout": {
+    "regions": {
+      "sidebar": {
+        "enabled": false
+      },
+      "header": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-brand",
+            "section": "docara.header"
+          },
+          {
+            "id": "header-action",
+            "section": "docara.shell",
+            "blocks": [
+              {
+                "id": "get-key",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.button",
+                "view": "default",
+                "props": {
+                  "text": "키 발급받기",
+                  "preset": "primary",
+                  "aria-label": "테스트 API 키 발급받기"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "order": 20
+  }
+}

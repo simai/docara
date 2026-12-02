@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "테스트 모드",
+  "description": "본문에서 SIMAI Framework 알림을 사용하는 페이지 예제입니다.",
+  "navigation": {
+    "order": 30
+  }
+}

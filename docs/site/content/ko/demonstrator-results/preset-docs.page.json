@@ -1,0 +1,9 @@
+{
+  "schema": "docara.page.v1",
+  "title": "빠른 시작",
+  "description": "메뉴와 목차가 있는 문서 페이지 예제입니다.",
+  "preset": "docs",
+  "navigation": {
+    "order": 10
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "docara.page.v1",
+  "title": "홈",
+  "description": "결제 서비스의 랜딩 페이지 예제입니다.",
+  "preset": "landing",
+  "layout": {
+    "container": {
+      "max": 7
+    }
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  },
+  "navigation": {
+    "order": 1
+  }
+}

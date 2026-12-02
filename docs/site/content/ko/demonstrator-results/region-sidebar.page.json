@@ -1,0 +1,55 @@
+{
+  "schema": "docara.page.v1",
+  "title": "PHP SDK 설치",
+  "description": "메뉴 아래에 도움말을 표시하는 페이지 예제입니다.",
+  "layout": {
+    "regions": {
+      "sidebar": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "docs-navigation",
+            "section": "docara.navigation"
+          },
+          {
+            "id": "sidebar-note",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-col",
+              "gap-1"
+            ],
+            "blocks": [
+              {
+                "id": "hint",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "p",
+                  "text": "테스트 키가 없나요? 빠른 시작을 따라 해 보세요.",
+                  "utilities": [
+                    "m-0"
+                  ]
+                }
+              },
+              {
+                "id": "start-link",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "a",
+                  "text": "빠른 시작",
+                  "href": "/ko/demonstrator-results/preset-docs/",
+                  "aria_label": "Acme Pay 빠른 시작 열기"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "order": 90
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "모바일 앱용 SDK",
+  "description": "본문에서 SIMAI Framework 버튼을 사용하는 페이지 예제입니다.",
+  "navigation": {
+    "order": 100
+  }
+}

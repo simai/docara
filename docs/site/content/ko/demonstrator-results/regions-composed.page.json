@@ -1,0 +1,39 @@
+{
+  "schema": "docara.page.v1",
+  "title": "결제 환불",
+  "description": "page.json에서 머리글, 메뉴, 목차를 지정한 페이지 예제입니다.",
+  "layout": {
+    "regions": {
+      "header": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "branding",
+            "section": "docara.header"
+          }
+        ]
+      },
+      "sidebar": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "navigation",
+            "section": "docara.navigation"
+          }
+        ]
+      },
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "outline",
+            "section": "docara.outline"
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "order": 40
+  }
+}

@@ -157,6 +157,17 @@ examples/
 
 Docara 只显示已有文件对应的选项卡，并根据 `base_url` 发布所需文件。修改共享示例后应进行完整构建。单页构建会中止，以免其他页面继续使用旧版示例。
 
+将译文放在基础文件旁，例如添加 `index.zh-Hans.html`，并按需添加 `index.zh-Hans.css` 和 `index.zh-Hans.js`。语言代码须与 `docara.json` 中 `locales` 声明的值一致。无论是预览还是代码标签页，Docara 都会按页面语言逐个选择文件；某个文件没有对应的语言版本时，就使用同类型的基础文件。所有语言共用同一个 `id` 和同一个 `assets/` 目录。即使已有译文，也必须提供基础文件 `index.html`。使用未声明的语言代码会触发 `PROJECT_EXAMPLE_FILE_FORBIDDEN`，导致构建停止。
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.zh-Hans.html
+      index.css
+```
+
 使用相对路径引用 `assets/` 中的文件，例如 `assets/photo.svg`。在隔离框架中，该路径指向已发布的示例目录。对于内嵌示例，Docara 会重写属性中对示例资源的引用，包括智能组件属性的 JSON 值中的路径，因此显示图片无需指定 `preview=sandbox`。普通文字以及未对应示例 `assets/` 文件的路径保持原样。
 
 ### 示例中的图片

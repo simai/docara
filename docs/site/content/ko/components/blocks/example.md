@@ -157,6 +157,17 @@ examples/
 
 Docara는 파일이 있는 탭만 표시하며 `base_url`에 맞게 필요한 파일을 게시합니다. 공유 예제를 바꾼 뒤에는 전체 빌드를 실행하세요. 페이지 단위 빌드는 다른 페이지에 이전 예제가 남지 않도록 중단됩니다.
 
+번역 파일은 기본 파일과 같은 폴더에 둡니다. 예를 들어 `index.ko.html`을 추가하고 필요하면 `index.ko.css`와 `index.ko.js`도 추가합니다. 언어 코드는 `docara.json`의 `locales`에 선언한 값을 사용합니다. Docara는 미리보기와 코드 탭에서 각 파일을 페이지 언어에 맞게 선택하고, 해당 언어 파일이 없으면 같은 종류의 기본 파일을 사용합니다. 모든 언어가 같은 `id`와 `assets/` 폴더를 공유합니다. 번역 파일이 있어도 기본 파일인 `index.html`은 반드시 있어야 합니다. 선언되지 않은 언어 코드를 사용하면 `PROJECT_EXAMPLE_FILE_FORBIDDEN` 오류로 빌드가 중단됩니다.
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.ko.html
+      index.css
+```
+
 `assets/` 파일은 `assets/photo.svg`처럼 상대 경로로 지정합니다. 프레임에서는 게시된 예제 폴더를 기준으로 열립니다. 인라인 예제에서는 Docara가 속성에 적힌 파일 경로를 게시 폴더 주소로 바꿉니다. Smart 속성의 JSON 값 안에 있는 경로에도 적용됩니다. 이미지 때문에 `preview=sandbox`를 지정할 필요는 없습니다. 일반 텍스트와 예제의 `assets/`에 없는 파일 경로는 그대로 유지됩니다.
 
 ### 예시의 그림들

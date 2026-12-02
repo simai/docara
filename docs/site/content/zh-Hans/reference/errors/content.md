@@ -302,7 +302,8 @@ SIMAI Framework组件通过带有参数的 JSON 块调用。每个组件的参�
 | `PROJECT_EXAMPLE_NOT_FOUND` | 没有此类 `id` 的示例文件夹。**处理方法：** 检查路径：`id="utilities/animation-duration"` 将查找 `examples/utilities/animation-duration/`。 |
 | `PROJECT_EXAMPLE_CASE_COLLISION` | `id` 中的字母大小写与文件夹名称不匹配，或文件夹中存在仅大小写不同的两个文件。**处理方法：** 使用小写字母书写路径，并重命名重复文件。 |
 | `PROJECT_EXAMPLE_PATH_ESCAPE`, `PROJECT_EXAMPLE_PATH_INVALID` | 示例路径位于 `examples/` 之外，或无法读取文件夹。**处理方法：** 将示例放入 `examples/` 内的普通文件夹中，不要包含链接。 |
-| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | 示例目录中除了 `index.html`、`index.css`、`index.js` 和 `assets/` 目录外还有其他文件。**处理方法：** 将其他文件移入 `assets/`。 |
+| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | 除基础文件外，只允许存放 `assets/` 目录和 HTML、CSS、JS 的语言版本。文件名应使用 `docara.json` 的 `locales` 中声明的语言代码。请将其他文件移入 `assets/`。 |
+| `PROJECT_EXAMPLE_BASE_SOURCE_MISSING` | 存在 `index.zh-Hans.html` 等语言文件，但缺少基础文件。请添加 `index.html`，供没有专用 HTML 文件的语言使用。 |
 | `PROJECT_EXAMPLE_SOURCE_INVALID` | `index.html`、`index.css` 或 `index.js` 大于 1 MiB，不是 UTF-8 编码，或为符号链接或硬链接。**处理方法：** 将文件保存为 UTF-8 并压缩其大小。 |
 | `PROJECT_EXAMPLE_ASSET_ROOT_INVALID` | 示例文件夹中的 `assets` 文件夹——不是普通文件夹。**处理方法：** 用文件夹替换它。 |
 | `PROJECT_EXAMPLE_ASSET_INVALID` | `assets/` 目录中的文件——链接文件，大小超过 10 MiB 或非 UTF-8 文本文件。**处理方法：** 用普通文件替换并减小其大小。 |

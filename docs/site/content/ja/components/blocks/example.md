@@ -160,6 +160,17 @@ examples/
 
 Docara は存在するファイルのタブを表示し、`base_url` に応じて必要なファイルを公開します。共有する例を変更したら、サイト全体をビルドしてください。他のページに古い内容が残らないよう、部分ビルドは停止します。
 
+翻訳ファイルは基本ファイルと同じフォルダーに置きます。たとえば `index.ja.html` を作り、必要に応じて `index.ja.css` と `index.ja.js` を追加します。言語コードには `docara.json` の `locales` で宣言した値を使います。プレビューとコードタブのどちらでも、Docara はページの言語に応じてファイルを個別に選び、対応する翻訳がなければ同じ種類の基本ファイルを使います。`id` と `assets/` フォルダーは全言語で共通です。翻訳があっても基本の `index.html` は必須です。未登録の言語コードを使うと `PROJECT_EXAMPLE_FILE_FORBIDDEN` でビルドが停止します。
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.ja.html
+      index.css
+```
+
 `assets/` 内のファイルは `assets/photo.svg` のような相対パスで参照します。フレーム内では、公開された例のディレクトリを基準に解決されます。ページに埋め込む例では、Smart 属性の JSON 値を含め、Docara が属性内の参照を書き換えます。このため、
 画像に `preview=sandbox` は不要です。例の
 `assets/` ディレクトリにないファイルへのパスや本文はそのままです。

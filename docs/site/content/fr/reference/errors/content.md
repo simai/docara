@@ -302,7 +302,8 @@ Un exemple partagé réside dans `examples/<chemin>/` et s’insère avec `:::ex
 | `PROJECT_EXAMPLE_NOT_FOUND` | Aucun dossier d’exemple ne correspond à cet `id`. Vérifiez le chemin : `id="utilities/animation-duration"` désigne `examples/utilities/animation-duration/`. |
 | `PROJECT_EXAMPLE_CASE_COLLISION` | La casse de l’`id` diffère du nom de dossier, ou deux fichiers ne se distinguent que par la casse. Utilisez des chemins en minuscules et renommez les doublons. |
 | `PROJECT_EXAMPLE_PATH_ESCAPE`, `PROJECT_EXAMPLE_PATH_INVALID` | Le chemin sort de `examples/` ou le dossier est illisible. Placez l’exemple dans un sous-répertoire ordinaire de `examples/`, sans lien symbolique. |
-| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | Le dossier de l’exemple contient un fichier autre que `index.html`, `index.css`, `index.js` ou le dossier `assets/`. Déplacez les fichiers supplémentaires dans `assets/`. |
+| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | En plus des fichiers de base, seuls le dossier `assets/` et les variantes linguistiques HTML, CSS et JS sont autorisés. Utilisez dans leur nom un code déclaré dans `locales` de `docara.json`. Déplacez les autres fichiers dans `assets/`. |
+| `PROJECT_EXAMPLE_BASE_SOURCE_MISSING` | Une variante telle que `index.fr.html` est présente sans fichier de base. Ajoutez `index.html` pour les langues sans variante HTML. |
 | `PROJECT_EXAMPLE_SOURCE_INVALID` | `index.html`, `index.css` ou `index.js` dépasse 1 Mio, n’est pas encodé en UTF-8 ou est un lien symbolique ou physique. Utilisez un fichier ordinaire en UTF-8 et réduisez sa taille. |
 | `PROJECT_EXAMPLE_ASSET_ROOT_INVALID` | L’entrée `assets` de l’exemple n’est pas un répertoire ordinaire. Remplacez-la par un répertoire. |
 | `PROJECT_EXAMPLE_ASSET_INVALID` | Une ressource de `assets/` est un lien, dépasse 10 Mio ou, pour un fichier texte, n’est pas en UTF-8. Remplacez-la par un fichier ordinaire de taille et d’encodage conformes. |

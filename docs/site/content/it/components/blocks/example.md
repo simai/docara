@@ -157,6 +157,17 @@ examples/
 
 Docara mostra solo le schede disponibili e pubblica i file necessari tenendo conto di `base_url`. Dopo aver modificato un esempio condiviso, esegui una compilazione completa: quella parziale si interrompe per evitare che altre pagine mantengano la versione precedente.
 
+Affianca la traduzione al file di base, ad esempio `index.it.html`. Se necessario aggiungi `index.it.css` e `index.it.js`. Usa il codice lingua dichiarato in `locales` in `docara.json`. Sia per l’anteprima sia per le schede del codice, Docara sceglie ogni file in base alla lingua della pagina. Se manca la variante, usa il file di base corrispondente. Tutte le lingue condividono lo stesso `id` e la cartella `assets/`. Il file di base `index.html` è sempre obbligatorio. Un codice lingua sconosciuto interrompe la compilazione con `PROJECT_EXAMPLE_FILE_FORBIDDEN`.
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.it.html
+      index.css
+```
+
 Usa percorsi relativi per le risorse, ad esempio `assets/photo.svg`. Nel riquadro il percorso punta alla cartella pubblicata dell’esempio. Negli esempi incorporati Docara riscrive i riferimenti agli asset negli attributi, inclusi i valori JSON degli attributi Smart. Per mostrare immagini non occorre `preview=sandbox`. Il testo e i percorsi che non corrispondono a file in `assets/` rimangono invariati.
 
 ### Immagini negli esempi

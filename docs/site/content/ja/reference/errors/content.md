@@ -302,7 +302,8 @@ Docaraがページをブロックに分割し、各開いているブロック�
 | `PROJECT_EXAMPLE_NOT_FOUND` | サンプルのフォルダは`id`はありません。**対処方法:** パスを確認してください。`id="utilities/animation-duration"`は`examples/utilities/animation-duration/`を検索しています。 |
 | `PROJECT_EXAMPLE_CASE_COLLISION` | `id`の文字の大小がフォルダ名と一致していません。または、フォルダ内に文字の大小だけが異なる2つのファイルがあります。**対処方法:** フォルダパスを小文字で指定し、重複ファイルを再命名してください。 |
 | `PROJECT_EXAMPLE_PATH_ESCAPE`, `PROJECT_EXAMPLE_PATH_INVALID` | 例のパスが`examples/`を超えているか、フォルダが読み込めない場合。**対処方法:** 例を`examples/`内の通常のフォルダに配置してください。リンクは含めないでください。 |
-| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | サンプルフォルダには、`index.html`、`index.css`、`index.js`および`assets/`フォルダ以外のファイルが含まれています。**対処方法:** その他のファイルを`assets/`に移動してください。 |
+| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | 基本ファイル以外に置けるのは `assets/` と HTML・CSS・JS の言語別ファイルだけです。ファイル名には `docara.json` の `locales` で宣言したコードを使い、その他のファイルは `assets/` に移してください。 |
+| `PROJECT_EXAMPLE_BASE_SOURCE_MISSING` | `index.ja.html` などの言語別ファイルがあり、基本ファイルがありません。HTML の翻訳がない言語で表示する `index.html` を追加してください。 |
 | `PROJECT_EXAMPLE_SOURCE_INVALID` | `index.html`、`index.css`、`index.js` のいずれかが1 MiBを超えている、UTF-8 ではない、またはシンボリックリンクやハードリンクです。 **対処方法:** ファイルを UTF-8 で保存し、サイズを縮小してください。 |
 | `PROJECT_EXAMPLE_ASSET_ROOT_INVALID` | `assets` はサンプルフォルダではありません。**対処方法:** それをフォルダとして置き換えてください。 |
 | `PROJECT_EXAMPLE_ASSET_INVALID` | `assets/` のファイルがリンクである、10 MiBを超えている、またはテキストが UTF-8 ではありません。 **対処方法:** 通常のファイルに置き換え、サイズを縮小してください。 |

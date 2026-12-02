@@ -158,6 +158,17 @@ Seul `index.html` est obligatoire. Le chemin du répertoire sert d’identifiant
 
 Docara affiche uniquement les onglets correspondant à des fichiers existants et publie les fichiers nécessaires en tenant compte de `base_url`. Après avoir modifié un exemple partagé, générez à nouveau tout le site. Une génération ciblée s’interromprait pour éviter que les autres pages conservent une version obsolète.
 
+Placez la traduction à côté du fichier de base, par exemple `index.fr.html`. Ajoutez `index.fr.css` et `index.fr.js` si nécessaire. Reprenez le code de langue déclaré dans `locales` de `docara.json`. Pour l’aperçu comme pour les onglets de code, Docara choisit chaque fichier selon la langue de la page et utilise le fichier de base correspondant si la variante manque. Toutes les langues partagent le même `id` et le dossier `assets/`. Le fichier de base `index.html` reste obligatoire. Un code de langue inconnu interrompt la compilation avec l’erreur `PROJECT_EXAMPLE_FILE_FORBIDDEN`.
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.fr.html
+      index.css
+```
+
 Pour les fichiers de `assets/`, utilisez un chemin relatif, par exemple `assets/photo.svg`. Dans le cadre, ce chemin pointe vers le répertoire publié de l’exemple. Dans un exemple intégré, Docara réécrit les chemins vers les fichiers dans les attributs, y compris dans la valeur JSON d’un attribut Smart. Les images ne nécessitent donc pas `preview=sandbox`. Le texte et les chemins vers des fichiers absents du répertoire `assets/` de l’exemple restent tels quels.
 
 ### Images des exemples

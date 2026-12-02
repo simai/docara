@@ -160,6 +160,17 @@ o identificador:
 
 O Docara mostra abas para os arquivos existentes e publica os arquivos necessários conforme `base_url`. Após alterar um exemplo compartilhado, compile o site inteiro. A compilação parcial é interrompida para evitar que outras páginas mantenham a versão anterior.
 
+Salve a tradução ao lado do arquivo base, por exemplo em `index.pt-BR.html`. Se necessário, acrescente `index.pt-BR.css` e `index.pt-BR.js`. Use o código do idioma declarado em `locales` no `docara.json`. Tanto na prévia quanto nas abas de código, o Docara escolhe cada arquivo de acordo com o idioma da página. Se faltar uma variante, usa o arquivo base correspondente. Todos os idiomas compartilham o mesmo `id` e a pasta `assets/`. O arquivo base `index.html` continua obrigatório. Um código de idioma desconhecido interrompe a compilação com o erro `PROJECT_EXAMPLE_FILE_FORBIDDEN`.
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.pt-BR.html
+      index.css
+```
+
 Use um caminho relativo para arquivos em `assets/`, por exemplo `assets/photo.svg`. Dentro do quadro, o caminho aponta para o diretório publicado do exemplo. Em um exemplo integrado, o Docara atualiza as referências nos atributos, inclusive em valores JSON de atributos Smart. Assim,
 as imagens dispensam `preview=sandbox`. O Docara preserva o texto e os caminhos de arquivos que não estão
 no diretório `assets/` do exemplo.

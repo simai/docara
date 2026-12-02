@@ -302,7 +302,8 @@ Un esempio condiviso risiede in `examples/<path>/` e si richiama con `:::example
 | `PROJECT_EXAMPLE_NOT_FOUND` | Nessuna directory corrisponde a questo `id`. Verifica il percorso: `id="utilities/animation-duration"` cerca `examples/utilities/animation-duration/`. |
 | `PROJECT_EXAMPLE_CASE_COLLISION` | Maiuscole e minuscole dell’`id` non corrispondono alla directory oppure due file differiscono solo per questo. Scrivi il percorso in minuscolo e rinomina i duplicati. |
 | `PROJECT_EXAMPLE_PATH_ESCAPE`, `PROJECT_EXAMPLE_PATH_INVALID` | Il percorso esce da `examples/` o la directory non è leggibile. Metti l’esempio in una directory normale dentro `examples/`, senza collegamenti. |
-| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | La directory contiene elementi oltre a `index.html`, `index.css`, `index.js` e `assets/`. Sposta gli altri file in `assets/`. |
+| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | Oltre ai file di base sono ammessi solo la cartella `assets/` e le varianti linguistiche HTML, CSS e JS. Usa nel nome un codice dichiarato in `locales` in `docara.json` e sposta gli altri file in `assets/`. |
+| `PROJECT_EXAMPLE_BASE_SOURCE_MISSING` | Esiste una variante come `index.it.html`, ma manca il file di base. Aggiungi `index.html` per le lingue senza una propria variante HTML. |
 | `PROJECT_EXAMPLE_SOURCE_INVALID` | `index.html`, `index.css` o `index.js` supera 1 MiB, non è UTF-8 o è un collegamento simbolico o fisico. Usa un file normale in UTF-8 e riducine le dimensioni. |
 | `PROJECT_EXAMPLE_ASSET_ROOT_INVALID` | `assets` non è una directory normale. Sostituiscilo con una directory. |
 | `PROJECT_EXAMPLE_ASSET_INVALID` | Un file in `assets/` è un collegamento, supera 10 MiB o è un file di testo non UTF-8. Sostituiscilo con un file normale nel formato e nelle dimensioni ammessi. |

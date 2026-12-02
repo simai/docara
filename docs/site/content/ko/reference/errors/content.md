@@ -302,7 +302,8 @@ Docara는 페이지를 출력하기 전에 블록을 분석하고, 열린 블록
 | `PROJECT_EXAMPLE_NOT_FOUND` | 지정한 `id`의 폴더가 없습니다. 예를 들어 `id="utilities/animation-duration"`은 `examples/utilities/animation-duration/`를 찾습니다. 경로를 확인하세요. |
 | `PROJECT_EXAMPLE_CASE_COLLISION` | `id`의 대소문자가 폴더 이름과 다르거나 대소문자만 다른 파일이 둘 있습니다. 소문자 경로를 사용하고 중복 이름을 바꾸세요. |
 | `PROJECT_EXAMPLE_PATH_ESCAPE`, `PROJECT_EXAMPLE_PATH_INVALID` | 예제 경로가 `examples/` 밖에 있거나 폴더를 읽을 수 없습니다. `examples/` 안의 일반 폴더에 링크 없이 예제를 두세요. |
-| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | 예제 폴더 최상위에는 `index.html`, `index.css`, `index.js`, `assets/`만 허용됩니다. 나머지 파일을 `assets/`로 옮기세요. |
+| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | 기본 파일 외에는 `assets/` 폴더와 HTML, CSS, JS의 언어별 파일만 허용됩니다. 파일명에는 `docara.json`의 `locales`에 선언한 언어 코드를 사용하고 다른 파일은 `assets/`로 옮기세요. |
+| `PROJECT_EXAMPLE_BASE_SOURCE_MISSING` | `index.ko.html` 같은 언어별 파일은 있지만 기본 파일이 없습니다. HTML 번역이 없는 언어에서 사용할 `index.html`을 추가하세요. |
 | `PROJECT_EXAMPLE_SOURCE_INVALID` | `index.html`, `index.css`, `index.js`가 1MiB를 초과하거나 UTF-8이 아니거나 심볼릭 링크나 하드 링크입니다. 일반 파일을 UTF-8로 저장하고 크기를 줄이세요. |
 | `PROJECT_EXAMPLE_ASSET_ROOT_INVALID` | 예제 폴더의 `assets`가 일반 디렉터리가 아닙니다. 실제 디렉터리로 교체하세요. |
 | `PROJECT_EXAMPLE_ASSET_INVALID` | `assets/` 파일이 링크이거나 10MiB를 초과하거나 텍스트 파일이 UTF-8이 아닙니다. 제한에 맞는 일반 파일로 교체하세요. |

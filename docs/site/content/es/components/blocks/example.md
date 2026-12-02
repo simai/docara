@@ -160,6 +160,17 @@ en el identificador:
 
 Docara muestra las pestañas de los archivos existentes y publica los archivos necesarios según `base_url`. Tras cambiar un ejemplo compartido, compila todo el sitio. La compilación parcial se detiene para evitar que otras páginas conserven la versión anterior.
 
+Guarda la traducción junto al archivo base, por ejemplo en `index.es.html`. Si hace falta, añade `index.es.css` e `index.es.js`. Usa el código de idioma declarado en `locales` de `docara.json`. Tanto en la vista previa como en las pestañas de código, Docara selecciona cada archivo según el idioma de la página. Si falta una variante, usa el archivo base correspondiente. Todos los idiomas comparten el mismo `id` y la carpeta `assets/`. El archivo base `index.html` sigue siendo obligatorio. Un código de idioma desconocido detiene la compilación con el error `PROJECT_EXAMPLE_FILE_FORBIDDEN`.
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.es.html
+      index.css
+```
+
 Usa una ruta relativa para los archivos de `assets/`, por ejemplo `assets/photo.svg`. Dentro del marco, la ruta apunta al directorio publicado del ejemplo. En un ejemplo integrado, Docara actualiza las referencias de los atributos, incluso dentro de un valor JSON de un atributo Smart. Por tanto,
 las imágenes no requieren `preview=sandbox`. Docara conserva el texto y las rutas de los archivos que no están
 en el directorio `assets/` del ejemplo.

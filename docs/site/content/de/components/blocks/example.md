@@ -157,6 +157,17 @@ examples/
 
 Docara zeigt die vorhandenen Registerkarten und veröffentlicht die erforderlichen Dateien unter Berücksichtigung von `base_url`. Führen Sie nach einer Änderung am gemeinsamen Beispiel einen vollständigen Build aus. Ein Einzelbuild bricht ab, damit auf anderen Seiten keine veraltete Fassung verbleibt.
 
+Legen Sie die Übersetzung neben die Basisdatei, zum Beispiel `index.de.html`. Bei Bedarf ergänzen Sie `index.de.css` und `index.de.js`. Verwenden Sie den Sprachcode aus `locales` in `docara.json`. Für die Vorschau und die Quelltextreiter wählt Docara jede Datei einzeln nach der Seitensprache aus. Fehlt die Übersetzung, verwendet Docara die entsprechende Basisdatei. Alle Sprachen teilen sich die `id` und das Verzeichnis `assets/`. Die Basisdatei `index.html` ist auch bei übersetzten Beispielen erforderlich. Ein unbekannter Sprachcode bricht den Build mit `PROJECT_EXAMPLE_FILE_FORBIDDEN` ab.
+
+```text
+examples/
+  utilities/
+    animation-duration/
+      index.html
+      index.de.html
+      index.css
+```
+
 Verweisen Sie auf Dateien aus `assets/` mit relativen Pfaden wie `assets/photo.svg`. Im Frame führen sie ins veröffentlichte Beispielverzeichnis. Bei einem eingebetteten Beispiel schreibt Docara Assetpfade in Attributen auf dieses Verzeichnis um, auch innerhalb des JSON-Werts eines Smart-Attributs. Für Bilder ist daher kein `preview=sandbox` nötig. Text und Pfade zu Dateien außerhalb des Verzeichnisses `assets/` des Beispiels bleiben unverändert.
 
 ### Bilder in Beispielen

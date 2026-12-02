@@ -302,7 +302,8 @@ description: "رموز أخطاء صفحات Markdown وأسبابها وطرق 
 | `PROJECT_EXAMPLE_NOT_FOUND` | لا يوجد مجلد مثال يطابق `id`. **الإصلاح:** تحقّق من المسار، فالقيمة `id="utilities/animation-duration"` تشير إلى `examples/utilities/animation-duration/`. |
 | `PROJECT_EXAMPLE_CASE_COLLISION` | لا تطابق حالة الأحرف في `id` اسم المجلد، أو أن فيه ملفين لا يختلف اسماهما إلا بحالة الأحرف. **الإصلاح:** اكتب المسار بأحرف صغيرة وأعد تسمية الملفات المتعارضة. |
 | `PROJECT_EXAMPLE_PATH_ESCAPE`, `PROJECT_EXAMPLE_PATH_INVALID` | يخرج مسار المثال من `examples/` أو يتعذر قراءة المجلد. **الإصلاح:** ضع المثال داخل `examples/` في مجلد عادي بلا روابط رمزية. |
-| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | يحتوي مجلد المثال على ملفات إضافية إلى جانب `index.html` و`index.css` و`index.js` والمجلد `assets/`. **الإصلاح:** انقل الملفات الأخرى إلى `assets/`. |
+| `PROJECT_EXAMPLE_FILE_FORBIDDEN` | إلى جانب الملفات الأساسية، يُسمح فقط بالمجلد `assets/` والنسخ اللغوية لملفات HTML وCSS وJS. استخدم في اسم الملف رمزًا معلنًا في `locales` داخل `docara.json` وانقل بقية الملفات إلى `assets/`. |
+| `PROJECT_EXAMPLE_BASE_SOURCE_MISSING` | توجد نسخة لغوية مثل `index.ar.html` دون ملف أساسي. أضف `index.html` لعرضه في اللغات التي لا تملك ملف HTML خاصًا بها. |
 | `PROJECT_EXAMPLE_SOURCE_INVALID` | حجم `index.html` أو `index.css` أو `index.js` أكبر من 1 ميبيبايت، أو أن ترميزه ليس UTF-8، أو أنه رابط رمزي أو صلب. **الإصلاح:** احفظه كملف عادي بترميز UTF-8 وقلّل حجمه. |
 | `PROJECT_EXAMPLE_ASSET_ROOT_INVALID` | ليس `assets` في مجلد المثال مجلدا عاديا. **الإصلاح:** استبدله بمجلد عادي. |
 | `PROJECT_EXAMPLE_ASSET_INVALID` | أحد ملفات `assets/` رابط أو يتجاوز حجمه 10 ميبيبايت، أو أنه ملف نصي بترميز غير UTF-8. **الإصلاح:** استخدم ملفا عاديا أصغر حجما واحفظ النص بترميز UTF-8. |

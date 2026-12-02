@@ -31,7 +31,7 @@ Indica ogni tasto separatamente e inserisci il segno `+` come testo tra i tasti.
 
 :::example {label="Scorciatoia da tastiera"}
 ```markdown
-Apri la ricerca con :kbd[⌘] + :kbd[F], poi premi :kbd[Invio].
+Apri la ricerca con :kbd[⌘] + :kbd[K], poi premi :kbd[Invio].
 ```
 :::
 

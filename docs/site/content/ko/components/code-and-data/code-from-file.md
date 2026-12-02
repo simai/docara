@@ -10,7 +10,7 @@ description: "줄 번호, 이름이 지정된 영역 또는 표식 줄을 기준
 
 :::example {label="파일에서 가져온 코드"}
 ```markdown
-:::code {src="../../../../snippets/install.php" lines="1-8"}
+:::code {src="../../../../snippets/install.ko.php" lines="1-8"}
 :::
 ```
 :::
@@ -18,7 +18,7 @@ description: "줄 번호, 이름이 지정된 영역 또는 표식 줄을 기준
 ## 마크업
 
 ```markdown
-:::code {src="../../../../snippets/install.php" lines="1-8"}
+:::code {src="../../../../snippets/install.ko.php" lines="1-8"}
 :::
 ```
 
@@ -69,7 +69,7 @@ description: "줄 번호, 이름이 지정된 영역 또는 표식 줄을 기준
 - `lines` 형식이 잘못되었거나 끝 번호가 시작 번호보다 작거나 시작 번호가 파일의 마지막 줄 너머인 경우
 - `region` 영역 또는 `start_after`, `end_before` 텍스트가 파일에 없는 경우
 
-오류 코드와 해결 방법은 오류 레퍼런스의 [파일에서 가져온 코드](/ko/reference/errors/content/#파일에서-가져온-코드)에서 확인하세요.
+오류 코드와 해결 방법은 오류 레퍼런스의 [파일에서 가져온 코드](/ko/reference/errors/content/#파일에서-코드-가져오기)에서 확인하세요.
 
 ## 접근성
 

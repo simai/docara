@@ -46,9 +46,9 @@ description: "간단한 설명과 이미지 한 장을 나란히 배치하고 �
 :::media {side=left}
 ## 왼쪽 이미지
 
-반대쪽 배치도 원본의 순서를 그대로 사용합니다 Markdown.
+이미지를 반대쪽에 놓아도 Markdown 원본의 순서는 같습니다.
 
-![로고 주위에 배치된 페이지 컴포넌트: Docara](../../../assets/media-components.webp)
+![Docara 로고 주위에 배치된 페이지 컴포넌트](../../../assets/media-components.webp)
 :::
 ```
 :::
@@ -64,7 +64,7 @@ description: "간단한 설명과 이미지 한 장을 나란히 배치하고 �
 
 로고와 인물 사진에 적합합니다.
 
-![로고 주위에 배치된 페이지 컴포넌트: Docara](../../../assets/media-components.webp)
+![Docara 로고 주위에 배치된 페이지 컴포넌트](../../../assets/media-components.webp)
 :::
 ```
 :::

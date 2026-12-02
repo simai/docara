@@ -1,8 +1,8 @@
 ---
-description: "다음과 같은 방식으로 인터랙티브 예제를 보여주는 방법: 완성된 결과와 함께 원본 코드를 보여주고, 컴퓨터, 태블릿, 스마트폰의 화면 크기를 확인하며, 예제 호출 복사."
+description: "기기별 화면 너비에서 대화형 예제를 실행하고 결과와 함께 소스를 확인하거나 호출 코드를 복사하는 방법입니다."
 ---
 
-# 상호작용 예시
+# 대화형 예제
 
 이 블록은 결과와 원본 데이터를 함께 보여줍니다. 사용자는 다양한 화면 크기에서 동작을 확인하며, 정확한 호출을 복사합니다.
 
@@ -26,7 +26,7 @@ description: "다음과 같은 방식으로 인터랙티브 예제를 보여주�
 
 - 내부에는 코드 블록 내의 예제 원본이 있습니다. `markdown` 또는 `html` 블록이며, 선택적으로 `css` 및 `javascript`를 포함할 수 있습니다.
 - `label`은 이미지 설명처럼 예제 아래에 작은 글씨로 표시되며 길면 줄바꿈됩니다. 첫 탭의 이름은 항상 ‘예제’(`lang.json`의 `examples.example`)이므로 코드 탭도 바로 보입니다. `label`을 생략하면 설명이 표시되지 않습니다.
-- 원래 자료 대신, 프로젝트의 일반적인 예시를 참조할 수 있습니다: `id="…"`. 이 두 가지 방법을 혼합해서는 안 됩니다.
+- 소스 대신 프로젝트의 공유 예제를 참조할 수도 있습니다: `id="…"`. 이 두 가지 방법을 혼합해서는 안 됩니다.
 - 웹 페이지와 그 구성 요소를 전체적으로 표시하려면 `src`에 해당 주소를 입력하세요. 자세한 내용은 "전체 페이지 예시" 섹션에서 확인하세요.
 
 ## 사용 예
@@ -62,8 +62,8 @@ document.querySelector('.example-button').addEventListener('click', () => {
 <div class="links">
   <button type="button" class="sf-button sf-button--default sf-button--primary sf-button--size-1 inline-flex items-center" data-href="/ko/start/"><span class="sf-button-text-container">지침서</span></button>
   <button type="button" class="sf-button sf-button--outline sf-button--primary sf-button--size-1 inline-flex items-center" data-href="#매개변수"><span class="sf-button-text-container">레퍼런스</span></button>
-  <button type="button" class="sf-button sf-button--tonal sf-button--primary sf-button--size-1 inline-flex items-center" data-href="mailto:team@example.com"><span class="sf-button-text-container">쓰다</span></button>
-  <button type="button" class="sf-button sf-button--link sf-button--primary sf-button--size-1 inline-flex items-center" data-href="ftp://example.com"><span class="sf-button-text-container">(번역 없음)</span></button>
+  <button type="button" class="sf-button sf-button--tonal sf-button--primary sf-button--size-1 inline-flex items-center" data-href="mailto:team@example.com"><span class="sf-button-text-container">문의하기</span></button>
+  <button type="button" class="sf-button sf-button--link sf-button--primary sf-button--size-1 inline-flex items-center" data-href="ftp://example.com"><span class="sf-button-text-container">링크 아님</span></button>
 </div>
 ```
 ```css
@@ -76,9 +76,9 @@ document.querySelector('.links').addEventListener('click', (event) => {
   const href = button.dataset.href;
   docara.example.log('navigate', { href, text: button.textContent.trim() });
   if (href.startsWith('ftp:')) {
-    console.warn('다이어그램 ftp: 그녀의 브라우저가 열리지 않습니다');
+    console.warn('FTP 스킴은 브라우저에서 열지 않습니다');
   } else {
-    console.log('이 행사는 취소되었습니다:', href);
+    console.log('이동이 취소되었습니다:', href);
   }
 });
 ```
@@ -93,7 +93,7 @@ document.querySelector('.links').addEventListener('click', (event) => {
 ```
 ```javascript
 docara.example.log('navigate', { href, text });
-console.log('이 행사는 취소되었습니다:', href);
+console.log('이동이 취소되었습니다:', href);
 ```
 :::
 ~~~
@@ -125,7 +125,7 @@ console.log('이 행사는 취소되었습니다:', href);
 ```html
 <div class="flex flex-col gap-2 items-cross-start p-1 radius-1 bg-surface-1">
   <sf-button-group appearance="segmented" theme-switch size="1/2"></sf-button-group>
-  <p class="m-0 text-1/2">이 프레임 안에서만 주제가 변경됩니다.</p>
+  <p class="m-0 text-1/2">이 프레임 안에서만 테마가 바뀝니다.</p>
 </div>
 ```
 :::
@@ -164,7 +164,7 @@ Docara는 현재 존재하는 탭만 표시하고, `base_url`을 고려하여 �
 이 SIMAI 문서 규칙 (D22)입니다. 다른 사이트에 참고 자료로 활용될 수 있지만, 자체적으로 이미지를 생성하지는 않습니다. SIMAI Framework의 고정된 쌍 (`--sf-<색조>-<명도>` – `distr/core/css/core.css`에서 생성된 평면 SVG 이미지를 사용합니다. 사진, 스톡 이미지, 외부 이미지 서비스 및 수동으로 선택된 색상은 사용되지 않습니다. 하나의 파일은 밝은 테마와 어두운 테마 모두에 적용됩니다.
 
 - 세트. 8개의 그림이 포함된 5개의 세트: 장소, 상품, 인물(특징 없음), 문서 및 화면, 표지. 별도로, 필터, 흐림 및 유리 효과를 위한 하나의 색상 스케치.
-- 형식: 1:1, 4:3, 3:4, 3:2, 2:3 및 16:9; 주요한 것은 화면의 중앙 부분에 위치하는 것입니다. 가로 길이는 1200px입니다.
+- 형식: 1:1, 4:3, 3:4, 3:2, 2:3 및 16:9; 주요한 것은 화면의 중앙 부분에 위치하는 것입니다. 긴 변의 길이는 1200px입니다.
 - **이름.** `<세트>-<nn>-<비율>.svg` 형식입니다. 예: `place-03-16x9.svg`. 모서리에 번호와 비율을 표시한 버전(`place-03-16x9-label.svg`)은 갤러리, 슬라이더, 이미지 필드처럼 순서, 비율, 잘림을 설명할 때만 사용합니다.
 - 설명: `alt`는 페이지의 언어로 작성된 매니페스트의 짧은 문구입니다. 장식적인 이미지의 경우 `alt`는 비워두고, 아바타의 경우 사람의 이름으로 설정합니다.
 
@@ -324,7 +324,7 @@ SIMAI 문서 사이트에는 스크립트, 이미지 및 `manifest.json` 파일�
   <span class="md:hidden">☰</span>
   <span class="m-inline-start-auto">로그인</span>
 </div>
-<p class="m-top-1">더 좁은 화면에서는 768 px 메뉴가 버튼 하나로 접힙니다.</p>
+<p class="m-top-1">768px보다 좁은 화면에서는 메뉴가 버튼 하나로 접힙니다.</p>
 ```
 :::
 

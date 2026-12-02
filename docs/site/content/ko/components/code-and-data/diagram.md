@@ -127,7 +127,7 @@ graph LR
 :::
 ```
 
-- `title`을 생략하면 기본 이름은 러시아어 페이지에서 “Схема”, 다른 언어 페이지에서 “Diagram”입니다. `label`을 빈 값으로 지정하면 `MARKDOWN_DIAGRAM_LABEL_EMPTY` 오류로 빌드가 중단됩니다.
+- `title`을 생략하면 기본 이름은 러시아어 페이지에서 ‘다이어그램’, 다른 언어 페이지에서 “Diagram”입니다. `label`을 빈 값으로 지정하면 `MARKDOWN_DIAGRAM_LABEL_EMPTY` 오류로 빌드가 중단됩니다.
 - Mermaid 소스를 블록 안에 직접 작성하세요. ```` ```mermaid ```` 코드 펜스로 감싸면 `MARKDOWN_DIAGRAM_SOURCE_FENCED` 오류로 빌드가 중단됩니다.
 - 복잡한 다이어그램은 옆 본문에 단계의 순서와 주요 의사 결정도 설명하세요. 그림만으로 설명을 대신하지 마세요.
 - 색상에만 의존하지 말고 노드와 화살표에 레이블을 붙이세요.

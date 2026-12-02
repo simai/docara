@@ -43,8 +43,8 @@ description: "순서가 있는 지침을 번호 목록 또는 현재 진행 상�
 :::example {label="상태 표시 없는 목록"}
 ```markdown
 :::steps {layout=list}
-1. 준비하기 Markdown.
-2. 검사하기 JSON.
+1. Markdown을 준비하세요.
+2. JSON을 확인하세요.
 3. 정적 사이트 빌드하기.
 :::
 ```

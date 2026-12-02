@@ -10,7 +10,7 @@ description: "안내문에서 키와 키 조합을 본문 및 코드와 구별�
 
 :::example {label="키"}
 ```markdown
-누르세요 :kbd[Esc], 키를 눌러 창을 닫습니다.
+:kbd[Esc] 키를 눌러 창을 닫습니다.
 ```
 :::
 
@@ -31,7 +31,7 @@ description: "안내문에서 키와 키 조합을 본문 및 코드와 구별�
 
 :::example {label="키 조합"}
 ```markdown
-검색을 열려면 다음 키를 누르세요: :kbd[⌘] + :kbd[K], 그런 다음 누르세요: :kbd[Enter].
+:kbd[⌘] + :kbd[K]로 검색을 연 다음 :kbd[Enter]를 누르세요.
 ```
 :::
 

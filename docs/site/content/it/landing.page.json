@@ -1,0 +1,13 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Come è realizzata la pagina iniziale",
+  "description": "I componenti e le classi di utilità usati per presentare Docara nella pagina iniziale.",
+  "navigation": {
+    "hidden": true,
+    "order": 100
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  }
+}

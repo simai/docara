@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Migrazione",
+  "description": "Come trasferire un sito esistente in Docara, conservare gli URL e verificare il risultato prima della pubblicazione.",
+  "navigation": {
+    "order": 80
+  }
+}

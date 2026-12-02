@@ -11,7 +11,7 @@
 | [제목과 본문](/ko/authoring/markdown/#제목과-본문) | 제목, 단락, 강조 |
 | [링크와 이미지](/ko/authoring/markdown/#링크와-이미지) | 페이지와 외부 사이트 링크, 대체 텍스트가 있는 이미지 |
 | [목록과 인용문](/ko/authoring/markdown/#목록과-인용문) | 글머리 기호 목록, 번호 목록, 인용문 |
-| [체크리스트와 정의](/ko/authoring/markdown/#체크리스트와-정의) | 체크박스가 있는 작업 목록과 용어 정의 |
+| [체크리스트와 정의](/ko/authoring/markdown/#체크리스트와-정의-목록) | 체크박스가 있는 작업 목록과 용어 정의 |
 | [각주와 출처](/ko/authoring/markdown/#각주와-출처) | 번호가 붙은 각주와 페이지 하단 출처 목록 |
 | [표](/ko/authoring/markdown/#표) | 좁은 화면에서 가로로 스크롤할 수 있는 Markdown 표 |
 

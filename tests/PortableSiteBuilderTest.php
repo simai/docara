@@ -2021,7 +2021,8 @@ MD);
         // Hover and keyboard focus show the logo in colour: theme text and the Docara red.
         self::assertStringContainsString('.docara-sidebar-credit-link:hover,.docara-sidebar-credit-link:focus-visible{color:var(--sf-on-surface);--docara-credit-wordmark:var(--sf-on-surface);--docara-credit-mark:var(--sf-red-50)}', $shellCss);
         self::assertStringContainsString('.docara-sidebar-credit-link:focus-visible{outline:', $shellCss);
-        self::assertSame('Made with {docara}', UiCopy::buildText('ar', 'branding.credit'));
+        // A language without its own credit line falls back to English.
+        self::assertSame('Made with {docara}', UiCopy::buildText('tr', 'branding.credit'));
         // A landing page has no sidebar and so no credit line.
         $landing = (string) file_get_contents($this->tmpPath('build_local/ru/landing/index.html'));
         self::assertStringNotContainsString('data-docara-region="sidebar"', $landing);

@@ -230,8 +230,8 @@ HTML;
         self::assertSame('Formule', $french['blocks.math']);
         self::assertSame('Diagram', $french['blocks.diagram']);
         // Strings outside the overridable list stay as Docara writes them.
-        self::assertSame('Field', $french['schema.field']);
-        self::assertSame('Made with {docara}', $french['branding.credit']);
+        self::assertSame('Champ', $french['schema.field']);
+        self::assertSame('Créé avec {docara}', $french['branding.credit']);
     }
 
     public function test_content_language_is_the_public_ui_overlay_without_owning_component_prose(): void

@@ -1,0 +1,30 @@
+{
+  "schema": "docara.page.v1",
+  "title": "مكوّنات مفيدة للمشروع",
+  "description": "مكوّنات يحمّلها الموقع من مجلد smart/ الخاص به: منشئ أمر التثبيت وأداة تهيئة المنتج وروابط التذييل.",
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [{
+          "id": "project-footer",
+          "section": "project.footer",
+          "blocks": [{
+            "id": "project-footer-notice",
+            "block": "project.footer-smart",
+            "slot": "content",
+            "smart": "project.footer-links",
+            "view": "ar",
+            "props": {"title": "روابط مفيدة"}
+          }]
+        }]
+      }
+    }
+  }
+}

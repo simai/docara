@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Projektdateien",
+  "description": "Welche Dateien Sie im Docara-Projekt bearbeiten und welche Docara anlegt und aktualisiert.",
+  "navigation": {
+    "order": 40
+  }
+}

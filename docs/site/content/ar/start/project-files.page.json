@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "ملفات المشروع",
+  "description": "تعرّف على محتويات مجلد موقع Docara، والملفات التي يحرّرها المؤلف، وتلك التي ينشئها Docara ويحدّثها.",
+  "navigation": {
+    "order": 40
+  }
+}

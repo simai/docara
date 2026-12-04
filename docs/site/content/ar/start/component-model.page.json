@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "كيف تعمل المكوّنات؟",
+  "description": "متى تستخدم Markdown العادي، ومتى تختار مكوّنًا من Docara أو حاوية أو مكوّنًا من SIMAI Framework أو مكوّنًا خاصًا بالمشروع.",
+  "navigation": {
+    "order": 50
+  }
+}

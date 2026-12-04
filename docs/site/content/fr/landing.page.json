@@ -1,0 +1,13 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Comment la page d’accueil est construite",
+  "description": "Les composants, les blocs Markdown et les effets utilisés sur la page d’accueil de Docara.",
+  "navigation": {
+    "hidden": true,
+    "order": 100
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Installare l’SDK per PHP",
+  "description": "Pagina dimostrativa con un suggerimento sotto il menu.",
+  "layout": {
+    "regions": {
+      "sidebar": {
+        "enabled": true,
+        "sections": [
+          {"id": "docs-navigation", "section": "docara.navigation"},
+          {
+            "id": "sidebar-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "hint",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "Non hai una chiave di prova? Inizia dalla guida rapida.", "utilities": ["m-0"]}
+              },
+              {
+                "id": "start-link",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "Guida rapida", "href": "/it/demonstrator-results/preset-docs/", "aria_label": "Apri la guida rapida di Acme Pay"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 90}
+}

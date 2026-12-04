@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Encaisser son premier paiement",
+  "description": "Exemple de page de documentation de l’API de paiement avec un bouton dans l’en-tête.",
+  "layout": {
+    "regions": {
+      "sidebar": {"enabled": false},
+      "header": {
+        "enabled": true,
+        "sections": [
+          {"id": "site-brand", "section": "docara.header"},
+          {
+            "id": "header-action",
+            "section": "docara.shell",
+            "blocks": [
+              {
+                "id": "get-key",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.button",
+                "view": "default",
+                "props": {
+                  "text": "Obtenir une clé",
+                  "preset": "primary",
+                  "aria-label": "Obtenir une clé de test pour l’API"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 20}
+}

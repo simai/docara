@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Referencia",
+  "description": "Comandos de la CLI, campos de docara.json, section.json, page.json y lang.json, esquemas, códigos de error, límites y glosario.",
+  "navigation": {
+    "order": 60
+  }
+}

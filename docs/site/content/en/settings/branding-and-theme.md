@@ -114,7 +114,7 @@ in `docara.json`:
 | --- | --- |
 | `code` | the language icon, the code of the current language and an arrow; the default |
 | `icon` | the language icon alone, a square button like the settings beside it |
-| `name` | the icon and the name of the current language in that language, for example "Русский" or "English", as a link |
+| `name` | the icon and the name of the current language in that language, for example "English" or "Español", as a link |
 
 ```json
 {
@@ -154,7 +154,7 @@ fields explicitly (see
 
 At the bottom of the left menu of every page with a menu, Docara shows a
 small line with the Docara logo 14 px high. The text of the line follows the
-language of the page: "Made with" in English, «Сделано на» in Russian. The whole line is one link to
+language of the page. In English it reads "Made with". The whole line is one link to
 <https://docara.io/>, and it opens in the same tab. Screen readers read
 it as "Made with Docara", and the same phrase shows in the tooltip.
 
@@ -283,8 +283,8 @@ other reading settings:
   "theme": {
     "color": "#005bbe",
     "choices": [
-      {"id": "forest", "color": "#2e7d32", "title": {"ru": "Лес", "en": "Forest"}},
-      {"id": "brick", "color": "#c62828", "title": {"ru": "Кирпич", "en": "Brick"}}
+      {"id": "forest", "color": "#2e7d32", "title": {"en": "Forest", "es": "Bosque"}},
+      {"id": "brick", "color": "#c62828", "title": {"en": "Brick", "es": "Ladrillo"}}
     ]
   }
 }

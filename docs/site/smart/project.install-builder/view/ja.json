@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.install-builder",
+  "code": "ja",
+  "template": "default",
+  "props": {
+    "copy_label": "コピー",
+    "status_ready": "このページではコマンドを生成するだけで、実行はしません。",
+    "status_copied": "コマンドをコピーしました。",
+    "status_copy_failed": "コマンドを選択して手動でコピーしてください。",
+    "command_unavailable": "コマンドを生成できません。設定を確認してください。",
+    "error_selection": "対応する OS とインストール方法を選択してください。",
+    "error_input": "パッケージ名とバージョンを確認してください。Composer で使用できる値を入力してください。"
+  },
+  "children": {
+    "operating-system": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "オペレーティングシステム", "name": "operating-system", "placeholder": "OS を選択", "ariaLabel": "オペレーティングシステム", "search": false},
+      "children": {
+        "macos": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "macOS", "selected": true}},
+        "linux": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Linux"}},
+        "windows": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Windows PowerShell"}}
+      }
+    },
+    "method": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Composer の起動方法", "name": "install-method", "placeholder": "起動方法を選択", "ariaLabel": "Composer の起動方法", "search": false},
+      "children": {
+        "composer": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Composer", "selected": true}},
+        "phar": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Composer PHAR"}}
+      }
+    },
+    "package": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Composer パッケージ", "name": "package", "value": "simai/docara", "hint": "形式：vendor/package"}
+    },
+    "version": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "バージョン", "name": "version", "value": "^3.0", "hint": "例：^3.0"}
+    },
+    "development": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "開発用の依存パッケージとして追加（--dev）", "name": "development", "value": "--dev"}
+    },
+    "prefer-dist": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "配布用アーカイブを優先（--prefer-dist）", "name": "prefer-dist", "value": "--prefer-dist"}
+    }
+  }
+}

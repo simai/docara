@@ -1,0 +1,7 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Compilação e publicação",
+  "layout": {
+    "container": {"max": 7}
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "header",
+  "node": {
+    "type": "layout.section",
+    "slots": { "default": [
+      { "id": "context", "node": { "type": "content.paragraph", "data": { "content": { "literal": [{ "type": "text", "value": "API リファレンス · バージョン 2026-10 · 更新日 2026年11月2日" }] } } } },
+      { "id": "title", "node": { "type": "content.heading", "data": { "level": { "literal": 1 }, "content": { "literal": [{ "type": "text", "value": "支払いの払い戻し" }] } } } },
+      { "id": "facts", "node": { "type": "content.heading", "data": { "level": { "literal": 2 }, "content": { "literal": [{ "type": "text", "value": "概要" }] } } } },
+      { "id": "request", "node": { "type": "content.paragraph", "data": { "content": { "literal": [{ "type": "text", "value": "リクエスト： ", "marks": ["strong"] }, { "type": "text", "value": "POST /v1/payments/{id}/refunds", "marks": ["code"] }] } } } },
+      { "id": "deadline", "node": { "type": "content.paragraph", "data": { "content": { "literal": [{ "type": "text", "value": "期限： ", "marks": ["strong"] }, { "type": "text", "value": "支払日から180日以内" }] } } } },
+      { "id": "event", "node": { "type": "content.paragraph", "data": { "content": { "literal": [{ "type": "text", "value": "結果： ", "marks": ["strong"] }, { "type": "text", "value": "イベント " }, { "type": "text", "value": "refund.succeeded", "marks": ["code"] }] } } } },
+      { "id": "about", "node": { "type": "content.heading", "data": { "level": { "literal": 2 }, "content": { "literal": [{ "type": "text", "value": "説明" }] } } } }
+    ] }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "安装 PHP SDK",
+  "description": "菜单下方显示提示的页面示例。",
+  "layout": {
+    "regions": {
+      "sidebar": {
+        "enabled": true,
+        "sections": [
+          {"id": "docs-navigation", "section": "docara.navigation"},
+          {
+            "id": "sidebar-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "hint",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "还没有测试密钥？请先阅读快速入门。", "utilities": ["m-0"]}
+              },
+              {
+                "id": "start-link",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "快速入门", "href": "/zh-hans/demonstrator-results/preset-docs/", "aria_label": "打开 Acme Pay 快速入门"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 90}
+}

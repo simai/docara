@@ -1,0 +1,62 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Docara",
+  "description": "Docara는 Markdown과 JSON으로 정적 문서 사이트를 만듭니다. Composer로 설치할 수 있으며 PHP와 SIMAI Framework를 기반으로 합니다. 완성된 사이트는 어디서나 호스팅할 수 있습니다.",
+  "preset": "landing",
+  "layout": {
+    "container": {
+      "max": 7
+    },
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": [
+              "flex",
+              "flex-wrap",
+              "items-center",
+              "content-main-between",
+              "gap-2"
+            ],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "p",
+                  "text": "Docara © 2026 Rim Zabarov",
+                  "utilities": [
+                    "m-0"
+                  ]
+                }
+              },
+              {
+                "id": "made-with",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {
+                  "tag": "a",
+                  "text": "Docara로 제작",
+                  "href": "/ko/start/what-is-docara/",
+                  "aria_label": "Docara 소개"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {
+    "hidden": true,
+    "order": 0
+  },
+  "search": {
+    "enabled": true,
+    "indexed": true
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Démo Acme Pay : pages issues de modèles",
+  "branding": {
+    "title": "Acme Pay",
+    "label": "Documentation de l’API",
+    "mode": "text"
+  },
+  "header_navigation": {
+    "items": [
+      {
+        "id": "guide",
+        "label": "Guide",
+        "href": "/fr/demonstrator-results/preset-docs/"
+      },
+      {
+        "id": "api",
+        "label": "API",
+        "href": "/fr/demonstrator-results/inheritance/page/"
+      },
+      {
+        "id": "sdk",
+        "label": "SDK",
+        "href": "/fr/demonstrator-results/region-sidebar/"
+      }
+    ]
+  },
+  "layout": {
+    "container": {
+      "max": 7
+    },
+    "regions": {
+      "sidebar": {
+        "enabled": false
+      },
+      "outline": {
+        "enabled": false
+      }
+    }
+  },
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "reading": {
+    "breadcrumbs": false,
+    "previous_next": false
+  }
+}

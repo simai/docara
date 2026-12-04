@@ -1,0 +1,6 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Mode test",
+  "description": "Exemple de page avec une alerte SIMAI Framework dans le corps du texte.",
+  "navigation": {"order": 30}
+}

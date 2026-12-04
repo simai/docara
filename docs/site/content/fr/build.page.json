@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Génération et publication",
+  "description": "Générer et vérifier le site statique, publier sa nouvelle version ou restaurer la précédente.",
+  "navigation": {
+    "order": 50
+  }
+}

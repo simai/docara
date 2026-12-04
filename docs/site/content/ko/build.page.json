@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "빌드와 배포",
+  "description": "정적 사이트를 빌드하고 검증한 뒤 배포하거나 이전 버전으로 복구합니다.",
+  "navigation": {
+    "order": 50
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "참조 문서",
+  "description": "CLI 명령어와 설정 파일의 필드, JSON 스키마, 오류 코드, 제한 사항 및 용어를 찾아보세요.",
+  "navigation": {
+    "order": 60
+  }
+}

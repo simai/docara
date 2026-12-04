@@ -1,0 +1,38 @@
+{
+  "schema": "docara.page.v1",
+  "title": "إشعارات الدفع",
+  "description": "مثال على تحذير بجوار جدول المحتويات.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "aside-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "signature",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.alert",
+                "view": "default",
+                "props": {
+                  "type": "warning",
+                  "variant": "outlined",
+                  "title": "تحقّق من التوقيع",
+                  "supporting-text": "من دون التحقّق من التوقيع، يمكن لأي شخص تزوير الرسالة.",
+                  "closable": false,
+                  "aria-label": "تحقّق من توقيع الإشعارات"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 60}
+}

@@ -1,0 +1,38 @@
+{
+  "schema": "docara.page.v1",
+  "title": "결제 알림",
+  "description": "목차 옆에 경고를 배치한 페이지 예제입니다.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "aside-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "signature",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.alert",
+                "view": "default",
+                "props": {
+                  "type": "warning",
+                  "variant": "outlined",
+                  "title": "서명을 검증하세요",
+                  "supporting-text": "서명을 확인하지 않으면 누구나 알림을 위조할 수 있습니다.",
+                  "closable": false,
+                  "aria-label": "알림 서명을 검증하세요"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 60}
+}

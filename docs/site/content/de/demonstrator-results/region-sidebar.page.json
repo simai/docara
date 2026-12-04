@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "PHP-SDK installieren",
+  "description": "Beispielseite mit einem Hinweis unter dem Menü.",
+  "layout": {
+    "regions": {
+      "sidebar": {
+        "enabled": true,
+        "sections": [
+          {"id": "docs-navigation", "section": "docara.navigation"},
+          {
+            "id": "sidebar-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "hint",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "Noch kein Testschlüssel? Beginnen Sie mit dem Schnellstart.", "utilities": ["m-0"]}
+              },
+              {
+                "id": "start-link",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "Schnellstart", "href": "/de/demonstrator-results/preset-docs/", "aria_label": "Schnellstart von Acme Pay öffnen"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 90}
+}

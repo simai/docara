@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Objeto Payment",
+  "description": "Uma seção define uma coluna estreita. Neste exemplo, a página com tabela aumenta sua largura.",
+  "layout": {
+    "container": {"max": 7}
+  }
+}

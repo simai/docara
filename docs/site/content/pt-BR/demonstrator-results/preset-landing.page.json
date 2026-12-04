@@ -1,0 +1,14 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Página inicial",
+  "description": "Landing page de exemplo de um serviço de pagamentos.",
+  "preset": "landing",
+  "layout": {
+    "container": {"max": 7}
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  },
+  "navigation": {"order": 1}
+}

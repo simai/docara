@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "كتابة الصفحات",
+  "description": "كيفية كتابة صفحات Docara بصيغة Markdown وترتيبها في القوائم وإدارة ترجماتها والحفاظ على الروابط القديمة.",
+  "navigation": {
+    "order": 20
+  }
+}

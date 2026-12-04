@@ -1,0 +1,7 @@
+{
+  "schema": "docara.page.v1",
+  "title": "사이트 설정",
+  "navigation": {
+    "order": 40
+  }
+}

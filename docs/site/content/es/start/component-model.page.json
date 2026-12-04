@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Cómo funcionan los componentes",
+  "description": "Cuándo basta con Markdown y cuándo conviene usar un componente de Docara, un contenedor, un componente de SIMAI Framework o uno propio del proyecto.",
+  "navigation": {
+    "order": 50
+  }
+}

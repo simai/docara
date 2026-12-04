@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Fehlerbehebung",
+  "description": "Fehler anhand ihrer Symptome beheben: Build, lokale Vorschau, Seitenadressen, Komponenten, Suche und Farbschemata.",
+  "navigation": {
+    "order": 70
+  }
+}

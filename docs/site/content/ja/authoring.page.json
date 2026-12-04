@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "ページの執筆",
+  "description": "Docara のページを Markdown で執筆し、メニューを構成し、多言語で管理し、以前のアドレスを維持する方法。",
+  "navigation": {
+    "order": 20
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "L’objet Payment",
+  "description": "Cette page élargit la colonne définie dans la section pour y faire tenir un tableau.",
+  "layout": {
+    "container": {"max": 7}
+  }
+}

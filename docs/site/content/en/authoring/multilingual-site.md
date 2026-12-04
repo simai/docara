@@ -85,7 +85,7 @@ Replace `docara.json` with a complete working registry:
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "Russian",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",
@@ -130,7 +130,7 @@ the English `content/en/lang.json`. But the fallback mechanism does not
 translate Markdown content. For RTL set `"direction": "rtl"` explicitly.
 
 Each locale can also have its own top menu. For example,
-`content/ru/section.json` holds Russian labels:
+`content/ar/section.json` holds Arabic labels:
 
 ```json
 {
@@ -138,7 +138,7 @@ Each locale can also have its own top menu. For example,
   "header_navigation": {
     "enabled": true,
     "items": [
-      {"id": "start", "label": "Быстрый старт", "href": "/ru/start/quick-start/"},
+      {"id": "start", "label": "البدء السريع", "href": "/ar/start/quick-start/"},
       {"id": "github", "label": "GitHub", "href": "https://github.com/simai/docara"}
     ]
   }
@@ -186,8 +186,8 @@ and their parameters, links, tables, lists and code blocks. If the shape
 differs, the status is `structure_mismatch`. What a translation may change:
 
 - the text of headings, labels, paragraphs and links;
-- the language part of an internal link and the anchor: `/ru/start/#шаги`
-  and `/en/start/#steps` count as one link, and so do `#шаги` and `#steps`;
+- the language part of an internal link and the anchor: `/fr/start/#étapes`
+  and `/en/start/#steps` count as one link, and so do `#étapes` and `#steps`;
 - the address of an external link on the same site: `https://semver.org/lang/ru/`
   and `https://semver.org/` count as one link, so a translation can send the
   reader to the version of the outside page in their language;
@@ -298,8 +298,8 @@ A page with the source text:
   source page, and takes no part in `hreflang` (neither its own nor the
   source page's), in site search or in `sitemap.xml`.
 
-The default notice text is "This page is being translated; the original is
-shown (Русский)." for English and a similar one for Russian. You can set it
+The default English notice reads “This page is being translated; the original is
+shown ({source}).” Russian has its own default. You can customize the notice
 in `content/<locale>/lang.json` with the `language.fallback_notice` key,
 where `{source}` is replaced with a link to the source page:
 
@@ -435,7 +435,7 @@ So adding a language needs no new generator branch and no copied PHP code.
       "fallbacks": []
     },
     "ru": {
-      "label": "Русский",
+      "label": "Russian",
       "direction": "ltr",
       "content_root": "content/ru",
       "public_prefix": "ru",

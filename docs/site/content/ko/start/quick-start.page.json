@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "빠른 시작",
+  "description": "PHP, Composer와 Node.js로 첫 Docara 사이트를 만들고 빌드한 뒤 HTTP로 여는 네 단계를 따라 해 보세요.",
+  "navigation": {
+    "order": 20
+  }
+}

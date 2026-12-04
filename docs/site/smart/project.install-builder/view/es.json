@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.install-builder",
+  "code": "es",
+  "template": "default",
+  "props": {
+    "copy_label": "Copiar",
+    "status_ready": "Esta página genera el comando sin ejecutarlo.",
+    "status_copied": "Comando copiado.",
+    "status_copy_failed": "Selecciona el comando y cópialo manualmente.",
+    "command_unavailable": "Comando no disponible. Corrige los parámetros.",
+    "error_selection": "Elige un sistema operativo y un método de instalación compatibles.",
+    "error_input": "Comprueba el paquete y la versión. Solo se admiten valores seguros de Composer."
+  },
+  "children": {
+    "operating-system": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Sistema operativo", "name": "operating-system", "placeholder": "Elige un sistema operativo", "ariaLabel": "Sistema operativo", "search": false},
+      "children": {
+        "macos": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "macOS", "selected": true}},
+        "linux": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Linux"}},
+        "windows": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Windows PowerShell"}}
+      }
+    },
+    "method": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Cómo ejecutar Composer", "name": "install-method", "placeholder": "Elige un método", "ariaLabel": "Cómo ejecutar Composer", "search": false},
+      "children": {
+        "composer": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Composer", "selected": true}},
+        "phar": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Composer PHAR"}}
+      }
+    },
+    "package": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Paquete de Composer", "name": "package", "value": "simai/docara", "hint": "Formato: proveedor/paquete"}
+    },
+    "version": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Versión", "name": "version", "value": "^3.0", "hint": "Por ejemplo, ^3.0"}
+    },
+    "development": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Añadir como dependencia de desarrollo (--dev)", "name": "development", "value": "--dev"}
+    },
+    "prefer-dist": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Preferir un archivo de distribución (--prefer-dist)", "name": "prefer-dist", "value": "--prefer-dist"}
+    }
+  }
+}

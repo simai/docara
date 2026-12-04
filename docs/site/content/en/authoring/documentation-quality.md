@@ -90,9 +90,9 @@ The full list of codes with causes and fixes is on
 
 Words are counted in the page text without code blocks, live examples and
 buttons. Latin script is counted only for languages with another script:
-Russian, Ukrainian, Chinese and others. The site glossary is a page named
-`glossary.md`, `глоссарий.md` or `словарь.md`, or the address from the
-`quality.glossary` setting. A term is a lowercase word in Latin script that
+Russian, Ukrainian, Chinese and others. Docara recognizes `glossary.md` and two Russian filenames meaning “glossary”
+and “dictionary.” To use a different filename, set the page address in
+`quality.glossary`. A term is a lowercase word in Latin script that
 appears in the page text at least twice. Names like Docara, abbreviations like
 JSON and ordinary English words like source, output or title are not terms.
 Singular and plural are one term: if the glossary has asset, the word assets
@@ -100,9 +100,9 @@ is explained too.
 
 The page topic counts as named if at least one title word of four letters or
 more appears in the description or the first paragraph, in any form: for
-example «Ошибки обновления» and «коды ошибок» match. Hyphenated words are
+example, “Update errors” and “error codes” match. Hyphenated words are
 compared by their parts. If the title has no word longer than three letters,
-for example "Code", the check does not apply.
+for example “API”, the check does not apply.
 
 Pages with `noindex` are left out of the score: the site itself hides them
 from search.
@@ -164,7 +164,7 @@ Or once in `docara.authoring.json`:
 | Field | What it sets |
 | --- | --- |
 | `quality.min_score` | The lower bound of the score, from 0 to 100. If the score is lower, `qa report` exits with code 1 and reports `QUALITY_SCORE_BELOW_MINIMUM`. The `--min-score` option wins over this field. |
-| `quality.glossary` | The address of the glossary page if it is not called `glossary`, `глоссарий` or `словарь`. |
+| `quality.glossary` | The glossary page address. Set it when the page uses a filename other than one of the recognized defaults. |
 | `quality.exclude` | Pages left out of the score, for example service examples. Paths start from the language folder, as in `rules`: `*` is part of a name, `**` any folders. |
 
 ## Meaning review

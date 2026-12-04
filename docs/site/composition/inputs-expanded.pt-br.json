@@ -1,0 +1,33 @@
+{
+  "schema": "simai.composition.inputs.v1",
+  "scope": "docara-site",
+  "values": {
+    "headerMode": {
+      "kind": "setting",
+      "value": "expanded",
+      "valueDigest": "sha256:c60ad395f956f970f43b45b950c381db8108ca2064e11748e72262d8c2ab46b0",
+      "origin": {
+        "scope": "docara-site",
+        "owner": "docara/settings",
+        "ref": "header.mode",
+        "revision": "1"
+      }
+    },
+    "body": {
+      "kind": "content",
+      "value": [
+        {
+          "type": "text",
+          "value": "Você pode devolver ao cliente o valor total ou parcial em até 180 dias após o pagamento. Cada reembolso é criado em uma requisição separada à API e tem seu próprio status."
+        }
+      ],
+      "valueDigest": "sha256:df130a66dbc48ea745b3f9779e79a21518989c34819789e370d99fb9c4f2f6a4",
+      "origin": {
+        "scope": "docara-site",
+        "owner": "docara/content",
+        "ref": "page.demo",
+        "revision": "1"
+      }
+    }
+  }
+}

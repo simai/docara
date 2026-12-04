@@ -19,12 +19,12 @@ path in `base_url`, the full address in `site_url` and the `portal` section.
 
 ```json
 {
-  "default_locale": "ru",
+  "default_locale": "en",
   "locales": {
-    "ru": {
-      "label": "Русский",
+    "en": {
+      "label": "English",
       "direction": "ltr",
-      "content_root": "content/ru",
+      "content_root": "content/en",
       "public_prefix": "",
       "fallbacks": []
     }
@@ -81,7 +81,7 @@ A site without a `portal` section builds as usual.
   and `404.md` is published as an ordinary `404/` page.
 - Links in content written for a site with a language prefix lead to pages
   without the prefix: `[Start](/en/start/quick-start/)` in a build for
-  `/en/acme/docs/` becomes `/en/acme/docs/start/`. Links from the site root
+  `/en/acme/docs/` becomes `/en/acme/docs/start/quick-start/`. Links from the site root
   (`/start/`) work the same way.
 - The search index, the assets, the media and the example frames live inside
   the build and are addressed under `base_url`.

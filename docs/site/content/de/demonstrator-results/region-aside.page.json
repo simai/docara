@@ -1,0 +1,38 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Zahlungsbenachrichtigungen",
+  "description": "Beispielseite mit einer Warnung neben dem Inhaltsverzeichnis.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "aside-note",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "signature",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.alert",
+                "view": "default",
+                "props": {
+                  "type": "warning",
+                  "variant": "outlined",
+                  "title": "Signatur prüfen",
+                  "supporting-text": "Ohne Signaturprüfung lassen sich gefälschte Benachrichtigungen nicht erkennen.",
+                  "closable": false,
+                  "aria-label": "Signatur der Benachrichtigung prüfen"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 60}
+}

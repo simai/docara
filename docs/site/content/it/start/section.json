@@ -1,0 +1,9 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Primi passi",
+  "layout": {
+    "container": {
+      "max": 7
+    }
+  }
+}

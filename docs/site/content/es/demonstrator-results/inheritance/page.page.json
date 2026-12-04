@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Objeto Payment",
+  "description": "Demostración de herencia: la sección usa una columna estrecha y la página la ensancha para mostrar una tabla.",
+  "layout": {
+    "container": {"max": 7}
+  }
+}

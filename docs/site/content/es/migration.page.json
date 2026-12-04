@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Migración",
+  "description": "Cómo migrar un sitio existente a Docara mediante una transferencia explícita y verificable del contenido.",
+  "navigation": {
+    "order": 80
+  }
+}

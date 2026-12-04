@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "リファレンス",
+  "description": "CLI コマンド、docara.json、section.json、page.json、lang.json のフィールド、スキーマ、エラーコード、制限、用語を確認できます。",
+  "navigation": {
+    "order": 60
+  }
+}

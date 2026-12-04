@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Receba seu primeiro pagamento",
+  "description": "Exemplo de documentação de uma API de pagamentos com um botão no cabeçalho.",
+  "layout": {
+    "regions": {
+      "sidebar": {"enabled": false},
+      "header": {
+        "enabled": true,
+        "sections": [
+          {"id": "site-brand", "section": "docara.header"},
+          {
+            "id": "header-action",
+            "section": "docara.shell",
+            "blocks": [
+              {
+                "id": "get-key",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.button",
+                "view": "default",
+                "props": {
+                  "text": "Obter chave",
+                  "preset": "primary",
+                  "aria-label": "Obter uma chave de teste da API"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 20}
+}

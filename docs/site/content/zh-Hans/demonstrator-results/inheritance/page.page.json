@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Payment 对象",
+  "description": "栏目设置了较窄的内容栏，包含表格的页面则将其加宽。",
+  "layout": {
+    "container": {"max": 7}
+  }
+}

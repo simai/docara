@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.product-configurator",
+  "code": "de",
+  "template": "default",
+  "props": {
+    "legend": "Tarif und Zusatzoptionen",
+    "selected_label": "Ausgewählt:",
+    "total_label": "Beispielpreis insgesamt:",
+    "no_options": "Keine Zusatzoptionen",
+    "unavailable": "Nicht verfügbar",
+    "disclaimer": "Diese Demo erstellt keine Bestellung, nimmt keine Zahlung entgegen und übermittelt keine Daten.",
+    "error_variant": "Wählen Sie einen verfügbaren Tarif.",
+    "error_option": "Die ausgewählten Optionen sind ungültig."
+  },
+  "children": {
+    "product": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Produkttarif", "name": "product", "placeholder": "Tarif auswählen", "searchPlaceholder": "Tarif suchen", "ariaLabel": "Produkttarif"},
+      "children": {
+        "starter": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Starter", "selected": true}},
+        "team": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Team"}},
+        "business": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Business"}}
+      }
+    },
+    "analytics": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "Erweiterte Analysen", "name": "features", "value": "1200"}},
+    "teamwork": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "Zusammenarbeit im Team", "name": "features", "value": "800"}},
+    "export": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "Datenexport", "name": "features", "value": "500"}}
+  }
+}

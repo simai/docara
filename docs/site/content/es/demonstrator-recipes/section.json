@@ -1,0 +1,51 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Demostración de Acme Pay: páginas de plantilla",
+  "branding": {
+    "title": "Acme Pay",
+    "label": "Documentación de la API",
+    "mode": "text"
+  },
+  "header_navigation": {
+    "items": [
+      {
+        "id": "guide",
+        "label": "Guía",
+        "href": "/es/demonstrator-results/preset-docs/"
+      },
+      {
+        "id": "api",
+        "label": "API",
+        "href": "/es/demonstrator-results/inheritance/page/"
+      },
+      {
+        "id": "sdk",
+        "label": "SDK",
+        "href": "/es/demonstrator-results/region-sidebar/"
+      }
+    ]
+  },
+  "layout": {
+    "container": {
+      "max": 7
+    },
+    "regions": {
+      "sidebar": {
+        "enabled": false
+      },
+      "outline": {
+        "enabled": false
+      }
+    }
+  },
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "reading": {
+    "breadcrumbs": false,
+    "previous_next": false
+  }
+}

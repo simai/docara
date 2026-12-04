@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "接收第一笔付款",
+  "description": "支付 API 文档示例，页头包含一个按钮。",
+  "layout": {
+    "regions": {
+      "sidebar": {"enabled": false},
+      "header": {
+        "enabled": true,
+        "sections": [
+          {"id": "site-brand", "section": "docara.header"},
+          {
+            "id": "header-action",
+            "section": "docara.shell",
+            "blocks": [
+              {
+                "id": "get-key",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.button",
+                "view": "default",
+                "props": {
+                  "text": "获取密钥",
+                  "preset": "primary",
+                  "aria-label": "获取 API 测试密钥"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 20}
+}

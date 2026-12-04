@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.footer-links",
+  "code": "it",
+  "template": "default",
+  "props": {
+    "docs_link": "Documentazione",
+    "components_link": "Componenti del progetto"
+  }
+}

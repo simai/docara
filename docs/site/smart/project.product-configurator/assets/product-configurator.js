@@ -52,13 +52,17 @@
         const orderedKeys = (root.dataset.variantKeys || 'starter team business').split(/\s+/).filter(Boolean);
         const total = root.querySelector('[data-config-total]');
         const summary = root.querySelector('[data-config-summary]');
+        const currencyCode = root.dataset.currencyCode;
+        const formatter = new Intl.NumberFormat(root.dataset.numberLocale || document.documentElement.lang || 'en',
+            currencyCode ? {style: 'currency', currency: currencyCode} : {});
+
         const dropdown = root.querySelector('sf-dropdown[name="product"]');
         const controls = [...root.querySelectorAll('sf-checkbox[name="features"]')];
         if (!(total instanceof HTMLElement) || !(summary instanceof HTMLElement) || !(dropdown instanceof HTMLElement)) return;
         enableDropdownKeyboard(dropdown);
         const selectedKey = () => {
             const options = Array.isArray(dropdown.options) ? dropdown.options : [];
-            const index = options.indexOf(dropdown.selectedOptions?.[0]);
+            const index = options.findIndex((option) => option.selected);
             return index >= 0 ? orderedKeys[index] : undefined;
         };
         let selectedVariant = root.dataset.defaultVariant || '';
@@ -85,7 +89,8 @@
                 summary.textContent = text(errorTexts[result.code] || '', result.message);
                 return result;
             }
-            total.textContent = `${new Intl.NumberFormat(document.documentElement.lang || 'en').format(result.total)} ${root.dataset.currency || ''}`.trim();
+            const amount = formatter.format(result.total);
+            total.textContent = currencyCode ? amount : `${amount} ${root.dataset.currency || ''}`.trim();
             summary.textContent = `${result.variant} — ${result.selected.length ? result.selected.join(', ') : text('textNoOptions', 'no extra options')}`;
             return result;
         };

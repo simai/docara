@@ -1,0 +1,7 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Rédiger des pages",
+  "layout": {
+    "container": {"max": 7}
+  }
+}

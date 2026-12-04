@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "المكوّنات",
+  "description": "المكوّنات الذكية وكتل Markdown الدلالية المتاحة في النسخة المحمولة من Docara.",
+  "navigation": {
+    "order": 30
+  }
+}

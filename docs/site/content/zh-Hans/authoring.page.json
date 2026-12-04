@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "编写页面",
+  "description": "了解如何用 Markdown 编写 Docara 页面、安排菜单、多语言协作，以及在页面迁移后保留旧地址。",
+  "navigation": {
+    "order": 20
+  }
+}

@@ -27,7 +27,7 @@ per line.
 | `FRONT_MATTER_DRAFT_INVALID` | `draft` has a value other than `true` or `false`. **What to do:** Write `draft: true` or `draft: false`. |
 | `FRONT_MATTER_NOINDEX_INVALID` | `noindex` has a value other than `true` or `false`. **What to do:** Write `noindex: true` or `noindex: false`. |
 | `FRONT_MATTER_TAGS_INVALID` | `tags` is not written as a list in square brackets. **What to do:** Write `tags: [ui, status]`. |
-| `FRONT_MATTER_TAG_INVALID` | A tag contains capital letters, spaces or other characters. **What to do:** Use lowercase letters of any alphabet, digits, `.`, `_` and `-`, for example `tags: [деплой, i18n]`. |
+| `FRONT_MATTER_TAG_INVALID` | A tag contains capital letters, spaces or other characters. **What to do:** Use lowercase letters of any alphabet, digits, `.`, `_` and `-`, for example `tags: [deploy, i18n]`. |
 | `FRONT_MATTER_TAG_DUPLICATE` | A tag repeats. **What to do:** Remove the repeat. |
 | `FRONT_MATTER_TRANSLATION_KEY_INVALID` | `translation_key` is not a lowercase identifier. **What to do:** Use lowercase Latin letters, digits, `.`, `_` and `-`, for example `start.install`. |
 | `FRONT_MATTER_PROFILE_INVALID` | An unknown page profile. **What to do:** Give one of the profiles: `landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation`. |

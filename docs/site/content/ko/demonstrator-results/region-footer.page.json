@@ -1,0 +1,34 @@
+{
+  "schema": "docara.page.v1",
+  "title": "API 오류 코드",
+  "description": "텍스트와 링크로 바닥글을 구성한 페이지 예제입니다.",
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "© 2026 Acme Pay. 지원팀은 24시간 운영됩니다.", "utilities": ["m-0"]}
+              },
+              {
+                "id": "status",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "빠른 시작", "href": "/ko/demonstrator-results/preset-docs/", "aria_label": "Acme Pay 빠른 시작 열기"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 80}
+}

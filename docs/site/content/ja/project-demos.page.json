@@ -1,0 +1,30 @@
+{
+  "schema": "docara.page.v1",
+  "title": "プロジェクトで使えるコンポーネント",
+  "description": "サイトの smart/ ディレクトリから読み込むコンポーネント。インストールコマンド作成、製品の構成、フッターリンクの各機能を紹介します。",
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [{
+          "id": "project-footer",
+          "section": "project.footer",
+          "blocks": [{
+            "id": "project-footer-notice",
+            "block": "project.footer-smart",
+            "slot": "content",
+            "smart": "project.footer-links",
+            "view": "ja",
+            "props": {"title": "関連リンク"}
+          }]
+        }]
+      }
+    }
+  }
+}

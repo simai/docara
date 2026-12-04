@@ -1,0 +1,34 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Códigos de erro da API",
+  "description": "Exemplo de página com texto e link no rodapé.",
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "© 2026 Acme Pay. O suporte atende 24 horas por dia.", "utilities": ["m-0"]}
+              },
+              {
+                "id": "status",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "Início rápido", "href": "/pt-br/demonstrator-results/preset-docs/", "aria_label": "Abrir o guia de início rápido do Acme Pay"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 80}
+}

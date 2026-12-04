@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.product-configurator",
+  "code": "ar",
+  "template": "default",
+  "props": {
+    "legend": "الخطة والمزايا",
+    "selected_label": "الاختيار:",
+    "total_label": "المجموع في هذا المثال:",
+    "no_options": "من دون مزايا إضافية",
+    "unavailable": "غير متاح",
+    "disclaimer": "هذا عرض توضيحي للواجهة. لا ينشئ طلبًا ولا يقبل مدفوعات ولا يرسل بيانات.",
+    "error_variant": "اختر خطة مدعومة.",
+    "error_option": "إعدادات التهيئة غير صالحة."
+  },
+  "children": {
+    "product": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "خطة المنتج", "name": "product", "placeholder": "اختر خطة", "searchPlaceholder": "ابحث عن خطة", "ariaLabel": "خطة المنتج"},
+      "children": {
+        "starter": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "الأساسية", "selected": true}},
+        "team": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "الفرق"}},
+        "business": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "الأعمال"}}
+      }
+    },
+    "analytics": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "التحليلات المتقدمة", "name": "features", "value": "1200"}},
+    "teamwork": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "العمل الجماعي", "name": "features", "value": "800"}},
+    "export": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "تصدير البيانات", "name": "features", "value": "500"}}
+  }
+}

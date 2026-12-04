@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.product-configurator",
+  "code": "fr",
+  "template": "default",
+  "props": {
+    "legend": "Formule et options",
+    "selected_label": "Sélection :",
+    "total_label": "Prix total de l’exemple :",
+    "no_options": "Aucune option",
+    "unavailable": "Indisponible",
+    "disclaimer": "Cette démonstration ne passe aucune commande, ne traite aucun paiement et ne transmet aucune donnée.",
+    "error_variant": "Choisissez une formule disponible.",
+    "error_option": "Les options sélectionnées ne sont pas valides."
+  },
+  "children": {
+    "product": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Formule",
+        "name": "product",
+        "placeholder": "Choisir une formule",
+        "searchPlaceholder": "Rechercher une formule",
+        "ariaLabel": "Formule"
+      },
+      "children": {
+        "starter": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Découverte",
+            "selected": true
+          }
+        },
+        "team": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Équipe"
+          }
+        },
+        "business": {
+          "smart": "ui.list-item",
+          "slot": "options",
+          "preset": "default",
+          "props": {
+            "type": "text",
+            "text": "Entreprise"
+          }
+        }
+      }
+    },
+    "analytics": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Analyses avancées",
+        "name": "features",
+        "value": "1200"
+      }
+    },
+    "teamwork": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Travail en équipe",
+        "name": "features",
+        "value": "800"
+      }
+    },
+    "export": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {
+        "label": "Export des données",
+        "name": "features",
+        "value": "500"
+      }
+    }
+  }
+}

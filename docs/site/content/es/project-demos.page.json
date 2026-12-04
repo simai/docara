@@ -1,0 +1,36 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Componentes de ejemplo del proyecto",
+  "description": "Componentes que el sitio carga desde su directorio smart/: un generador de comandos de instalación, un configurador y enlaces para el pie de página.",
+  "navigation": {
+    "hidden": true
+  },
+  "search": {
+    "indexed": false
+  },
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "project-footer",
+            "section": "project.footer",
+            "blocks": [
+              {
+                "id": "project-footer-notice",
+                "block": "project.footer-smart",
+                "slot": "content",
+                "smart": "project.footer-links",
+                "view": "es",
+                "props": {
+                  "title": "Enlaces útiles"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

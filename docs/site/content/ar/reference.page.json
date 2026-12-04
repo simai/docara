@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "المرجع",
+  "description": "مرجع أوامر سطر الأوامر وحقول docara.json وsection.json وpage.json وlang.json، مع المخططات ورموز الأخطاء والقيود ومسرد المصطلحات.",
+  "navigation": {
+    "order": 60
+  }
+}

@@ -59,8 +59,7 @@ The frame loads only when the reader reaches it.
 
 ## Accessibility
 
-- The frame is called "HTML example" on an English page and "Пример HTML"
-  on a Russian page. If the fragment matters for understanding, describe it
+- The frame has a localized accessible name. In English it is "HTML example". If the fragment matters for understanding, describe it
   in the text next to it.
 - The usual HTML rules work inside the frame: write headings, image
   descriptions and field labels in the fragment itself.

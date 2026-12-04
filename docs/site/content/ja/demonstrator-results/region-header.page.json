@@ -1,0 +1,35 @@
+{
+  "schema": "docara.page.v1",
+  "title": "初めての決済を受け付ける",
+  "description": "ヘッダーにボタンを配置した決済 API ドキュメントのデモ。",
+  "layout": {
+    "regions": {
+      "sidebar": {"enabled": false},
+      "header": {
+        "enabled": true,
+        "sections": [
+          {"id": "site-brand", "section": "docara.header"},
+          {
+            "id": "header-action",
+            "section": "docara.shell",
+            "blocks": [
+              {
+                "id": "get-key",
+                "block": "shell.smart",
+                "slot": "content",
+                "smart": "ui.button",
+                "view": "default",
+                "props": {
+                  "text": "キーを取得",
+                  "preset": "primary",
+                  "aria-label": "API テストキーを取得"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 20}
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Docara の開発",
+  "description": "エンジン開発者向け。リポジトリの使い方、アーキテクチャ、画面構成、Smart コンポーネント、SDK、テスト、サンプルを紹介します。",
+  "navigation": {
+    "order": 90
+  }
+}

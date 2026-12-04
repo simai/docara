@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.product-configurator",
+  "code": "ja",
+  "template": "default",
+  "props": {
+    "legend": "プランとオプション",
+    "selected_label": "選択内容：",
+    "total_label": "合計額（例）：",
+    "no_options": "追加オプションなし",
+    "unavailable": "利用できません",
+    "disclaimer": "このデモでは注文の作成、支払いの受付、データの送信は行いません。",
+    "error_variant": "対応するプランを選択してください。",
+    "error_option": "オプションの設定が正しくありません。"
+  },
+  "children": {
+    "product": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "製品プラン", "name": "product", "placeholder": "プランを選択", "searchPlaceholder": "プランを検索", "ariaLabel": "製品プラン"},
+      "children": {
+        "starter": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "スターター", "selected": true}},
+        "team": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "チーム"}},
+        "business": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "ビジネス"}}
+      }
+    },
+    "analytics": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "高度な分析", "name": "features", "value": "1200"}},
+    "teamwork": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "チームでの共同作業", "name": "features", "value": "800"}},
+    "export": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "データのエクスポート", "name": "features", "value": "500"}}
+  }
+}

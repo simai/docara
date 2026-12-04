@@ -1,0 +1,9 @@
+{
+  "schema": "docara.section.v1",
+  "title": "Componenti",
+  "layout": {
+    "container": {
+      "max": 7
+    }
+  }
+}

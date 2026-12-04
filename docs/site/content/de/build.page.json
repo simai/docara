@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Build und Veröffentlichung",
+  "description": "Eine statische Website erstellen, prüfen und veröffentlichen und bei Bedarf die vorherige Version wiederherstellen.",
+  "navigation": {
+    "order": 50
+  }
+}

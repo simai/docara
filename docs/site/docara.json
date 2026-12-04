@@ -29,6 +29,87 @@
       "content_root": "content/ru",
       "public_prefix": "ru",
       "fallbacks": []
+    },
+    "zh-Hans": {
+      "label": "简体中文",
+      "direction": "ltr",
+      "content_root": "content/zh-Hans",
+      "public_prefix": "zh-hans",
+      "fallbacks": [
+        "en"
+      ]
+    },
+    "es": {
+      "label": "Español",
+      "direction": "ltr",
+      "content_root": "content/es",
+      "public_prefix": "es",
+      "fallbacks": [
+        "en"
+      ]
+    },
+    "pt-BR": {
+      "label": "Português (Brasil)",
+      "direction": "ltr",
+      "content_root": "content/pt-BR",
+      "public_prefix": "pt-br",
+      "fallbacks": [
+        "en"
+      ]
+    },
+    "de": {
+      "label": "Deutsch",
+      "direction": "ltr",
+      "content_root": "content/de",
+      "public_prefix": "de",
+      "fallbacks": [
+        "en"
+      ]
+    },
+    "fr": {
+      "label": "Français",
+      "direction": "ltr",
+      "content_root": "content/fr",
+      "public_prefix": "fr",
+      "fallbacks": [
+        "en"
+      ]
+    },
+    "it": {
+      "label": "Italiano",
+      "direction": "ltr",
+      "content_root": "content/it",
+      "public_prefix": "it",
+      "fallbacks": [
+        "en"
+      ]
+    },
+    "ja": {
+      "label": "日本語",
+      "direction": "ltr",
+      "content_root": "content/ja",
+      "public_prefix": "ja",
+      "fallbacks": [
+        "en"
+      ]
+    },
+    "ko": {
+      "label": "한국어",
+      "direction": "ltr",
+      "content_root": "content/ko",
+      "public_prefix": "ko",
+      "fallbacks": [
+        "en"
+      ]
+    },
+    "ar": {
+      "label": "العربية",
+      "direction": "rtl",
+      "content_root": "content/ar",
+      "public_prefix": "ar",
+      "fallbacks": [
+        "en"
+      ]
     }
   },
   "locale_routing": {
@@ -58,9 +139,9 @@
   },
   "theme": {
     "choices": [
-      {"id": "forest", "color": "#2e7d32", "title": {"ru": "Лес", "en": "Forest"}},
-      {"id": "brick", "color": "#c62828", "title": {"ru": "Кирпич", "en": "Brick"}},
-      {"id": "plum", "color": "#6a1b9a", "title": {"ru": "Слива", "en": "Plum"}}
+      {"id": "forest", "color": "#2e7d32", "title": {"ru": "Лес", "en": "Forest", "ar": "غابة", "de": "Wald", "es": "Bosque", "fr": "Forêt", "it": "Foresta", "ja": "森林", "ko": "숲", "pt-BR": "Floresta", "zh-Hans": "森林"}},
+      {"id": "brick", "color": "#c62828", "title": {"ru": "Кирпич", "en": "Brick", "ar": "قرميدي", "de": "Ziegelrot", "es": "Ladrillo", "fr": "Brique", "it": "Mattone", "ja": "レンガ", "ko": "벽돌색", "pt-BR": "Tijolo", "zh-Hans": "砖红"}},
+      {"id": "plum", "color": "#6a1b9a", "title": {"ru": "Слива", "en": "Plum", "ar": "برقوقي", "de": "Pflaume", "es": "Ciruela", "fr": "Prune", "it": "Prugna", "ja": "プラム", "ko": "자두색", "pt-BR": "Ameixa", "zh-Hans": "李紫"}}
     ]
   },
   "settings": {

@@ -1,0 +1,37 @@
+{
+  "schema": "docara.page.v1",
+  "title": "결제 취소",
+  "description": "사이트, 섹션, 페이지의 설정이 어떻게 합쳐지는지 보여 주는 예제입니다.",
+  "layout": {
+    "regions": {
+      "outline": {
+        "$reset": true,
+        "enabled": true,
+        "sections": [
+          {"id": "page-outline", "section": "docara.outline"},
+          {
+            "id": "page-context",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "2026년 11월 2일 업데이트.", "utilities": ["m-0"]}}
+            ]
+          }
+        ]
+      },
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "page-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {"id": "label", "block": "shell.element", "slot": "content", "element": {"tag": "p", "text": "결제 취소에 관해 궁금한 점은 Acme Pay 지원팀에 문의하세요.", "utilities": ["m-0"]}}
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.product-configurator",
+  "code": "es",
+  "template": "default",
+  "props": {
+    "legend": "Plan y opciones",
+    "selected_label": "Selección:",
+    "total_label": "Total de ejemplo:",
+    "no_options": "Sin opciones adicionales",
+    "unavailable": "No disponible",
+    "disclaimer": "Esta demostración no crea pedidos, no acepta pagos ni envía datos.",
+    "error_variant": "Elige un plan compatible.",
+    "error_option": "La configuración contiene parámetros no válidos."
+  },
+  "children": {
+    "product": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Plan del producto", "name": "product", "placeholder": "Elige un plan", "searchPlaceholder": "Buscar un plan", "ariaLabel": "Plan del producto"},
+      "children": {
+        "starter": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Inicial", "selected": true}},
+        "team": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Equipo"}},
+        "business": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Empresa"}}
+      }
+    },
+    "analytics": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "Análisis avanzados", "name": "features", "value": "1200"}},
+    "teamwork": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "Trabajo en equipo", "name": "features", "value": "800"}},
+    "export": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "Exportación de datos", "name": "features", "value": "500"}}
+  }
+}

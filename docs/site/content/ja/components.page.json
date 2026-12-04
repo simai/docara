@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "コンポーネント",
+  "description": "ポータブル版 Docara で使える Smart コンポーネントと意味を持つ Markdown ブロック。",
+  "navigation": {
+    "order": 30
+  }
+}

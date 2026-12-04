@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "문제 해결",
+  "description": "증상별로 빌드, 로컬 미리보기, 페이지 주소, 컴포넌트, 검색, 테마 문제를 해결합니다.",
+  "navigation": {
+    "order": 70
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Redacción de páginas",
+  "description": "Cómo escribir páginas de Docara en Markdown, organizarlas en el menú, mantener varios idiomas y conservar las direcciones anteriores.",
+  "navigation": {
+    "order": 20
+  }
+}

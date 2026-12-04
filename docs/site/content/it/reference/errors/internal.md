@@ -1,0 +1,89 @@
+---
+description: "Verifiche interne di Docara indipendenti dal testo e dalle impostazioni, procedura in caso di errore e indicatori dei controlli superati."
+tags: [errore, errore-interno, segnalazioni, validate, doctor]
+---
+
+# Errori interni
+
+Docara verifica anche la coerenza dei propri descrittori dei componenti, dei modelli e dei dati intermedi della build. Questi controlli sono indipendenti dal testo e dalle impostazioni delle pagine: in caso di errore la causa è interna a Docara.
+
+## Come intervenire
+
+1. Riprova con una build completa: `docara build <environment>`. L’errore può dipendere da una build interrotta.
+2. Verifica che Docara sia installato per intero e senza modifiche manuali. `composer install` ripristina i file del pacchetto da `composer.lock`.
+3. Se l’errore si ripete, segnalalo nel [repository Docara](https://github.com/simai/docara/issues). Allega il codice, l’output di `docara doctor --json` e, se possibile, la pagina interessata. Ometti password e token.
+
+Le modifiche dirette ai risultati della build non risolvono il problema: la build successiva le sostituisce.
+
+## Codici delle verifiche interne
+
+### Analisi della pagina
+
+Questi controlli verificano la rappresentazione intermedia che Docara crea prima di generare la pagina.
+
+| Codice | Verifica |
+| --- | --- |
+| `DOCUMENT_AST_EMPTY`, `DOCUMENT_AST_INVALID`, `DOCUMENT_IR_EMPTY`, `DOCUMENT_INPUT_INVALID` | L’analisi della pagina produce una struttura valida e non vuota |
+| `DOCUMENT_IR_SOURCE_LOCATION_INVALID`, `DOCUMENT_IR_SOURCE_NODE_TYPE_INVALID`, `DOCUMENT_SOURCE_SPAN_INVALID` | Per ogni blocco è nota la posizione precisa nel sorgente |
+| `DOCUMENT_HEADING_INVALID`, `DOCUMENT_LINK_INVALID`, `DOCUMENT_MARKDOWN_NODE_INVALID` | Titoli, collegamenti e Markdown ordinario sono analizzati senza perdite |
+| `DOCUMENT_IR_COMPONENT_NODE_INVALID`, `DOCUMENT_IR_COMPONENT_BLOCK_NODE_INVALID`, `DOCUMENT_IR_CONTAINER_NODE_INVALID`, `DOCUMENT_COMPONENT_RENDERER_NODE_INVALID`, `DOCUMENT_COMPONENT_BLOCK_RENDERER_NODE_INVALID` | Blocchi e componenti vengono passati alla generazione nella forma attesa |
+| `DOCUMENT_SMART_CALL_NODE_INVALID`, `DOCUMENT_SMART_COMPONENT_NODE_INVALID`, `DOCUMENT_SMART_COMPONENT_ORDINAL_INVALID`, `DOCUMENT_SMART_VIEW_INVALID` | Le chiamate ai componenti Smart sono numerate e trasmesse integralmente |
+| `DOCUMENT_CONTAINER_CONTRACT_MISSING`, `DOCUMENT_CONTAINER_ORDER_INVALID`, `DOCUMENT_CONTAINER_SLOT_INVALID`, `DOCUMENT_CONTAINER_DEPTH_SEMANTICS_INVALID`, `DOCUMENT_CONTAINER_RENDERER_INVALID`, `DOCUMENT_CONTAINER_RENDERER_UNSUPPORTED`, `DOCUMENT_CONTAINER_CHILD_ARTIFACTS_REQUIRED` | Le informazioni sull’annidamento di surface, grid e card sono complete |
+| `DOCUMENT_IR_RENDERER_UNKNOWN`, `DOCUMENT_IR_RENDERER_DUPLICATE` | Ogni tipo di blocco ha un unico metodo di rendering |
+| `DOCUMENT_OUTLINE_PARSE_FAILED`, `DOCUMENT_OUTLINE_SERIALIZE_FAILED` | Il sommario è ricavato dalla pagina definitiva |
+
+### Generazione della pagina
+
+| Codice | Verifica |
+| --- | --- |
+| `PAGE_BUILDER_FAILED` | Errore che racchiude la causa originaria della mancata generazione. Il testo dopo i due punti contiene la causa. Se riporta un altro codice, cerca quel codice nel riferimento. |
+| `PAGE_BUILDER_DOCUMENT_ARTIFACT_REQUIRED`, `PAGE_BUILDER_DOCUMENT_IR_REQUIRED`, `RENDER_ARTIFACT_HTML_REQUIRED` | Ogni pagina dispone del documento analizzato e dell’HTML definitivo |
+| `RESOLVED_BLOCK_PLAN_INVALID`, `RESOLVED_RENDER_PLAN_INVALID`, `RESOLVED_SMART_PLAN_INVALID`, `COMPOSITION_RECIPE_PAGE_RESULT_INVALID` | Il piano di generazione della pagina è completo |
+| `DECLARATIVE_BLOCK_RENDERER_UNSUPPORTED`, `DECLARATIVE_DOCUMENT_ELEMENT_INVALID`, `DECLARATIVE_DOCUMENT_MARKDOWN_INVALID`, `DECLARATIVE_DOCUMENT_NODES_REQUIRED`, `DECLARATIVE_DOCUMENT_NODE_INVALID`, `DECLARATIVE_DOCUMENT_NODE_RESOLVERS_REQUIRED`, `DECLARATIVE_DOCUMENT_NODE_RESOLVER_DUPLICATED`, `DECLARATIVE_DOCUMENT_RENDERERS_REQUIRED`, `DECLARATIVE_DOCUMENT_RENDERER_DUPLICATED`, `DECLARATIVE_DOCUMENT_SMART_INVALID`, `DECLARATIVE_REGION_SMART_INVALID` | Il modello della pagina ha ricevuto tutte le parti del documento e tutte le regioni |
+| `LAYOUT_DESCRIPTOR_INVALID`, `LAYOUT_REGION_INVALID`, `NAVIGATION_SCOPE_INVALID` | Le descrizioni di layout, regioni e navigazione sono coerenti |
+| `SURFACE_SEMANTIC_FRAME_INVALID`, `SURFACE_SEMANTIC_PADDING_INVALID`, `SURFACE_SEMANTIC_TONE_INVALID`, `SURFACE_PADDING_2XL_REQUIRES_CONTAINER` | La presentazione della superficie e della prima schermata riceve valori verificati |
+| `MARKDOWN_HERO_EFFECT_ANCHOR_MISSING` | La prima schermata con effetto di sfondo prevede uno spazio per l’effetto |
+| `SMART_INVOCATION_INVALID`, `SMART_TEMPLATE_CONTEXT_INVALID`, `SMART_CONTEXT_BRANDING_INVALID` | Il modello del componente Smart ha ricevuto tutti i dati |
+
+### Descrittori integrati in Docara
+
+| Codice | Verifica |
+| --- | --- |
+| `TYPED_COMPONENT_SOURCE_INVALID`, `TYPED_COMPONENT_DEFINITION_INVALID`, `TYPED_COMPONENT_DEFINITION_MISMATCH`, `TYPED_COMPONENT_DUPLICATE`, `TYPED_COMPONENT_RENDERER_UNKNOWN` | I descrittori dei blocchi sono presenti, univoci e coerenti con il codice di rendering |
+| `CONTENT_COMPONENT_REGISTRY_EMPTY`, `CONTENT_COMPONENT_DEFINITION_INVALID`, `CONTENT_COMPONENT_TEMPLATE_INVALID`, `CONTENT_COMPONENT_ALIAS_INVALID`, `CONTENT_COMPONENT_ALIAS_MISMATCH`, `CONTENT_COMPONENT_PROP_CONTRACT_INVALID`, `CONTENT_COMPONENT_SLOT_CONTRACT_INVALID`, `CONTENT_COMPONENT_NORMALIZATION_INVALID` | I descrittori dei componenti inline sono validi |
+| `SCHEMA_INVALID`, `SCHEMA_NOT_FOUND` | Gli schemi delle impostazioni sono presenti e leggibili nel pacchetto |
+| `NATIVE_MARKDOWN_PROFILE_INVALID` | I costrutti Markdown supportati corrispondono alle estensioni attive |
+| `DOCARA_AI_CONTRACT_INVALID`, `DOCARA_AI_CONTRACT_MISSING` | Il pacchetto contiene la descrizione delle funzionalità per gli agenti IA |
+| `SDK_RESULT_CONTRACT_INVALID` | La risposta del comando con `--json` rispetta lo schema |
+| `TARGET_SITE_JSON_FORBIDDEN`, `TARGET_PUBLIC_INPUT_FORBIDDEN`, `TARGET_COMPOSITION_KIND_INVALID`, `TARGET_CONFIG_PROSE_FORBIDDEN`, `TARGET_COMPONENT_PROSE_FORBIDDEN` | I file del pacchetto non entrano negli input del sito e i testi delle pagine non sono memorizzati nelle impostazioni dei componenti |
+
+### Composizione della struttura comune e cataloghi
+
+| Verifica | Codici |
+| --- | --- |
+| Completezza del catalogo: per ogni componente sono indicati responsabile, fonte, varianti verificate e limiti effettivi | `COMPONENT_CATALOG_DUPLICATE_ID`, `COMPONENT_CATALOG_ENTRY_INVALID`, `COMPONENT_CATALOG_FAMILY_CONTRACT_INVALID`, `COMPONENT_CATALOG_GAP_INCOMPLETE`, `COMPONENT_CATALOG_GAP_OWNER_REQUIRED`, `COMPONENT_CATALOG_HASH_MISMATCH`, `COMPONENT_CATALOG_ID_INVALID`, `COMPONENT_CATALOG_MANIFEST_REFERENCE_MISMATCH`, `COMPONENT_CATALOG_METADATA_INVALID`, `COMPONENT_CATALOG_ORDER_INVALID`, `COMPONENT_CATALOG_OVERCLAIM_FORBIDDEN`, `COMPONENT_CATALOG_PATH_INVALID`, `COMPONENT_CATALOG_PROVENANCE_UNSAFE`, `COMPONENT_CATALOG_PROVIDER_REVISION_MISMATCH`, `COMPONENT_CATALOG_PUBLIC_SLUG_INVALID`, `COMPONENT_CATALOG_REFERENCE_MISSING`, `COMPONENT_CATALOG_REQUIREMENT_EXECUTABLE_FORBIDDEN`, `COMPONENT_CATALOG_SMART_ADMISSION_MISMATCH`, `COMPONENT_CATALOG_SMART_CONSTRAINTS_INVALID`, `COMPONENT_CATALOG_SMART_METADATA_INVALID`, `COMPONENT_CATALOG_SMART_METADATA_PROVENANCE_FORBIDDEN`, `COMPONENT_CATALOG_SMART_METADATA_WIDENS_MANIFEST`, `COMPONENT_CATALOG_SMART_POLICY_MISMATCH`, `COMPONENT_CATALOG_SMART_PROP_ENUM_INVALID`, `COMPONENT_CATALOG_SMART_PROP_INVALID`, `COMPONENT_CATALOG_SMART_PROP_RULE_INVALID`, `COMPONENT_CATALOG_SMART_PROP_TYPE_UNSUPPORTED`, `COMPONENT_CATALOG_SMART_PROVENANCE_MISMATCH`, `COMPONENT_CATALOG_SOURCE_INVALID`, `COMPONENT_CATALOG_SUPPORTED_EVIDENCE_REQUIRED`, `COMPONENT_CATALOG_UNSUPPORTED_DEMO_FORBIDDEN`, `COMPONENT_CATALOG_VARIANT_COVERAGE_MISMATCH`, `COMPONENT_CATALOG_VARIANT_COVERAGE_REQUIRED`, `COMPONENT_SOURCE_METADATA_HASH_MISMATCH`, `COMPONENT_SOURCE_METADATA_INVALID`, `COMPONENT_SOURCE_METADATA_MISSING`, `COMPONENT_SOURCE_METADATA_ORDER_INVALID`, `COMPONENT_SOURCE_METADATA_REFERENCE_MISSING` |
+| Modelli della struttura comune, dati e inclusione degli stili | `DECLARATIVE_BLADE_CACHE_UNAVAILABLE`, `DECLARATIVE_BLADE_COMPILE_FAILED`, `DECLARATIVE_DEFINITION_INVALID`, `DECLARATIVE_DEFINITION_MISSING`, `DECLARATIVE_DOCUMENT_NODE_CONTRACT_INVALID`, `DECLARATIVE_DOCUMENT_NODE_UNSUPPORTED`, `DECLARATIVE_DOCUMENT_RENDERER_UNSUPPORTED`, `DECLARATIVE_GENERATED_ASSET_INVALID`, `DECLARATIVE_GENERATED_ASSET_PUBLICATION_FAILED`, `DECLARATIVE_MOBILE_TOC_HEADING_CONTRACT_INVALID`, `DECLARATIVE_NAVIGATION_NODE_INVALID`, `DECLARATIVE_OUTLINE_ITEM_INVALID`, `DECLARATIVE_PORTABLE_TEMPLATE_CONTEXT_INVALID`, `DECLARATIVE_PRIMARY_ASSET_BASE_INVALID`, `DECLARATIVE_PRIMARY_COPY_REQUIRED`, `DECLARATIVE_PRIMARY_INPUT_REQUIRED`, `DECLARATIVE_PRIMARY_REGIONS_REQUIRED`, `DECLARATIVE_PUBLISHER_ASSET_INVALID`, `DECLARATIVE_PUBLISHER_ASSET_MISSING`, `DECLARATIVE_PUBLISHER_ASSET_PUBLICATION_FAILED`, `DECLARATIVE_RENDERED_CONTENT_PARITY_FAILED`, `DECLARATIVE_SHELL_ASSET_MISSING`, `DECLARATIVE_SHELL_STYLESHEET_LINKS_INVALID`, `DECLARATIVE_SMART_ASSET_INVALID`, `DECLARATIVE_SMART_ASSET_MISSING`, `DECLARATIVE_SMART_ASSET_PUBLICATION_FAILED`, `DECLARATIVE_SMART_PROVIDER_UNAVAILABLE`, `DECLARATIVE_TEMPLATE_CONTEXT_INVALID`, `DECLARATIVE_TEMPLATE_EMPTY`, `DECLARATIVE_TEMPLATE_NOT_ALLOWED`, `DECLARATIVE_TEMPLATE_UNSAFE`, `DECLARATIVE_THEME_ASSET_INVALID`, `DECLARATIVE_VIEW_IDENTITY_INVALID`, `DECLARATIVE_VIEW_REGION_UNRESOLVED`, `DECLARATIVE_VIEW_SLOT_UNRESOLVED`, `DECLARATIVE_VIEW_UTILITY_REGISTRY_INVALID`, `DECLARATIVE_VIEW_UTILITY_REGISTRY_MISSING`, `PORTABLE_LOCAL_ASSET_RECEIPT_INVALID` |
+| Registro dei componenti Smart e modalità di rendering | `SMART_CONTEXT_ADAPTER_DUPLICATE`, `SMART_CONTEXT_ADAPTER_UNKNOWN`, `SMART_PROVIDER_ADAPTER_INVALID`, `SMART_PROVIDER_DESCRIPTOR_MISMATCH`, `SMART_PROVIDER_DUPLICATE`, `SMART_PROVIDER_RESOLVER_DUPLICATE`, `SMART_REGISTRY_ASSET_NOT_FOUND`, `SMART_REGISTRY_DUPLICATE_ALIAS`, `SMART_REGISTRY_DUPLICATE_ASSET`, `SMART_REGISTRY_DUPLICATE_COMPONENT`, `SMART_REGISTRY_KEY_MISMATCH`, `SMART_REGISTRY_TEMPLATE_NOT_FOUND`, `SMART_RENDER_STRATEGY_DUPLICATE`, `SMART_RENDER_STRATEGY_UNKNOWN`, `SMART_TEMPLATE_ABI_UNKNOWN` |
+| Registro dei binding dei dati e dei descrittori di design integrati | `BINDING_ALIAS_COLLISION`, `BINDING_DESCRIPTOR_INVALID`, `BINDING_DUPLICATE`, `BINDING_NAMESPACE_COLLISION`, `BINDING_NAMESPACE_FORBIDDEN`, `BINDING_NAMESPACE_INVALID`, `BINDING_PROVENANCE_INVALID`, `BINDING_PROVIDER_DUPLICATE`, `BINDING_RESOLVER_OUTPUT_FORBIDDEN`, `DESIGN_PROVIDER_DUPLICATE`, `DESIGN_PROVIDER_INVALID`, `DESIGN_PROVIDER_NAMESPACE_INVALID` |
+| Ulteriore controllo di icona, badge, pulsante, tasto e avviso (di solito interviene prima un codice `MARKDOWN_…` di [Errori delle pagine e di Markdown](/it/reference/errors/content/)), lingua dei contenuti, riferimento alle impostazioni e preferenze di lettura | `CONTENT_COMPONENT_BLOCK_CONTENT_REQUIRED`, `CONTENT_COMPONENT_BLOCK_HEADING_REQUIRED`, `CONTENT_COMPONENT_DOCUMENT_BODY_REQUIRED`, `CONTENT_COMPONENT_INLINE_BODY_FORBIDDEN`, `CONTENT_COMPONENT_SLOT_REQUIRED`, `CONTENT_COMPONENT_UNKNOWN`, `CONTENT_LANGUAGE_ROOT_INVALID`, `PUBLIC_SCHEMA_DESCRIPTIONS_INVALID`, `PUBLIC_SCHEMA_REFERENCE_INVALID`, `PUBLIC_SCHEMA_REFERENCE_UNKNOWN`, `READER_PREFERENCE_DUPLICATE`, `READER_PREFERENCE_UNKNOWN` |
+
+## Indicatori dei controlli superati
+
+`docara doctor`, `docara validate` e i relativi risultati `--json` elencano anche i controlli superati con stato `pass`. Queste voci non richiedono alcun intervento.
+
+| Codice | Controllo superato |
+| --- | --- |
+| `PROJECT_CONFIG_VALID` | Impostazioni del progetto |
+| `SCHEMA_CATALOG_VALID` | Catalogo degli schemi delle impostazioni |
+| `SMART_REGISTRY_VALID`, `DESIGN_REGISTRY_VALID`, `BINDING_REGISTRY_VALID` | Elenchi di componenti Smart, descrittori di design e binding, con i rispettivi conteggi |
+| `DESIGN_ARTIFACT_VALID` | Un descrittore di design |
+| `PAGE_MARKDOWN_VALID` | Markdown di una pagina |
+| `DOCUMENTATION_SOURCES_VALID`, `DOCUMENTATION_SOURCE_VALID` | Fonti del tracciamento della documentazione, sia nel loro insieme sia singolarmente |
+| `PROJECT_REGISTRIES_VALID` | Tutti i registri del progetto con il numero di componenti e descrittori di design |
+| `COMPOSITION_EXPANDED`, `SAFE_VIEW_TREE_VALIDATED` | Composizione della pagina per regioni e verifica dei tag e degli attributi nell’albero |
+| `AUTHOR_EXECUTABLE_SURFACES` | Con stato `absent`: le impostazioni della pagina non contengono modelli o codice |
+
+## Vedi anche
+
+- [Codici di errore](/it/reference/errors/)
+- [Risoluzione dei problemi](/it/troubleshooting/)

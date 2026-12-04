@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Fichiers du projet",
+  "description": "Découvrez les fichiers à modifier dans un projet Docara et ceux que Docara génère ou met à jour.",
+  "navigation": {
+    "order": 40
+  }
+}

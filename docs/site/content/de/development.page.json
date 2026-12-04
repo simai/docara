@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Docara entwickeln",
+  "description": "Einstieg in die Entwicklung von Docara: Repository, Architektur, Aufbau der Oberfläche, Smart-Komponenten, SDK, Tests und Beispiele.",
+  "navigation": {
+    "order": 90
+  }
+}

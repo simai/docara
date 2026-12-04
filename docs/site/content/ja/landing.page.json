@@ -1,0 +1,13 @@
+{
+  "schema": "docara.page.v1",
+  "title": "ホームページの構成",
+  "description": "Docara の製品ホームページを構成するコンポーネントの解説。",
+  "navigation": {
+    "hidden": true,
+    "order": 100
+  },
+  "search": {
+    "enabled": false,
+    "indexed": false
+  }
+}

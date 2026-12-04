@@ -6,6 +6,8 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+## [3.21.0] - 2026-12-02
+
 ### Added
 
 - **SIMAI localization standard 1.0 in the engine.**

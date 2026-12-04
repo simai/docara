@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.install-builder",
+  "code": "zh-hans",
+  "template": "default",
+  "props": {
+    "copy_label": "复制",
+    "status_ready": "此页面只生成命令，不会执行命令。",
+    "status_copied": "命令已复制。",
+    "status_copy_failed": "请选择命令并手动复制。",
+    "command_unavailable": "无法生成命令。请检查参数。",
+    "error_selection": "请选择支持的操作系统和安装方式。",
+    "error_input": "请检查软件包名称和版本，仅允许使用符合安全要求的 Composer 参数。"
+  },
+  "children": {
+    "operating-system": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "操作系统", "name": "operating-system", "placeholder": "选择操作系统", "ariaLabel": "操作系统", "search": false},
+      "children": {
+        "macos": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "macOS", "selected": true}},
+        "linux": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Linux"}},
+        "windows": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Windows PowerShell"}}
+      }
+    },
+    "method": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Composer 运行方式", "name": "install-method", "placeholder": "选择运行方式", "ariaLabel": "Composer 运行方式", "search": false},
+      "children": {
+        "composer": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Composer", "selected": true}},
+        "phar": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "Composer PHAR"}}
+      }
+    },
+    "package": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "Composer 软件包", "name": "package", "value": "simai/docara", "hint": "格式为 vendor/package"}
+    },
+    "version": {
+      "smart": "ui.input",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "版本", "name": "version", "value": "^3.0", "hint": "例如 ^3.0"}
+    },
+    "development": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "添加为开发依赖（--dev）", "name": "development", "value": "--dev"}
+    },
+    "prefer-dist": {
+      "smart": "ui.checkbox",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "优先使用发行压缩包（--prefer-dist）", "name": "prefer-dist", "value": "--prefer-dist"}
+    }
+  }
+}

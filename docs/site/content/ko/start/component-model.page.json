@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "컴포넌트 구조",
+  "description": "일반 Markdown, Docara 컴포넌트와 컨테이너, SIMAI Framework 컴포넌트, 프로젝트 자체 컴포넌트의 용도와 선택 기준을 설명합니다.",
+  "navigation": {
+    "order": 50
+  }
+}

@@ -7,7 +7,7 @@ description: A component reference built from its manifests at build time — at
 A component reference shows the component's tag, attributes, events,
 methods, CSS variables and accessibility. The build reads them from the
 component's manifests, so the page never drifts from what was released. Put
-the block on the component's page under a «Parameters» or «Reference»
+the block on the component's page under a "Parameters" or "Reference"
 heading.
 
 ## Example
@@ -60,9 +60,9 @@ content/
 | `css` | `css-variables` from `component.json`: name and type |
 | `accessibility` | `accessibility`: role, accessible name, keys, focus |
 
-Descriptions that add nothing to the name, such as «Public runtime method
-reset.», are not shown. A part the manifest does not have is not hidden:
-its heading is followed by «Not declared in the manifest.»
+Descriptions that add nothing to the name, such as "Public runtime method
+reset.", are not shown. A part the manifest does not have is not hidden:
+its heading is followed by "Not declared in the manifest."
 
 ## Variants
 
@@ -83,14 +83,14 @@ without a heading: the page author writes it.
 
 Manifest text is written in English. For the reference on a locale's pages to
 be in that language, put a `component-reference.json` dictionary in the
-locale's content folder, next to `lang.json`:
+locale's content folder, next to `lang.json`. This example is for Spanish:
 
 ```json
 {
     "schema": "docara.component_reference.v1",
     "strings": {
-        "The current value.": "Текущее значение.",
-        "css:--demo-counter-gap": "Расстояние между полем и кнопками."
+        "The current value.": "El valor actual.",
+        "css:--demo-counter-gap": "Espacio entre el campo y los botones."
     }
 }
 ```
@@ -109,7 +109,7 @@ locale's content folder, next to `lang.json`:
   manifest text. A one-page build sees only that page and does not check for
   stale strings.
 
-The reference's labels — «Attributes», «Default», «Description» and the
+The reference's labels — "Attributes", "Default", "Description" and the
 rest — are the `reference.*` strings of [`lang.json`](/en/reference/lang-json/),
 and a site can replace them with its own.
 

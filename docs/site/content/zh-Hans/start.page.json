@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "入门指南",
+  "description": "了解 Docara，通过快速入门创建网站，熟悉项目模板、文件和组件。",
+  "navigation": {
+    "order": 10
+  }
+}

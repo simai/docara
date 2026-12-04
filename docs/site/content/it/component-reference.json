@@ -1,0 +1,18 @@
+{
+    "schema": "docara.component_reference.v1",
+    "$comment": "Testi italiani dei manifest visualizzati nei blocchi :::component_reference del sito.",
+    "strings": {
+        "A number field with minus and plus buttons that keeps its value within the limits.": "Campo numerico con pulsanti meno e più che mantiene il valore entro i limiti previsti.",
+        "The field's name for assistive technology.": "Nome del campo per le tecnologie assistive.",
+        "The current value.": "Valore attuale.",
+        "How much one press of a button changes the value.": "Variazione del valore a ogni pressione di un pulsante.",
+        "A step of the Framework size scale.": "Un livello nella scala delle dimensioni del Framework.",
+        "Text shown while the field is empty.": "Testo mostrato quando il campo è vuoto.",
+        "The value changed after a press, a key or typing.": "Il valore è cambiato premendo un pulsante o un tasto oppure digitando nel campo.",
+        "Adds the step, or the given amount, and returns the new value.": "Aggiunge il passo o la quantità indicata e restituisce il nuovo valore.",
+        "Home sets the value to zero": "Il tasto Home azzera il valore.",
+        "The field takes focus; Tab skips the buttons.": "Il campo riceve il focus. Il tasto Tab salta i pulsanti.",
+        "css:--demo-counter-gap": "Distanza tra il campo e i pulsanti.",
+        "css:--demo-counter-accent": "Colore dei pulsanti al passaggio del puntatore."
+    }
+}

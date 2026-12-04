@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "迁移",
+  "description": "分步迁移现有网站的内容到 Docara，并在切换前验证结果。",
+  "navigation": {
+    "order": 80
+  }
+}

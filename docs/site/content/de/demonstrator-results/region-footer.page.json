@@ -1,0 +1,34 @@
+{
+  "schema": "docara.page.v1",
+  "title": "Fehlercodes der API",
+  "description": "Beispielseite mit Text und Link in der Fußzeile.",
+  "layout": {
+    "regions": {
+      "footer": {
+        "enabled": true,
+        "sections": [
+          {
+            "id": "site-footer",
+            "section": "docara.shell",
+            "utilities": ["flex", "flex-col", "gap-1"],
+            "blocks": [
+              {
+                "id": "copyright",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "p", "text": "© 2026 Acme Pay. Der Support ist rund um die Uhr erreichbar.", "utilities": ["m-0"]}
+              },
+              {
+                "id": "status",
+                "block": "shell.element",
+                "slot": "content",
+                "element": {"tag": "a", "text": "Schnellstart", "href": "/de/demonstrator-results/preset-docs/", "aria_label": "Schnellstart von Acme Pay öffnen"}
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "navigation": {"order": 80}
+}

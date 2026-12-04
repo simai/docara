@@ -1,0 +1,33 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "smart.view",
+  "smart": "project.product-configurator",
+  "code": "zh-hans",
+  "template": "default",
+  "props": {
+    "legend": "套餐和功能",
+    "selected_label": "已选：",
+    "total_label": "示例总价：",
+    "no_options": "无附加功能",
+    "unavailable": "不可用",
+    "disclaimer": "此界面仅供演示，不会创建订单、收款或发送数据。",
+    "error_variant": "请选择可用的产品套餐。",
+    "error_option": "配置参数无效。"
+  },
+  "children": {
+    "product": {
+      "smart": "ui.dropdown",
+      "slot": "controls",
+      "preset": "default",
+      "props": {"label": "产品套餐", "name": "product", "placeholder": "选择套餐", "searchPlaceholder": "搜索套餐", "ariaLabel": "产品套餐"},
+      "children": {
+        "starter": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "基础版", "selected": true}},
+        "team": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "团队版"}},
+        "business": {"smart": "ui.list-item", "slot": "options", "preset": "default", "props": {"type": "text", "text": "商业版"}}
+      }
+    },
+    "analytics": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "高级分析", "name": "features", "value": "1200"}},
+    "teamwork": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "团队协作", "name": "features", "value": "800"}},
+    "export": {"smart": "ui.checkbox", "slot": "controls", "preset": "default", "props": {"label": "导出数据", "name": "features", "value": "500"}}
+  }
+}

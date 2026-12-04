@@ -1,0 +1,8 @@
+{
+  "schema": "docara.page.v1",
+  "title": "故障排查",
+  "description": "按现象排查构建、本地预览、页面地址、组件、搜索和主题问题。",
+  "navigation": {
+    "order": 70
+  }
+}

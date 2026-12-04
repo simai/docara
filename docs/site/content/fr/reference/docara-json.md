@@ -29,7 +29,7 @@ Voir [Adresse du site et moteurs de recherche](/fr/settings/site-address/).
 
 Voir [Langues et routage](/fr/authoring/multilingual-site/).
 
-:::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
+:::schema_reference {schema=site scope=site fields=locale,default_locale,authoring_locale,locales,locale_routing,translation_tracking}
 :::
 
 ## Apparence

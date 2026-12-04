@@ -48,6 +48,9 @@ Weiterleitungen stehen in der unter `redirects_file` angegebenen Datei, meist `r
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | Die Ersatzsprache fehlt in `locales`. **Abhilfe:** Ergänzen Sie sie in `locales` oder entfernen Sie sie aus `fallbacks`. |
 | `LOCALE_FALLBACK_CYCLE` | Die Ersatzsprachen bilden einen Zyklus, etwa `ru` → `en` → `ru`. **Abhilfe:** Unterbrechen Sie den Zyklus, indem Sie `fallbacks` für eine Sprache leer lassen. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | `default_locale` fehlt in `locales`. **Abhilfe:** Ergänzen Sie die Sprache in `locales` oder korrigieren Sie `default_locale`. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | Die Standardsprache hat einen anderen `state` als `published`. **Abhilfe:** Veröffentlichen Sie die Standardsprache oder machen Sie eine veröffentlichte Sprache zum Standard. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | `authoring_locale` fehlt in `locales`. **Abhilfe:** Ergänzen Sie die Sprache in `locales` oder korrigieren Sie `authoring_locale`. |
+| `LOCALE_STATE_INVALID` | Der `state` einer Sprache ist weder `planned` noch `in_progress` noch `published`. **Abhilfe:** Geben Sie einen dieser Werte an. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | Bei `strategy: default_unprefixed` hat die Hauptsprache ein Präfix. Ohne ausdrückliches `public_prefix` wird der Sprachcode als Präfix verwendet. **Abhilfe:** Setzen Sie für die Hauptsprache `"public_prefix": ""`. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | Bei `root: default_locale` liegt die Hauptsprache nicht unter der Website-Wurzel. **Abhilfe:** Setzen Sie für die Hauptsprache `"public_prefix": ""` oder verwenden Sie `root: redirect`. |
 | `LOCALE_PREFIX_REQUIRED` | Bei `strategy: prefixed` fehlt für eine Sprache das Präfix. **Abhilfe:** Setzen Sie `public_prefix` für jede Sprache. |
@@ -56,7 +59,7 @@ Weiterleitungen stehen in der unter `redirects_file` angegebenen Datei, meist `r
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` enthält einen unbekannten Wert oder ist kein Objekt. **Abhilfe:** Vergleichen Sie die Felder mit den [Website-Einstellungen](/de/reference/docara-json/#sprachen-und-übersetzungen). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | Eine Seite belegt die alte Adresse ohne Präfix, für die eine Weiterleitung eingerichtet werden soll. **Abhilfe:** Benennen Sie die Seite um oder deaktivieren Sie `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `legacy_unprefixed_redirects: true` ist ohne `strategy: prefixed` gesetzt. **Abhilfe:** Nutzen Sie diese Weiterleitungen nur mit `prefixed` oder entfernen Sie das Feld. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` hat weder den Wert `skip` noch `error`. **Abhilfe:** Geben Sie `skip` oder `error` an. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` hat keinen der Werte `skip`, `error` oder `redirect`. **Abhilfe:** Geben Sie einen dieser Werte an. |
 | `LOCALE_PAGE_MISSING` | Eine Sprachfassung einer Seite fehlt bei `missing_page_policy` mit dem Wert `error`. Die Meldung nennt den erwarteten Pfad. **Abhilfe:** Legen Sie die Seite dort an oder setzen Sie `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | Die Seite liegt außerhalb aller Sprachverzeichnisse. **Abhilfe:** Verschieben Sie die Seite in ihr Sprachverzeichnis. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | `locale` in den Seiten- oder Abschnittseinstellungen passt nicht zum Sprachverzeichnis. **Abhilfe:** Entfernen oder korrigieren Sie `locale`. |
@@ -90,6 +93,7 @@ Diese Codes melden die Befehle `docara translations` und der Build bei aktiviert
 | `TRANSLATION_KIND_INVALID` | `--kind` ist weder `page` noch `lang`. **Abhilfe:** Geben Sie `--kind=page` oder `--kind=lang` an. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | Der Filter enthält einen unbekannten Status. **Abhilfe:** Verwenden Sie einen Status aus `docara translations status`. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | Zielsprache und Ausgangssprache sind identisch. **Abhilfe:** Geben Sie eine andere Sprache an. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` und `authoring_locale` nennen verschiedene Sprachen. **Abhilfe:** Geben Sie in beiden Feldern die Sprache an, in der die Seiten geschrieben werden. |
 | `TRANSLATION_REVIEW_INVALID` | Die Prüfstufe ist weder `ai_verified` noch `human_reviewed`. **Abhilfe:** Geben Sie einen der beiden Werte an. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | Es wurde keine Auswahl für die Übernahme angegeben. **Abhilfe:** Geben Sie Schlüssel, ein Schlüsselpräfix oder einen Status an. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | Die Auswahl umfasst keine ungeprüften oder veralteten Übersetzungen. **Abhilfe:** Prüfen Sie die Auswahl. Möglicherweise wurden die Übersetzungen bereits übernommen. |

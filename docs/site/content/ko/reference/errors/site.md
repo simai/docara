@@ -48,6 +48,9 @@ description: "리디렉션, 언어, lang.json, 검색, 효과, 404 페이지, �
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | 대체 언어가 `locales`에 없습니다. `locales`에 추가하거나 `fallbacks`에서 빼세요. |
 | `LOCALE_FALLBACK_CYCLE` | `ko` → `en` → `ko`처럼 대체 언어가 순환합니다. 한 언어의 `fallbacks`를 비워 순환을 끊으세요. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | `default_locale`에 지정한 언어가 `locales`에 없습니다. 목록에 추가하거나 `default_locale`을 수정하세요. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | 기본 언어의 `state`가 `published`가 아닙니다. 기본 언어를 게시하거나 게시된 언어를 기본 언어로 지정하세요. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | `authoring_locale`에 지정한 언어가 `locales`에 없습니다. 목록에 추가하거나 `authoring_locale`을 수정하세요. |
+| `LOCALE_STATE_INVALID` | 언어의 `state` 값이 `planned`, `in_progress`, `published` 중 하나가 아닙니다. 이 값 중 하나를 지정하세요. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | `strategy: default_unprefixed`인데 기본 언어에 접두사가 있습니다. `public_prefix`를 생략하면 언어 코드가 접두사가 됩니다. 기본 언어에 `"public_prefix": ""`를 지정하세요. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | `root: default_locale`인데 기본 언어 페이지가 루트에서 열리지 않습니다. 기본 언어에 `"public_prefix": ""`를 지정하거나 `root: redirect`를 사용하세요. |
 | `LOCALE_PREFIX_REQUIRED` | `strategy: prefixed`인데 접두사가 없는 언어가 있습니다. 모든 언어에 `public_prefix`를 지정하세요. |
@@ -56,7 +59,7 @@ description: "리디렉션, 언어, lang.json, 검색, 효과, 404 페이지, �
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing`이 객체가 아니거나 알 수 없는 값이 있습니다. [언어 및 번역 설정](/ko/reference/docara-json/#언어-및-번역)과 비교하세요. |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | 기존 접두사 없는 주소에 리디렉션을 만들어야 하지만 그 주소를 페이지가 사용합니다. 페이지 이름을 변경하거나 `legacy_unprefixed_redirects`를 끄세요. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `strategy: prefixed` 없이 `legacy_unprefixed_redirects: true`를 사용했습니다. `prefixed`에서만 사용하거나 필드를 제거하세요. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` 값이 잘못됐습니다. `skip` 또는 `error`를 지정하세요. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` 값이 `skip`, `error`, `redirect` 중 하나가 아닙니다. 이 값 중 하나를 지정하세요. |
 | `LOCALE_PAGE_MISSING` | 한 언어에 페이지가 없는데 `missing_page_policy`가 `error`입니다. 메시지의 경로에 페이지를 만들거나 `missing_page_policy: skip`으로 설정하세요. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | 페이지가 모든 언어 디렉터리 밖에 있습니다. 해당 언어의 디렉터리로 옮기세요. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | 페이지나 섹션 설정의 `locale`이 디렉터리 언어와 다릅니다. `locale`을 제거하거나 수정하세요. |
@@ -90,6 +93,7 @@ description: "리디렉션, 언어, lang.json, 검색, 효과, 404 페이지, �
 | `TRANSLATION_KIND_INVALID` | `--kind` 값이 올바르지 않습니다. `--kind=page` 또는 `--kind=lang`을 사용하세요. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | 알 수 없는 상태로 필터링했습니다. `docara translations status` 출력에 있는 상태를 사용하세요. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | 번역 대상 언어가 원문 언어와 같습니다. 다른 언어를 지정하세요. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale`과 `authoring_locale`이 서로 다른 언어를 가리킵니다. 두 필드 모두에 페이지를 작성하는 언어를 지정하세요. |
 | `TRANSLATION_REVIEW_INVALID` | 검토 수준이 잘못됐습니다. `ai_verified` 또는 `human_reviewed`를 사용하세요. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | 승인할 번역을 지정하지 않았습니다. 키, 키 접두사 또는 상태를 지정하세요. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | 선택 범위에 검토 전이거나 오래된 번역이 없습니다. 선택 조건을 확인하세요. 이미 승인된 번역일 수 있습니다. |

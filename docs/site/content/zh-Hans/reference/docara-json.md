@@ -29,7 +29,7 @@ tags: [docara-json, 配置, 字段, 模式]
 
 详见[语言区域与路由](/zh-hans/authoring/multilingual-site/)。
 
-:::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
+:::schema_reference {schema=site scope=site fields=locale,default_locale,authoring_locale,locales,locale_routing,translation_tracking}
 :::
 
 ## 外观

@@ -276,6 +276,31 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 
 `missing_page_policy: "skip"` で `content/ar/guide/install.md` がなければ、アラビア語版のインストールページは生成されず、言語切り替えにも存在しない URL は出ません。全言語で同じ構成を必須にするには `"error"` を指定します。ビルドは不足するファイルの正確なパスを示して停止します。ロシア語の Markdown を暗黙の代替としてコピーしないでください。UI ラベルが `fallbacks` から取得された場合、レポートは取得元のロケールを別に表示し、そのロケール自身の訳は引き続き未翻訳とみなします。
 
+## 原稿言語、言語の状態、リダイレクト
+
+これらの設定は SIMAI 共通のローカライズ標準に従います。ページは一つの言語で執筆し、まず英語に翻訳します。読者が自分の言語のアドレスで別の言語の本文を目にすることはありません。
+
+```json
+{
+  "default_locale": "ru",
+  "authoring_locale": "ru",
+  "locales": {
+    "missing_page_policy": "redirect",
+    "ru": {"label": "Русский", "direction": "ltr", "content_root": "content/ru", "public_prefix": "ru"},
+    "en": {"label": "English", "direction": "ltr", "content_root": "content/en", "public_prefix": "en"},
+    "it": {"label": "Italiano", "direction": "ltr", "content_root": "content/it", "public_prefix": "it"},
+    "de": {"label": "Deutsch", "direction": "ltr", "content_root": "content/de", "public_prefix": "de", "state": "in_progress"}
+  }
+}
+```
+
+- `authoring_locale` はページを執筆する言語です。`default_locale` と異なっても構いません。原文に手を加えずに、既定言語を後から英語に切り替えられます。言語に独自の `fallbacks` がない場合、Docara がチェーンを自動で組み立てます。最初が英語、次が原稿言語です。例では、イタリア語のチェーンは `it → en → ru`、英語のチェーンは `en → ru` です。`translation_tracking` を有効にした場合、その `source_locale` は `authoring_locale` と一致する必要があります。
+- 言語の `state`：`published`（既定）は全員に公開されます。`in_progress` はプレビュー（`docara preview`）でのみページが生成され、通常のビルドには含まれません。`planned` はまったく生成されません。公開されていない言語は、言語切り替え、`hreflang`、サイトマップに表示されません。既定言語は常に公開されている必要があります。
+- `missing_page_policy: "redirect"`：公開済みの言語にページがない場合、そのアドレスはチェーン内でそのページを持つ最初の言語の同じページへ転送されます。例では `/it/guide/install/` は `/en/guide/install/` へ、英語版もなければ `/ru/guide/install/` へ転送されます。どの言語にもページがなければアドレスは作られず、サーバーは 404 ページを返します。
+- まだ公開されていない言語のアドレスは既定言語へ転送されます。例では `/de/guide/install/` は `/ru/guide/install/` へ転送されます。
+
+Docara は静的サイトを生成するため、リダイレクトは `<meta http-equiv="refresh">`、`noindex`、転送先ページへの canonical リンクを持つ小さな HTML ページです。その本文はアドレスの言語で書かれます。この方式はどの静的ホスティングでも動作します。302 応答はサーバー側で設定した場合にのみ使えます。リダイレクトはサイトマップと `hreflang` に含まれず、ビルドはすべてのリダイレクトの一覧をほかのビルドレポートと並べて `locale-routes.json` に書き出します。`locale_routing.root: "redirect"` を指定すると、サイトのルート `/` も同じ方法で既定言語へ転送されます。
+
 ## 多言語サイトの仕組み
 
 ### データの役割
@@ -338,7 +363,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 
 既存プロジェクトをすぐに移行する必要はありません。`strategy: "default_unprefixed"` は既定ロケールのプレフィックスを空にして、以前の Docara と同様にルートに公開します。`minimal` のひな形もこの方式です。両方式は同じ検証を受けますが、一つの構成内で規則を混在させることはできません。
 
-`locales.missing_page_policy: "skip"` は存在するページだけを公開します。`"error"` は各言語で同じアドレスの集合を要求し、不足すると `LOCALE_PAGE_MISSING` と該当パスを示して停止します。どちらも他言語からページ本文をコピーしません。
+`locales.missing_page_policy: "skip"` は存在するページだけを公開します。`"error"` は各言語で同じアドレスの集合を要求し、不足すると `LOCALE_PAGE_MISSING` と該当パスを示して停止します。`"redirect"` は不足するページのアドレスを代替言語へ転送します（[前述](#原稿言語-言語の状態-リダイレクト)を参照）。どのモードも他言語からページ本文をコピーしません。
 
 ### UI ラベルとフォールバック
 
@@ -355,6 +380,18 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 ### 翻訳ステータス
 
 `translation_tracking` は独立したレポート機能です。フォールバック、アドレス、`missing_page_policy` を変えず、`current`、`stale`、`missing`、`unverified`、`orphan`、`duplicate_key`、`structure_mismatch`、`excluded` を報告します。既定の `report` は報告のみです。`publish-current` の動作は[厳格モード](#publish-current-厳格モード)を参照してください。
+
+レポートには、翻訳ごとに SIMAI 標準のマークも表示されます。`translation_status` は `machine`（人が読んでいない翻訳）、`reviewed`（読んで `--review=human_reviewed` で承認済み）、`outdated`（承認後に原文が変わった）のいずれかで、`translated_at` は翻訳本文が現在の形で承認された日です。原文のフィンガープリントは `source_sha256` に保存されます。
+
+テキストレポートの冒頭には、言語ごとに 1 行が表示されます。
+
+```text
+ru       source 100%
+en       100%  outdated 3
+it        42%  missing 12  (in_progress)
+```
+
+`translations status --check` は CI に適しています。重複キー、原文のないページ、英訳のない UI 文字列があると、コマンドはエラーで終了します。未翻訳、古い翻訳、余分な翻訳はレポートに載りますが、リリースは止めません。
 
 ## 新しい言語を追加する
 

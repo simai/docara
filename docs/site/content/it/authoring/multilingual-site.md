@@ -276,6 +276,31 @@ Verifica il reindirizzamento da `/` e apri `/ru/`, `/en/` e `/ar/`. Nelle pagine
 
 Con `missing_page_policy: "skip"`, se manca `content/ar/guide/install.md`, la compilazione omette la pagina araba e il selettore di lingua non propone un URL inesistente. Per richiedere le stesse pagine in tutte le lingue scegli `"error"`: la compilazione si interromperà indicando il percorso atteso. Evita di copiare il Markdown russo per simulare una traduzione. Se una voce dell’interfaccia proviene da `fallbacks`, il report indica la lingua di riserva e continua a segnalare la traduzione propria come mancante.
 
+## Lingua di redazione, stato della lingua e reindirizzamenti
+
+Queste impostazioni seguono lo standard comune di localizzazione SIMAI: le pagine si scrivono in una sola lingua e si traducono prima in inglese, e chi legge non vede mai testo in un’altra lingua all’indirizzo della propria.
+
+```json
+{
+  "default_locale": "ru",
+  "authoring_locale": "ru",
+  "locales": {
+    "missing_page_policy": "redirect",
+    "ru": {"label": "Русский", "direction": "ltr", "content_root": "content/ru", "public_prefix": "ru"},
+    "en": {"label": "English", "direction": "ltr", "content_root": "content/en", "public_prefix": "en"},
+    "it": {"label": "Italiano", "direction": "ltr", "content_root": "content/it", "public_prefix": "it"},
+    "de": {"label": "Deutsch", "direction": "ltr", "content_root": "content/de", "public_prefix": "de", "state": "in_progress"}
+  }
+}
+```
+
+- `authoring_locale` è la lingua in cui si scrivono le pagine. Può differire da `default_locale`: in seguito la lingua predefinita può passare all’inglese senza toccare il sorgente. Se una lingua non ha un proprio elenco `fallbacks`, Docara costruisce la sequenza da sé: prima l’inglese, poi la lingua di redazione. Nell’esempio l’italiano ha la sequenza `it → en → ru` e l’inglese `en → ru`. Quando `translation_tracking` è attivo, il suo `source_locale` deve coincidere con `authoring_locale`.
+- `state` di una lingua: `published` (predefinito) significa che la lingua è visibile a tutti; `in_progress` significa che le sue pagine vengono compilate solo in anteprima (`docara preview`) e mancano nella compilazione normale; `planned` significa che la lingua non viene compilata affatto. Una lingua non pubblicata non compare nel selettore della lingua, in `hreflang` né nella sitemap. La lingua predefinita deve essere sempre pubblicata.
+- `missing_page_policy: "redirect"`: se in una lingua pubblicata manca una pagina, il suo indirizzo porta alla stessa pagina nella prima lingua della sequenza che la contiene. Nell’esempio `/it/guide/install/` porta a `/en/guide/install/` e, se manca anche la pagina inglese, a `/ru/guide/install/`. Se la pagina non esiste in nessuna lingua, l’indirizzo non esiste e il server risponde con la pagina 404.
+- Gli indirizzi di una lingua non ancora pubblicata portano alla lingua predefinita: nell’esempio `/de/guide/install/` porta a `/ru/guide/install/`.
+
+Docara genera un sito statico, quindi un reindirizzamento è una piccola pagina HTML con `<meta http-equiv="refresh">`, `noindex` e un link canonico alla pagina di destinazione. Il suo testo è nella lingua dell’indirizzo. Funziona su qualsiasi hosting statico; una risposta 302 è possibile solo se il server stesso è configurato per questo. I reindirizzamenti non compaiono nella sitemap né in `hreflang`, e la compilazione scrive l’elenco di tutti i reindirizzamenti in `locale-routes.json` accanto agli altri report. La radice del sito `/` porta allo stesso modo alla lingua predefinita quando è impostato `locale_routing.root: "redirect"`.
+
 ## Come sono organizzate le lingue
 
 ### Contenuti e configurazione
@@ -338,7 +363,7 @@ Con `locale_routing.strategy: "prefixed"` ogni lingua, inclusa quella predefinit
 
 I progetti esistenti possono mantenere la lingua predefinita alla radice con `strategy: "default_unprefixed"`, come nelle versioni precedenti di Docara. Anche il modello `minimal` usa questa modalità. La convalida accetta entrambe le strategie ma non consente di combinarne le regole nella stessa configurazione.
 
-Con `locales.missing_page_policy: "skip"` si pubblicano solo le pagine esistenti. Con `"error"` tutte le lingue devono avere gli stessi percorsi: se manca una pagina, la compilazione si interrompe con `LOCALE_PAGE_MISSING` e il percorso atteso. Nessuna delle due modalità copia il contenuto da un’altra lingua.
+Con `locales.missing_page_policy: "skip"` si pubblicano solo le pagine esistenti. Con `"error"` tutte le lingue devono avere gli stessi percorsi: se manca una pagina, la compilazione si interrompe con `LOCALE_PAGE_MISSING` e il percorso atteso. Con `"redirect"` l’indirizzo di una pagina mancante porta a una lingua di riserva (vedi [sopra](#lingua-di-redazione-stato-della-lingua-e-reindirizzamenti)). Nessuna modalità copia il contenuto da un’altra lingua.
 
 ### Testi dell’interfaccia e lingue di riserva
 
@@ -355,6 +380,18 @@ Se manca una pagina corrispondente in un’altra lingua, il selettore non propon
 ### Stati delle traduzioni
 
 `translation_tracking` segnala gli stati `current`, `stale`, `missing`, `unverified`, `orphan`, `duplicate_key`, `structure_mismatch` ed `excluded`. Le regole per lingue di riserva, URL e `missing_page_policy` sono indipendenti dal monitoraggio. La modalità predefinita `report` si limita a segnalare gli stati. Per il comportamento di pubblicazione vedi [Modalità rigorosa publish-current](#modalità-rigorosa-publish-current).
+
+Per ogni traduzione il report mostra anche i contrassegni dello standard SIMAI: `translation_status` vale `machine` (nessuna persona ha letto la traduzione), `reviewed` (letta e accettata con `--review=human_reviewed`) oppure `outdated` (il sorgente è cambiato dopo l’accettazione), mentre `translated_at` è il giorno in cui il testo della traduzione è stato accettato nella forma attuale. L’impronta del sorgente è conservata in `source_sha256`.
+
+Il report testuale inizia con una riga per lingua:
+
+```text
+ru       source 100%
+en       100%  outdated 3
+it        42%  missing 12  (in_progress)
+```
+
+`translations status --check` è adatto alla CI: il comando termina con un errore se c’è una chiave duplicata, una pagina senza sorgente o una stringa dell’interfaccia senza traduzione inglese. Le traduzioni mancanti, obsolete ed eccedenti finiscono nel report ma non bloccano un rilascio.
 
 ## Come aggiungere una lingua
 

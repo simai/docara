@@ -48,6 +48,9 @@ Los idiomas se declaran en `locales` y sus rutas en `locale_routing`. Consulta [
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | El idioma de respaldo no figura en `locales`. **Cómo resolverlo:** Añádelo a `locales` o retíralo de `fallbacks`. |
 | `LOCALE_FALLBACK_CYCLE` | Los idiomas de respaldo forman un ciclo, por ejemplo, `ru` → `en` → `ru`. **Cómo resolverlo:** Rompe el ciclo dejando vacío `fallbacks` en uno de los idiomas. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | El valor de `default_locale` no figura en `locales`. **Cómo resolverlo:** Añade ese idioma a `locales` o corrige `default_locale`. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | El idioma predeterminado tiene un `state` distinto de `published`. **Cómo resolverlo:** Publica el idioma predeterminado o elige como predeterminado un idioma publicado. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | El valor de `authoring_locale` no figura en `locales`. **Cómo resolverlo:** Añade ese idioma a `locales` o corrige `authoring_locale`. |
+| `LOCALE_STATE_INVALID` | El `state` de un idioma no es `planned`, `in_progress` ni `published`. **Cómo resolverlo:** Utiliza uno de estos valores. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | Con `strategy: default_unprefixed`, el idioma principal tiene un prefijo. Si no se especifica `public_prefix`, el código de idioma se utiliza como prefijo. **Cómo resolverlo:** Indica `"public_prefix": ""` en el idioma principal. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | Se ha configurado `root: default_locale`, pero el idioma principal no se abre en la raíz. **Cómo resolverlo:** Indica `"public_prefix": ""` para el idioma principal o utiliza `root: redirect`. |
 | `LOCALE_PREFIX_REQUIRED` | Con `strategy: prefixed`, hay un idioma sin prefijo. **Cómo resolverlo:** Define `public_prefix` para todos los idiomas. |
@@ -56,7 +59,7 @@ Los idiomas se declaran en `locales` y sus rutas en `locale_routing`. Consulta [
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | El valor de `locale_routing` no es un objeto o contiene un valor desconocido. **Cómo resolverlo:** Comprueba los campos en la [referencia de configuración](/es/reference/docara-json/#idiomas-y-traducciones). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | La dirección antigua sin prefijo que se quiere redirigir está ocupada por una página. **Cómo resolverlo:** Cambia el nombre de la página o desactiva `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | Se ha activado `legacy_unprefixed_redirects: true` sin `strategy: prefixed`. **Cómo resolverlo:** Activa estas redirecciones solo con `prefixed` o elimina el campo. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | El valor de `locales.missing_page_policy` es distinto de `skip` y `error`. **Cómo resolverlo:** Utiliza `skip` o `error`. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | El valor de `locales.missing_page_policy` es distinto de `skip`, `error` y `redirect`. **Cómo resolverlo:** Utiliza uno de estos valores. |
 | `LOCALE_PAGE_MISSING` | Falta una página en un idioma y `missing_page_policy` tiene el valor `error`. El mensaje indica la ruta esperada. **Cómo resolverlo:** Crea la página en esa ruta o configura `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | La página está fuera de los directorios de todos los idiomas. **Cómo resolverlo:** Muévela al directorio de su idioma. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | La opción `locale` de la página o de la sección no coincide con el idioma del directorio. **Cómo resolverlo:** Corrige `locale` o elimina el campo. |
@@ -90,6 +93,7 @@ Los comandos `docara translations` y la compilación emiten estos códigos cuand
 | `TRANSLATION_KIND_INVALID` | El valor de `--kind` es distinto de `page` y `lang`. **Cómo resolverlo:** Indica `--kind=page` o `--kind=lang`. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | El filtro incluye un estado desconocido. **Cómo resolverlo:** Usa uno de los estados que muestra `docara translations status`. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | El idioma de destino coincide con el del original. **Cómo resolverlo:** Indica otro idioma. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` y `authoring_locale` indican idiomas distintos. **Cómo resolverlo:** Indica en ambos campos el idioma en el que se escriben las páginas. |
 | `TRANSLATION_REVIEW_INVALID` | El nivel de revisión es distinto de `ai_verified` y `human_reviewed`. **Cómo resolverlo:** Indica uno de esos valores. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | No se han seleccionado las traducciones que se van a aceptar. **Cómo resolverlo:** Indica claves, un prefijo de clave o un estado. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | La selección no contiene traducciones pendientes de revisión ni obsoletas. **Cómo resolverlo:** Revisa los criterios de selección. Es posible que las traducciones ya estén aceptadas. |

@@ -276,6 +276,31 @@ Prüfen Sie die Weiterleitung von `/` und anschließend `/ru/`, `/en/` und `/ar/
 
 Fehlt bei `missing_page_policy: "skip"` die Datei `content/ar/guide/install.md`, entsteht keine arabische Installationsseite. Die Sprachumschaltung verweist auf keine erfundene URL. Soll der Seitenbestand in allen Sprachen übereinstimmen, wählen Sie `"error"`. Der Build nennt dann beim Abbruch den genauen erwarteten Pfad. Kopieren Sie kein russisches Markdown als versteckten Ersatz. Stammt ein Oberflächentext tatsächlich aus `fallbacks`, weist der Übersetzungsbericht dessen Herkunft gesondert aus. Die eigene Übersetzung gilt weiterhin als fehlend.
 
+## Quellsprache, Sprachstatus und Weiterleitungen
+
+Diese Einstellungen folgen dem gemeinsamen SIMAI-Lokalisierungsstandard: Seiten werden in einer Sprache geschrieben und zuerst ins Englische übersetzt. Unter der Adresse seiner eigenen Sprache sieht ein Leser nie Text in einer anderen Sprache.
+
+```json
+{
+  "default_locale": "ru",
+  "authoring_locale": "ru",
+  "locales": {
+    "missing_page_policy": "redirect",
+    "ru": {"label": "Русский", "direction": "ltr", "content_root": "content/ru", "public_prefix": "ru"},
+    "en": {"label": "English", "direction": "ltr", "content_root": "content/en", "public_prefix": "en"},
+    "it": {"label": "Italiano", "direction": "ltr", "content_root": "content/it", "public_prefix": "it"},
+    "de": {"label": "Deutsch", "direction": "ltr", "content_root": "content/de", "public_prefix": "de", "state": "in_progress"}
+  }
+}
+```
+
+- `authoring_locale` ist die Sprache, in der die Seiten geschrieben werden. Sie kann von `default_locale` abweichen: Die Standardsprache lässt sich später auf Englisch umstellen, ohne die Quelle anzufassen. Hat eine Sprache keine eigene `fallbacks`-Liste, bildet Docara die Kette selbst: zuerst Englisch, dann die Quellsprache. Im Beispiel hat Italienisch die Kette `it → en → ru`, Englisch die Kette `en → ru`. Ist `translation_tracking` aktiviert, muss dessen `source_locale` mit `authoring_locale` übereinstimmen.
+- `state` einer Sprache: `published` (Standard) bedeutet, dass alle die Sprache sehen. Bei `in_progress` werden ihre Seiten nur in der Vorschau (`docara preview`) gebaut und fehlen im regulären Build. Bei `planned` wird die Sprache gar nicht gebaut. Eine nicht veröffentlichte Sprache fehlt in der Sprachauswahl, in `hreflang` und in der Sitemap. Die Standardsprache muss immer veröffentlicht sein.
+- `missing_page_policy: "redirect"`: Fehlt einer veröffentlichten Sprache eine Seite, führt ihre Adresse zur selben Seite in der ersten Sprache der Kette, die diese Seite hat. Im Beispiel führt `/it/guide/install/` zu `/en/guide/install/` und, wenn es auch keine englische Seite gibt, zu `/ru/guide/install/`. Existiert die Seite in keiner Sprache, gibt es keine Adresse, und der Server antwortet mit der 404-Seite.
+- Adressen einer noch nicht veröffentlichten Sprache führen zur Standardsprache: Im Beispiel führt `/de/guide/install/` zu `/ru/guide/install/`.
+
+Docara baut eine statische Website. Eine Weiterleitung ist daher eine kleine HTML-Seite mit `<meta http-equiv="refresh">`, `noindex` und einem Canonical-Link auf die Zielseite. Ihr Text ist in der Sprache der Adresse verfasst. Das funktioniert auf jedem statischen Hosting; eine 302-Antwort ist nur möglich, wenn der Server selbst dafür eingerichtet ist. Weiterleitungen erscheinen weder in der Sitemap noch in `hreflang`. Der Build schreibt die Liste aller Weiterleitungen in `locale-routes.json` neben seine übrigen Berichte. Die Wurzel `/` führt auf dieselbe Weise zur Standardsprache, wenn `locale_routing.root: "redirect"` gesetzt ist.
+
 ## Aufbau der Sprachversionen
 
 ### Aufteilung der Daten
@@ -338,7 +363,7 @@ Der Schlüssel einer Locale ist ihr kanonisches BCP-47-Tag. `public_prefix` legt
 
 Bestehende Projekte müssen nicht sofort auf Präfixe umstellen. `strategy: "default_unprefixed"` lässt das Präfix der Standardsprache leer und veröffentlicht sie wie frühere Docara-Versionen unter der Wurzel. Auch die Vorlage `minimal` verwendet diesen Modus. Für beide Modi gilt dieselbe Prüfung, aber ihre Regeln dürfen in einer Konfiguration nicht vermischt werden.
 
-`locales.missing_page_policy: "skip"` veröffentlicht nur vorhandene Seiten. `"error"` verlangt für alle Locales denselben Bestand an Adressen und bricht andernfalls mit `LOCALE_PAGE_MISSING` und dem erwarteten Dateipfad ab. Keiner der Modi kopiert Seitentexte aus einer anderen Locale.
+`locales.missing_page_policy: "skip"` veröffentlicht nur vorhandene Seiten. `"error"` verlangt für alle Locales denselben Bestand an Adressen und bricht andernfalls mit `LOCALE_PAGE_MISSING` und dem erwarteten Dateipfad ab. `"redirect"` leitet die Adresse einer fehlenden Seite zu einer Fallback-Sprache weiter (siehe [oben](#quellsprache-sprachstatus-und-weiterleitungen)). Keiner der Modi kopiert Seitentexte aus einer anderen Locale.
 
 ### Oberflächentexte und Fallbacks
 
@@ -355,6 +380,18 @@ Fehlt eine entsprechende Seite in einem anderen Sprachbaum, bietet die Umschaltu
 ### Übersetzungsstatus
 
 `translation_tracking` ist eine unabhängige Berichtsfunktion. Sie ändert weder Fallbacks, Adressen noch `missing_page_policy`, sondern meldet `current`, `stale`, `missing`, `unverified`, `orphan`, `duplicate_key`, `structure_mismatch` und `excluded`. Der Standardmodus `report` meldet nur. Der Modus `publish-current` ist [weiter oben beschrieben](#strenger-modus-publish-current).
+
+Für jede Übersetzung zeigt der Bericht außerdem die Kennzeichen des SIMAI-Standards: `translation_status` ist `machine` (kein Mensch hat die Übersetzung gelesen), `reviewed` (gelesen und mit `--review=human_reviewed` übernommen) oder `outdated` (die Quelle hat sich nach der Übernahme geändert). `translated_at` ist der Tag, an dem der Übersetzungstext in seiner aktuellen Form übernommen wurde. Der Fingerabdruck der Quelle steht in `source_sha256`.
+
+Der Textbericht beginnt mit einer Zeile pro Sprache:
+
+```text
+ru       source 100%
+en       100%  outdated 3
+it        42%  missing 12  (in_progress)
+```
+
+`translations status --check` eignet sich für CI: Der Befehl endet mit einem Fehler, wenn ein doppelter Schlüssel, eine Seite ohne Quelle oder ein Oberflächentext ohne englische Übersetzung vorliegt. Fehlende, veraltete und überzählige Übersetzungen erscheinen im Bericht, stoppen aber kein Release.
 
 ## Eine weitere Sprache hinzufügen
 

@@ -98,6 +98,7 @@ php vendor/bin/docara upgrade --rollback=<id|latest> --json
 - يُعدّ `--dry-run` خطة متحققاً منها وغير قابلة للتعديل ويحفظها.
 - يطبق `--apply` الخطة ببصمة SHA-256 إذا لم تتغيّر المدخلات.
 - يستعيد `--rollback` الحالة السابقة لتحديث مطبّق باختيار معرّفه أو `latest`، دون اتصال بالشبكة.
+- مع `status`، ينهي `--check` الأمر بخطأ إذا وُجدت مشكلة توقف الإصدار (مفتاح مكرر، أو صفحة بلا مصدر، أو سلسلة واجهة بلا ترجمة إنجليزية)؛ وهو مخصص لبيئة CI.
 - يعرض `--json` النتيجة بصيغة JSON.
 
 يرفض الأمر الانتقال إلى إصدار رئيسي آخر والمراجع المتغيرة والخطط التي تقادمت. يعيد طلب إصدار رئيسي مختلف الرمز `MAJOR_UPGRADE_REQUIRED`. راجع [الانتقال من 2.x إلى 3.0](/ar/build/update/#الانتقال-من-2-x-إلى-3-0).
@@ -248,7 +249,7 @@ php vendor/bin/docara documentation accept \
 ## `translations`
 
 ```text
-php vendor/bin/docara translations status [--locale=ar] [--status=stale] [--kind=page|lang] [--json]
+php vendor/bin/docara translations status [--locale=ar] [--status=stale] [--kind=page|lang] [--check] [--json]
 php vendor/bin/docara translations accept --locale=ar --key=<key> --review=ai_verified --dry-run --json
 php vendor/bin/docara translations accept --locale=ar [--key=<key> ...] [--prefix=<prefix>] [--status=<status>] [--kind=page|lang] --dry-run --json
 php vendor/bin/docara translations accept --apply=<plan-sha256> --json

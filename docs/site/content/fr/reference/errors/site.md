@@ -48,6 +48,9 @@ Déclarez les langues dans `locales` et leurs routes dans `locale_routing`. Cons
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | La langue de repli manque dans `locales`. Ajoutez-la ou retirez-la de `fallbacks`. |
 | `LOCALE_FALLBACK_CYCLE` | Les langues de repli forment un cycle, par exemple `en` → `ru` → `en`. Interrompez le cycle en donnant à l’une d’elles une liste `fallbacks` vide. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | `default_locale` désigne une langue absente de `locales`. Ajoutez-la ou corrigez `default_locale`. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | La langue principale a un `state` autre que `published`. Publiez la langue principale ou choisissez une langue publiée comme langue principale. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | `authoring_locale` désigne une langue absente de `locales`. Ajoutez-la ou corrigez `authoring_locale`. |
+| `LOCALE_STATE_INVALID` | Le `state` d’une langue n’est ni `planned`, ni `in_progress`, ni `published`. Utilisez l’une de ces valeurs. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | Avec `strategy: default_unprefixed`, la langue par défaut possède un préfixe. Sans valeur explicite, `public_prefix` reprend le code de langue. Définissez `"public_prefix": ""` pour cette langue. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | Avec `root: default_locale`, la langue par défaut n’est pas accessible à la racine. Définissez `"public_prefix": ""` pour cette langue ou utilisez `root: redirect`. |
 | `LOCALE_PREFIX_REQUIRED` | La stratégie `prefixed` exige un préfixe pour chaque langue. Définissez le champ `public_prefix` manquant. |
@@ -56,7 +59,7 @@ Déclarez les langues dans `locales` et leurs routes dans `locale_routing`. Cons
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` n’est pas un objet ou contient une valeur inconnue. Consultez [Langues et traductions](/fr/reference/docara-json/#langues-et-traductions). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | Une page occupe une ancienne adresse sans préfixe qui devrait rediriger. Renommez-la ou désactivez `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `legacy_unprefixed_redirects: true` est défini sans `strategy: prefixed`. N’activez ces redirections qu’avec `prefixed`, ou retirez le champ. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | La valeur de `locales.missing_page_policy` est inconnue. Utilisez `skip` ou `error`. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | La valeur de `locales.missing_page_policy` n’est ni `skip`, ni `error`, ni `redirect`. Utilisez l’une de ces valeurs. |
 | `LOCALE_PAGE_MISSING` | Une langue n’a pas la page attendue et `missing_page_policy` vaut `error`. Créez la page au chemin indiqué dans le message ou utilisez `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | La page se trouve hors de tous les répertoires de langue. Déplacez-la dans le répertoire correspondant. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | La valeur de `locale` dans la configuration de la page ou de la section diffère de la langue du répertoire. Corrigez-la ou retirez-la. |
@@ -90,6 +93,7 @@ Ces codes proviennent des commandes `docara translations` ou de la compilation l
 | `TRANSLATION_KIND_INVALID` | La valeur de `--kind` est inconnue. Indiquez `--kind=page` ou `--kind=lang`. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | Le filtre contient un état inconnu. Utilisez un état affiché par `docara translations status`. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | La langue cible est identique à la langue source. Indiquez une autre langue cible. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` et `authoring_locale` désignent des langues différentes. Indiquez dans les deux champs la langue de rédaction des pages. |
 | `TRANSLATION_REVIEW_INVALID` | Le niveau de relecture est inconnu. Utilisez `ai_verified` ou `human_reviewed`. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | La commande ne précise aucune traduction à accepter. Indiquez des clés, un préfixe de clé ou un état. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | La sélection ne contient aucune traduction à vérifier ou à actualiser. Vérifiez la sélection, car les traductions sont peut-être déjà acceptées. |

@@ -248,7 +248,7 @@ php vendor/bin/docara documentation accept \
 ## `translations`
 
 ```text
-php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--json]
+php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--check] [--json]
 php vendor/bin/docara translations accept --locale=en --key=<key> --review=ai_verified --dry-run --json
 php vendor/bin/docara translations accept --locale=en [--key=<key> ...] [--prefix=<prefix>] [--status=<status>] [--kind=page|lang] --dry-run --json
 php vendor/bin/docara translations accept --apply=<plan-sha256> --json
@@ -265,6 +265,7 @@ php vendor/bin/docara translations accept --apply=<plan-sha256> --json
 - `--exclude-reason` — 언어와 키 조합을 의도적으로 제외합니다. 구체적인 사유를 작성해야 합니다.
 - `--dry-run` — 검토 가능한 승인 계획을 만듭니다.
 - `--apply` — 정확히 일치하는 SHA-256의 계획을 원자적으로 적용합니다.
+- `--check` — `status`에서 출시를 막는 문제(중복 키, 원본이 없는 페이지, 영어 번역이 없는 인터페이스 문구)가 있으면 오류로 종료합니다. CI용입니다.
 - `--json` — 결과를 JSON으로 출력합니다.
 
 `--prefix`나 `--status` 없이 `--key` 하나만 지정하면 단일 키 계획을 만듭니다. 이 계획에는 `--exclude-reason`을 사용할 수 있습니다. 여러 키, 접두사 또는 상태를 지정하면 집합 계획을 만듭니다. `accepted`에는 승인할 `unverified`, `stale` 항목이, `skipped`에는 다른 상태여서 변경하지 않을 항목이 들어갑니다.

@@ -248,7 +248,7 @@ php vendor/bin/docara documentation accept \
 ## `translations`
 
 ```text
-php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--json]
+php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--check] [--json]
 php vendor/bin/docara translations accept --locale=en --key=<key> --review=ai_verified --dry-run --json
 php vendor/bin/docara translations accept --locale=en [--key=<key> ...] [--prefix=<prefix>] [--status=<status>] [--kind=page|lang] --dry-run --json
 php vendor/bin/docara translations accept --apply=<plan-sha256> --json
@@ -265,6 +265,7 @@ Ações: `status` ou `accept`.
 - `--exclude-reason`: exclui um par idioma/chave de forma intencional. É preciso informar uma justificativa.
 - `--dry-run`: cria um plano de aceitação para revisão.
 - `--apply`: aplica de forma atômica o plano exato identificado pelo SHA-256.
+- `--check`: para `status`, termina com erro quando há um problema que impede o lançamento (chave duplicada, página sem origem, texto da interface sem tradução para o inglês). Para CI.
 - `--json`: apresenta o resultado em JSON.
 
 Um único `--key`, sem `--prefix` nem `--status`, cria o plano tradicional de uma chave, compatível com `--exclude-reason`. Várias chaves, um prefixo ou um estado geram um plano de conjunto. A lista `accepted` contém os itens `unverified` e `stale` que serão aceitos; `skipped` contém os itens selecionados em outros estados, que não serão alterados. Uma seleção vazia retorna `TRANSLATION_ACCEPT_SELECTION_EMPTY`.

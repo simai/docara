@@ -248,7 +248,7 @@ php vendor/bin/docara documentation accept \
 ## `translations`
 
 ```text
-php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--json]
+php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--check] [--json]
 php vendor/bin/docara translations accept --locale=en --key=<key> --review=ai_verified --dry-run --json
 php vendor/bin/docara translations accept --locale=en [--key=<key> ...] [--prefix=<prefix>] [--status=<status>] [--kind=page|lang] --dry-run --json
 php vendor/bin/docara translations accept --apply=<plan-sha256> --json
@@ -265,6 +265,7 @@ php vendor/bin/docara translations accept --apply=<plan-sha256> --json
 - `--exclude-reason` は言語とキーの組を意図的に除外します。具体的な理由が必須です。
 - `--dry-run` は検証可能な承認計画を作成します。
 - `--apply` は SHA-256 で指定した計画をアトミックに適用します。
+- `--check` は `status` 用です。リリースを止める問題（重複キー、原文のないページ、英訳のない UI 文字列）があるとエラーで終了します。CI 向けです。
 - `--json` は結果を JSON で出力します。
 
 `--prefix` と `--status` を使わずに `--key` を1つ指定すると、従来の単一キー用計画を生成します。この形式で `--exclude-reason` が使えます。キーを複数指定するか、プレフィックスや状態を指定すると一括計画になります。`accepted` には承認する `unverified` と `stale` の項目が入り、`skipped` には選択範囲内にあるほかの状態の項目が入り、変更されません。選択結果が空なら `TRANSLATION_ACCEPT_SELECTION_EMPTY` です。

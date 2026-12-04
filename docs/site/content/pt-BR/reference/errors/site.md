@@ -48,6 +48,9 @@ Configure os idiomas em `locales` e os endereços em `locale_routing`. Consulte 
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | O idioma de fallback não está em `locales`. **Como corrigir:** Adicione-o a `locales` ou remova-o de `fallbacks`. |
 | `LOCALE_FALLBACK_CYCLE` | Os idiomas formam um ciclo de fallback, como `ru` → `en` → `ru`. **Como corrigir:** Interrompa o ciclo deixando `fallbacks` vazio em um dos idiomas. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | O valor de `default_locale` não consta em `locales`. **Como corrigir:** Adicione o idioma a `locales` ou corrija `default_locale`. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | O idioma padrão tem `state` diferente de `published`. **Como corrigir:** Publique o idioma padrão ou torne padrão um idioma publicado. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | O valor de `authoring_locale` não consta em `locales`. **Como corrigir:** Adicione o idioma a `locales` ou corrija `authoring_locale`. |
+| `LOCALE_STATE_INVALID` | O `state` de um idioma não é `planned`, `in_progress` nem `published`. **Como corrigir:** Use um desses valores. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | Com `strategy: default_unprefixed`, o idioma padrão tem um prefixo. Quando `public_prefix` é omitido, o código do idioma vira o prefixo. **Como corrigir:** Defina `"public_prefix": ""` para o idioma padrão. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | Com `root: default_locale`, o idioma padrão não abre na raiz. **Como corrigir:** Defina `"public_prefix": ""` para o idioma padrão ou use `root: redirect`. |
 | `LOCALE_PREFIX_REQUIRED` | Com `strategy: prefixed`, um idioma está sem prefixo. **Como corrigir:** Defina `public_prefix` para cada idioma. |
@@ -56,7 +59,7 @@ Configure os idiomas em `locales` e os endereços em `locale_routing`. Consulte 
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | O valor de `locale_routing` não é um objeto ou contém um valor desconhecido. **Como corrigir:** Compare os campos com as [configurações do site](/pt-br/reference/docara-json/#idiomas-e-traduções). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | Uma página ocupa o endereço antigo sem prefixo que deveria redirecionar. **Como corrigir:** Renomeie a página ou desative `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | A opção `legacy_unprefixed_redirects: true` está ativa sem `strategy: prefixed`. **Como corrigir:** Use esses redirecionamentos somente com `prefixed` ou remova o campo. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | O valor de `locales.missing_page_policy` é inválido. **Como corrigir:** Use `skip` ou `error`. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | O valor de `locales.missing_page_policy` não é `skip`, `error` nem `redirect`. **Como corrigir:** Use um desses valores. |
 | `LOCALE_PAGE_MISSING` | Falta a página em um idioma e `missing_page_policy` está definido como `error`. A mensagem mostra o caminho esperado. **Como corrigir:** Crie a página nesse caminho ou use `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | A página está fora dos diretórios de todos os idiomas. **Como corrigir:** Mova-a para o diretório do idioma. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | O campo `locale` nas configurações da página ou seção diverge do idioma do diretório. **Como corrigir:** Remova ou corrija `locale`. |
@@ -90,6 +93,7 @@ Os comandos `docara translations` e a compilação emitem estes códigos quando 
 | `TRANSLATION_KIND_INVALID` | O valor de `--kind` é inválido. **Como corrigir:** Use `--kind=page` ou `--kind=lang`. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | O filtro especifica um status desconhecido. **Como corrigir:** Use os valores exibidos por `docara translations status`. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | O idioma de destino é igual ao de origem. **Como corrigir:** Escolha outro idioma. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` e `authoring_locale` indicam idiomas diferentes. **Como corrigir:** Informe nos dois campos o idioma em que as páginas são escritas. |
 | `TRANSLATION_REVIEW_INVALID` | O nível de revisão deve ser `ai_verified` ou `human_reviewed`. **Como corrigir:** Use um desses dois valores. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | O comando não informa quais traduções aceitar. **Como corrigir:** Indique as chaves, um prefixo de chave ou um status. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | A seleção não contém traduções pendentes de revisão ou desatualizadas. **Como corrigir:** Confira a seleção. As traduções podem já ter sido aceitas. |

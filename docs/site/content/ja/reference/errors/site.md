@@ -48,6 +48,9 @@ description: "サイト設定に関するエラーコードと対処方法。リ
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | フォールバック言語が `locales` にありません。 **対処方法:** `locales` に追加するか、`fallbacks` から削除してください。 |
 | `LOCALE_FALLBACK_CYCLE` | `ru` → `en` → `ru` のようにフォールバック先が循環しています。 **対処方法:** いずれかの言語の `fallbacks` を空にして循環を解消してください。 |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | `default_locale` が `locales` にありません。 **対処方法:** 言語を `locales` に追加するか、`default_locale` を修正してください。 |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | 既定言語の `state` が `published` ではありません。 **対処方法:** 既定言語を公開するか、公開済みの言語を既定にしてください。 |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | `authoring_locale` が `locales` にありません。 **対処方法:** 言語を `locales` に追加するか、`authoring_locale` を修正してください。 |
+| `LOCALE_STATE_INVALID` | 言語の `state` が `planned`、`in_progress`、`published` のいずれでもありません。 **対処方法:** これらのいずれかの値を指定してください。 |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | `strategy: default_unprefixed` で既定言語にプレフィックスがあります。`public_prefix` を明示しなければ言語コードがプレフィックスになります。 **対処方法:** 既定言語に `"public_prefix": ""` を設定してください。 |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | `root: default_locale` なのに既定言語がルートから開きません。 **対処方法:** 既定言語に `"public_prefix": ""` を設定するか、`root: redirect` を使ってください。 |
 | `LOCALE_PREFIX_REQUIRED` | `strategy: prefixed` なのにプレフィックスのない言語があります。 **対処方法:** すべての言語に `public_prefix` を設定してください。 |
@@ -56,7 +59,7 @@ description: "サイト設定に関するエラーコードと対処方法。リ
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` がオブジェクトではないか、未知の値を含んでいます。 **対処方法:** [サイト設定](/ja/reference/docara-json/#言語と翻訳)と照合してください。 |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | 転送元にするプレフィックスなしの旧 URL が既存ページと重複しています。 **対処方法:** ページを改名するか、`legacy_unprefixed_redirects` を無効にしてください。 |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `strategy: prefixed` がない状態で `legacy_unprefixed_redirects: true` が指定されています。 **対処方法:** これらのリダイレクトは `prefixed` でのみ有効にするか、フィールドを削除してください。 |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` が `skip` または `error` ではありません。 **対処方法:** `skip` または `error` を指定してください。 |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` が `skip`、`error`、`redirect` のいずれでもありません。 **対処方法:** これらのいずれかの値を指定してください。 |
 | `LOCALE_PAGE_MISSING` | ある言語にページがなく、`missing_page_policy` が `error` になっています。メッセージに想定パスが表示されます。 **対処方法:** そのパスにページを作成するか、`missing_page_policy: skip` を指定してください。 |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | ページがすべての言語ディレクトリの外にあります。 **対処方法:** 該当言語のディレクトリに移動してください。 |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | ページまたはセクション設定の `locale` とディレクトリの言語が異なります。 **対処方法:** `locale` を削除するか修正してください。 |
@@ -90,6 +93,7 @@ description: "サイト設定に関するエラーコードと対処方法。リ
 | `TRANSLATION_KIND_INVALID` | `--kind` が `page` または `lang` ではありません。 **対処方法:** `--kind=page` または `--kind=lang` を指定してください。 |
 | `TRANSLATION_STATUS_FILTER_INVALID` | 絞り込み条件に未知の状態が含まれます。 **対処方法:** `docara translations status` に表示される状態を使ってください。 |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | 翻訳先の言語と原文の言語が同じです。 **対処方法:** 別の言語を指定してください。 |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` と `authoring_locale` が異なる言語を指しています。 **対処方法:** 両方のフィールドに、ページを執筆する言語を指定してください。 |
 | `TRANSLATION_REVIEW_INVALID` | レビュー水準が `ai_verified` または `human_reviewed` ではありません。 **対処方法:** いずれかの値を指定してください。 |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | 承認する翻訳が指定されていません。 **対処方法:** キー、キープレフィックス、状態のいずれかを指定してください。 |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | 選択範囲に未確認または古くなった翻訳がありません。 **対処方法:** 条件を確認してください。すでに承認されている可能性があります。 |

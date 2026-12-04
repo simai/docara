@@ -17,9 +17,9 @@ description: "أضف مكوّنًا تفاعليًا إلى موقعك بوضع 
 :::code {src="../../../smart/project.install-builder/manifest.json" lang=json highlight="18-32"}
 :::
 
-### view/ar.json
+### view/default.json
 
-:::code {src="../../../smart/project.install-builder/view/ar.json" lang=json}
+:::code {src="../../../smart/project.install-builder/view/default.json" lang=json}
 :::
 
 ### template/default.php
@@ -35,7 +35,7 @@ description: "أضف مكوّنًا تفاعليًا إلى موقعك بوضع 
 1. لكل مكوّن مجلد داخل `smart/` يحمل اسمًا بالصيغة `project.name`.
 2. يصف `manifest.json` معاملات المكوّن (`props`)، والمواضع المتاحة للعناصر المتداخلة (`slots`)، وملفات الأنماط والبرامج النصية.
 3. يجمع `view/default.json` المكوّن من عناصر SIMAI Framework الجاهزة، ومنها القوائم المنسدلة `ui.dropdown` وحقول الإدخال `ui.input` ومربعات الاختيار
-   `ui.checkbox`. توجد التسميات العربية في الملف المجاور `view/ar.json`، وتختاره الصفحة العربية باستخدام `"view":"ar"`.
+   `ui.checkbox`. توجد التسميات العربية في الملف المجاور `view/default.json`، وتختاره الصفحة العربية باستخدام `"view":"ar"`.
 4. يحتوي `template/default.php` على بنية HTML التي ينشئها Docara عند البناء. يضيف البرنامج النصي من `assets/` التفاعل في المتصفح.
 
 تستدعي الصفحة مكوّن المشروع بالطريقة نفسها التي تستدعي بها مكوّنات SIMAI Framework:

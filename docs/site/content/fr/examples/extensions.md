@@ -17,9 +17,9 @@ Pour compléter les blocs intégrés, vous pouvez ajouter vos propres composants
 :::code {src="../../../smart/project.install-builder/manifest.json" lang=json highlight="18-32"}
 :::
 
-### view/fr.json
+### view/default.json
 
-:::code {src="../../../smart/project.install-builder/view/fr.json" lang=json}
+:::code {src="../../../smart/project.install-builder/view/default.json" lang=json}
 :::
 
 ### template/default.php

@@ -248,7 +248,7 @@ php vendor/bin/docara documentation accept \
 ## `translations`
 
 ```text
-php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--json]
+php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--check] [--json]
 php vendor/bin/docara translations accept --locale=en --key=<key> --review=ai_verified --dry-run --json
 php vendor/bin/docara translations accept --locale=en [--key=<key> ...] [--prefix=<prefix>] [--status=<status>] [--kind=page|lang] --dry-run --json
 php vendor/bin/docara translations accept --apply=<plan-sha256> --json
@@ -265,6 +265,7 @@ Aktion: `status` oder `accept`.
 - `--exclude-reason` schließt eine Kombination aus Sprache und Schlüssel ausdrücklich aus und erfordert immer eine aussagekräftige Begründung.
 - `--dry-run` erstellt einen prüfbaren Plan für die Übernahme.
 - `--apply` wendet den exakten Plan anhand seiner SHA-256-Prüfsumme atomar an.
+- `--check` beendet `status` mit einem Fehler, wenn ein Problem ein Release verhindert (doppelter Schlüssel, Seite ohne Quelle, Oberflächentext ohne englische Übersetzung); für CI gedacht.
 - `--json` gibt das Ergebnis als JSON aus.
 
 Ein einzelner `--key` ohne `--prefix` und `--status` erzeugt wie bisher einen Plan für einen Schlüssel. Dafür lässt sich `--exclude-reason` verwenden. Mehrere Schlüssel, ein Präfix oder ein Status erzeugen einen Sammelplan: `accepted` enthält die zu übernehmenden Einträge im Status `unverified` oder `stale`, `skipped` die unveränderten Einträge der Auswahl mit anderem Status. Eine leere Auswahl führt zu `TRANSLATION_ACCEPT_SELECTION_EMPTY`.

@@ -29,7 +29,7 @@ Consulta [Indirizzo del sito e motori di ricerca](/it/settings/site-address/).
 
 Consulta [Lingue e percorsi del sito multilingue](/it/authoring/multilingual-site/).
 
-:::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
+:::schema_reference {schema=site scope=site fields=locale,default_locale,authoring_locale,locales,locale_routing,translation_tracking}
 :::
 
 ## Aspetto

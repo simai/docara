@@ -29,7 +29,7 @@ tags: [docara-json, إعدادات, حقول, مخطط]
 
 يشرح [دليل المواقع متعددة اللغات](/ar/authoring/multilingual-site/) كيفية تعريف اللغات وتوجيه عناوين الصفحات.
 
-:::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
+:::schema_reference {schema=site scope=site fields=locale,default_locale,authoring_locale,locales,locale_routing,translation_tracking}
 :::
 
 ## المظهر

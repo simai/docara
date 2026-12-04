@@ -29,7 +29,7 @@ tags: [docara-json, 설정, 필드, 스키마]
 
 [다국어 사이트](/ko/authoring/multilingual-site/)에서 언어와 경로 설정을 확인하세요.
 
-:::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
+:::schema_reference {schema=site scope=site fields=locale,default_locale,authoring_locale,locales,locale_routing,translation_tracking}
 :::
 
 ## 화면 구성

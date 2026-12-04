@@ -48,6 +48,9 @@ Definisci le lingue in `locales` e i relativi indirizzi in `locale_routing`. Con
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | La lingua di riserva non è in `locales`. Aggiungila o rimuovila da `fallbacks`. |
 | `LOCALE_FALLBACK_CYCLE` | Le lingue di riserva formano un ciclo, per esempio `en` → `it` → `en`. Interrompilo lasciando vuoto `fallbacks` per una lingua. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | `default_locale` non è dichiarata. Aggiungila in `locales` o correggi `default_locale`. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | La lingua predefinita ha uno `state` diverso da `published`. Pubblica la lingua predefinita o rendi predefinita una lingua pubblicata. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | `authoring_locale` non è dichiarata in `locales`. Aggiungi quella lingua in `locales` o correggi `authoring_locale`. |
+| `LOCALE_STATE_INVALID` | Lo `state` di una lingua non è `planned`, `in_progress` o `published`. Specifica uno di questi valori. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | Con `strategy: default_unprefixed` la lingua principale ha un prefisso. Senza `public_prefix` esplicito viene usato il codice lingua. Imposta `"public_prefix": ""` per la lingua principale. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | Con `root: default_locale` la lingua principale non è accessibile dalla radice. Usa `"public_prefix": ""` per questa lingua o `root: redirect`. |
 | `LOCALE_PREFIX_REQUIRED` | Con `strategy: prefixed` manca il prefisso di una lingua. Imposta `public_prefix` per ogni lingua. |
@@ -56,7 +59,7 @@ Definisci le lingue in `locales` e i relativi indirizzi in `locale_routing`. Con
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` non è un oggetto o ha un valore sconosciuto. Confronta i campi con le [impostazioni del sito](/it/reference/docara-json/#lingue-e-traduzioni). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | Una pagina occupa un vecchio indirizzo senza prefisso per cui serve il reindirizzamento. Rinomina la pagina o disattiva `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | Hai attivato `legacy_unprefixed_redirects: true` senza `strategy: prefixed`. Usalo solo con `prefixed` o elimina il campo. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` deve essere `skip` o `error`. Specifica uno di questi valori. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` deve essere `skip`, `error` o `redirect`. Specifica uno di questi valori. |
 | `LOCALE_PAGE_MISSING` | Manca una pagina in una lingua e `missing_page_policy` è `error`. Creala nel percorso indicato dal messaggio o imposta `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | La pagina è fuori dalle directory delle lingue. Spostala nella directory della sua lingua. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | `locale` nelle impostazioni della pagina o della sezione non corrisponde alla directory. Rimuovi o correggi `locale`. |
@@ -90,6 +93,7 @@ Questi codici provengono da `docara translations` e dalla build con `translation
 | `TRANSLATION_KIND_INVALID` | `--kind` deve essere `page` o `lang`. Usa `--kind=page` o `--kind=lang`. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | Il filtro contiene uno stato sconosciuto. Usa gli stati restituiti da `docara translations status`. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | La lingua della traduzione coincide con quella sorgente. Specifica una lingua diversa. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` e `authoring_locale` indicano lingue diverse. In entrambi i campi specifica la lingua in cui si scrivono le pagine. |
 | `TRANSLATION_REVIEW_INVALID` | Il livello di revisione non è valido. Usa `ai_verified` o `human_reviewed`. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | Non hai selezionato le traduzioni da accettare. Specifica chiavi, prefisso o stato. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | La selezione non contiene traduzioni non verificate o obsolete. Verifica i filtri: le traduzioni potrebbero essere già accettate. |

@@ -248,7 +248,7 @@ php vendor/bin/docara documentation accept \
 ## `translations`
 
 ```text
-php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--json]
+php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--check] [--json]
 php vendor/bin/docara translations accept --locale=en --key=<key> --review=ai_verified --dry-run --json
 php vendor/bin/docara translations accept --locale=en [--key=<key> ...] [--prefix=<prefix>] [--status=<status>] [--kind=page|lang] --dry-run --json
 php vendor/bin/docara translations accept --apply=<plan-sha256> --json
@@ -265,6 +265,7 @@ php vendor/bin/docara translations accept --apply=<plan-sha256> --json
 - `--exclude-reason` 有意排除指定的语言区域与键组合；必须明确说明原因；
 - `--dry-run` — 生成可验证的构建计划；
 - `--apply` — 原子性地应用精确的 SHA-256 计划；
+- `--check` — 用于 `status`：当存在阻止发布的问题（重复键、缺少源页面的页面、缺少英语译文的界面文案）时以错误退出；适用于 CI；
 - `--json` — 以 JSON 格式输出结果。
 
 一个 `--key` 没有 `--prefix` 和 `--status` 会生成单个键的旧计划（可配合 `--exclude-reason` 使用）。多个键、前缀或状态会生成集合计划：在 `accepted` 中是被接受的 `unverified` 和 `stale` 项，在 `skipped` 中是其他状态的采样项，其状态未发生变更。空采样将导致错误 `TRANSLATION_ACCEPT_SELECTION_EMPTY`。

@@ -276,6 +276,31 @@ Vérifiez la redirection depuis `/`, puis les adresses `/ru/`, `/en/` et `/ar/`.
 
 Avec `missing_page_policy: "skip"`, si `content/ar/guide/install.md` est absent, la page d’installation en arabe n’est pas générée et le sélecteur ne propose pas d’adresse inexistante. Pour exiger la même structure dans toutes les langues, choisissez `"error"`. La compilation s’arrête alors en indiquant le chemin attendu. Évitez de copier le Markdown russe pour remplacer discrètement une page absente. Lorsqu’un libellé d’interface provient de `fallbacks`, le rapport précise la langue de repli et compte toujours la traduction locale comme manquante.
 
+## Langue de rédaction, état de la langue et redirection
+
+Ces paramètres suivent la norme de localisation commune de SIMAI : les pages sont rédigées dans une seule langue et traduites d’abord en anglais, et un lecteur ne voit jamais de texte dans une autre langue à l’adresse de sa propre langue.
+
+```json
+{
+  "default_locale": "ru",
+  "authoring_locale": "ru",
+  "locales": {
+    "missing_page_policy": "redirect",
+    "ru": {"label": "Русский", "direction": "ltr", "content_root": "content/ru", "public_prefix": "ru"},
+    "en": {"label": "English", "direction": "ltr", "content_root": "content/en", "public_prefix": "en"},
+    "it": {"label": "Italiano", "direction": "ltr", "content_root": "content/it", "public_prefix": "it"},
+    "de": {"label": "Deutsch", "direction": "ltr", "content_root": "content/de", "public_prefix": "de", "state": "in_progress"}
+  }
+}
+```
+
+- `authoring_locale` est la langue dans laquelle les pages sont rédigées. Elle peut différer de `default_locale` : la langue principale pourra plus tard passer à l’anglais sans toucher à la source. Lorsqu’une langue n’a pas sa propre liste `fallbacks`, Docara construit la chaîne lui-même : d’abord l’anglais, puis la langue de rédaction. Dans l’exemple, l’italien a la chaîne `it → en → ru` et l’anglais `en → ru`. Si `translation_tracking` est activé, son `source_locale` doit correspondre à `authoring_locale`.
+- `state` d’une langue : `published` (par défaut) signifie que la langue est visible par tous ; avec `in_progress`, ses pages ne sont générées que dans l’aperçu (`docara preview`) et sont absentes d’une compilation ordinaire ; avec `planned`, la langue n’est pas générée du tout. Une langue non publiée n’apparaît ni dans le sélecteur de langue, ni dans `hreflang`, ni dans le plan du site. La langue principale doit toujours être publiée.
+- `missing_page_policy: "redirect"` : si une page manque dans une langue publiée, son adresse mène à la même page dans la première langue de la chaîne qui la possède. Dans l’exemple, `/it/guide/install/` mène à `/en/guide/install/` et, en l’absence de page anglaise, à `/ru/guide/install/`. Si la page n’existe dans aucune langue, l’adresse n’existe pas et le serveur répond avec la page 404.
+- Les adresses d’une langue pas encore publiée mènent à la langue principale : dans l’exemple, `/de/guide/install/` mène à `/ru/guide/install/`.
+
+Docara génère un site statique : une redirection est donc une petite page HTML avec `<meta http-equiv="refresh">`, `noindex` et un lien canonique vers la page cible. Son texte est rédigé dans la langue de l’adresse. Cela fonctionne sur n’importe quel hébergement statique ; une réponse 302 n’est possible que si le serveur lui-même est configuré pour cela. Les redirections n’apparaissent ni dans le plan du site ni dans `hreflang`, et la compilation enregistre la liste de toutes les redirections dans `locale-routes.json`, à côté de ses autres rapports. La racine du site `/` mène de la même manière à la langue principale lorsque `locale_routing.root: "redirect"` est défini.
+
 ## Fonctionnement des langues
 
 ### Répartition des données
@@ -338,7 +363,7 @@ L’option `locale_routing.strategy: "prefixed"` active des adresses symétrique
 
 Les projets existants peuvent conserver leurs adresses. Le mode `strategy: "default_unprefixed"` garde vide le préfixe de la langue principale et la publie à la racine, comme les versions précédentes de Docara. Le modèle initial `minimal` l’utilise également. Les deux modes sont soumis à la même vérification, mais leurs règles ne peuvent pas coexister dans une configuration.
 
-Avec `locales.missing_page_policy: "skip"`, seules les pages présentes sont publiées. La valeur `"error"` exige les mêmes adresses pour toutes les langues. S’il en manque une, la compilation s’arrête avec `LOCALE_PAGE_MISSING` et le chemin attendu. Aucun des deux modes ne copie le texte d’une autre langue.
+Avec `locales.missing_page_policy: "skip"`, seules les pages présentes sont publiées. La valeur `"error"` exige les mêmes adresses pour toutes les langues. S’il en manque une, la compilation s’arrête avec `LOCALE_PAGE_MISSING` et le chemin attendu. La valeur `"redirect"` envoie l’adresse d’une page manquante vers une langue de repli (voir [plus haut](#langue-de-rédaction-état-de-la-langue-et-redirection)). Aucun mode ne copie le texte d’une autre langue.
 
 ### Textes d’interface et langues de repli
 
@@ -355,6 +380,18 @@ Si une page n’a pas d’équivalent dans une autre arborescence, le sélecteur
 ### États de traduction
 
 Le suivi `translation_tracking` produit un rapport distinct et conserve les règles de repli, les adresses et `missing_page_policy`. Les états sont `current`, `stale`, `missing`, `unverified`, `orphan`, `duplicate_key`, `structure_mismatch` et `excluded`. Le mode par défaut `report` se limite à les signaler. Le mode `publish-current` est décrit [plus haut](#mode-strict-publish-current).
+
+Pour chaque traduction, le rapport indique aussi les marques de la norme SIMAI : `translation_status` vaut `machine` (aucune personne n’a relu la traduction), `reviewed` (relue et acceptée avec `--review=human_reviewed`) ou `outdated` (la source a changé après l’acceptation), et `translated_at` est le jour où le texte de la traduction a été accepté sous sa forme actuelle. L’empreinte de la source est conservée dans `source_sha256`.
+
+Le rapport texte commence par une ligne par langue :
+
+```text
+ru       source 100%
+en       100%  outdated 3
+it        42%  missing 12  (in_progress)
+```
+
+`translations status --check` convient à l’intégration continue : la commande se termine en erreur s’il existe une clé en double, une page sans source ou une chaîne d’interface sans traduction anglaise. Les traductions manquantes, obsolètes et superflues figurent dans le rapport, mais n’arrêtent pas une publication.
 
 ## Ajouter une langue
 

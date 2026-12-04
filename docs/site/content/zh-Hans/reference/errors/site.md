@@ -48,6 +48,9 @@ description: "网站设置错误码：重定向、语言、lang.json、搜索、
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | 缺少备用语言在 `locales` 中。**处理方法：** 在 `locales` 中添加它，或从 `fallbacks` 中移除。 |
 | `LOCALE_FALLBACK_CYCLE` | 语言相互引用形成循环，例如 `ru` → `en` → `ru`。**处理方法：** 打破循环：其中一个语言的 `fallbacks` 必须为空。 |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | `default_locale` 不存在于 `locales` 中。**处理方法：** 在 `locales` 中添加该语言，或修正 `default_locale`。 |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | 默认语言的 `state` 不是 `published`。**处理方法：** 发布默认语言，或将一种已发布的语言设为默认语言。 |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | `authoring_locale` 不存在于 `locales` 中。**处理方法：** 在 `locales` 中添加该语言，或修正 `authoring_locale`。 |
+| `LOCALE_STATE_INVALID` | 语言的 `state` 不是 `planned`、`in_progress` 或 `published`。**处理方法：** 请指定其中一个值。 |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | 在 `strategy: default_unprefixed` 情况下，主语言具有前缀。若未明确指定 `public_prefix`，则前缀将变为语言代码。**处理方法：** 在主语言中指定 `"public_prefix": ""`。 |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | `root: default_locale`，但主要语言并未从根路径打开。**处理方法：** 为主要语言指定 `"public_prefix": ""` 或 `root: redirect`。 |
 | `LOCALE_PREFIX_REQUIRED` | 在 `strategy: prefixed` 情况下，语言没有前缀。**处理方法：** 为每种语言指定 `public_prefix`。 |
@@ -56,7 +59,7 @@ description: "网站设置错误码：重定向、语言、lang.json、搜索、
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` 未填写为对象或包含未知值。**处理方法：** 检查字段与[站点设置](/zh-hans/reference/docara-json/#语言与翻译)。 |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | 旧地址（无前缀），需设置重定向，但该地址已被页面占用。**处理方法：** 重命名该页面，或关闭 `legacy_unprefixed_redirects`。 |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `legacy_unprefixed_redirects: true` 且未设置 `strategy: prefixed`。**处理方法：** 仅在使用 `prefixed` 时启用这些重定向，或删除该字段。 |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` 不等于 `skip` 或 `error`。**处理方法：** 请指定 `skip` 或 `error`。 |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` 不是 `skip`、`error` 或 `redirect`。**处理方法：** 请指定其中一个值。 |
 | `LOCALE_PAGE_MISSING` | 该语言下无页面，且 `missing_page_policy` 为 `error`。消息中包含预期路径。**处理方法：** 按此路径创建页面，或设置为 `missing_page_policy: skip`。 |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | 该页面位于所有语言目录之外。**处理方法：** 将页面移动到语言目录中。 |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | 页面或分区的设置中 `locale` 与目录语言不匹配。**处理方法：** 删除 `locale` 或更正它。 |
@@ -90,6 +93,7 @@ description: "网站设置错误码：重定向、语言、lang.json、搜索、
 | `TRANSLATION_KIND_INVALID` | `--kind` 不等于 `page` 或 `lang`。**处理方法：** 请指定 `--kind=page` 或 `--kind=lang`。 |
 | `TRANSLATION_STATUS_FILTER_INVALID` | 过滤器中的未知状态。**处理方法：** 使用 `docara translations status` 的输出中的状态。 |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | 语言翻译与原文一致。**处理方法：** 请选择另一种语言。 |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` 与 `authoring_locale` 指定了不同的语言。**处理方法：** 在两个字段中都填写撰写页面所用的语言。 |
 | `TRANSLATION_REVIEW_INVALID` | 检查级别不等于 `ai_verified` 或 `human_reviewed`。**处理方法：** 请选择其中一个值。 |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | 未指定要采用哪些翻译。**处理方法：** 请说明键名、键的前缀或状态。 |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | 未找到任何未审核或过时的翻译。**处理方法：** 请检查选择：可能翻译已通过审核。 |

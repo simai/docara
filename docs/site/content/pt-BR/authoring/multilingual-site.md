@@ -276,6 +276,31 @@ Verifique o redirecionamento de `/` e depois `/ru/`, `/en/` e `/ar/`. Nas págin
 
 Com `missing_page_policy: "skip"`, se `content/ar/guide/install.md` estiver ausente, a página de instalação em árabe será omitida e o seletor de idioma não apontará para uma URL inexistente. Para exigir simetria, escolha `"error"`. A compilação indicará o caminho exato do arquivo que falta. Evite copiar Markdown em russo como substituto oculto da tradução. Quando um texto da interface vier de `fallbacks`, o relatório indicará a localidade usada como alternativa e continuará a marcar como ausente a tradução própria.
 
+## Idioma de autoria, estado do idioma e redirecionamentos
+
+Essas configurações seguem o padrão comum de localização da SIMAI: as páginas são escritas em um único idioma e traduzidas primeiro para o inglês, e o leitor nunca vê texto em outro idioma no endereço do seu próprio idioma.
+
+```json
+{
+  "default_locale": "ru",
+  "authoring_locale": "ru",
+  "locales": {
+    "missing_page_policy": "redirect",
+    "ru": {"label": "Русский", "direction": "ltr", "content_root": "content/ru", "public_prefix": "ru"},
+    "en": {"label": "English", "direction": "ltr", "content_root": "content/en", "public_prefix": "en"},
+    "it": {"label": "Italiano", "direction": "ltr", "content_root": "content/it", "public_prefix": "it"},
+    "de": {"label": "Deutsch", "direction": "ltr", "content_root": "content/de", "public_prefix": "de", "state": "in_progress"}
+  }
+}
+```
+
+- `authoring_locale` é o idioma em que as páginas são escritas. Ele pode ser diferente de `default_locale`: mais tarde, o idioma principal pode passar a ser o inglês sem alterar a origem. Quando um idioma não tem a própria lista `fallbacks`, o Docara monta a cadeia sozinho: primeiro o inglês, depois o idioma de autoria. No exemplo, o italiano tem a cadeia `it → en → ru`, e o inglês, `en → ru`. Com `translation_tracking` ativo, o seu `source_locale` deve coincidir com `authoring_locale`.
+- `state` do idioma: `published` (padrão) significa que todos veem o idioma; `in_progress` significa que as páginas do idioma são compiladas apenas na pré-visualização (`docara preview`) e ficam fora da compilação normal; `planned` significa que o idioma não é compilado. Um idioma não publicado não aparece no seletor de idioma, em `hreflang` nem no mapa do site. O idioma principal deve estar sempre publicado.
+- `missing_page_policy: "redirect"`: quando falta uma página em um idioma publicado, o endereço dela leva à mesma página no primeiro idioma da cadeia que a tenha. No exemplo, `/it/guide/install/` leva a `/en/guide/install/` e, se também não houver a página em inglês, a `/ru/guide/install/`. Se a página não existir em nenhum idioma, o endereço não existe e o servidor responde com a página 404.
+- Os endereços de um idioma ainda não publicado levam ao idioma principal: no exemplo, `/de/guide/install/` leva a `/ru/guide/install/`.
+
+O Docara gera um site estático, por isso o redirecionamento é uma pequena página HTML com `<meta http-equiv="refresh">`, `noindex` e um link canônico para a página de destino. O texto dela fica no idioma do endereço. Isso funciona em qualquer hospedagem estática; uma resposta 302 só é possível quando o próprio servidor é configurado para isso. Os redirecionamentos não entram no mapa do site nem em `hreflang`, e a compilação grava a lista de todos eles em `locale-routes.json`, ao lado dos outros relatórios da compilação. A raiz do site `/` leva ao idioma principal da mesma forma quando `locale_routing.root: "redirect"` está definido.
+
 ## Como os idiomas funcionam
 
 ### Separação dos dados
@@ -338,7 +363,7 @@ A chave da localidade é uma tag BCP 47 canônica. `public_prefix` controla apen
 
 Projetos existentes podem adotar os prefixos mais tarde. O modo `strategy: "default_unprefixed"` mantém vazio o prefixo da localidade principal e a publica na raiz, como nas versões anteriores do Docara. Esse também é o modo do projeto inicial `minimal`. Ambos os modos passam pela mesma validação, mas suas regras são mutuamente exclusivas na configuração.
 
-`locales.missing_page_policy: "skip"` publica apenas páginas existentes. `"error"` exige o mesmo conjunto de endereços em todas as localidades e interrompe a compilação com `LOCALE_PAGE_MISSING` e o caminho esperado do arquivo ausente. Em ambos os modos, o texto de cada página vem da sua própria localidade.
+`locales.missing_page_policy: "skip"` publica apenas páginas existentes. `"error"` exige o mesmo conjunto de endereços em todas as localidades e interrompe a compilação com `LOCALE_PAGE_MISSING` e o caminho esperado do arquivo ausente. O valor `"redirect"` leva o endereço de uma página ausente a um idioma de respaldo (veja [acima](#idioma-de-autoria-estado-do-idioma-e-redirecionamentos)). Em nenhum modo o texto de uma página é copiado de outra localidade.
 
 ### Textos de interface e idioma de respaldo
 
@@ -355,6 +380,18 @@ Se uma página equivalente estiver ausente na árvore de outro idioma, o seletor
 ### Estados das traduções
 
 `translation_tracking` gera relatórios de forma independente. Ele preserva os mecanismos de idioma alternativo, os endereços e `missing_page_policy` e informa os status `current`, `stale`, `missing`, `unverified`, `orphan`, `duplicate_key`, `structure_mismatch` e `excluded`. O modo `report` (padrão) apenas informa os status. O modo `publish-current` é descrito [acima](#modo-estrito-publish-current).
+
+Para cada tradução, o relatório também mostra as marcas do padrão SIMAI: `translation_status` é `machine` (nenhuma pessoa revisou a tradução), `reviewed` (revisada e aceita com `--review=human_reviewed`) ou `outdated` (a origem mudou depois da aceitação), e `translated_at` é o dia em que o texto da tradução foi aceito na forma atual. A impressão digital da origem fica em `source_sha256`.
+
+O relatório em texto começa com uma linha por idioma:
+
+```text
+ru       source 100%
+en       100%  outdated 3
+it        42%  missing 12  (in_progress)
+```
+
+`translations status --check` serve para CI: o comando termina com erro quando há uma chave duplicada, uma página sem origem ou um texto da interface sem tradução para o inglês. Traduções ausentes, desatualizadas e excedentes entram no relatório, mas não interrompem o lançamento.
 
 ## Como adicionar outro idioma
 

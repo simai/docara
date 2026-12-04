@@ -17,9 +17,9 @@ Il sito può aggiungere componenti alle funzionalità integrate. Qui trovi un ge
 :::code {src="../../../smart/project.install-builder/manifest.json" lang=json highlight="18-32"}
 :::
 
-### view/it.json
+### view/default.json
 
-:::code {src="../../../smart/project.install-builder/view/it.json" lang=json}
+:::code {src="../../../smart/project.install-builder/view/default.json" lang=json}
 :::
 
 ### template/default.php

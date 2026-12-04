@@ -29,7 +29,7 @@ tags: [docara-json, settings, fields, schema]
 
 詳細は[言語とルーティング](/ja/authoring/multilingual-site/)を参照してください。
 
-:::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
+:::schema_reference {schema=site scope=site fields=locale,default_locale,authoring_locale,locales,locale_routing,translation_tracking}
 :::
 
 ## 外観

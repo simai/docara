@@ -48,6 +48,9 @@ description: "رموز أخطاء إعدادات الموقع وأسبابها �
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | اللغة البديلة غير مسجّلة في `locales`. **الإصلاح:** أضفها إلى `locales` أو أزلها من `fallbacks`. |
 | `LOCALE_FALLBACK_CYCLE` | تُحيل اللغات البديلة بعضها إلى بعض في حلقة، مثل الانتقال من `ru` إلى `en` ثم إلى `ru`. **الإصلاح:** اقطع الحلقة بترك `fallbacks` فارغًا لإحدى اللغات. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | اللغة الرئيسية المحدّدة في `default_locale` غير موجودة في `locales`. **الإصلاح:** أضفها إلى `locales` أو صحّح `default_locale`. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | قيمة `state` للغة الرئيسية ليست `published`. **الإصلاح:** انشر اللغة الرئيسية أو اجعل لغة منشورة هي اللغة الرئيسية. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | اللغة المحدّدة في `authoring_locale` غير موجودة في `locales`. **الإصلاح:** أضفها إلى `locales` أو صحّح `authoring_locale`. |
+| `LOCALE_STATE_INVALID` | قيمة `state` للغة ليست `planned` أو `in_progress` أو `published`. **الإصلاح:** اختر إحدى هذه القيم. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | للغة الرئيسية بادئة مع استخدام `strategy: default_unprefixed`. وعند إغفال `public_prefix` يُستخدم رمز اللغة كبادئة. **الإصلاح:** عيّن `"public_prefix": ""` للغة الرئيسية. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | اختير `root: default_locale` لكن اللغة الرئيسية لا تُفتح عند الجذر. **الإصلاح:** عيّن `"public_prefix": ""` للغة الرئيسية أو اختر `root: redirect`. |
 | `LOCALE_PREFIX_REQUIRED` | إحدى اللغات بلا بادئة مع استخدام `strategy: prefixed`. **الإصلاح:** حدّد `public_prefix` لكل لغة. |
@@ -56,7 +59,7 @@ description: "رموز أخطاء إعدادات الموقع وأسبابها �
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | قيمة `locale_routing` ليست كائنًا أو تتضمن قيمة غير معروفة. **الإصلاح:** راجع الحقول في [إعدادات الموقع](/ar/reference/docara-json/#اللغات-والترجمات). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | تشغل صفحة العنوان القديم الخالي من البادئة والمطلوب تحويله. **الإصلاح:** أعد تسمية الصفحة أو عطّل `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | فُعّل `legacy_unprefixed_redirects: true` من دون `strategy: prefixed`. **الإصلاح:** فعّل هذه التحويلات مع `prefixed` فقط أو أزل الحقل. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | قيمة `locales.missing_page_policy` ليست `skip` أو `error`. **الإصلاح:** اختر `skip` أو `error`. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | قيمة `locales.missing_page_policy` ليست `skip` أو `error` أو `redirect`. **الإصلاح:** اختر إحدى هذه القيم. |
 | `LOCALE_PAGE_MISSING` | تغيب الصفحة عن إحدى اللغات، وقيمة `missing_page_policy` هي `error`. تعرض الرسالة المسار المتوقع. **الإصلاح:** أنشئ الصفحة في ذلك المسار أو عيّن `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | تقع الصفحة خارج مجلدات المحتوى لجميع اللغات. **الإصلاح:** انقلها إلى مجلد لغتها. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | قيمة `locale` في إعدادات الصفحة أو القسم لا تطابق لغة المجلد. **الإصلاح:** احذف `locale` أو صحّح قيمته. |
@@ -90,6 +93,7 @@ description: "رموز أخطاء إعدادات الموقع وأسبابها �
 | `TRANSLATION_KIND_INVALID` | قيمة `--kind` ليست `page` أو `lang`. **الإصلاح:** استخدم `--kind=page` أو `--kind=lang`. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | حالة التصفية غير معروفة. **الإصلاح:** استخدم إحدى الحالات الواردة في مخرجات `docara translations status`. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | اللغة المستهدفة مطابقة للغة المصدر. **الإصلاح:** اختر لغة أخرى للترجمة. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | تشير `translation_tracking.source_locale` و`authoring_locale` إلى لغتين مختلفتين. **الإصلاح:** حدّد في الحقلين اللغة التي تُكتب بها الصفحات. |
 | `TRANSLATION_REVIEW_INVALID` | مستوى المراجعة ليس `ai_verified` أو `human_reviewed`. **الإصلاح:** اختر إحدى القيمتين. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | لم تُحدّد الترجمات المطلوب قبولها. **الإصلاح:** حدّد المفاتيح أو بادئة المفتاح أو الحالة. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | لم يشمل الاختيار أي ترجمة غير مراجعة أو قديمة. **الإصلاح:** راجع معايير الاختيار، فقد تكون الترجمات مقبولة بالفعل. |

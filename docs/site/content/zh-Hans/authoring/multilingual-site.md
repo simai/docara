@@ -276,6 +276,31 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 
 若 `missing_page_policy: "skip"` 且缺少 `content/ar/guide/install.md`，则不生成阿拉伯语安装页面，切换器也不会提供不存在的 URL。要强制各语言页面一致，可选用 `"error"`，此时构建会停止并指出所缺文件的确切路径。请勿偷偷复制俄语 Markdown 充当译本。对于确实来自 `fallbacks` 的界面文案，翻译报告会单列回退来源；该语言本身的翻译仍计为缺失。
 
+## 源语言、语言状态与重定向
+
+这些设置遵循 SIMAI 统一本地化标准：页面只用一种语言撰写，并首先译为英语；读者在自己语言的地址下永远不会看到其他语言的文本。
+
+```json
+{
+  "default_locale": "ru",
+  "authoring_locale": "ru",
+  "locales": {
+    "missing_page_policy": "redirect",
+    "ru": {"label": "Русский", "direction": "ltr", "content_root": "content/ru", "public_prefix": "ru"},
+    "en": {"label": "English", "direction": "ltr", "content_root": "content/en", "public_prefix": "en"},
+    "it": {"label": "Italiano", "direction": "ltr", "content_root": "content/it", "public_prefix": "it"},
+    "de": {"label": "Deutsch", "direction": "ltr", "content_root": "content/de", "public_prefix": "de", "state": "in_progress"}
+  }
+}
+```
+
+- `authoring_locale` 是撰写页面所用的语言。它可以与 `default_locale` 不同：以后可以把默认语言切换为英语，而无需改动源文本。如果某种语言没有自己的 `fallbacks` 列表，Docara 会自动构建回退链：先英语，再源语言。在示例中，意大利语的回退链为 `it → en → ru`，英语为 `en → ru`。启用 `translation_tracking` 时，其 `source_locale` 必须与 `authoring_locale` 一致。
+- 语言的 `state`：`published`（默认）表示所有人都能看到该语言；`in_progress` 表示其页面仅在预览（`docara preview`）中构建，常规构建中不包含；`planned` 表示该语言完全不构建。未发布的语言不会出现在语言切换器、`hreflang` 和站点地图中。默认语言必须始终处于已发布状态。
+- `missing_page_policy: "redirect"`：如果已发布的语言缺少某个页面，其地址会跳转到回退链中第一个拥有该页面的语言的同一页面。在示例中，`/it/guide/install/` 跳转到 `/en/guide/install/`；如果英语页面也不存在，则跳转到 `/ru/guide/install/`。如果该页面在所有语言中都不存在，则不生成该地址，服务器返回 404 页面。
+- 尚未发布的语言的地址会跳转到默认语言：在示例中，`/de/guide/install/` 跳转到 `/ru/guide/install/`。
+
+Docara 构建的是静态网站，因此重定向是一个带有 `<meta http-equiv="refresh">`、`noindex` 以及指向目标页面的 canonical 链接的小型 HTML 页面。其文字使用该地址所属的语言。这种方式适用于任何静态托管；只有在服务器本身做了相应配置时才能返回 302 响应。重定向不会进入站点地图和 `hreflang`，构建会把所有重定向的清单写入 `locale-routes.json`，与其他构建报告放在一起。设置 `locale_routing.root: "redirect"` 时，站点根路径 `/` 也会以同样方式跳转到默认语言。
+
 ## 多语言机制
 
 ### 数据组织
@@ -338,7 +363,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 
 现有项目可以暂不改用前缀。`strategy: "default_unprefixed"` 可像早期 Docara 一样让主语言使用空前缀、发布到根目录，`minimal` 入门模板也采用此模式。两种模式通过相同的检查，但不能在一份配置中混用两套规则。
 
-`locales.missing_page_policy: "skip"` 仅发布已存在的页面。`"error"` 要求各语言具有完全相同的地址集合，缺页时构建以 `LOCALE_PAGE_MISSING` 停止，并指出预期文件路径。这两种缺页策略均不会从其他语言复制正文。
+`locales.missing_page_policy: "skip"` 仅发布已存在的页面。`"error"` 要求各语言具有完全相同的地址集合，缺页时构建以 `LOCALE_PAGE_MISSING` 停止，并指出预期文件路径。`"redirect"` 会把缺失页面的地址跳转到回退语言（见[上文](#源语言-语言状态与重定向)）。任何缺页策略都不会从其他语言复制正文。
 
 ### 界面文案与回退
 
@@ -355,6 +380,18 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 ### 翻译状态
 
 `translation_tracking` 是独立的报告机制，其本身不改变回退链、地址和 `missing_page_policy`。它报告 `current`、`stale`、`missing`、`unverified`、`orphan`、`duplicate_key`、`structure_mismatch` 和 `excluded`。默认的 `report` 模式仅报告状态；`publish-current` 模式见[严格发布模式 publish-current](#严格发布模式-publish-current)。
+
+对于每个译本，报告还会显示 SIMAI 标准的标记：`translation_status` 为 `machine`（尚无人审读该译本）、`reviewed`（已审读并通过 `--review=human_reviewed` 接受）或 `outdated`（接受后源文本已发生变化）；`translated_at` 是译文以当前形式被接受的日期。源文本指纹保存在 `source_sha256` 中。
+
+文本报告开头为每种语言各一行：
+
+```text
+ru       source 100%
+en       100%  outdated 3
+it        42%  missing 12  (in_progress)
+```
+
+`translations status --check` 适用于 CI：当存在重复键、缺少源页面的页面或缺少英语译文的界面文案时，命令以错误退出。缺失、过时和多余的译本会写入报告，但不会阻止发布。
 
 ## 如何添加其他语言
 

@@ -17,9 +17,9 @@ description: "사이트의 smart/ 디렉터리에 설명, 템플릿, 스크립�
 :::code {src="../../../smart/project.install-builder/manifest.json" lang=json highlight="18-32"}
 :::
 
-### view/ko.json
+### view/default.json
 
-:::code {src="../../../smart/project.install-builder/view/ko.json" lang=json}
+:::code {src="../../../smart/project.install-builder/view/default.json" lang=json}
 :::
 
 ### template/default.php

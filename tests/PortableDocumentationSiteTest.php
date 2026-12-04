@@ -43,7 +43,7 @@ final class PortableDocumentationSiteTest extends PHPUnit
         $source = dirname(__DIR__) . '/docs/site';
         $site = $this->temporary . '/documentation-site';
         $filesystem = new Filesystem;
-        $filesystem->copyDirectory($source, $site);
+        $this->copyDocumentationSite($filesystem, $source, $site);
         $site = realpath($site);
         self::assertIsString($site);
         $build = $site . '/build_test';
@@ -334,7 +334,7 @@ final class PortableDocumentationSiteTest extends PHPUnit
         $root = dirname(__DIR__);
         $site = $this->temporary . '/badge-source-boundary';
         $filesystem = new Filesystem;
-        $filesystem->copyDirectory($root . '/docs/site', $site);
+        $this->copyDocumentationSite($filesystem, $root . '/docs/site', $site);
         $site = realpath($site);
         self::assertIsString($site);
         $builder = $this->documentationBuilder($filesystem);
@@ -378,8 +378,8 @@ final class PortableDocumentationSiteTest extends PHPUnit
         $source = dirname(__DIR__) . '/docs/site';
         $firstSite = $this->temporary . '/dist-consumer-one/site';
         $secondSite = $this->temporary . '/dist-consumer-two/site';
-        $filesystem->copyDirectory($source, $firstSite);
-        $filesystem->copyDirectory($source, $secondSite);
+        $this->copyDocumentationSite($filesystem, $source, $firstSite);
+        $this->copyDocumentationSite($filesystem, $source, $secondSite);
         $firstSite = realpath($firstSite);
         $secondSite = realpath($secondSite);
         self::assertIsString($firstSite);
@@ -554,6 +554,30 @@ final class PortableDocumentationSiteTest extends PHPUnit
     }
 
     /** @return list<string> */
+    /**
+     * Copies the documentation site with its Russian source and English
+     * edition only. The product matrix these tests pin is the ru+en one;
+     * the other editions are built and verified by the site workflows,
+     * and building all eleven here would take hours per run.
+     */
+    private function copyDocumentationSite(Filesystem $filesystem, string $source, string $target): void
+    {
+        $filesystem->copyDirectory($source, $target);
+        $configPath = $target . '/docara.json';
+        $config = json_decode((string) file_get_contents($configPath), true, flags: JSON_THROW_ON_ERROR);
+        foreach ($config['locales'] as $tag => $locale) {
+            if (! is_array($locale) || in_array($tag, ['ru', 'en'], true)) {
+                continue;
+            }
+            unset($config['locales'][$tag]);
+            $filesystem->deleteDirectory($target . '/content/' . $tag);
+        }
+        file_put_contents(
+            $configPath,
+            json_encode($config, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR) . "\n",
+        );
+    }
+
     private function filesWithExtension(string $root, string $extension): array
     {
         $paths = [];

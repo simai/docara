@@ -28,6 +28,7 @@ jobs:
         with:
           php-version: "8.3"
           coverage: none
+          ini-values: memory_limit=-1
       - name: Resolve and verify requested tag
         env:
           RELEASE_TAG: ${{ inputs.tag }}

@@ -30,6 +30,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
+          ini-values: memory_limit=-1
           tools: composer
       - run: composer validate --strict --no-check-publish
       - run: composer install --no-interaction --prefer-dist
@@ -49,6 +50,7 @@ jobs:
         with:
           php-version: "8.3"
           coverage: none
+          ini-values: memory_limit=-1
       - name: Build independently from the exact revision
         env:
           REVISION: ${{ github.sha }}
@@ -86,6 +88,7 @@ jobs:
         with:
           php-version: "8.3"
           coverage: none
+          ini-values: memory_limit=-1
           tools: composer
       - name: Install into a consumer project, init the default starter, build and verify
         run: php source/scripts/verify-consumer-install.php --source=source

@@ -7,6 +7,7 @@ namespace Tests;
 use PHPUnit\Framework\Attributes\Test;
 use Simai\Docara\File\Filesystem;
 use Simai\Docara\Portable\CanonicalJson;
+use Simai\Docara\PortableSite\BuildPurpose;
 use Simai\Docara\PortableSite\PortableMarkdownRenderer;
 use Simai\Docara\PortableSite\PortableSiteBuilder;
 use Symfony\Component\Process\Process;
@@ -119,6 +120,73 @@ final class PortableMultilingualProductTest extends TestCase
         self::assertStringNotContainsString('data-docara-translation-fallback', $source);
         self::assertMatchesRegularExpression('#<article class="docara-prose[^"]*">#', $source);
         self::assertDoesNotMatchRegularExpression('#<(article|ol) class="(docara-prose|sf-contents-list)[^"]*" lang=#', $source);
+    }
+
+    #[Test]
+    public function a_missing_translation_redirects_along_the_fallback_chain_and_an_unpublished_locale_stays_out(): void
+    {
+        $this->filesystem->copyDirectory(dirname(__DIR__) . '/stubs/portable', $this->tmp);
+        // English has every page; Italian only the home page; German is in progress.
+        $this->filesystem->copyDirectory($this->tmpPath('content/ru'), $this->tmpPath('content/en'));
+        $this->filesystem->ensureDirectoryExists($this->tmpPath('content/it'));
+        copy($this->tmpPath('content/ru/index.md'), $this->tmpPath('content/it/index.md'));
+        copy($this->tmpPath('content/ru/section.json'), $this->tmpPath('content/it/section.json'));
+        copy($this->tmpPath('content/ru/lang.json'), $this->tmpPath('content/it/lang.json'));
+        $this->filesystem->copyDirectory($this->tmpPath('content/ru'), $this->tmpPath('content/de'));
+        $site = $this->json($this->tmpPath('docara.json'));
+        $site['authoring_locale'] = 'ru';
+        $site['locales'] = [
+            'missing_page_policy' => 'redirect',
+            'ru' => $this->standardLocale('Русский', 'content/ru', 'ru'),
+            'en' => $this->standardLocale('English', 'content/en', 'en'),
+            'it' => $this->standardLocale('Italiano', 'content/it', 'it'),
+            'de' => [...$this->standardLocale('Deutsch', 'content/de', 'de'), 'state' => 'in_progress'],
+        ];
+        file_put_contents($this->tmpPath('docara.json'), CanonicalJson::encodePretty($site));
+
+        $destination = $this->tmpPath('build_product');
+        (new PortableSiteBuilder(new Filesystem, new PortableMarkdownRenderer))->build($this->tmp, $destination);
+
+        // Italian has its own home page ...
+        self::assertStringContainsString('<html lang="it"', (string) file_get_contents($destination . '/it/index.html'));
+        // ... and a page it lacks sends readers to English, the first fallback, in Italian words.
+        $missing = (string) file_get_contents($destination . '/it/components/index.html');
+        self::assertStringContainsString('<meta http-equiv="refresh" content="0; url=/en/components/">', $missing);
+        self::assertStringContainsString('<meta name="robots" content="noindex,follow">', $missing);
+        self::assertStringContainsString('<html lang="it"', $missing);
+        // German is in progress: no German page; its addresses go to the default locale.
+        $german = (string) file_get_contents($destination . '/de/components/index.html');
+        self::assertStringContainsString('url=/ru/components/', $german);
+        self::assertStringNotContainsString('hreflang="de"', (string) file_get_contents($destination . '/ru/index.html'));
+        // Redirects are not pages: never in the sitemap.
+        $sitemap = (string) @file_get_contents($destination . '/sitemap.xml');
+        self::assertStringNotContainsString('/it/components/', $sitemap);
+        self::assertStringNotContainsString('/de/', $sitemap);
+
+        $receipt = $this->json($destination . '.docara/locale-routes.json');
+        $kinds = array_count_values(array_column($receipt['redirects'], 'kind'));
+        self::assertGreaterThan(0, $kinds['missing_translation'] ?? 0);
+        self::assertGreaterThan(0, $kinds['unpublished_locale'] ?? 0);
+
+        $verify = new Process([PHP_BINARY, 'scripts/verify-static-build.php', $destination], dirname(__DIR__));
+        $verify->run();
+        self::assertSame(0, $verify->getExitCode(), $verify->getErrorOutput() . $verify->getOutput());
+
+        // A preview build shows the German pages.
+        $preview = $this->tmpPath('build_preview');
+        (new PortableSiteBuilder(new Filesystem, new PortableMarkdownRenderer))->build($this->tmp, $preview, purpose: BuildPurpose::Preview);
+        self::assertStringContainsString('<html lang="de"', (string) file_get_contents($preview . '/de/components/index.html'));
+    }
+
+    /** @return array<string, mixed> */
+    private function standardLocale(string $label, string $contentRoot, string $prefix): array
+    {
+        return [
+            'label' => $label,
+            'direction' => 'ltr',
+            'content_root' => $contentRoot,
+            'public_prefix' => $prefix,
+        ];
     }
 
     /** @return array<string, mixed> */

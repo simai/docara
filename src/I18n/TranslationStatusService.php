@@ -29,10 +29,11 @@ final class TranslationStatusService
                 'source_locale' => null,
                 'mode' => 'report',
                 'items' => [],
+                'locales' => [],
             ]);
         }
         $sourceLocale = (string) $tracking['source_locale'];
-        $registry = LocaleRegistry::fromSite($site);
+        $registry = LocaleRegistry::fromSite($this->withoutEmptyPlannedLocales($root, $site));
         $registry->get($sourceLocale);
         if ($locale !== null) {
             $registry->get($locale);
@@ -136,7 +137,94 @@ final class TranslationStatusService
             'source_locale' => $sourceLocale,
             'mode' => (string) $tracking['mode'],
             'items' => $items,
+            'locales' => $this->localeSummary($registry, $sourceLocale, $items),
         ]);
+    }
+
+    /**
+     * A planned locale may have no content folder yet; it simply is not
+     * reported until it has one.
+     *
+     * @param  array<string, mixed>  $site
+     * @return array<string, mixed>
+     */
+    private function withoutEmptyPlannedLocales(string $root, array $site): array
+    {
+        if (! is_array($site['locales'] ?? null)) {
+            return $site;
+        }
+        foreach ($site['locales'] as $tag => $record) {
+            if (is_array($record)
+                && ($record['state'] ?? null) === LocaleDefinition::PLANNED
+                && ! is_dir($root . '/' . trim((string) ($record['content_root'] ?? ''), '/'))
+            ) {
+                unset($site['locales'][$tag]);
+            }
+        }
+
+        return $site;
+    }
+
+    /**
+     * One line per locale, as the SIMAI localization standard reports it:
+     * share translated, outdated, missing and extra entries, and the checks
+     * that stop a release (duplicate keys, a page without its source, an
+     * interface string missing in English).
+     *
+     * @param  list<array<string, mixed>>  $items
+     * @return array<string, array<string, mixed>>
+     */
+    private function localeSummary(LocaleRegistry $registry, string $sourceLocale, array $items): array
+    {
+        $summary = [];
+        foreach ($registry->all() as $tag => $definition) {
+            $summary[$tag] = [
+                'state' => $definition->state,
+                'role' => $tag === $sourceLocale ? 'source' : 'translation',
+                'total' => 0,
+                'translated' => 0,
+                'percent' => 100,
+                'outdated' => 0,
+                'missing' => 0,
+                'extra' => 0,
+                'blocking' => 0,
+            ];
+        }
+        foreach ($items as $item) {
+            $tag = (string) $item['locale'];
+            if (! isset($summary[$tag])) {
+                continue;
+            }
+            $status = (string) $item['status'];
+            if ($status !== 'orphan' && $status !== 'excluded') {
+                $summary[$tag]['total']++;
+            }
+            if (in_array($status, ['current', 'stale', 'unverified', 'structure_mismatch'], true)) {
+                $summary[$tag]['translated']++;
+            }
+            if (in_array($status, ['stale', 'structure_mismatch'], true)) {
+                $summary[$tag]['outdated']++;
+            }
+            if ($status === 'missing') {
+                $summary[$tag]['missing']++;
+            }
+            if ($status === 'orphan') {
+                $summary[$tag]['extra']++;
+            }
+            if ($status === 'duplicate_key'
+                || ($status === 'orphan' && $item['kind'] === 'page')
+                || ($status === 'missing' && $item['kind'] === 'lang' && $tag === 'en')
+            ) {
+                $summary[$tag]['blocking']++;
+            }
+        }
+        foreach ($summary as $tag => $line) {
+            if ($line['total'] > 0) {
+                $summary[$tag]['percent'] = intdiv($line['translated'] * 100, $line['total']);
+            }
+        }
+
+        return $summary;
     }
 
     /** @return array<string,mixed> */
@@ -202,6 +290,7 @@ final class TranslationStatusService
                 'source_structure_sha256' => $item['source_structure_sha256'],
                 'target_structure_sha256' => $item['target_structure_sha256'],
                 'review' => $review,
+                'translated_at' => $this->translatedAt($item),
             ];
         }
         usort($lock['entries'], static fn (array $left, array $right): int => [$left['locale'], $left['kind'], $left['key']] <=> [$right['locale'], $right['kind'], $right['key']]);
@@ -307,6 +396,7 @@ final class TranslationStatusService
                 'source_structure_sha256' => $item['source_structure_sha256'],
                 'target_structure_sha256' => $item['target_structure_sha256'],
                 'review' => $review,
+                'translated_at' => $this->translatedAt($item),
             ];
         }
         usort($lock['entries'], static fn (array $left, array $right): int => [$left['locale'], $left['kind'], $left['key']] <=> [$right['locale'], $right['kind'], $right['key']]);
@@ -403,7 +493,18 @@ final class TranslationStatusService
         (new SchemaRepository)->assertValid($site, 'site.schema.json');
         $tracking = is_array($site['translation_tracking'] ?? null)
             ? $site['translation_tracking']
-            : ['enabled' => false, 'source_locale' => (string) ($site['default_locale'] ?? ''), 'mode' => 'report', 'lock_file' => 'translations.lock.json'];
+            : ['enabled' => false, 'source_locale' => (string) ($site['authoring_locale'] ?? $site['default_locale'] ?? ''), 'mode' => 'report', 'lock_file' => 'translations.lock.json'];
+        // Translations are made from the authoring language: both settings
+        // name the same locale when both are written.
+        if (is_string($site['authoring_locale'] ?? null)
+            && ($tracking['enabled'] ?? false) === true
+            && LocaleTag::from($site['authoring_locale'])->value() !== LocaleTag::from((string) $tracking['source_locale'])->value()
+        ) {
+            throw new PortableConfigurationException(
+                'TRANSLATION_SOURCE_LOCALE_CONFLICT',
+                "translation_tracking.source_locale [{$tracking['source_locale']}] differs from authoring_locale [{$site['authoring_locale']}].",
+            );
+        }
 
         return [$root, $site, $tracking];
     }
@@ -454,16 +555,33 @@ final class TranslationStatusService
     private function acceptedItem(string $kind, string $key, string $locale, array $source, array $target, ?array $accepted): array
     {
         if (! hash_equals($source['structure_sha256'], $target['structure_sha256'])) {
-            return $this->item($kind, $key, $locale, 'structure_mismatch', $source, $target, $accepted['review'] ?? null);
+            return $this->item($kind, $key, $locale, 'structure_mismatch', $source, $target, $accepted['review'] ?? null, translatedAt: $accepted['translated_at'] ?? null);
         }
         if ($accepted === null || ! hash_equals((string) $accepted['target_sha256'], $target['sha256'])) {
-            return $this->item($kind, $key, $locale, 'unverified', $source, $target, $accepted['review'] ?? null);
+            return $this->item($kind, $key, $locale, 'unverified', $source, $target, $accepted['review'] ?? null, translatedAt: $accepted['translated_at'] ?? null);
         }
         if (! hash_equals((string) $accepted['source_sha256'], $source['sha256'])) {
-            return $this->item($kind, $key, $locale, 'stale', $source, $target, $accepted['review']);
+            return $this->item($kind, $key, $locale, 'stale', $source, $target, $accepted['review'], translatedAt: $accepted['translated_at'] ?? null);
         }
 
-        return $this->item($kind, $key, $locale, 'current', $source, $target, $accepted['review']);
+        return $this->item($kind, $key, $locale, 'current', $source, $target, $accepted['review'], translatedAt: $accepted['translated_at'] ?? null);
+    }
+
+    /**
+     * The day the translated text took its current form: kept while the
+     * accepted text is unchanged, today (UTC) for new text.
+     *
+     * @param  array<string, mixed>  $item
+     */
+    private function translatedAt(array $item): string
+    {
+        if (is_string($item['translated_at'] ?? null)
+            && in_array($item['status'] ?? null, ['current', 'stale'], true)
+        ) {
+            return $item['translated_at'];
+        }
+
+        return gmdate('Y-m-d');
     }
 
     private function item(
@@ -476,6 +594,7 @@ final class TranslationStatusService
         ?string $review = null,
         ?string $reason = null,
         ?string $fallbackLocale = null,
+        ?string $translatedAt = null,
     ): array {
         return [
             'kind' => $kind,
@@ -491,6 +610,16 @@ final class TranslationStatusService
             'review' => $review,
             'reason' => $reason,
             'fallback_locale' => $fallbackLocale,
+            // SIMAI localization standard: machine (made or accepted without
+            // a human reading), reviewed (a person read it), outdated (the
+            // source changed after acceptance). Null without a translation.
+            'translation_status' => match ($status) {
+                'stale', 'structure_mismatch' => $target === null ? null : 'outdated',
+                'current' => $review === 'human_reviewed' ? 'reviewed' : 'machine',
+                'unverified' => 'machine',
+                default => null,
+            },
+            'translated_at' => $translatedAt,
         ];
     }
 

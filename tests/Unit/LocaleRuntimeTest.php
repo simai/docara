@@ -96,6 +96,39 @@ final class LocaleRuntimeTest extends TestCase
         self::assertCount(6, $registry->all());
     }
 
+    public function test_authoring_locale_gives_the_standard_fallback_chain_and_state_hides_unpublished_locales(): void
+    {
+        $site = $this->site();
+        foreach (array_keys($site['locales']) as $tag) {
+            if (is_array($site['locales'][$tag])) {
+                unset($site['locales'][$tag]['fallbacks']);
+            }
+        }
+        $site['authoring_locale'] = 'ru';
+        $site['locales']['ar']['state'] = 'in_progress';
+        $site['locales']['fr']['state'] = 'planned';
+        $registry = LocaleRegistry::fromSite($site);
+        $chain = static fn (string $tag): array => array_map(static fn ($locale): string => $locale->tag->value(), $registry->fallbackChain($tag));
+
+        // Requested, then English, then the authoring language.
+        self::assertSame(['zh-Hans', 'en', 'ru'], $chain('zh-hans'));
+        self::assertSame(['en', 'ru'], $chain('en'));
+        self::assertSame(['ru'], $chain('ru'));
+        self::assertSame('ru', $registry->authoring()?->tag->value());
+        self::assertSame(['ar', 'fr'], array_map(static fn ($locale): string => $locale->tag->value(), $registry->withheld(false)));
+        self::assertSame(['fr'], array_map(static fn ($locale): string => $locale->tag->value(), $registry->withheld(true)));
+
+        $visible = LocaleRegistry::fromSite(LocaleRegistry::visibleSite($site, false));
+        self::assertArrayNotHasKey('ar', $visible->all());
+        self::assertArrayNotHasKey('fr', $visible->all());
+        self::assertArrayHasKey('ar', LocaleRegistry::fromSite(LocaleRegistry::visibleSite($site, true))->all());
+
+        $site['locales']['ru']['state'] = 'planned';
+        $this->assertConfigurationError('DEFAULT_LOCALE_NOT_PUBLISHED', fn () => LocaleRegistry::fromSite($site));
+        $site['locales']['ru']['state'] = 'hidden';
+        $this->assertConfigurationError('LOCALE_STATE_INVALID', fn () => LocaleRegistry::fromSite($site));
+    }
+
     public function test_registry_fails_closed_for_missing_fallbacks_cycles_and_duplicate_prefixes(): void
     {
         $site = $this->site();

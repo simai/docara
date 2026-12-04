@@ -53,6 +53,9 @@ More in [Multilingual site](/en/authoring/multilingual-site/).
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | The fallback language is not in `locales`. **What to do:** Add it to `locales` or remove it from `fallbacks`. |
 | `LOCALE_FALLBACK_CYCLE` | Languages refer to each other in a loop, for example `en` → `ru` → `en`. **What to do:** Break the loop: one language must have empty `fallbacks`. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | `default_locale` is not in `locales`. **What to do:** Add that language to `locales` or fix `default_locale`. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | The default language has a `state` other than `published`. **What to do:** Publish the default language or make a published language the default. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | `authoring_locale` is not in `locales`. **What to do:** Add that language to `locales` or fix `authoring_locale`. |
+| `LOCALE_STATE_INVALID` | A language `state` is not `planned`, `in_progress` or `published`. **What to do:** Give one of these values. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | With `strategy: default_unprefixed` the main language has a prefix. Without an explicit `public_prefix` the language code becomes the prefix. **What to do:** Give the main language `"public_prefix": ""`. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | `root: default_locale`, but the main language does not open from the root. **What to do:** Give the main language `"public_prefix": ""`, or use `root: redirect`. |
 | `LOCALE_PREFIX_REQUIRED` | With `strategy: prefixed` a language has no prefix. **What to do:** Set `public_prefix` for every language. |
@@ -61,7 +64,7 @@ More in [Multilingual site](/en/authoring/multilingual-site/).
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` is not written as an object or holds an unknown value. **What to do:** Compare the fields with the [site settings](/en/reference/docara-json/#languages-and-translations). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | An old unprefixed address that needs a redirect is taken by a page. **What to do:** Rename the page or turn off `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `legacy_unprefixed_redirects: true` without `strategy: prefixed`. **What to do:** Turn these redirects on only with `prefixed`, or remove the field. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` is not `skip` or `error`. **What to do:** Give `skip` or `error`. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` is not `skip`, `error` or `redirect`. **What to do:** Give one of these values. |
 | `LOCALE_PAGE_MISSING` | A page is missing in one of the languages, and `missing_page_policy` is `error`. The message has the expected path. **What to do:** Create a page at that path or give `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | A page lies outside the folders of all languages. **What to do:** Move the page into a language folder. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | `locale` in the page or section settings does not match the language of the folder. **What to do:** Remove `locale` or fix it. |
@@ -97,6 +100,7 @@ with `translation_tracking` turned on.
 | `TRANSLATION_KIND_INVALID` | `--kind` is not `page` or `lang`. **What to do:** Give `--kind=page` or `--kind=lang`. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | An unknown status in the filter. **What to do:** Use the statuses from the output of `docara translations status`. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | The translation language is the same as the source language. **What to do:** Give another language. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` and `authoring_locale` name different languages. **What to do:** Give the language pages are written in, in both fields. |
 | `TRANSLATION_REVIEW_INVALID` | The review level is not `ai_verified` or `human_reviewed`. **What to do:** Give one of the two values. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | It is not said which translations to accept. **What to do:** Name the keys, a key prefix or a status. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | The selection holds no unverified or stale translation. **What to do:** Check the selection: the translations may already be accepted. |

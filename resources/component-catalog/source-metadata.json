@@ -262,7 +262,7 @@
         },
         {
             "source_ref": "docs/site/content/ru/reference/docara-json.md",
-            "source_sha256": "eacd7d69fb27ad428cbc78ff9eb8d6a29b89396a86dac060db413cfab6e7ea87",
+            "source_sha256": "310c898e64eb9b4926d2937e6a1b8af428a5108abba100b2c16bcf7b67cd61b2",
             "release": "3.21.0",
             "source_url": "https://github.com/simai/docara/blob/v3.21.0/docs/site/content/ru/reference/docara-json.md",
             "history_url": "https://github.com/simai/docara/commits/v3.21.0/docs/site/content/ru/reference/docara-json.md",
@@ -637,5 +637,5 @@
             "history_exact": false
         }
     ],
-    "content_sha256": "b9ea0e9fa4c2a93b8fb8ecd98d3c640700affc770b34e5d21484dd57787c60b4"
+    "content_sha256": "199f37ebd252b3a3b827f38819588dec6eb3b45b68eee3bb03192ee3558a8ceb"
 }

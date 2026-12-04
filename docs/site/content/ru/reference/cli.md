@@ -351,7 +351,7 @@ php vendor/bin/docara documentation accept \
 ## `translations`
 
 ```text
-php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--json]
+php vendor/bin/docara translations status [--locale=en] [--status=stale] [--kind=page|lang] [--check] [--json]
 php vendor/bin/docara translations accept --locale=en --key=<key> --review=ai_verified --dry-run --json
 php vendor/bin/docara translations accept --locale=en [--key=<key> ...] [--prefix=<prefix>] [--status=<status>] [--kind=page|lang] --dry-run --json
 php vendor/bin/docara translations accept --apply=<plan-sha256> --json
@@ -372,6 +372,9 @@ php vendor/bin/docara translations accept --apply=<plan-sha256> --json
   содержательную причину;
 - `--dry-run` — создать проверяемый план принятия;
 - `--apply` — атомарно применить точный план по SHA-256;
+- `--check` — для `status`: завершиться с ошибкой, если есть проблема,
+  которая останавливает выпуск (повторяющийся ключ, страница без исходника,
+  строка интерфейса без английского перевода); для CI;
 - `--json` — результат в JSON.
 
 Один `--key` без `--prefix` и `--status` создаёт прежний план для одного

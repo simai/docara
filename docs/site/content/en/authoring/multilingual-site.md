@@ -355,6 +355,57 @@ hidden fallback. If an interface label really comes from `fallbacks`, the
 translation report shows the fallback locale separately and still counts the
 own translation as missing.
 
+## Authoring language, language state and redirects
+
+These settings follow the common SIMAI localization standard: pages are
+written in one language and translated into English first, and a reader never
+sees text in another language under the address of their own language.
+
+```json
+{
+  "default_locale": "ru",
+  "authoring_locale": "ru",
+  "locales": {
+    "missing_page_policy": "redirect",
+    "ru": {"label": "Русский", "direction": "ltr", "content_root": "content/ru", "public_prefix": "ru"},
+    "en": {"label": "English", "direction": "ltr", "content_root": "content/en", "public_prefix": "en"},
+    "it": {"label": "Italiano", "direction": "ltr", "content_root": "content/it", "public_prefix": "it"},
+    "de": {"label": "Deutsch", "direction": "ltr", "content_root": "content/de", "public_prefix": "de", "state": "in_progress"}
+  }
+}
+```
+
+- `authoring_locale` is the language pages are written in. It may differ
+  from `default_locale`: the default language can later move to English
+  without touching the source. When a language has no `fallbacks` list of its
+  own, Docara builds the chain itself: English first, then the authoring
+  language. In the example Italian has the chain `it → en → ru`, and English
+  has `en → ru`. When `translation_tracking` is on, its `source_locale` must
+  match `authoring_locale`.
+- `state` of a language: `published` (the default) means everyone sees the
+  language; `in_progress` means its pages are built only in a preview
+  (`docara preview`) and are absent from a normal build; `planned` means the
+  language is not built at all. A language that is not published is absent
+  from the language picker, `hreflang` and the sitemap. The default language
+  must always be published.
+- `missing_page_policy: "redirect"`: when a published language lacks a page,
+  its address leads to the same page in the first language of the chain that
+  has it. In the example `/it/guide/install/` leads to `/en/guide/install/`,
+  and when there is no English page either, to `/ru/guide/install/`. When the
+  page exists in no language, there is no address and the server answers with
+  the 404 page.
+- Addresses of a language that is not published yet lead to the default
+  language: in the example `/de/guide/install/` leads to `/ru/guide/install/`.
+
+Docara builds a static site, so a redirect is a small HTML page with
+`<meta http-equiv="refresh">`, `noindex` and a canonical link to the target
+page. Its text is in the language of the address. This works on any static
+hosting; a 302 response is possible only when the server itself is set up for
+it. Redirects are not in the sitemap or `hreflang`, and the build writes the
+list of all redirects to `locale-routes.json` next to its other reports. The
+site root `/` leads to the default language the same way when
+`locale_routing.root: "redirect"` is set.
+
 ## How languages work
 
 ### Separation of data
@@ -437,8 +488,10 @@ rules cannot be mixed in one configuration.
 
 `locales.missing_page_policy: "skip"` publishes only the existing pages. The
 `"error"` value requires the same set of addresses in all locales and stops
-the build with `LOCALE_PAGE_MISSING` and the expected file path. No mode
-copies page text from another locale.
+the build with `LOCALE_PAGE_MISSING` and the expected file path. The
+`"redirect"` value sends the address of a missing page to a fallback
+language (see [above](#authoring-language-language-state-and-redirects)). No
+mode copies page text from another locale.
 
 ### Interface labels and fallback
 
@@ -485,6 +538,26 @@ fallback, addresses or `missing_page_policy`, and shows the statuses
 `structure_mismatch` and `excluded`. The `report` mode (the default) only
 reports statuses; the `publish-current` mode is described
 [above](#strict-publish-current-mode).
+
+For each translation the report also shows the marks of the SIMAI standard:
+`translation_status` is `machine` (no person has read the translation),
+`reviewed` (read and accepted with `--review=human_reviewed`) or `outdated`
+(the source changed after acceptance), and `translated_at` is the day the
+translation text was accepted in its current form. The source fingerprint is
+kept in `source_sha256`.
+
+The text report starts with one line per language:
+
+```text
+ru       source 100%
+en       100%  outdated 3
+it        42%  missing 12  (in_progress)
+```
+
+`translations status --check` suits CI: the command exits with an error when
+there is a duplicate key, a page without its source or an interface string
+without an English translation. Missing, outdated and extra translations go
+into the report but do not stop a release.
 
 ## How to add another language
 

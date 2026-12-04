@@ -128,6 +128,10 @@ final readonly class PortableSiteBuilder
             );
         }
         $site = $this->siteConfiguration($root);
+        // Locale state: a planned locale is not built, one in progress only
+        // for a preview. Addresses of left-out locales redirect (see below).
+        $withheldLocales = LocaleRegistry::fromSite($site)->withheld($purpose === BuildPurpose::Preview);
+        $site = LocaleRegistry::visibleSite($site, $purpose === BuildPurpose::Preview);
         $frameworkLock = FrameworkLock::fromJsonFile(
             $root . '/' . ltrim((string) $site['framework_lock'], '/'),
         )->toArray();
@@ -1001,6 +1005,10 @@ final readonly class PortableSiteBuilder
             $documentationVersion,
             $uiCopy->forLocale($buildLocale),
             $siteDiscovery?->origin,
+            $missingPagePolicy,
+            $withheldLocales,
+            array_map(static fn (array $page): string => $page['output'], $redirectPlan['pages']),
+            static fn (string $locale): array => [$uiCopy->forLocale($locale), $localeRegistry->get($locale)->direction],
         );
         $siteTitle = (string) ($site['title'] ?? ConfigurationDefaults::value('title'));
         // docara.json branding.credit: the "Made with Docara" line under the
@@ -2183,7 +2191,7 @@ final readonly class PortableSiteBuilder
         LocaleRegistry $locales,
         LocaleMissingPagePolicy $policy,
     ): void {
-        if ($policy->value === LocaleMissingPagePolicy::SKIP) {
+        if ($policy->value !== LocaleMissingPagePolicy::ERROR) {
             return;
         }
 

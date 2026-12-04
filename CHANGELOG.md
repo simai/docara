@@ -6,6 +6,33 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **SIMAI localization standard 1.0 in the engine.**
+  - `authoring_locale` names the language that pages are written in. It can
+    differ from `default_locale`. A language without its own `fallbacks` gets
+    the standard fallback chain: English, then the authoring language.
+  - A language `state` decides what readers see:
+    - `published` is the default.
+    - `in_progress` is built only in a preview.
+    - `planned` is not built at all.
+    - Addresses of a language that is not published yet lead to the default
+      language.
+  - `locales.missing_page_policy: "redirect"` sends the address of a missing
+    page to the same page in the first fallback language that has it.
+    - The redirect is a `noindex` page whose text is in the language of the
+      address. It never appears in the sitemap or `hreflang`.
+    - Both redirect kinds are recorded in `locale-routes.json` and checked by
+      static verification.
+  - The translation report marks each translation with:
+    - `translation_status`: `machine`, `reviewed` or `outdated`;
+    - `translated_at`;
+    - a per-language summary.
+  - `translations status --check` fails CI on problems that stop a release:
+    - a duplicate key;
+    - a page without its source;
+    - an interface string missing in English.
+
 ## [3.21.0] - 2026-12-02
 
 ### Added

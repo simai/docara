@@ -613,7 +613,7 @@ function docaraLocaleRouteOutputs(
     foreach ($records as $index => $record) {
         if (! is_array($record)
             || ! docaraExactKeys($record, ['kind', 'from', 'to', 'url', 'target_url', 'output'])
-            || ! in_array($record['kind'] ?? null, ['root', 'legacy_unprefixed'], true)
+            || ! in_array($record['kind'] ?? null, ['root', 'legacy_unprefixed', 'missing_translation', 'unpublished_locale'], true)
             || ! is_string($record['from'] ?? null)
             || ! is_string($record['to'] ?? null)
             || ! is_string($record['url'] ?? null)

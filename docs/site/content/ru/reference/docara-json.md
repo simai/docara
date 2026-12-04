@@ -41,7 +41,7 @@ tags: [docara-json, настройки, поля, схема]
 
 Подробнее — в разделе [Локали и маршрутизация](/ru/authoring/multilingual-site/).
 
-:::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
+:::schema_reference {schema=site scope=site fields=locale,default_locale,authoring_locale,locales,locale_routing,translation_tracking}
 :::
 
 ## Внешний вид

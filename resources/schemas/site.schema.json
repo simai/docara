@@ -86,13 +86,17 @@
             "type": "string",
             "format": "docara-bcp47"
         },
+        "authoring_locale": {
+            "type": "string",
+            "format": "docara-bcp47"
+        },
         "locales": {
             "type": "object",
             "minProperties": 1,
             "properties": {
                 "missing_page_policy": {
                     "type": "string",
-                    "enum": ["skip", "error"]
+                    "enum": ["skip", "error", "redirect"]
                 }
             },
             "patternProperties": {
@@ -430,6 +434,10 @@
                     "type": "array",
                     "uniqueItems": true,
                     "items": {"type": "string", "format": "docara-bcp47"}
+                },
+                "state": {
+                    "type": "string",
+                    "enum": ["planned", "in_progress", "published"]
                 }
             },
             "additionalProperties": false

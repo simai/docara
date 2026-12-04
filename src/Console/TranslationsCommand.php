@@ -40,6 +40,7 @@ final class TranslationsCommand extends Command
             ->addOption('exclude-reason', null, InputOption::VALUE_REQUIRED, 'Mark this locale/key intentionally excluded.')
             ->addOption('dry-run', null, InputOption::VALUE_NONE, 'Create a hash-bound acceptance plan.')
             ->addOption('apply', null, InputOption::VALUE_REQUIRED, 'Apply an exact acceptance plan SHA-256.')
+            ->addOption('check', null, InputOption::VALUE_NONE, 'With status: fail when a check that stops a release fails (duplicate key, page without its source, interface string missing in English).')
             ->addOption('json', null, InputOption::VALUE_NONE, 'Emit stable JSON.');
     }
 
@@ -60,8 +61,9 @@ final class TranslationsCommand extends Command
                 } else {
                     $this->renderReport($report);
                 }
+                $blocking = array_sum(array_column($report['locales'] ?? [], 'blocking'));
 
-                return self::SUCCESS;
+                return (bool) $this->input->getOption('check') && $blocking > 0 ? self::FAILURE : self::SUCCESS;
             }
             if ($action !== 'accept') {
                 throw new \InvalidArgumentException('Translation action must be status or accept.');
@@ -125,6 +127,25 @@ final class TranslationsCommand extends Command
             return;
         }
         $this->console->info('Translation status from source locale ' . $report['source_locale'] . '.');
+        $lines = $report['locales'] ?? [];
+        uasort($lines, static fn (array $left, array $right): int => ($left['role'] === 'source' ? 0 : 1) <=> ($right['role'] === 'source' ? 0 : 1));
+        foreach ($lines as $locale => $line) {
+            if ($line['role'] === 'source') {
+                $this->console->write(sprintf('%-8s source 100%%', $locale));
+
+                continue;
+            }
+            $this->console->write(rtrim(sprintf(
+                '%-8s %3d%%%s%s%s%s%s',
+                $locale,
+                $line['percent'],
+                $line['outdated'] > 0 ? '  outdated ' . $line['outdated'] : '',
+                $line['missing'] > 0 ? '  missing ' . $line['missing'] : '',
+                $line['extra'] > 0 ? '  extra ' . $line['extra'] : '',
+                $line['blocking'] > 0 ? '  BLOCKING ' . $line['blocking'] : '',
+                $line['state'] !== 'published' ? '  (' . $line['state'] . ')' : '',
+            )));
+        }
         foreach ($report['summary'] as $status => $count) {
             if ($status !== 'total') {
                 $this->console->write(sprintf('%-20s %d', $status, $count));

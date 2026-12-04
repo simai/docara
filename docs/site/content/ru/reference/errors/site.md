@@ -54,6 +54,9 @@ description: "Коды ошибок настроек сайта: перенап�
 | `LOCALE_FALLBACK_NOT_CONFIGURED` | Запасного языка нет в `locales`. **Что сделать:** Добавьте его в `locales` или уберите из `fallbacks`. |
 | `LOCALE_FALLBACK_CYCLE` | Языки ссылаются друг на друга по кругу, например `ru` → `en` → `ru`. **Что сделать:** Разорвите круг: у одного языка `fallbacks` должен быть пустым. |
 | `DEFAULT_LOCALE_NOT_CONFIGURED` | `default_locale` нет в `locales`. **Что сделать:** Добавьте этот язык в `locales` или исправьте `default_locale`. |
+| `DEFAULT_LOCALE_NOT_PUBLISHED` | У основного языка `state` не равен `published`. **Что сделать:** Опубликуйте основной язык или выберите основным опубликованный. |
+| `AUTHORING_LOCALE_NOT_CONFIGURED` | `authoring_locale` нет в `locales`. **Что сделать:** Добавьте этот язык в `locales` или исправьте `authoring_locale`. |
+| `LOCALE_STATE_INVALID` | `state` языка не равен `planned`, `in_progress` или `published`. **Что сделать:** Укажите одно из этих значений. |
 | `DEFAULT_LOCALE_MUST_BE_UNPREFIXED` | При `strategy: default_unprefixed` у основного языка есть префикс. Без явного `public_prefix` префиксом становится код языка. **Что сделать:** Укажите у основного языка `"public_prefix": ""`. |
 | `DEFAULT_LOCALE_ROOT_COLLISION` | `root: default_locale`, но основной язык открывается не от корня. **Что сделать:** Укажите у основного языка `"public_prefix": ""` или `root: redirect`. |
 | `LOCALE_PREFIX_REQUIRED` | При `strategy: prefixed` у языка нет префикса. **Что сделать:** Задайте `public_prefix` каждому языку. |
@@ -62,7 +65,7 @@ description: "Коды ошибок настроек сайта: перенап�
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` записан не объектом или содержит неизвестное значение. **Что сделать:** Сверьте поля с [настройками сайта](/ru/reference/docara-json/#языки-и-переводы). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | Старый адрес без префикса, на который нужно поставить перенаправление, занят страницей. **Что сделать:** Переименуйте страницу или выключите `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `legacy_unprefixed_redirects: true` без `strategy: prefixed`. **Что сделать:** Включайте эти перенаправления только при `prefixed` или уберите поле. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` не равен `skip` или `error`. **Что сделать:** Укажите `skip` или `error`. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` не равен `skip`, `error` или `redirect`. **Что сделать:** Укажите одно из этих значений. |
 | `LOCALE_PAGE_MISSING` | Страницы нет на одном из языков, а `missing_page_policy` равен `error`. В сообщении есть ожидаемый путь. **Что сделать:** Создайте страницу по этому пути или укажите `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | Страница лежит вне каталогов всех языков. **Что сделать:** Перенесите страницу в каталог языка. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | `locale` в настройках страницы или раздела не совпадает с языком каталога. **Что сделать:** Удалите `locale` или исправьте его. |
@@ -98,6 +101,7 @@ description: "Коды ошибок настроек сайта: перенап�
 | `TRANSLATION_KIND_INVALID` | `--kind` не равен `page` или `lang`. **Что сделать:** Укажите `--kind=page` или `--kind=lang`. |
 | `TRANSLATION_STATUS_FILTER_INVALID` | Неизвестный статус в фильтре. **Что сделать:** Используйте статусы из вывода `docara translations status`. |
 | `TRANSLATION_TARGET_LOCALE_INVALID` | Язык перевода совпадает с языком оригинала. **Что сделать:** Укажите другой язык. |
+| `TRANSLATION_SOURCE_LOCALE_CONFLICT` | `translation_tracking.source_locale` и `authoring_locale` называют разные языки. **Что сделать:** Укажите в обоих полях язык, на котором пишут страницы. |
 | `TRANSLATION_REVIEW_INVALID` | Уровень проверки не равен `ai_verified` или `human_reviewed`. **Что сделать:** Укажите одно из двух значений. |
 | `TRANSLATION_ACCEPT_SELECTION_REQUIRED` | Не указано, какие переводы принять. **Что сделать:** Назовите ключи, префикс ключа или статус. |
 | `TRANSLATION_ACCEPT_SELECTION_EMPTY` | Под выбор не попал ни один непроверенный или устаревший перевод. **Что сделать:** Проверьте выбор: возможно, переводы уже приняты. |

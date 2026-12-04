@@ -12,12 +12,15 @@ final readonly class LocaleMissingPagePolicy
 
     public const ERROR = 'error';
 
+    /** A missing page sends readers to the same page in the fallback chain. */
+    public const REDIRECT = 'redirect';
+
     public function __construct(public string $value)
     {
-        if (! in_array($value, [self::SKIP, self::ERROR], true)) {
+        if (! in_array($value, [self::SKIP, self::ERROR, self::REDIRECT], true)) {
             throw new PortableConfigurationException(
                 'LOCALE_MISSING_PAGE_POLICY_INVALID',
-                "locales.missing_page_policy must be skip or error; [$value] given.",
+                "locales.missing_page_policy must be skip, error or redirect; [$value] given.",
             );
         }
     }

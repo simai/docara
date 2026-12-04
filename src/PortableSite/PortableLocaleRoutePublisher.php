@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Simai\Docara\PortableSite;
 
 use Simai\Docara\File\Filesystem;
+use Simai\Docara\I18n\LocaleDefinition;
+use Simai\Docara\I18n\LocaleMissingPagePolicy;
 use Simai\Docara\I18n\LocaleRegistry;
 use Simai\Docara\I18n\LocaleRoutingPolicy;
 use Simai\Docara\I18n\LocaleUrlProjector;
@@ -19,6 +21,9 @@ final readonly class PortableLocaleRoutePublisher
     /**
      * @param  list<array<string, mixed>>  $pages
      * @param  array<string, string>  $copy
+     * @param  list<LocaleDefinition>  $withheld  locales left out of this build
+     * @param  list<string>  $reservedOutputs  outputs other publishers write
+     * @param  (callable(string): array{0: array<string, string>, 1: string})|null  $copyFor
      * @return array{receipt:array<string,mixed>,pages:list<array{output:string,bytes:string}>}
      */
     public function plan(
@@ -28,6 +33,10 @@ final readonly class PortableLocaleRoutePublisher
         string $documentationVersion,
         array $copy,
         ?string $origin = null,
+        ?LocaleMissingPagePolicy $missingPagePolicy = null,
+        array $withheld = [],
+        array $reservedOutputs = [],
+        ?callable $copyFor = null,
     ): array {
         $policy = $urls->policy;
         $default = $locales->default();
@@ -83,6 +92,15 @@ final readonly class PortableLocaleRoutePublisher
             }
         }
 
+        $recordLocales = [];
+        foreach ([
+            ...$this->missingTranslationRecords($pages, $locales, $urls, $missingPagePolicy, $pageOutputs, $reservedOutputs),
+            ...$this->withheldLocaleRecords($pages, $locales, $urls, $withheld, $pageOutputs, $reservedOutputs),
+        ] as [$record, $recordLocale]) {
+            $records[] = $record;
+            $recordLocales[$record['output']] = $recordLocale;
+        }
+
         usort($records, static fn (array $left, array $right): int => [$left['output'], $left['to']] <=> [$right['output'], $right['to']]);
         $seen = [];
         foreach ($records as $record) {
@@ -107,20 +125,162 @@ final readonly class PortableLocaleRoutePublisher
         return [
             'receipt' => $receipt,
             'pages' => array_map(
-                static fn (array $record): array => [
-                    'output' => $record['output'],
-                    'bytes' => PortableRedirectPublisher::renderPage(
-                        $record,
-                        $default->tag->value(),
-                        $documentationVersion,
-                        $copy,
-                        $default->direction,
-                        $origin,
-                    ),
-                ],
+                static function (array $record) use ($recordLocales, $copyFor, $default, $documentationVersion, $copy, $origin): array {
+                    // A redirect out of a locale speaks that locale's language.
+                    $locale = $recordLocales[$record['output']] ?? null;
+                    [$pageCopy, $direction] = $locale !== null && $copyFor !== null
+                        ? $copyFor($locale)
+                        : [$copy, $default->direction];
+
+                    return [
+                        'output' => $record['output'],
+                        'bytes' => PortableRedirectPublisher::renderPage(
+                            $record,
+                            $locale ?? $default->tag->value(),
+                            $documentationVersion,
+                            $pageCopy,
+                            $direction,
+                            $origin,
+                        ),
+                    ];
+                },
                 $records,
             ),
         ];
+    }
+
+    /**
+     * locales.missing_page_policy redirect: a published locale without a page
+     * sends readers to the same page in its fallback chain, so no locale
+     * shows another language's text under its own address. Not a page, so
+     * never in the sitemap or hreflang.
+     *
+     * @param  list<array<string, mixed>>  $pages
+     * @param  array<string, true>  $pageOutputs
+     * @param  list<string>  $reservedOutputs
+     * @return list<array{0: array<string, string>, 1: string}>
+     */
+    private function missingTranslationRecords(
+        array $pages,
+        LocaleRegistry $locales,
+        LocaleUrlProjector $urls,
+        ?LocaleMissingPagePolicy $policy,
+        array $pageOutputs,
+        array $reservedOutputs,
+    ): array {
+        if ($policy?->value !== LocaleMissingPagePolicy::REDIRECT) {
+            return [];
+        }
+        $byKey = [];
+        foreach ($this->translatablePages($pages) as $page) {
+            $byKey[(string) $page['translation_key']][(string) $page['locale']] = $page;
+        }
+        ksort($byKey, SORT_STRING);
+        $reserved = array_fill_keys($reservedOutputs, true);
+        $records = [];
+        foreach ($byKey as $owners) {
+            foreach ($locales->all() as $tag => $locale) {
+                if (isset($owners[$tag])) {
+                    continue;
+                }
+                $target = null;
+                foreach ($locales->fallbackChain($tag) as $fallback) {
+                    if (isset($owners[$fallback->tag->value()])) {
+                        $target = $owners[$fallback->tag->value()];
+                        break;
+                    }
+                }
+                if ($target === null) {
+                    continue;
+                }
+                $relative = $this->relativeOutput($locales, (string) $target['locale'], (string) $target['output']);
+                $output = $urls->output($tag, $relative);
+                if (isset($pageOutputs[$output]) || isset($reserved[$output])) {
+                    continue;
+                }
+                $records[] = [[
+                    'kind' => 'missing_translation',
+                    'from' => substr($output, 0, -strlen('/index.html')),
+                    'to' => (string) $target['locale'],
+                    'url' => $urls->deploymentBase() . substr($output, 0, -strlen('index.html')),
+                    'target_url' => (string) $target['url'],
+                    'output' => $output,
+                ], $tag];
+            }
+        }
+
+        return $records;
+    }
+
+    /**
+     * A locale not published yet: each address of the default locale's pages
+     * under its prefix sends readers to the default locale.
+     *
+     * @param  list<array<string, mixed>>  $pages
+     * @param  list<LocaleDefinition>  $withheld
+     * @param  array<string, true>  $pageOutputs
+     * @param  list<string>  $reservedOutputs
+     * @return list<array{0: array<string, string>, 1: string}>
+     */
+    private function withheldLocaleRecords(
+        array $pages,
+        LocaleRegistry $locales,
+        LocaleUrlProjector $urls,
+        array $withheld,
+        array $pageOutputs,
+        array $reservedOutputs,
+    ): array {
+        $default = $locales->default();
+        $reserved = array_fill_keys($reservedOutputs, true);
+        $records = [];
+        foreach ($withheld as $locale) {
+            $prefix = trim($locale->publicPrefix, '/');
+            if ($prefix === '') {
+                continue;
+            }
+            foreach ($this->translatablePages($pages) as $page) {
+                if ($page['locale'] !== $default->tag->value()) {
+                    continue;
+                }
+                $output = $prefix . '/' . $this->relativeOutput($locales, $default->tag->value(), (string) $page['output']);
+                if (isset($pageOutputs[$output]) || isset($reserved[$output])) {
+                    continue;
+                }
+                $records[] = [[
+                    'kind' => 'unpublished_locale',
+                    'from' => substr($output, 0, -strlen('/index.html')),
+                    'to' => $default->tag->value(),
+                    'url' => $urls->deploymentBase() . substr($output, 0, -strlen('index.html')),
+                    'target_url' => (string) $page['url'],
+                    'output' => $output,
+                ], $default->tag->value()];
+            }
+        }
+
+        return $records;
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $pages
+     * @return list<array<string, mixed>>
+     */
+    private function translatablePages(array $pages): array
+    {
+        return array_values(array_filter(
+            $pages,
+            static fn (array $page): bool => ($page['not_found'] ?? false) !== true
+                && is_string($page['translation_key'] ?? null)
+                && is_string($page['locale'] ?? null)
+                && is_string($page['output'] ?? null)
+                && str_ends_with((string) $page['output'], 'index.html'),
+        ));
+    }
+
+    private function relativeOutput(LocaleRegistry $locales, string $locale, string $output): string
+    {
+        $prefix = trim($locales->get($locale)->publicPrefix, '/');
+
+        return $prefix === '' ? $output : (string) substr($output, strlen($prefix) + 1);
     }
 
     /** @param array{receipt:array<string,mixed>,pages:list<array{output:string,bytes:string}>} $plan */

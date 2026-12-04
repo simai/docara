@@ -42,7 +42,7 @@ More in [Site address and search engines](/en/settings/site-address/).
 
 More in [Multilingual site](/en/authoring/multilingual-site/).
 
-:::schema_reference {schema=site scope=site fields=locale,default_locale,locales,locale_routing,translation_tracking}
+:::schema_reference {schema=site scope=site fields=locale,default_locale,authoring_locale,locales,locale_routing,translation_tracking}
 :::
 
 ## Appearance

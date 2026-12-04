@@ -262,6 +262,49 @@ final class TranslationStatusServiceTest extends TestCase
         }
     }
 
+    #[Test]
+    public function the_report_speaks_the_localization_standard_per_document_and_per_locale(): void
+    {
+        $this->project();
+        // A planned locale with no content folder yet is simply not reported.
+        $site = json_decode((string) file_get_contents($this->tmpPath('docara.json')), true, flags: JSON_THROW_ON_ERROR);
+        $site['authoring_locale'] = 'ru';
+        $site['locales']['it'] = ['label' => 'Italiano', 'direction' => 'ltr', 'content_root' => 'content/it', 'public_prefix' => 'it', 'state' => 'planned'];
+        file_put_contents($this->tmpPath('docara.json'), json_encode($site, JSON_THROW_ON_ERROR));
+        $service = new TranslationStatusService;
+
+        $report = $service->report($this->tmp);
+        self::assertSame('machine', $this->item($report, 'page', 'guide.start')['translation_status']);
+        self::assertNull($this->item($report, 'page', 'only.md')['translation_status']);
+        self::assertSame(
+            ['state' => 'published', 'role' => 'translation', 'total' => 4, 'translated' => 2, 'percent' => 50, 'outdated' => 0, 'missing' => 2, 'extra' => 0, 'blocking' => 1],
+            $report['locales']['en'],
+        );
+        self::assertSame('source', $report['locales']['ru']['role']);
+        self::assertArrayNotHasKey('it', $report['locales']);
+
+        $service->apply($this->tmp, $service->planAccept($this->tmp, 'en', 'guide.start', 'human_reviewed')['plan_id']);
+        $accepted = $this->item($service->report($this->tmp), 'page', 'guide.start');
+        self::assertSame('reviewed', $accepted['translation_status']);
+        self::assertSame(gmdate('Y-m-d'), $accepted['translated_at']);
+
+        file_put_contents($this->tmpPath('content/ru/index.md'), str_replace('Начало', 'Новое начало', (string) file_get_contents($this->tmpPath('content/ru/index.md'))));
+        $outdated = $service->report($this->tmp);
+        self::assertSame('outdated', $this->item($outdated, 'page', 'guide.start')['translation_status']);
+        self::assertSame(gmdate('Y-m-d'), $this->item($outdated, 'page', 'guide.start')['translated_at']);
+        self::assertSame(1, $outdated['locales']['en']['outdated']);
+
+        // translation_tracking.source_locale and authoring_locale name one language.
+        $site['authoring_locale'] = 'en';
+        file_put_contents($this->tmpPath('docara.json'), json_encode($site, JSON_THROW_ON_ERROR));
+        try {
+            $service->report($this->tmp);
+            self::fail('A source locale that differs from the authoring locale must fail.');
+        } catch (PortableConfigurationException $exception) {
+            self::assertStringContainsString('TRANSLATION_SOURCE_LOCALE_CONFLICT', $exception->getMessage());
+        }
+    }
+
     private function project(): void
     {
         $this->createSource([

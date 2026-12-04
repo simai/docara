@@ -1206,11 +1206,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/authoring/multilingual-site.md",
-            "source_sha256": "efecc7e5c044b509788d219fef3ebe2d02f50b983069f54fd5f3b12e459e4b3a",
-            "source_structure_sha256": "99c173de87164faae684eb9fdfdf81af02ed2c2560444f853440675365eb32b2",
+            "source_sha256": "7d1680c5308bb4f8505e7f61f87b3fe836a356efc1a090841b2cbf29b28189e4",
+            "source_structure_sha256": "caee3d746055aa0fa5cfe455a16e62e6278e0e46d01e6a0ecffa1914910fd91c",
             "target_path": "content/en/authoring/multilingual-site.md",
-            "target_sha256": "da0680d2e187c05d895d2fa3b4f06e0d595a354efffcea8fc8edd15147b27cb5",
-            "target_structure_sha256": "99c173de87164faae684eb9fdfdf81af02ed2c2560444f853440675365eb32b2"
+            "target_sha256": "89900e7d87f2b435076837476c6891f1704cf4c5fffe0d0c9995bc97c0cd1e1a",
+            "target_structure_sha256": "caee3d746055aa0fa5cfe455a16e62e6278e0e46d01e6a0ecffa1914910fd91c",
+            "translated_at": "2026-12-04"
         },
         {
             "key": "authoring/navigation.md",
@@ -2322,11 +2323,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/cli.md",
-            "source_sha256": "b77762ba80e526e5a6b81cea918d99661d89f11854a1df6085cb172878d2196c",
-            "source_structure_sha256": "5db80d5faef6551cda9eb82559598cfdb780eb7615190f376ef8c4852f751148",
+            "source_sha256": "1671f54732d2c63eddd7229e49d0407063cca5c3c93e62d30f92c14508d842e9",
+            "source_structure_sha256": "4016bc600e356ba43839e35071ad5f11d83ff0a4837555a315a0d0512cca6151",
             "target_path": "content/en/reference/cli.md",
-            "target_sha256": "9db52cb2b9942b593a0b51499530a0b3536339da0cc91aa8273a360a4070f254",
-            "target_structure_sha256": "5db80d5faef6551cda9eb82559598cfdb780eb7615190f376ef8c4852f751148"
+            "target_sha256": "75ea567bf399ec219b03f3e989982ba95191d82458c0f12656c758ca14e8e55f",
+            "target_structure_sha256": "4016bc600e356ba43839e35071ad5f11d83ff0a4837555a315a0d0512cca6151",
+            "translated_at": "2026-12-04"
         },
         {
             "key": "reference/docara-json.md",
@@ -2334,11 +2336,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/docara-json.md",
-            "source_sha256": "57400af73d44f4ad275e2a5401b3f3f5c0f896359fff76fbc5116066f6f9a333",
-            "source_structure_sha256": "d660bc51eef578b065a58b4f20f6301687f5689918cbb4353a68306c022f7eb5",
+            "source_sha256": "e5b39cc0c3116c586905af8281792569dae65707f24b377e062c809caad24fea",
+            "source_structure_sha256": "b8a9c94f9431825f46d1431059753e82b59093427e4ab53cb6f55a63489dbbb1",
             "target_path": "content/en/reference/docara-json.md",
-            "target_sha256": "24d4559643a9bd9113882c8ebbd0d1bd25173523a9a34387ca0fe459e10bb70e",
-            "target_structure_sha256": "d660bc51eef578b065a58b4f20f6301687f5689918cbb4353a68306c022f7eb5"
+            "target_sha256": "ce40f91565690974e8260e9bedf9e820e1f2f5e594a3d00db8a2bc921a1fc4fb",
+            "target_structure_sha256": "b8a9c94f9431825f46d1431059753e82b59093427e4ab53cb6f55a63489dbbb1",
+            "translated_at": "2026-12-04"
         },
         {
             "key": "reference/errors.md",
@@ -2442,11 +2445,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/site.md",
-            "source_sha256": "e3a5e94d90a3336c02a15df8fd33b2cbdbe45551980b269a4e2d9552d7727709",
-            "source_structure_sha256": "c9f1347a4eb59aca81ccf192fe09f2ffb33661e2605f1df52455d5a57deb6a0e",
+            "source_sha256": "4f7e3c8af4a5276f864a891f3c03642325f14b53a39e61d34baf9b94cda819ce",
+            "source_structure_sha256": "97262a2089047bd334081809524f791aee08f46f03144eb95f4c4c223d1b5f1a",
             "target_path": "content/en/reference/errors/site.md",
-            "target_sha256": "16d28815574d1c759d6d5e901153ba00c6fd689e5af2747c479e7557829753ba",
-            "target_structure_sha256": "c9f1347a4eb59aca81ccf192fe09f2ffb33661e2605f1df52455d5a57deb6a0e"
+            "target_sha256": "adbe8f86e2a409cd982279fbfc3255efaae2a9ca235a227c94f0f237c602ff59",
+            "target_structure_sha256": "97262a2089047bd334081809524f791aee08f46f03144eb95f4c4c223d1b5f1a",
+            "translated_at": "2026-12-04"
         },
         {
             "key": "reference/errors/upgrade.md",

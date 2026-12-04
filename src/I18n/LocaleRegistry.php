@@ -12,6 +12,7 @@ final readonly class LocaleRegistry
     private function __construct(
         private array $locales,
         private string $defaultLocale,
+        private ?string $authoringLocale = null,
     ) {}
 
     /** @param array<string, mixed> $site */
@@ -37,6 +38,19 @@ final readonly class LocaleRegistry
                 'LOCALE_REGISTRY_EMPTY',
                 'The locale registry must contain at least one BCP 47 locale definition.',
             );
+        }
+
+        // docara.json authoring_locale: the language pages are written in.
+        // Set, it gives every locale without its own `fallbacks` the
+        // standard chain: English first, then the authoring language.
+        $authoring = isset($site['authoring_locale'])
+            ? LocaleTag::from((string) $site['authoring_locale'])->value()
+            : null;
+        $configuredTags = [];
+        foreach (array_keys($configured) as $rawTag) {
+            if (is_string($rawTag)) {
+                $configuredTags[] = LocaleTag::from($rawTag)->value();
+            }
         }
 
         $locales = [];
@@ -98,8 +112,23 @@ final readonly class LocaleRegistry
             }
             $contentRoots[$contentRoot] = $tag;
 
+            $state = (string) ($record['state'] ?? LocaleDefinition::PUBLISHED);
+            if (! in_array($state, LocaleDefinition::STATES, true)) {
+                throw new PortableConfigurationException(
+                    'LOCALE_STATE_INVALID',
+                    "Locale [$tag] state must be planned, in_progress or published; [$state] given.",
+                );
+            }
+
+            $configuredFallbacks = $record['fallbacks'] ?? null;
+            if ($configuredFallbacks === null && $authoring !== null) {
+                $configuredFallbacks = $tag === $authoring ? [] : array_values(array_filter(
+                    array_unique(['en', $authoring]),
+                    static fn (string $candidate): bool => $candidate !== $tag && in_array($candidate, $configuredTags, true),
+                ));
+            }
             $fallbacks = [];
-            foreach (($record['fallbacks'] ?? []) as $fallback) {
+            foreach (($configuredFallbacks ?? []) as $fallback) {
                 if (! is_string($fallback)) {
                     throw new PortableConfigurationException(
                         'LOCALE_FALLBACK_INVALID',
@@ -122,6 +151,7 @@ final readonly class LocaleRegistry
                 $contentRoot,
                 $prefix,
                 $fallbacks,
+                $state,
             );
         }
 
@@ -133,10 +163,89 @@ final readonly class LocaleRegistry
             );
         }
 
-        $registry = new self($locales, $default);
+        if ($locales[$default]->state !== LocaleDefinition::PUBLISHED) {
+            throw new PortableConfigurationException(
+                'DEFAULT_LOCALE_NOT_PUBLISHED',
+                "Default locale [$default] must be published; its state is [{$locales[$default]->state}].",
+            );
+        }
+        if ($authoring !== null && ! isset($locales[$authoring])) {
+            throw new PortableConfigurationException(
+                'AUTHORING_LOCALE_NOT_CONFIGURED',
+                "Authoring locale [$authoring] is not present in the locale registry.",
+            );
+        }
+
+        $registry = new self($locales, $default, $authoring);
         $registry->assertFallbackGraph();
 
         return $registry;
+    }
+
+    /**
+     * docara.json as a build sees it: locales readers may not see yet
+     * (planned; in_progress outside a preview) are left out, together with
+     * explicit fallbacks to them. Every other setting stays as written.
+     *
+     * @param  array<string, mixed>  $site
+     * @return array<string, mixed>
+     */
+    public static function visibleSite(array $site, bool $preview): array
+    {
+        $configured = $site['locales'] ?? null;
+        if (! is_array($configured)) {
+            return $site;
+        }
+        $hidden = [];
+        foreach ($configured as $tag => $record) {
+            if ($tag === 'missing_page_policy' || ! is_array($record)) {
+                continue;
+            }
+            $state = $record['state'] ?? LocaleDefinition::PUBLISHED;
+            if ($state === LocaleDefinition::PLANNED || (! $preview && $state === LocaleDefinition::IN_PROGRESS)) {
+                $hidden[LocaleTag::from((string) $tag)->value()] = true;
+                unset($configured[$tag]);
+            }
+        }
+        if ($hidden === []) {
+            return $site;
+        }
+        foreach ($configured as $tag => $record) {
+            if ($tag === 'missing_page_policy' || ! is_array($record) || ! is_array($record['fallbacks'] ?? null)) {
+                continue;
+            }
+            $configured[$tag]['fallbacks'] = array_values(array_filter(
+                $record['fallbacks'],
+                static fn (mixed $fallback): bool => ! is_string($fallback) || ! isset($hidden[LocaleTag::from($fallback)->value()]),
+            ));
+        }
+        $site['locales'] = $configured;
+        if (is_string($site['authoring_locale'] ?? null) && isset($hidden[LocaleTag::from($site['authoring_locale'])->value()])) {
+            unset($site['authoring_locale']);
+        }
+
+        return $site;
+    }
+
+    /** The language pages are written in, when docara.json names one. */
+    public function authoring(): ?LocaleDefinition
+    {
+        return $this->authoringLocale === null ? null : $this->locales[$this->authoringLocale];
+    }
+
+    /**
+     * Locales left out of this build (see visibleSite), so the addresses of
+     * their pages can send readers to the default locale.
+     *
+     * @return list<LocaleDefinition>
+     */
+    public function withheld(bool $preview): array
+    {
+        return array_values(array_filter(
+            $this->locales,
+            static fn (LocaleDefinition $locale): bool => $locale->state === LocaleDefinition::PLANNED
+                || (! $preview && $locale->state === LocaleDefinition::IN_PROGRESS),
+        ));
     }
 
     public function default(): LocaleDefinition

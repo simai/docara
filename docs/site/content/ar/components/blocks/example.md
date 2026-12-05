@@ -369,6 +369,58 @@ examples/
 
 يحصل هذا المثال أيضًا دائمًا على إطار معزول.
 
+### التمرير داخل الإطار
+
+عادةً يكبر إطار المثال مع محتواه. أما `scroll=true` مع `height` فيعمل بالعكس: يحتفظ الإطار بارتفاع `height` بكسل تمامًا، وتتمرر صفحة المثال داخله كما على شاشة بهذا الارتفاع. استخدمه لعرض صفحة طويلة أو ترويسة ثابتة أو زر «العودة إلى الأعلى».
+
+:::example {height=320 scroll=true label="صفحة طويلة: تبقى الترويسة في الأعلى"}
+```html
+<header class="demo-head">Docara · الدليل</header>
+<main>
+  <h2>صفحة طويلة</h2>
+</main>
+<button type="button" class="demo-top" hidden>العودة إلى الأعلى</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `القسم ${index}. مرر الصفحة داخل الإطار: تبقى الترويسة في الأعلى.`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` مطلوب: من دونه يتوقف البناء بالخطأ `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. الارتفاع من 32 إلى 4000 بكسل، كما من دون تمرير. لا ينطبق الارتفاع المحفوظ للقارئ على هذا المثال.
+- تمرر عجلة الفأرة صفحة المثال ما دام يمكنها التمرير؛ بعد ذلك تتمرر الوثائق.
+- يُفتح المثال دائمًا في إطار معزول، ومثال Markdown أيضًا؛ ويوقف `preview=inline` مع `scroll=true` البناء بالخطأ `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED`.
+- في المعاينة حسب الجهاز يشغل الإطار ارتفاع النافذة كله، وتظل صفحة المثال تتمرر داخله. يحدد `viewport=tablet` و`viewport=desktop` العرض ويمكن جمعهما مع `scroll=true`؛ أما `wrap` فيخص الشيفرة المصدرية فقط.
+- لمثال الصفحة الكاملة (`src`) مقياسه الخاص، ولا يُجمع معه `scroll`: يتوقف البناء بالخطأ `MARKDOWN_EXAMPLE_SRC_CONFLICT`.
+
 ### التحميل
 
 يبدأ تحميل الإطار المعزول عندما يقترب مسافة 600 بكسل من الحيز المرئي. وينتظر الإطار في علامة التبويب المخفية إلى أن تُفتح. لهذا لا تبطئ الأمثلة أسفل الشاشة التحميل الأولي. يرث الإطار السمة واتجاه الكتابة والخطوط وقيم الألوان من الصفحة، فينسجم مع التوثيق المحيط به.
@@ -397,6 +449,7 @@ examples/
 | `layout` | `column`, `wide` | `column` | عرض المثال: `column` يتبع عمود النص، و`wide` يمتد من حافة النافذة إلى الأخرى في الصفحة التعريفية. |
 | `viewport` | `column`, `desktop` | `column` | الشاشة المستهدفة: `column` لعمود النص، و`desktop` لسطح مكتب بعرض 1280 بكسل. يُعرض مثال سطح المكتب بعرضه مع تمرير أفقي، ويتبع عرض العمود إذا كان أضيق من 512 بكسل. |
 | `height` | عدد صحيح | — | ارتفاع إطار المثال أثناء التحميل بالبكسل، من 32 إلى 4000، لمنع تغيّر مواضع عناصر الصفحة عند الفتح الأول. بعد ظهور النتيجة يتكيف الإطار مع الارتفاع الفعلي ويحفظه الموقع لدى القارئ للزيارات التالية. ينطبق ذلك على الأمثلة المعروضة في إطار منفصل. |
+| `scroll` | `true`, `false` | `false` | التمرير داخل الإطار: مع `true` يحتفظ الإطار بالارتفاع `height` وتتمرر صفحة المثال داخله كما على شاشة بهذا الارتفاع. من دون `height` يتوقف البناء بالخطأ `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. في المعاينة حسب الجهاز يشغل الإطار ارتفاع النافذة كله. |
 | `log` | نص | — | أحداث يسجلها المثال عند جذره. افصل أسماء الأحداث بمسافات، مثل `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | علامة تبويب «وحدة التحكم» في السجل لرسائل `console.log` و`info` و`warn` و`error` الصادرة عن المثال. تفعّل السجل حتى دون `log`. |
 | `log_open` | `true`, `false` | `true` | فتح السجل عند التحميل. تتركه `false` مطويا. |

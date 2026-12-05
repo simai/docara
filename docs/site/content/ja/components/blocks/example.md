@@ -389,6 +389,58 @@ SIMAI のドキュメントでは、スクリプト、画像、`manifest.json` �
 
 この使用例も常に分離されたフレームで表示されます。
 
+### フレーム内のスクロール
+
+通常、使用例のフレームは内容に合わせて高くなります。`scroll=true` と `height` を一緒に指定すると逆になります。フレームは `height` ピクセルの高さを保ち、使用例のページはその高さの画面のようにフレーム内でスクロールします。長いページ、固定ヘッダー、「トップへ戻る」ボタンを見せるときに使います。
+
+:::example {height=320 scroll=true label="長いページ：ヘッダーは上に残る"}
+```html
+<header class="demo-head">Docara · ガイド</header>
+<main>
+  <h2>長いページ</h2>
+</main>
+<button type="button" class="demo-top" hidden>トップへ戻る</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `セクション ${index}。フレーム内でページをスクロールしてください。ヘッダーは上に残ります。`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` は必須です。指定がないと、ビルドは `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` で停止します。高さはスクロールなしの場合と同じく 32〜4000 px です。読者ごとに記憶された高さは、この使用例には適用されません。
+- マウスホイールは、使用例のページがまだスクロールできる間はそのページをスクロールし、その後はドキュメントをスクロールします。
+- この使用例は、Markdown の使用例も含めて常に分離されたフレームで開きます。`scroll=true` と `preview=inline` を指定すると、ビルドは `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED` で停止します。
+- デバイス別プレビューでは、フレームはウィンドウの高さいっぱいに広がり、使用例のページは引き続きフレーム内でスクロールします。`viewport=tablet` と `viewport=desktop` は幅を決め、`scroll=true` と組み合わせられます。`wrap` はソースコードにだけ関係します。
+- ページ全体の使用例（`src`）には独自の縮尺があり、`scroll` とは組み合わせられません。ビルドは `MARKDOWN_EXAMPLE_SRC_CONFLICT` で停止します。
+
 ### 読み込み
 
 隔離フレームは表示領域の 600 px 手前で読み込みを開始します。非表示のタブにある場合はタブを開いたときに読み込みます。ページ下部の例が初期表示を遅らせることはありません。フレームにはページのテーマ、文字方向、フォント、色のトークンが渡され、ドキュメントの見た目と揃います。
@@ -417,6 +469,7 @@ SIMAI のドキュメントでは、スクリプト、画像、`manifest.json` �
 | `layout` | `column`, `wide` | `column` | 例の幅。`column` はカラム幅、`wide` はランディングページでウィンドウの全幅を使います。 |
 | `viewport` | `column`, `desktop` | `column` | 想定する画面。`column` は本文カラム、`desktop` は幅 1280 px のデスクトップを表します。後者は水平スクロールでき、幅 512 px 未満のカラムでは使用可能な幅に収まります。 |
 | `height` | 整数 | — | 隔離フレームの初期高さを 32～4000 px で指定します。初回読み込み時のレイアウトのずれを防ぎます。結果が表示されると実際の高さに合わせ、以後の訪問用にブラウザーに保存します。 |
+| `scroll` | `true`, `false` | `false` | フレーム内のスクロール。`true` を指定すると、フレームは `height` の高さを保ち、使用例のページはその高さの画面のようにフレーム内でスクロールします。`height` がないと、ビルドは `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` で停止します。デバイス別プレビューでは、フレームはウィンドウの高さいっぱいに広がります。 |
 | `log` | 文字列 | — | 例のログ。例のルートで捕捉するイベント名を `"click sf-button-press"` のように空白区切りで指定します。 |
 | `log_console` | `true`, `false` | `false` | ログの「コンソール」タブに例の `console.log`、`info`、`warn`、`error` を記録します。`log` がなくてもログが有効になります。 |
 | `log_open` | `true`, `false` | `true` | 読み込み時のログの開閉状態。`false` は折りたたみ表示です。 |

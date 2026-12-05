@@ -369,6 +369,58 @@ Questi esempi vengono sempre mostrati in un riquadro isolato. Indica esplicitame
 
 Anche questo esempio riceve sempre un riquadro isolato.
 
+### Scorrimento nel riquadro
+
+Di solito il riquadro dell’esempio cresce con il contenuto. `scroll=true` insieme a `height` fa il contrario: il riquadro mantiene esattamente `height` pixel e la pagina dell’esempio scorre al suo interno, come su uno schermo di quell’altezza. Così si mostrano una pagina lunga, un’intestazione fissa o un pulsante «Torna su».
+
+:::example {height=320 scroll=true label="Pagina lunga: l’intestazione resta in alto"}
+```html
+<header class="demo-head">Docara · Guida</header>
+<main>
+  <h2>Una pagina lunga</h2>
+</main>
+<button type="button" class="demo-top" hidden>Torna su</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `Sezione ${index}. Scorrete la pagina nel riquadro: l’intestazione resta in alto.`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` è obbligatorio: senza, la build si ferma con `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. L’altezza va da 32 a 4000 px, come senza scorrimento. L’altezza ricordata per il lettore non vale per questo esempio.
+- La rotella del mouse fa scorrere la pagina dell’esempio finché può ancora scorrere; poi scorre la documentazione.
+- L’esempio si apre sempre in un riquadro isolato, anche un esempio Markdown; `preview=inline` con `scroll=true` ferma la build con `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED`.
+- Nell’anteprima per dispositivi il riquadro occupa tutta l’altezza della finestra e la pagina dell’esempio continua a scorrere al suo interno. `viewport=tablet` e `viewport=desktop` fissano la larghezza e si combinano con `scroll=true`; `wrap` riguarda solo il codice sorgente.
+- Un esempio di pagina intera (`src`) ha una scala propria e `scroll` non si combina con esso: la build si ferma con `MARKDOWN_EXAMPLE_SRC_CONFLICT`.
+
 ### Caricamento
 
 Il riquadro isolato viene caricato quando si avvicina a meno di 600 px dall’area visibile. Nelle schede nascoste il caricamento attende l’apertura. Gli esempi più in basso non rallentano il caricamento iniziale. Il riquadro eredita tema, direzione di scrittura, caratteri e token di colore della pagina.
@@ -397,6 +449,7 @@ Il riquadro isolato viene caricato quando si avvicina a meno di 600 px dall’ar
 | `layout` | `column`, `wide` | `column` | Larghezza dell’esempio: `column` segue la colonna di testo, `wide` usa l’intera finestra nelle pagine di presentazione. |
 | `viewport` | `column`, `desktop` | `column` | Area prevista per l’esempio: `column` per la colonna del testo, `desktop` per 1280 px. In modalità desktop il riquadro scorre lateralmente, ma se la colonna è più stretta di 512 px si adatta alla sua larghezza. |
 | `height` | intero | — | Altezza iniziale in pixel (da 32 a 4000) di un esempio in un riquadro separato. Riserva lo spazio durante il caricamento ed evita spostamenti della pagina. Quando il contenuto è pronto, il riquadro adotta l’altezza effettiva, che viene memorizzata per le visite successive. |
+| `scroll` | `true`, `false` | `false` | Scorrimento nel riquadro: con `true` il riquadro mantiene l’altezza `height` e la pagina dell’esempio vi scorre dentro, come su uno schermo di quell’altezza. Senza `height` la build si ferma con `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. Nell’anteprima per dispositivi il riquadro occupa tutta l’altezza della finestra. |
 | `log` | stringa | — | Nomi degli eventi da registrare alla radice dell’esempio, separati da spazi, ad esempio `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | Scheda «Console» con i messaggi `console.log`, `info`, `warn` ed `error` dell’esempio. Attiva il registro anche senza `log`. |
 | `log_open` | `true`, `false` | `true` | Stato iniziale del registro. Con `false` è chiuso. |

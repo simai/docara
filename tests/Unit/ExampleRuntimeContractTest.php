@@ -833,12 +833,11 @@ JS;
     public function test_a_wheel_at_the_edge_of_a_scrolling_part_stays_in_the_frame(): void
     {
         $renderer = (string) file_get_contents(dirname(__DIR__, 2) . '/src/PortableSite/PortableMarkdownRenderer.php');
-        self::assertSame(1, preg_match("/\naddEventListener\\('wheel',function\\(event\\)\\{\n.*?\n\\},\\{passive:false\\}\\);\n/s", $renderer, $match));
+        self::assertSame(1, preg_match("/\naddEventListener\\('wheel',function\\(event\\)\\{\n.*?\n\\},\\{passive:false\\}\\);\nfunction rootRoom\\(vertical,delta\\)\\{\n.*?\n\\}\n/s", $renderer, $match));
         self::assertStringContainsString("addEventListener('submit',function(event){if(!event.defaultPrevented)event.preventDefault()});", $renderer);
         $node = (new ExecutableFinder)->find('node');
         self::assertIsString($node, 'The wheel check runs the handler in Node.js.');
 
-        $prelude = 'let handler;const addEventListener=(type,fn)=>{handler=fn};const body={nodeType:1};const document={documentElement:{nodeType:1}};';
         $script = <<<'JS'
             function part(overflow,top){return{nodeType:1,overflow,scrollTop:top,scrollHeight:500,clientHeight:100,scrollLeft:0,scrollWidth:100,clientWidth:100}}
             globalThis.getComputedStyle=node=>({overflowY:node.overflow||'visible',overflowX:'visible',direction:'ltr'});
@@ -850,21 +849,25 @@ JS;
               plain:wheel([text],50),fits:wheel([text,fits],50),hidden:wheel([text,clip],50),nearest:wheel([text,list,end],50)
             }));
             JS;
-        $process = new Process([$node, '-e', $prelude . $match[0] . $script]);
-        $process->mustRun();
-        $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+        $run = static function (string $prelude) use ($node, $match, $script): array {
+            $process = new Process([$node, '-e', 'let handler;const addEventListener=(type,fn)=>{handler=fn};const body={nodeType:1};' . $prelude . $match[0] . $script]);
+            $process->mustRun();
+
+            return json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+        };
 
         // Only a wheel that would push a scrolling part past its edge is
         // held; a wheel over anything else scrolls the page.
-        self::assertSame([
-            'inside' => false,
-            'top' => true,
-            'bottom' => true,
-            'back' => false,
-            'plain' => false,
-            'fits' => false,
-            'hidden' => false,
-            'nearest' => false,
-        ], $result);
+        $held = ['inside' => false, 'top' => true, 'bottom' => true, 'back' => false, 'plain' => false, 'fits' => false, 'hidden' => false, 'nearest' => false];
+        self::assertSame($held, $run('const scrollFrame=false;const document={documentElement:{nodeType:1}};'));
+        // In a scrolling example the part's edge hands the wheel to the
+        // example's own page while that page can still scroll that way.
+        self::assertSame(
+            ['inside' => false, 'top' => true, 'bottom' => false, 'back' => false, 'plain' => false, 'fits' => false, 'hidden' => false, 'nearest' => false],
+            $run('const scrollFrame=true;const document={documentElement:{nodeType:1},scrollingElement:{scrollTop:0,scrollHeight:900,clientHeight:300,scrollLeft:0,scrollWidth:100,clientWidth:100}};'),
+        );
+        // At the page's own bottom a part at its bottom holds the wheel
+        // again, while a wheel up still hands over to the page.
+        self::assertSame(array_replace($held, ['top' => false]), $run('const scrollFrame=true;const document={documentElement:{nodeType:1},scrollingElement:{scrollTop:600,scrollHeight:900,clientHeight:300,scrollLeft:0,scrollWidth:100,clientWidth:100}};'));
     }
 }

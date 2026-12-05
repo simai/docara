@@ -389,6 +389,58 @@ Estos ejemplos siempre usan un marco aislado. Activa la opción expresamente: Do
 
 Este ejemplo también recibe siempre un marco aislado.
 
+### Desplazamiento dentro del marco
+
+Normalmente el marco del ejemplo crece con su contenido. `scroll=true` junto con `height` funciona al revés: el marco mantiene exactamente `height` píxeles y la página del ejemplo se desplaza dentro, como en una pantalla de esa altura. Así se muestra una página larga, una cabecera fija o un botón «Volver arriba».
+
+:::example {height=320 scroll=true label="Página larga: la cabecera se queda arriba"}
+```html
+<header class="demo-head">Docara · Guía</header>
+<main>
+  <h2>Una página larga</h2>
+</main>
+<button type="button" class="demo-top" hidden>Volver arriba</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `Sección ${index}. Desplace la página dentro del marco: la cabecera se queda arriba.`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` es obligatorio: sin él, la compilación se detiene con `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. La altura va de 32 a 4000 px, como sin desplazamiento. La altura recordada para el lector no se aplica a este ejemplo.
+- La rueda del ratón desplaza la página del ejemplo mientras aún pueda desplazarse; después se desplaza la documentación.
+- El ejemplo siempre se abre en un marco aislado, también un ejemplo en Markdown; `preview=inline` con `scroll=true` detiene la compilación con `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED`.
+- En la vista por dispositivos el marco ocupa toda la altura de la ventana, y la página del ejemplo sigue desplazándose dentro. `viewport=tablet` y `viewport=desktop` fijan el ancho y se combinan con `scroll=true`; `wrap` solo afecta al código fuente.
+- Un ejemplo de página completa (`src`) tiene su propia escala y `scroll` no se combina con él: la compilación se detiene con `MARKDOWN_EXAMPLE_SRC_CONFLICT`.
+
 ### Carga
 
 El marco aislado se carga cuando está a 600 px del área visible. Si se encuentra en una pestaña oculta, se carga al abrirla. Los ejemplos situados más abajo no retrasan la carga inicial. El marco recibe el tema, la dirección de escritura, las fuentes y los tokens de color de la página para integrarse visualmente con la documentación.
@@ -417,6 +469,7 @@ El marco aislado se carga cuando está a 600 px del área visible. Si se encuent
 | `layout` | `column`, `wide` | `column` | Ancho del ejemplo: `column` usa el ancho de la columna y `wide` ocupa todo el ancho de la ventana en una página de presentación. |
 | `viewport` | `column`, `desktop` | `column` | Pantalla prevista: `column` usa la columna de texto y `desktop` simula un escritorio de 1280 px. Este último admite desplazamiento horizontal; en columnas de menos de 512 px se ajusta al ancho disponible. |
 | `height` | Entero | — | Altura inicial del marco aislado en píxeles, de 32 a 4000. Evita saltos durante la primera carga. Cuando aparece el resultado, el marco adopta su altura real y el sitio la recuerda en el navegador para las próximas visitas. |
+| `scroll` | `true`, `false` | `false` | Desplazamiento dentro del marco: con `true` el marco mantiene la altura `height` y la página del ejemplo se desplaza dentro, como en una pantalla de esa altura. Sin `height`, la compilación se detiene con `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. En la vista por dispositivos el marco ocupa toda la altura de la ventana. |
 | `log` | Cadena | — | Registro del ejemplo: nombres de eventos separados por espacios que se capturan en la raíz del ejemplo, como `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | Pestaña «Consola» del registro con `console.log`, `info`, `warn` y `error` del ejemplo. Activa el registro incluso sin `log`. |
 | `log_open` | `true`, `false` | `true` | Indica si el registro se abre al cargar. Con `false` aparece contraído. |

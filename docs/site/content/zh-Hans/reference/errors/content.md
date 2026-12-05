@@ -144,6 +144,7 @@ Markdown 块以 `:::name` 开始，以 `:::` 结束。
 | `MARKDOWN_EXAMPLE_ID_BODY_CONFLICT` | 在示例中，块内同时存在 `id` 和代码。**处理方法：** 仅保留一项。 |
 | `MARKDOWN_EXAMPLE_SRC_UNSAFE` | `src` 示例页面的地址指向另一个网站或路径错误。**处理方法：** 请提供该网站根路径，例如 `/ru/demo/`。 |
 | `MARKDOWN_EXAMPLE_SRC_CONFLICT` | 整页示例的 `src` 与其他选项同时使用了：`id`、`preview`、日志选项（`log`、`log_console`、`log_open`）、`theme_switch` 或 `viewport`。**处理方法：** 只保留 `src`。 |
+| `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` | 示例设置了 `scroll=true`，但没有 `height`：框架没有可供示例页面滚动的高度。**处理方法：**以像素为单位指定 `height`，例如 `height=480`，或删除 `scroll=true`。 |
 | `MARKDOWN_EXAMPLE_LOG_REQUIRED` | 示例中存在 `log_open` 或 `log_console=false`，但日志未启用。**处理方法：** 在 `log` 中指定事件或启用 `log_console=true`；否则删除该参数。 |
 | `MARKDOWN_EXAMPLE_PAGE_SOURCE_INVALID` | 整个页面示例中没有标签页，标签页为空或重复，或在第一个 `###` 之前有文本。**处理方法：** 从 `### 文件名` 开始区块，并在每个标题后放置一个 `:::code` 区块。 |
 | `MARKDOWN_EXAMPLE_PROJECT_CONTEXT_REQUIRED` | 按 `id` 的示例在项目构建之外使用。**处理方法：** 使用命令 `docara build` 在网站目录中执行构建页面。 |

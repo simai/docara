@@ -369,6 +369,58 @@ Dieses Beispiel erhält immer einen isolierten Frame. Docara erkennt breite Beis
 
 Auch dieses Beispiel erhält immer einen isolierten Frame.
 
+### Scrollen im Frame
+
+Normalerweise wächst der Frame eines Beispiels mit seinem Inhalt. `scroll=true` zusammen mit `height` macht es umgekehrt: Der Frame behält genau `height` Pixel, und die Seite des Beispiels scrollt darin wie auf einem Bildschirm dieser Höhe. So zeigen Sie eine lange Seite, eine fixierte Kopfzeile oder eine Schaltfläche „Nach oben“.
+
+:::example {height=320 scroll=true label="Lange Seite: die Kopfzeile bleibt oben"}
+```html
+<header class="demo-head">Docara · Leitfaden</header>
+<main>
+  <h2>Eine lange Seite</h2>
+</main>
+<button type="button" class="demo-top" hidden>Nach oben</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `Abschnitt ${index}. Scrollen Sie die Seite im Frame: Die Kopfzeile bleibt oben.`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` ist Pflicht: Ohne die Angabe bricht der Build mit `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` ab. Die Höhe liegt wie ohne Scrollen zwischen 32 und 4000 px. Eine für den Leser gespeicherte Höhe gilt für ein solches Beispiel nicht.
+- Das Mausrad scrollt die Seite des Beispiels, solange sie weiter scrollen kann; danach scrollt die Dokumentation.
+- Das Beispiel öffnet sich immer in einem isolierten Frame, auch ein Markdown-Beispiel; `preview=inline` mit `scroll=true` bricht den Build mit `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED` ab.
+- In der Geräteansicht nimmt der Frame die volle Höhe des Fensters ein, und die Seite des Beispiels scrollt weiterhin darin. `viewport=tablet` und `viewport=desktop` legen die Breite fest und lassen sich mit `scroll=true` kombinieren; `wrap` betrifft nur den Quellcode.
+- Ein Ganzseitenbeispiel (`src`) hat einen eigenen Maßstab, und `scroll` lässt sich damit nicht kombinieren: Der Build bricht mit `MARKDOWN_EXAMPLE_SRC_CONFLICT` ab.
+
 ### Laden
 
 Der isolierte Frame lädt, sobald er sich dem sichtbaren Bereich auf 600 px nähert. In ausgeblendeten Registerkarten wartet er, bis die Registerkarte geöffnet wird. Beispiele weiter unten verzögern den Seitenaufbau dadurch nicht. Der Frame übernimmt Theme, Schreibrichtung, Schriften und Farbtokens der Seite.
@@ -397,6 +449,7 @@ Der isolierte Frame lädt, sobald er sich dem sichtbaren Bereich auf 600 px näh
 | `layout` | `column`, `wide` | `column` | Breite: `column` folgt der Textspalte, `wide` reicht auf Landingpages von einem Fensterrand zum anderen. |
 | `viewport` | `column`, `desktop` | `column` | Zielansicht: `column` für die Textspalte, `desktop` für einen Desktop mit 1280 px Breite. Das Desktop-Beispiel ist horizontal scrollbar. Bei Spalten unter 512 px passt es sich deren Breite an. |
 | `height` | ganze Zahl | — | Anfangshöhe des Frames in Pixeln (32 bis 4000). Sie verhindert beim ersten Öffnen einen Layoutsprung. Nach dem Rendern passt sich der Frame der tatsächlichen Höhe an. Der Browser des Lesers merkt sich diese für spätere Aufrufe. Gilt für Beispiele in einem separaten Frame. |
+| `scroll` | `true`, `false` | `false` | Scrollen im Frame: Mit `true` behält der Frame die Höhe `height`, und die Seite des Beispiels scrollt darin wie auf einem Bildschirm dieser Höhe. Ohne `height` bricht der Build mit `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` ab. In der Geräteansicht nimmt der Frame die volle Höhe des Fensters ein. |
 | `log` | Zeichenkette | — | Beispielprotokoll mit durch Leerzeichen getrennten Namen der am Wurzelelement erfassten Ereignisse, etwa `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | Registerkarte „Konsole“ für `console.log`, `info`, `warn` und `error` des Beispiels. Aktiviert das Protokoll auch ohne `log`. |
 | `log_open` | `true`, `false` | `true` | Legt fest, ob das Protokoll anfangs aufgeklappt ist. Bei `false` bleibt es zunächst eingeklappt. |

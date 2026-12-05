@@ -1535,11 +1535,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/blocks/example.md",
-            "source_sha256": "6134d75610bd10daf726ab773e01da20df316a3350934c7a793a7ad98b51713a",
-            "source_structure_sha256": "aee63f70da372cafd9f878e5b9dc97cdf1ad8de0b811044c5f6b491f23084fae",
+            "source_sha256": "cee59209c99f07c3aa9d139eb64a6534ed5c165adf59a02e25509215b56d6ca7",
+            "source_structure_sha256": "f122ef81a395ab2608dba997f8413093cdbd4a4bc21398518d5e31fda56878b3",
             "target_path": "content/en/components/blocks/example.md",
-            "target_sha256": "808279dc058538757e8f84a13daf70801135656732efbbf4483085296a251f09",
-            "target_structure_sha256": "aee63f70da372cafd9f878e5b9dc97cdf1ad8de0b811044c5f6b491f23084fae",
+            "target_sha256": "8bbc8ac19e00ac3fb08860a18c0848273d429c962f72315f5b951652ceb257cb",
+            "target_structure_sha256": "f122ef81a395ab2608dba997f8413093cdbd4a4bc21398518d5e31fda56878b3",
             "translated_at": "2026-12-05"
         },
         {
@@ -2474,11 +2474,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/content.md",
-            "source_sha256": "f7ef33281bd68db579d91a142e86d5a2391c5ee09a969dfd7d09cde3dab8ab5e",
-            "source_structure_sha256": "703f8755004114fd9cb89baae9293749f4b29859201c235055a83a2f1bb3a4fa",
+            "source_sha256": "6778e769cdd6a784a4ba0e2cb92b84b73c9d4019b2405b44ec89ae4218e7e505",
+            "source_structure_sha256": "54042646bfbb4781b08b2c6f4e02272c38c3a8f8ef5632924a16b50360427741",
             "target_path": "content/en/reference/errors/content.md",
-            "target_sha256": "8540b8fb816a071fa255695b6aadbdfe8e016080755102c9135bacb70bb739d9",
-            "target_structure_sha256": "703f8755004114fd9cb89baae9293749f4b29859201c235055a83a2f1bb3a4fa",
+            "target_sha256": "b80950ac66e9601acc97a0332b290ca5b6d209ac463993ea551375bc1b51bcd9",
+            "target_structure_sha256": "54042646bfbb4781b08b2c6f4e02272c38c3a8f8ef5632924a16b50360427741",
             "translated_at": "2026-12-05"
         },
         {

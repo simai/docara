@@ -369,6 +369,58 @@ SIMAI 문서 사이트에서는 스크립트, 이미지, `manifest.json`을 `ass
 
 이 예제도 항상 분리된 프레임을 받습니다.
 
+### 프레임 안에서 스크롤
+
+보통 예제 프레임은 내용에 맞춰 커집니다. `scroll=true`를 `height`와 함께 지정하면 반대로 동작합니다. 프레임은 정확히 `height` 픽셀 높이를 유지하고, 예제 페이지는 그 높이의 화면처럼 프레임 안에서 스크롤됩니다. 긴 페이지, 고정 머리글, '맨 위로' 버튼을 보여 줄 때 사용합니다.
+
+:::example {height=320 scroll=true label="긴 페이지: 머리글이 위에 남습니다"}
+```html
+<header class="demo-head">Docara · 가이드</header>
+<main>
+  <h2>긴 페이지</h2>
+</main>
+<button type="button" class="demo-top" hidden>맨 위로</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `섹션 ${index}. 프레임 안에서 페이지를 스크롤해 보세요. 머리글은 위에 남습니다.`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height`는 필수입니다. 없으면 빌드가 `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`로 중단됩니다. 높이는 스크롤이 없을 때와 같이 32~4000px입니다. 독자에게 기억된 높이는 이 예제에 적용되지 않습니다.
+- 마우스 휠은 예제 페이지가 더 스크롤될 수 있는 동안 그 페이지를 스크롤하고, 그다음에는 문서를 스크롤합니다.
+- 예제는 Markdown 예제를 포함해 항상 분리된 프레임에서 열립니다. `scroll=true`와 `preview=inline`을 함께 쓰면 빌드가 `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED`로 중단됩니다.
+- 기기별 미리보기에서는 프레임이 창 높이 전체를 차지하고, 예제 페이지는 계속 프레임 안에서 스크롤됩니다. `viewport=tablet`과 `viewport=desktop`은 너비를 정하며 `scroll=true`와 함께 쓸 수 있습니다. `wrap`은 소스 코드에만 해당합니다.
+- 페이지 전체 예제(`src`)는 고유한 배율을 쓰므로 `scroll`과 함께 쓸 수 없습니다. 빌드가 `MARKDOWN_EXAMPLE_SRC_CONFLICT`로 중단됩니다.
+
 ### 로드
 
 격리 프레임은 화면과의 거리가 600px 이내가 되었을 때 로드되며 숨겨진 탭의 프레임은 탭을 열 때까지 기다립니다. 첫 화면 아래의 예제는 초기 로드를 지연시키지 않습니다. 프레임은 페이지의 테마, 글 방향, 글꼴, 색상 토큰을 사용합니다.
@@ -397,6 +449,7 @@ SIMAI 문서 사이트에서는 스크립트, 이미지, `manifest.json`을 `ass
 | `layout` | `column`, `wide` | `column` | `column`은 본문 열에 맞추고 `wide`는 랜딩 페이지에서 창 너비만큼 확장합니다. |
 | `viewport` | `column`, `desktop` | `column` | 대상 화면입니다. `column`은 본문 열, `desktop`은 1280px 데스크톱입니다. 데스크톱 예제는 가로로 스크롤하며, 512px보다 좁은 열에서는 열 너비에 맞춥니다. |
 | `height` | 정수 | — | 예제를 로드하는 동안 사용할 프레임 높이(32~4000px)입니다. 첫 로드 시 레이아웃이 밀리지 않게 합니다. 렌더링이 끝나면 실제 높이에 맞추고 독자의 브라우저에 다음 방문용으로 저장합니다. 별도 프레임의 예제에서 작동합니다. |
+| `scroll` | `true`, `false` | `false` | 프레임 안에서 스크롤. `true`이면 프레임이 `height` 높이를 유지하고, 예제 페이지는 그 높이의 화면처럼 프레임 안에서 스크롤됩니다. `height`가 없으면 빌드가 `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`로 중단됩니다. 기기별 미리보기에서는 프레임이 창 높이 전체를 차지합니다. |
 | `log` | 문자열 | — | 예제 루트에서 기록할 이벤트의 이름을 공백으로 구분합니다. 예: `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | 로그의 ‘콘솔’ 탭에 예제의 `console.log`, `info`, `warn`, `error` 출력을 표시합니다. `log`를 생략해도 로그를 활성화합니다. |
 | `log_open` | `true`, `false` | `true` | 처음에 로그를 펼칠지 지정합니다. `false`이면 접힌 상태로 시작합니다. |

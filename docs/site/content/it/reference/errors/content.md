@@ -144,6 +144,7 @@ I blocchi Markdown iniziano con una riga `:::nome` e terminano con una riga `:::
 | `MARKDOWN_EXAMPLE_ID_BODY_CONFLICT` | L’esempio contiene sia `id` sia codice nel blocco. Mantieni una sola modalità. |
 | `MARKDOWN_EXAMPLE_SRC_UNSAFE` | L’indirizzo in `src` è esterno o non valido. Indica un percorso dalla radice del sito, per esempio `/it/demo/`. |
 | `MARKDOWN_EXAMPLE_SRC_CONFLICT` | L’esempio a pagina intera usa `src` insieme a `id`, `preview`, opzioni di registro (`log`, `log_console`, `log_open`), `theme_switch` o `viewport`. Mantieni solo `src`. |
+| `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` | L’esempio ha `scroll=true` ma non `height`: il riquadro non ha un’altezza in cui far scorrere la pagina dell’esempio. Indicate `height` in pixel, per esempio `height=480`, oppure togliete `scroll=true`. |
 | `MARKDOWN_EXAMPLE_LOG_REQUIRED` | `log_open` o `log_console=false` è configurato senza registro attivo. Indica gli eventi in `log`, imposta `log_console=true` o elimina il parametro. |
 | `MARKDOWN_EXAMPLE_PAGE_SOURCE_INVALID` | Le schede dell’esempio a pagina intera mancano, sono vuote o duplicate oppure c’è testo prima del primo `###`. Inizia con `### Nome file` e inserisci un blocco `:::code` sotto ciascun titolo. |
 | `MARKDOWN_EXAMPLE_PROJECT_CONTEXT_REQUIRED` | Un esempio identificato da `id` è usato fuori da una build del progetto. Costruisci la pagina dalla directory del sito con `docara build`. |

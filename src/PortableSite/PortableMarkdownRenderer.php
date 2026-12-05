@@ -872,6 +872,9 @@ final class PortableMarkdownRenderer
         // theme_switch=true gives the example a theme of its own: its frame
         // starts in the page's theme and its own switch changes only itself.
         $ownTheme = $this->exampleOwnTheme($attributes);
+        // scroll=true keeps the frame at its height and lets its document
+        // scroll inside, as a page on a screen of that height.
+        $scroll = $this->exampleScroll($attributes);
         $baseHref = null;
         $exampleAssets = [];
         if (array_key_exists('src', $attributes)) {
@@ -911,7 +914,7 @@ final class PortableMarkdownRenderer
             );
         }
 
-        $previewDecision = $this->examplePreviewPolicy->resolve($sources, $exampleId !== '', $requestedPreview, $ownTheme, $viewport);
+        $previewDecision = $this->examplePreviewPolicy->resolve($sources, $exampleId !== '', $requestedPreview, $ownTheme, $viewport, $scroll);
         $renderId = $this->pageUniqueExampleId(
             'markdown-example-' . substr(hash('sha256', $exampleId !== '' ? $exampleId : $markdown), 0, 12),
             $sourceFile,
@@ -946,10 +949,12 @@ final class PortableMarkdownRenderer
                 $defaultLabel,
                 $log,
                 $ownTheme,
+                $scroll,
             );
             // A frame learns its height only once its document has drawn, so
             // an author's height holds the frame's place on a first visit;
-            // the shell remembers the measured height for the next ones.
+            // the shell remembers the measured height for the next ones. A
+            // scrolling frame keeps the author's height for good.
             $height = $this->exampleHeight($attributes);
             if ($height !== null) {
                 $preview = preg_replace('/^<iframe /', '<iframe data-docara-example-height="' . $height . '" ', $preview, 1);
@@ -1091,6 +1096,7 @@ final class PortableMarkdownRenderer
             }
             $this->catalogueChoice(trim($attributes['layout'] ?? 'column'), 'example', 'layout');
             $this->exampleHeight($attributes);
+            $scroll = $this->exampleScroll($attributes);
             $this->exampleLog($attributes);
             $ownTheme = $this->exampleOwnTheme($attributes);
             if (trim($attributes['label'] ?? 'Example') === '') {
@@ -1152,6 +1158,7 @@ final class PortableMarkdownRenderer
                 trim($attributes['preview'] ?? 'auto'),
                 $ownTheme,
                 $this->catalogueChoice(trim($attributes['viewport'] ?? 'column'), 'example', 'viewport'),
+                $scroll,
             );
             $previews[] = [
                 'id' => $exampleId,
@@ -1230,7 +1237,7 @@ final class PortableMarkdownRenderer
         // shows a whole built page, which keeps its own console and events,
         // and follows the reader's theme from the site's storage. It already
         // draws a desktop screen, so viewport has nothing to change.
-        foreach (['id', 'preview', 'log', 'log_console', 'log_open', 'theme_switch', 'viewport'] as $conflict) {
+        foreach (['id', 'preview', 'log', 'log_console', 'log_open', 'theme_switch', 'viewport', 'scroll'] as $conflict) {
             if (array_key_exists($conflict, $attributes)) {
                 throw new PortableConfigurationException(
                     'MARKDOWN_EXAMPLE_SRC_CONFLICT',
@@ -1358,8 +1365,9 @@ final class PortableMarkdownRenderer
         bool $defaultLabel = true,
         ?ExampleLog $log = null,
         bool $ownTheme = false,
+        bool $scroll = false,
     ): string {
-        $document = '<!doctype html><html' . ($ownTheme ? ' data-docara-example-own-theme' : '') . '><head><meta charset="utf-8">'
+        $document = '<!doctype html><html' . ($ownTheme ? ' data-docara-example-own-theme' : '') . ($scroll ? ' data-docara-example-fixed-height' : '') . '><head><meta charset="utf-8">'
             . '<meta name="viewport" content="width=device-width,initial-scale=1">'
             . '<title>' . $this->escapeHtml($label) . '</title>'
             . ($baseHref === null ? '' : '<base href="' . $this->escapeHtml($baseHref) . '">')
@@ -1408,8 +1416,10 @@ final class PortableMarkdownRenderer
             // The document waits in data-docara-srcdoc: browsers load a srcdoc
             // frame at once even with loading="lazy", so the shell moves it to
             // srcdoc when the frame nears the screen. The document then
-            // announces itself and the shell sizes the frame.
-            . ' data-docara-example-frame data-sf-observer="ignore" class="w-full border-0 bg-surface-page" sandbox="allow-scripts allow-forms" allow="clipboard-write" scrolling="no" loading="lazy" data-docara-srcdoc="'
+            // announces itself and the shell sizes the frame. A scrolling
+            // frame (scroll=true) keeps its height and its scroll bars.
+            . ($scroll ? ' data-docara-example-fixed-height' : '')
+            . ' data-docara-example-frame data-sf-observer="ignore" class="w-full border-0 bg-surface-page" sandbox="allow-scripts allow-forms" allow="clipboard-write"' . ($scroll ? '' : ' scrolling="no"') . ' loading="lazy" data-docara-srcdoc="'
             . $this->escapeHtml($document) . '"></iframe>';
     }
 
@@ -1428,6 +1438,28 @@ final class PortableMarkdownRenderer
         }
 
         return (int) $value;
+    }
+
+    /**
+     * Reads `scroll`: true keeps the frame at exactly `height` pixels and
+     * lets its document scroll inside, as a page on a screen of that height.
+     * The height is then required.
+     *
+     * @param  array<string,string>  $attributes
+     */
+    private function exampleScroll(array $attributes): bool
+    {
+        if (! array_key_exists('scroll', $attributes) || ! $this->attributeBoolean($attributes['scroll'], 'example', 'scroll')) {
+            return false;
+        }
+        if (! array_key_exists('height', $attributes)) {
+            throw new PortableConfigurationException(
+                'MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED',
+                'A scrolling example (scroll=true) needs a [height]: the frame keeps that height and its page scrolls inside.',
+            );
+        }
+
+        return true;
     }
 
     /**
@@ -1619,11 +1651,15 @@ applyFrameTheme(theme);
 }
 /* Marks the document as an example frame for the Framework icon runtime, which then asks the shell for the full icon font instead of fetching it. */
 document.documentElement.setAttribute('data-docara-example-frame','');
+/* A scrolling example (scroll=true) is a page on a screen of the frame's fixed height: its document scrolls inside. Any other frame takes its content's height and never scrolls. */
+var scrollFrame=document.documentElement.hasAttribute('data-docara-example-fixed-height');
+if(!scrollFrame){
 document.documentElement.style.overflow='hidden';
 body.style.overflow='hidden';
+}
 /* A form in the frame submits (sandbox allow-forms), so its submit event reaches the example. A submission the example leaves to the browser would load the example's folder into the frame and blank it, so the frame cancels it after the example's own handlers. */
 addEventListener('submit',function(event){if(!event.defaultPrevented)event.preventDefault()});
-/* A wheel turned over a part of the example that scrolls stays in the example, as with overscroll-behavior: contain: at that part's edge the page does not scroll on. The frame's root never scrolls and a contain rule on it would hold the wheel over every example, so the frame cancels the wheel only when the first scrolling part under the pointer, on the wheel's axis, is at its edge. A wheel over the rest of the example scrolls the page. */
+/* A wheel turned over a part of the example that scrolls stays in the example, as with overscroll-behavior: contain: at that part's edge the page does not scroll on. The frame's root never scrolls and a contain rule on it would hold the wheel over every example, so the frame cancels the wheel only when the first scrolling part under the pointer, on the wheel's axis, is at its edge. A wheel over the rest of the example scrolls the page. In a scrolling example the part's edge hands the wheel to the example's own page while that page can still scroll that way; the page's own edge hands it to the documentation, as a frame does. */
 addEventListener('wheel',function(event){
 if(event.defaultPrevented||event.ctrlKey)return;
 var dx=event.deltaX,dy=event.deltaY,path=typeof event.composedPath==='function'?event.composedPath():[event.target];
@@ -1636,10 +1672,18 @@ if(!node||node.nodeType!==1||node===body||node===document.documentElement)contin
 var style=getComputedStyle(node),range=vertical?node.scrollHeight-node.clientHeight:node.scrollWidth-node.clientWidth;
 if(!/^(auto|scroll)$/.test(vertical?style.overflowY:style.overflowX)||range<=1)continue;
 var position=vertical?node.scrollTop:(style.direction==='rtl'?range+node.scrollLeft:node.scrollLeft);
-if(delta>0?position>=range-1:position<=0)event.preventDefault();
+if(delta>0?position>=range-1:position<=0){if(!rootRoom(vertical,delta))event.preventDefault()}
 return;
 }
 },{passive:false});
+function rootRoom(vertical,delta){
+if(!scrollFrame)return false;
+var root=document.scrollingElement||document.documentElement,range=vertical?root.scrollHeight-root.clientHeight:root.scrollWidth-root.clientWidth;
+if(range<=1)return false;
+var position=vertical?root.scrollTop:Math.abs(root.scrollLeft);
+if(!vertical&&getComputedStyle(root).direction==='rtl')position=range-position;
+return delta>0?position<range-1:position>0;
+}
 function applyDesignEnvironment(data){
 var root=document.documentElement,tokens=data&&data.designTokens&&typeof data.designTokens==='object'?data.designTokens:{},names=Object.keys(tokens).sort().slice(0,4096),declarations=[];
 names.forEach(function(name){

@@ -144,6 +144,7 @@ Markdownブロックは`:::名前`で始まり、`:::`で終了します。
 | `MARKDOWN_EXAMPLE_ID_BODY_CONFLICT` | 例では、`id` とブロック内のコードが同時に存在しています。**対処方法:** どちらか一方だけを残してください。 |
 | `MARKDOWN_EXAMPLE_SRC_UNSAFE` | `src` の例ページのアドレスは別のサイトにリダイレクトされるか、誤って記録されている。**対処方法:** このサイトのルートからそのパスまでを指定してください。たとえば `/ru/demo/`。 |
 | `MARKDOWN_EXAMPLE_SRC_CONFLICT` | 全体のページの例では、同時に `src` と `id`、`preview` のログ（`log`、`log_console`、`log_open`）、`theme_switch` または `viewport` が存在します。**対処方法:** `src` だけを残してください。 |
+| `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` | 使用例に `scroll=true` がありますが、`height` がありません。使用例のページをスクロールさせる高さがフレームにありません。**対処方法:** `height=480` のように `height` をピクセルで指定するか、`scroll=true` を削除してください。 |
 | `MARKDOWN_EXAMPLE_LOG_REQUIRED` | 例に`log_open`または`log_console=false`がありますが、ログは含まれていません。**対処方法:** `log`でイベントを指定するか、`log_console=true`を有効にするか、その他の場合、このパラメータを削除してください。 |
 | `MARKDOWN_EXAMPLE_PAGE_SOURCE_INVALID` | 例ページではタブが存在しないか、タブが空または重複しているか、または最初の`###`の前にテキストが含まれている。**対処方法:** `### ファイル名`でブロックを開始し、各見出しの下に`:::code`ブロックを設定してください。 |
 | `MARKDOWN_EXAMPLE_PROJECT_CONTEXT_REQUIRED` | `id`の例はビルドプロジェクト外で使用されています。**対処方法:** サイトディレクトリ内の`docara build`でページをビルドしてください。 |

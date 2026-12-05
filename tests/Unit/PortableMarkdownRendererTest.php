@@ -2741,6 +2741,57 @@ MD);
     }
 
     #[Test]
+    public function a_scrolling_example_keeps_its_height_and_scrolls_inside(): void
+    {
+        $renderer = new PortableMarkdownRenderer;
+        $markdown = ":::example {height=480 scroll=true}\n```markdown\nText\n```\n:::\n";
+        $html = $renderer->render($markdown);
+
+        // Only a document of its own can scroll inside a fixed height.
+        self::assertSame(
+            [['id' => '', 'mode' => 'inline', 'requested_preview' => 'auto', 'resolved_preview' => 'sandbox', 'reason' => 'scroll']],
+            $renderer->examplePreviews($markdown),
+        );
+        self::assertMatchesRegularExpression('~<iframe data-docara-example-height="480" [^>]*data-docara-example-fixed-height data-docara-example-frame [^>]*allow="clipboard-write" loading="lazy"~', $html);
+        self::assertStringNotContainsString('scrolling="no"', $html);
+        self::assertStringContainsString('&lt;html data-docara-example-fixed-height&gt;', $html);
+
+        // A plain frame keeps scrolling="no" and no scroll marker.
+        $plain = $renderer->render(":::example {height=480 preview=sandbox}\n```markdown\nText\n```\n:::\n");
+        self::assertStringContainsString('scrolling="no"', $plain);
+        self::assertDoesNotMatchRegularExpression('~<iframe [^>]*data-docara-example-fixed-height data-docara-example-frame~', $plain);
+        self::assertStringNotContainsString('&lt;html data-docara-example-fixed-height', $plain);
+
+        // The frame runtime keeps the document scrollable; the shell keeps
+        // the height, remembers none and gives the viewer's full height.
+        self::assertStringContainsString("var scrollFrame=document.documentElement.hasAttribute('data-docara-example-fixed-height');\nif(!scrollFrame){\ndocument.documentElement.style.overflow='hidden';", (string) file_get_contents(dirname(__DIR__, 2) . '/src/PortableSite/PortableMarkdownRenderer.php'));
+        $shell = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/portable/declarative-shell.js');
+        self::assertStringContainsString("if(frame.hasAttribute('data-docara-example-responsive-frame')||frame.hasAttribute('data-docara-example-fixed-height'))return null;", $shell);
+        self::assertStringContainsString("if(frame.hasAttribute('data-docara-example-fixed-height')){exampleFrameState(frame).layers=", $shell);
+        $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/portable/declarative-shell.css');
+        self::assertStringContainsString('.docara-example-preview[data-docara-example-viewer-active="true"] iframe[data-docara-example-fixed-height]{block-size:100%!important}', $css);
+
+        $cases = [
+            ':::example {scroll=true}' => 'MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED',
+            ':::example {height=480 scroll=true preview=inline}' => 'MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED',
+            ':::example {height=480 scroll=maybe}' => 'MARKDOWN_COMPONENT_ATTRIBUTE_VALUE_INVALID',
+            ':::example {src=/guide/ scroll=true height=480}' => 'MARKDOWN_EXAMPLE_SRC_CONFLICT',
+        ];
+        foreach ($cases as $opening => $code) {
+            foreach (['render', 'examplePreviews'] as $method) {
+                try {
+                    $renderer->{$method}("$opening\n```html\n<p>Text</p>\n```\n:::\n");
+                    self::fail("[$opening] was accepted by $method.");
+                } catch (PortableConfigurationException $exception) {
+                    self::assertSame($code, $exception->errorCode, "$opening via $method");
+                }
+            }
+        }
+        // scroll=false needs no height.
+        self::assertDoesNotMatchRegularExpression('~<iframe [^>]*data-docara-example-fixed-height data-docara-example-frame~', $renderer->render(":::example {scroll=false}\n```markdown\nText\n```\n:::\n"));
+    }
+
+    #[Test]
     public function a_tablet_example_draws_at_the_viewer_tablet_width(): void
     {
         $renderer = new PortableMarkdownRenderer;

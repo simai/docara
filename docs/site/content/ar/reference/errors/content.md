@@ -144,6 +144,7 @@ description: "رموز أخطاء صفحات Markdown وأسبابها وطرق 
 | `MARKDOWN_EXAMPLE_ID_BODY_CONFLICT` | يحدّد المثال `id` ويتضمن شيفرة داخل الكتلة أيضا. **الإصلاح:** اختر أحد المصدرين. |
 | `MARKDOWN_EXAMPLE_SRC_UNSAFE` | عنوان الصفحة في `src` يشير إلى موقع آخر أو صيغته غير صالحة. **الإصلاح:** أدخل مسارا من جذر الموقع الحالي، مثل `/ar/demo/`. |
 | `MARKDOWN_EXAMPLE_SRC_CONFLICT` | يجمع مثال الصفحة الكاملة بين `src` وأحد الخيارات `id` أو `preview` أو إعدادات السجل (`log`، `log_console`، `log_open`) أو `theme_switch` أو `viewport`. **الإصلاح:** احتفظ بـ `src` وحده. |
+| `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` | للمثال `scroll=true` لكن من دون `height`: ليس للإطار ارتفاع تتمرر فيه صفحة المثال. **الإصلاح:** حدد `height` بالبكسل، مثل `height=480`، أو احذف `scroll=true`. |
 | `MARKDOWN_EXAMPLE_LOG_REQUIRED` | يحدّد المثال `log_open` أو `log_console=false` مع أن السجل غير مفعّل. **الإصلاح:** سمِّ الأحداث في `log` أو فعّل `log_console=true`، وإلا فاحذف المعامل. |
 | `MARKDOWN_EXAMPLE_PAGE_SOURCE_INVALID` | لا توجد علامات تبويب في مثال الصفحة الكاملة، أو توجد علامة فارغة أو مكررة، أو يظهر نص قبل أول `###`. **الإصلاح:** ابدأ الكتلة بـ `### اسم الملف` وضع كتلة `:::code` تحت كل عنوان. |
 | `MARKDOWN_EXAMPLE_PROJECT_CONTEXT_REQUIRED` | استُخدم مثال بمعرّف `id` خارج سياق بناء المشروع. **الإصلاح:** ابنِ الصفحة بتشغيل `docara build` في مجلد الموقع. |

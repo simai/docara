@@ -144,6 +144,7 @@ Blocos de Markdown começam com a linha `:::nome` e terminam com a linha `:::`.
 | `MARKDOWN_EXAMPLE_ID_BODY_CONFLICT` | No exemplo, há `id` e o código dentro do bloco. **Como corrigir:** Deixe apenas um. |
 | `MARKDOWN_EXAMPLE_SRC_UNSAFE` | O endereço em `src` está malformado ou aponta para outro site. **Como corrigir:** Informe um caminho a partir da raiz deste site, como `/pt-br/demo/`. |
 | `MARKDOWN_EXAMPLE_SRC_CONFLICT` | O exemplo de página inteira combina `src` com `id`, `preview`, opções de registro (`log`, `log_console`, `log_open`), `theme_switch` ou `viewport`. **Como corrigir:** Mantenha apenas `src`. |
+| `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` | O exemplo tem `scroll=true`, mas não tem `height`: o quadro não tem uma altura em que a página do exemplo possa rolar. **Como corrigir:** Informe `height` em pixels, por exemplo `height=480`, ou remova `scroll=true`. |
 | `MARKDOWN_EXAMPLE_LOG_REQUIRED` | O exemplo usa `log_open` ou `log_console=false` sem ativar o registro. **Como corrigir:** Liste os eventos em `log`, ative `log_console=true` ou remova o parâmetro. |
 | `MARKDOWN_EXAMPLE_PAGE_SOURCE_INVALID` | Na página de exemplo, não há guias, a guia está vazia ou se repete, ou há texto antes do primeiro `###`. **Como corrigir:** Comece o bloco com `### Nome do arquivo` e coloque um bloco `:::code` abaixo de cada título. |
 | `MARKDOWN_EXAMPLE_PROJECT_CONTEXT_REQUIRED` | Um exemplo referenciado por `id` é usado fora da compilação do projeto. **Como corrigir:** Compile a página com `docara build` no diretório do site. |

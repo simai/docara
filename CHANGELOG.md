@@ -8,6 +8,21 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Added
 
+- **`:::example {height=480 scroll=true}`.** A new boolean `scroll`
+  (default `false`) keeps the example frame at exactly `height` pixels and
+  lets the example's page scroll inside it, as on a screen of that height:
+  a long page, a sticky header, a back-to-top button.
+  - `height` is required with it (new error
+    `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`); its range stays 32 to 4000.
+  - The frame ignores the height its document reports and remembers no
+    height for the reader. The mouse wheel scrolls the example's page while
+    it can still scroll, then the documentation.
+  - Such an example always gets its own frame (`preview=inline` fails with
+    `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED`); a whole-page example (`src`)
+    cannot take it (`MARKDOWN_EXAMPLE_SRC_CONFLICT`). In the device preview
+    the frame takes the window's full height; `viewport=tablet` and
+    `viewport=desktop` combine with it.
+
 - **`:::example {viewport=tablet}`.** An example made for a tablet shows
   768 px wide, the device preview's tablet width, in a frame of its own. In a
   column narrower than 768 px (and at least 512 px) the frame scrolls

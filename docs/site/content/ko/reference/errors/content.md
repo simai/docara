@@ -144,6 +144,7 @@ Markdown 블록은 `:::name` 행으로 시작하고 `:::` 행으로 끝납니다
 | `MARKDOWN_EXAMPLE_ID_BODY_CONFLICT` | 예제에 `id`와 본문 코드가 모두 있습니다. 하나만 사용하세요. |
 | `MARKDOWN_EXAMPLE_SRC_UNSAFE` | 예제의 `src`가 다른 사이트를 가리키거나 경로 형식이 잘못됐습니다. `/ko/demo/`처럼 이 사이트의 루트 기준 주소를 지정하세요. |
 | `MARKDOWN_EXAMPLE_SRC_CONFLICT` | 전체 페이지 예제에서 `src`와 `id`, `preview`, 로그(`log`, `log_console`, `log_open`), `theme_switch` 또는 `viewport`를 함께 썼습니다. `src`만 남기세요. |
+| `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` | 예제에 `scroll=true`가 있지만 `height`가 없습니다. 예제 페이지가 스크롤될 높이가 프레임에 없습니다. `height=480`처럼 `height`를 픽셀로 지정하거나 `scroll=true`를 제거하세요. |
 | `MARKDOWN_EXAMPLE_LOG_REQUIRED` | 로그를 켜지 않고 `log_open`이나 `log_console=false`를 지정했습니다. `log`에 이벤트를 나열하거나 `log_console=true`를 켜세요. 로그가 필요 없으면 해당 속성을 제거하세요. |
 | `MARKDOWN_EXAMPLE_PAGE_SOURCE_INVALID` | 전체 페이지 예제에 탭이 없거나, 탭이 비었거나 중복됐거나, 첫 `###` 앞에 텍스트가 있습니다. `### 파일 이름`으로 시작하고 각 제목 아래에 `:::code` 블록을 두세요. |
 | `MARKDOWN_EXAMPLE_PROJECT_CONTEXT_REQUIRED` | 프로젝트 빌드 밖에서 `id`로 예제를 사용했습니다. 사이트 디렉터리에서 `docara build`로 페이지를 빌드하세요. |

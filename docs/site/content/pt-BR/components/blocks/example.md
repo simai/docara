@@ -389,6 +389,58 @@ Esses exemplos sempre usam um quadro isolado. Ative a opção explicitamente. O 
 
 Esse exemplo também sempre recebe um quadro isolado.
 
+### Rolagem dentro do quadro
+
+Normalmente o quadro do exemplo cresce com o conteúdo. `scroll=true` junto com `height` faz o contrário: o quadro mantém exatamente `height` pixels e a página do exemplo rola dentro dele, como em uma tela dessa altura. Assim você mostra uma página longa, um cabeçalho fixo ou um botão “Voltar ao topo”.
+
+:::example {height=320 scroll=true label="Página longa: o cabeçalho fica no topo"}
+```html
+<header class="demo-head">Docara · Guia</header>
+<main>
+  <h2>Uma página longa</h2>
+</main>
+<button type="button" class="demo-top" hidden>Voltar ao topo</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `Seção ${index}. Role a página dentro do quadro: o cabeçalho fica no topo.`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` é obrigatório: sem ele, o build para com `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. A altura vai de 32 a 4000 px, como sem rolagem. A altura lembrada para o leitor não vale para esse exemplo.
+- A roda do mouse rola a página do exemplo enquanto ela ainda pode rolar; depois disso, rola a documentação.
+- O exemplo sempre abre em um quadro isolado, inclusive um exemplo em Markdown; `preview=inline` com `scroll=true` para o build com `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED`.
+- Na visualização por dispositivo, o quadro ocupa toda a altura da janela e a página do exemplo continua rolando dentro dele. `viewport=tablet` e `viewport=desktop` definem a largura e combinam com `scroll=true`; `wrap` só afeta o código-fonte.
+- Um exemplo de página inteira (`src`) tem escala própria, e `scroll` não combina com ele: o build para com `MARKDOWN_EXAMPLE_SRC_CONFLICT`.
+
 ### Carregamento
 
 O quadro isolado carrega quando chega a 600 px da área visível. Se estiver em uma aba oculta, ele carrega ao abrir a aba. Exemplos mais abaixo não atrasam a abertura da página. O quadro recebe o tema, a direção da escrita, as fontes e os tokens de cor da página para manter a aparência da documentação.
@@ -417,6 +469,7 @@ O quadro isolado carrega quando chega a 600 px da área visível. Se estiver em 
 | `layout` | `column`, `wide` | `column` | Largura do exemplo. `column` usa a largura da coluna e `wide` ocupa toda a largura da janela em uma landing page. |
 | `viewport` | `column`, `desktop` | `column` | Tela prevista. `column` usa a coluna de texto e `desktop` simula um desktop de 1280 px com rolagem horizontal. Em colunas de menos de 512 px, ele se ajusta à largura disponível. |
 | `height` | número inteiro | — | Altura inicial do quadro isolado em pixels, de 32 a 4000. Evita mudanças bruscas na primeira carga. Quando o resultado aparece, o quadro assume a altura real e o navegador a guarda para as próximas visitas. |
+| `scroll` | `true`, `false` | `false` | Rolagem dentro do quadro: com `true`, o quadro mantém a altura `height` e a página do exemplo rola dentro dele, como em uma tela dessa altura. Sem `height`, o build para com `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. Na visualização por dispositivo, o quadro ocupa toda a altura da janela. |
 | `log` | String | — | Registro do exemplo. Lista de nomes de eventos separados por espaços, capturados na raiz do exemplo, como `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | Aba “Console” do registro para as chamadas `console.log`, `info`, `warn` e `error` do exemplo. Ativa o registro mesmo sem `log`. |
 | `log_open` | `true`, `false` | `true` | Define se o registro fica aberto ao carregar. Com `false`, ele começa recolhido. |

@@ -522,6 +522,71 @@ and in the device preview it behaves like a desktop example.
 
 Such an example always gets an isolated frame too.
 
+### Scrolling inside the frame
+
+An example frame normally grows with its content. `scroll=true` together
+with `height` works the other way: the frame keeps exactly `height` pixels,
+and the example's page scrolls inside it, as on a screen of that height. Use
+it to show a long page, a sticky header or a back-to-top button.
+
+:::example {height=320 scroll=true label="Long page: the header stays on top"}
+```html
+<header class="demo-head">Docara · Guide</header>
+<main>
+  <h2>A long page</h2>
+</main>
+<button type="button" class="demo-top" hidden>Back to top</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `Section ${index}. Scroll the page inside the frame: the header stays on top.`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` is required: without it the build stops with
+  `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. The height is 32 to 4000 px, as
+  without scrolling. A height remembered for the reader does not apply to
+  such an example.
+- The mouse wheel scrolls the example's page while it can still scroll;
+  after that the documentation scrolls.
+- The example always opens in an isolated frame, a Markdown example too;
+  `preview=inline` with `scroll=true` stops the build with
+  `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED`.
+- In the device preview the frame takes the window's full height, and the
+  example's page still scrolls inside. `viewport=tablet` and
+  `viewport=desktop` set the width and combine with `scroll=true`; `wrap`
+  only concerns the source code.
+- A whole-page example (`src`) has its own scale, and `scroll` does not
+  combine with it: the build stops with `MARKDOWN_EXAMPLE_SRC_CONFLICT`.
+
 ### Loading
 
 An isolated frame loads when it comes close to the screen (within 600 px),
@@ -560,6 +625,7 @@ surrounding documentation.
 | `layout` | `column`, `wide` | `column` | The example's width: `column` follows the text column, `wide` spans the window edge to edge on a landing page. |
 | `viewport` | `column`, `tablet`, `desktop` | `column` | The screen the example is made for: `column` is the text column, `tablet` a 768-wide tablet, `desktop` a 1280-wide desktop. Such an example keeps its width and scrolls sideways; in a column narrower than 512 it takes the column's width. |
 | `height` | integer | — | The example frame's height in pixels (32 to 4000) while the example loads, so the page does not jump on a first visit. Once the example has drawn, the frame takes its real height, and the site remembers it for the reader's next visits. Applies to examples in their own frame. |
+| `scroll` | `true`, `false` | `false` | Scrolling inside the frame: with `true` the frame keeps the `height` and the example's page scrolls in it, as on a screen of that height. Without `height` the build stops with `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. In the device preview the frame takes the window's full height. |
 | `log` | string | — | The example log: event names separated by spaces that are recorded from the example's root, for example `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | The "Console" tab in the log: the example's `console.log`, `info`, `warn` and `error`. Turns the log on even without `log`. |
 | `log_open` | `true`, `false` | `true` | Whether the log opens expanded; `false` opens it collapsed. |

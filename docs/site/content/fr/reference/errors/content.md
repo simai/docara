@@ -144,6 +144,7 @@ Un bloc Markdown s’ouvre par une ligne `:::nom` et se termine par une ligne `:
 | `MARKDOWN_EXAMPLE_ID_BODY_CONFLICT` | L’exemple utilise à la fois `id` et du code dans le bloc. Gardez une seule des deux sources. |
 | `MARKDOWN_EXAMPLE_SRC_UNSAFE` | L’adresse `src` de l’exemple est incorrecte ou pointe hors du site. Utilisez un chemin partant de la racine de ce site, par exemple `/fr/demo/`. |
 | `MARKDOWN_EXAMPLE_SRC_CONFLICT` | L’exemple de page entière combine `src` avec `id`, `preview`, le journal (`log`, `log_console`, `log_open`), `theme_switch` ou `viewport`. Gardez uniquement `src`. |
+| `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` | L’exemple a `scroll=true` mais pas de `height` : le cadre n’a pas de hauteur dans laquelle faire défiler la page de l’exemple. Indiquez `height` en pixels, par exemple `height=480`, ou retirez `scroll=true`. |
 | `MARKDOWN_EXAMPLE_LOG_REQUIRED` | L’exemple définit `log_open` ou `log_console=false` sans activer le journal. Indiquez les événements dans `log` ou activez `log_console=true`. Sinon, supprimez le paramètre. |
 | `MARKDOWN_EXAMPLE_PAGE_SOURCE_INVALID` | L’exemple de page entière n’a pas d’onglets, un onglet est vide ou en double, ou du texte précède le premier `###`. Commencez le bloc par `### Nom du fichier` et placez un bloc `:::code` sous chaque titre. |
 | `MARKDOWN_EXAMPLE_PROJECT_CONTEXT_REQUIRED` | Un exemple référencé par `id` est utilisé en dehors de la génération du projet. Générez la page avec `docara build` dans le répertoire du site. |

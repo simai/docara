@@ -369,6 +369,58 @@ SIMAI 文档站点将脚本、图片和 `manifest.json` 保存在站点的 `asse
 
 此类示例同样始终使用隔离框架。
 
+### 框架内滚动
+
+示例框架通常随内容增高。`scroll=true` 与 `height` 一起使用时则相反：框架保持正好 `height` 像素高，示例页面在框架内滚动，就像在这个高度的屏幕上一样。可用来展示长页面、固定页眉或“回到顶部”按钮。
+
+:::example {height=320 scroll=true label="长页面：页眉保持在顶部"}
+```html
+<header class="demo-head">Docara · 指南</header>
+<main>
+  <h2>长页面</h2>
+</main>
+<button type="button" class="demo-top" hidden>回到顶部</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `第 ${index} 节。在框架内滚动页面：页眉保持在顶部。`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` 为必填项：缺少时构建会以 `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` 停止。高度范围与不滚动时相同，为 32 到 4000 px。为读者记住的高度不适用于此类示例。
+- 鼠标滚轮会先滚动示例页面，直到它无法继续滚动；之后滚动文档。
+- 此类示例始终在隔离框架中打开，Markdown 示例也是如此；`scroll=true` 与 `preview=inline` 同时使用时，构建会以 `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED` 停止。
+- 在设备预览中，框架占满窗口高度，示例页面仍在框架内滚动。`viewport=tablet` 和 `viewport=desktop` 决定宽度，可以与 `scroll=true` 组合；`wrap` 只影响源代码。
+- 整页示例（`src`）有自己的缩放比例，不能与 `scroll` 组合：构建会以 `MARKDOWN_EXAMPLE_SRC_CONFLICT` 停止。
+
 ### 加载
 
 隔离框架在距离视口 600 像素时开始加载。隐藏选项卡内的框架等待读者打开选项卡后再加载，因此首屏以外的示例不会拖慢页面的初次加载。框架沿用页面的主题、书写方向、字体和颜色令牌，与周围文档保持一致。
@@ -397,6 +449,7 @@ SIMAI 文档站点将脚本、图片和 `manifest.json` 保存在站点的 `asse
 | `layout` | `column`, `wide` | `column` | 示例宽度：`column` 适应正文栏，`wide` 在落地页上延伸至窗口两侧。 |
 | `viewport` | `column`, `desktop` | `column` | 目标视口：`column` 适应正文栏；`desktop` 使用 1280 像素宽的桌面视口，允许横向滚动。在不足 512 像素的栏中，示例适应栏宽。 |
 | `height` | 整数 | — | 独立框架加载期间的预留高度，以像素为单位，范围为 32–4000，可避免初次打开时发生布局跳动。示例渲染后，框架会调整为实际高度，站点会为读者记住该高度，供下次打开时使用。 |
+| `scroll` | `true`, `false` | `false` | 框架内滚动：为 `true` 时，框架保持 `height` 的高度，示例页面在框架内滚动，就像在这个高度的屏幕上一样。缺少 `height` 时，构建会以 `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` 停止。在设备预览中，框架占满窗口高度。 |
 | `log` | 字符串 | — | 启用示例日志并在根节点监听事件，名称以空格分隔，例如 `"click sf-button-press"`。 |
 | `log_console` | `true`, `false` | `false` | 在日志中添加“控制台”选项卡，记录示例的 `console.log`、`info`、`warn` 和 `error`。单独使用也可启用日志。 |
 | `log_open` | `true`, `false` | `true` | 日志是否默认展开。`false` 表示默认折叠。 |

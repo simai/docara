@@ -40,7 +40,11 @@
     "exceptions": {
         "height": {
             "components": ["example"],
-            "reason": "Height in whole pixels that a framed example holds until it draws, so the page does not jump on a first visit. No vocabulary name is a length; size is a step of the Framework scale, not pixels."
+            "reason": "Height in whole pixels that a framed example holds until it draws, so the page does not jump on a first visit, or for good with scroll=true. No vocabulary name is a length; size is a step of the Framework scale, not pixels."
+        },
+        "scroll": {
+            "components": ["example"],
+            "reason": "Whether the example frame keeps its height and its page scrolls inside it, as on a screen of that height. No vocabulary name says that content scrolls inside a fixed box."
         },
         "default": {
             "components": ["tabs"],
@@ -128,7 +132,7 @@
         },
         "viewport": {
             "components": ["example"],
-            "reason": "The screen the example is made for: the text column or a 1280 desktop it scrolls sideways in."
+            "reason": "The screen the example is made for: the text column, or a 768 tablet or 1280 desktop it scrolls sideways in."
         },
         "fullscreen": {
             "components": ["example"],

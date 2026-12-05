@@ -170,11 +170,13 @@ final class ExamplePreviewPolicy
      * gets a frame, and an explicit preview=inline fails closed. $viewport is
      * the screen the example is drawn for: desktop (1280) or tablet (768).
      * Only a frame of its own has that width, so it gets one the same way.
+     * $scroll is an example whose page scrolls inside a frame of a fixed
+     * height (scroll=true): only a document of its own can scroll so.
      *
      * @param  array<string,string>  $sources
      * @return array{requested:string,resolved:string,reason:string}
      */
-    public function resolve(array $sources, bool $reusable, string $requested, bool $ownTheme = false, string $viewport = 'column'): array
+    public function resolve(array $sources, bool $reusable, string $requested, bool $ownTheme = false, string $viewport = 'column', bool $scroll = false): array
     {
         if (! in_array($requested, ['auto', 'inline', 'sandbox'], true)) {
             throw new PortableConfigurationException(
@@ -188,12 +190,13 @@ final class ExamplePreviewPolicy
         }
 
         $fixedWidth = in_array($viewport, ['desktop', 'tablet'], true);
-        if ($ownTheme || $fixedWidth) {
-            $reason = $ownTheme ? 'theme_switch' : $viewport . '_viewport';
+        if ($ownTheme || $fixedWidth || $scroll) {
+            $reason = $ownTheme ? 'theme_switch' : ($fixedWidth ? $viewport . '_viewport' : 'scroll');
+            $cause = $ownTheme ? 'theme_switch' : ($fixedWidth ? 'viewport=' . $viewport : 'scroll');
             if ($requested === 'inline') {
                 throw new PortableConfigurationException(
                     'MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED',
-                    'Example preview cannot be inline because [' . ($ownTheme ? 'theme_switch' : 'viewport=' . $viewport) . '] requires sandbox isolation.',
+                    'Example preview cannot be inline because [' . $cause . '] requires sandbox isolation.',
                 );
             }
 

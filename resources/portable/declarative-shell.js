@@ -304,7 +304,8 @@
   var docaraExampleFrames=Array.from(document.querySelectorAll('iframe[data-docara-example-frame]'));
   /* A frame learns its height only after its document draws. Until then it holds the height it had at this width on the reader's last visit, or the author's height attribute, so the page does not jump as examples load. */
   function exampleHeightKey(frame){
-    if(frame.hasAttribute('data-docara-example-responsive-frame'))return null;
+    /* A scrolling example (scroll=true) keeps the author's height: nothing is remembered for it. */
+    if(frame.hasAttribute('data-docara-example-responsive-frame')||frame.hasAttribute('data-docara-example-fixed-height'))return null;
     var example=frame.closest('[data-docara-example]');
     var id=example?example.getAttribute('data-docara-example'):'';
     return id?'docara-example-height:'+location.pathname+'#'+id:null;
@@ -763,6 +764,8 @@
     applyExampleHeight(frame,event.data);
   });
   function applyExampleHeight(frame,data){
+    /* A scrolling example keeps its height: its page scrolls inside, and an open menu stays inside it too. The frame's report still says whether a menu is open, so a press outside can close it. */
+    if(frame.hasAttribute('data-docara-example-fixed-height')){exampleFrameState(frame).layers=Array.isArray(data.overlays)?data.overlays.length:0;return}
     var height=Number(data.height);
     var size=Math.max(32,Math.ceil(height)),flow=Number(data.flow);
     var boxes=Array.isArray(data.overlays)?data.overlays.filter(function(box){return Array.isArray(box)&&box.length===4&&box.every(Number.isFinite)}):[];

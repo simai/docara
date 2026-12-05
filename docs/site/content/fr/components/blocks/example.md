@@ -372,6 +372,58 @@ Ce mode utilise toujours un cadre isolé. Docara ne détecte pas automatiquement
 
 Cet exemple reçoit lui aussi toujours un cadre isolé.
 
+### Défilement dans le cadre
+
+D’ordinaire, le cadre d’un exemple grandit avec son contenu. `scroll=true` avec `height` fait l’inverse : le cadre garde exactement `height` pixels et la page de l’exemple défile à l’intérieur, comme sur un écran de cette hauteur. On montre ainsi une longue page, un en-tête fixe ou un bouton « Haut de page ».
+
+:::example {height=320 scroll=true label="Longue page : l’en-tête reste en haut"}
+```html
+<header class="demo-head">Docara · Guide</header>
+<main>
+  <h2>Une longue page</h2>
+</main>
+<button type="button" class="demo-top" hidden>Haut de page</button>
+```
+```css
+.demo-head {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 1rem;
+  background: var(--sf-surface-container);
+  font-weight: 600;
+}
+
+main {
+  padding: 0 1rem 1rem;
+}
+
+.demo-top {
+  position: fixed;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+}
+```
+```javascript
+const main = document.querySelector('main');
+for (let index = 1; index <= 12; index++) {
+  const paragraph = document.createElement('p');
+  paragraph.textContent = `Section ${index}. Faites défiler la page dans le cadre : l’en-tête reste en haut.`;
+  main.append(paragraph);
+}
+const button = document.querySelector('.demo-top');
+addEventListener('scroll', () => {
+  button.hidden = scrollY < 200;
+});
+button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+```
+:::
+
+- `height` est obligatoire : sans lui, la compilation s’arrête avec `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. La hauteur va de 32 à 4000 px, comme sans défilement. Une hauteur mémorisée pour le lecteur ne s’applique pas à cet exemple.
+- La molette fait défiler la page de l’exemple tant qu’elle peut encore défiler ; ensuite, c’est la documentation qui défile.
+- L’exemple s’ouvre toujours dans un cadre isolé, un exemple Markdown aussi ; `preview=inline` avec `scroll=true` arrête la compilation avec `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED`.
+- Dans l’aperçu par appareil, le cadre prend toute la hauteur de la fenêtre et la page de l’exemple défile toujours à l’intérieur. `viewport=tablet` et `viewport=desktop` fixent la largeur et se combinent avec `scroll=true` ; `wrap` ne concerne que le code source.
+- Un exemple de page entière (`src`) a sa propre échelle et `scroll` ne se combine pas avec lui : la compilation s’arrête avec `MARKDOWN_EXAMPLE_SRC_CONFLICT`.
+
 ### Chargement
 
 Un cadre isolé commence à se charger à 600 px de la zone visible. Dans un onglet masqué, il attend l’ouverture de l’onglet. Les exemples situés plus bas ne ralentissent donc pas le chargement initial. Le cadre reprend le thème, le sens d’écriture, les polices et les jetons de couleur de la page pour s’intégrer visuellement à la documentation.
@@ -400,6 +452,7 @@ Un cadre isolé commence à se charger à 600 px de la zone visible. Dans un ong
 | `layout` | `column`, `wide` | `column` | Étend l’exemple à la colonne de texte (`column`) ou à toute la fenêtre sur une page de présentation (`wide`). |
 | `viewport` | `column`, `desktop` | `column` | Largeur de référence. Avec `column`, l’exemple épouse la colonne de texte. Avec `desktop`, il conserve sa largeur de 1 280 px et défile horizontalement, sauf dans une colonne de moins de 512 px où il épouse la colonne. |
 | `height` | Nombre entier | — | Hauteur initiale du cadre en pixels (de 32 à 4 000). Elle évite un déplacement du contenu au premier chargement. Après le rendu, le cadre prend sa hauteur réelle, que le site mémorise pour les visites suivantes. Ce réglage concerne les exemples en cadre isolé. |
+| `scroll` | `true`, `false` | `false` | Défilement dans le cadre : avec `true`, le cadre garde la hauteur `height` et la page de l’exemple y défile, comme sur un écran de cette hauteur. Sans `height`, la compilation s’arrête avec `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`. Dans l’aperçu par appareil, le cadre prend toute la hauteur de la fenêtre. |
 | `log` | Chaîne | — | Événements enregistrés à la racine de l’exemple. Séparez les noms par des espaces, par exemple `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | Ajoute au journal l’onglet « Console » avec les appels `console.log`, `info`, `warn` et `error` de l’exemple. Active le journal même sans `log`. |
 | `log_open` | `true`, `false` | `true` | Ouvre le journal au chargement. Avec `false`, il s’affiche replié. |

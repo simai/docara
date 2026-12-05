@@ -6,6 +6,8 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+## [3.23.0] - 2026-12-05
+
 ### Added
 
 - **`locales.missing_page_policy: "source"`.** The address of a missing
@@ -55,6 +57,8 @@ All notable changes to Docara are recorded here. The format follows
   header drawer. The admitted `ui.*` manifests name the new release and keep
   their settings. The lock Docara 3.21.0 and 3.22.0 shipped (`ui-da57c86bfa12`) keeps
   building with the bundled release.
+- The documentation pages on these changes read in all eleven languages of
+  docara.io.
 
 ## [3.22.0] - 2026-12-05
 

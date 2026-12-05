@@ -313,9 +313,28 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
             $contentLanguage,
             $regions['sidebar'] === '' ? '' : self::SIDEBAR_SCROLL_RESTORE,
             $configuredDensity,
+            $this->escape(self::generator()),
         );
 
         return $this->templates->render('publisher.docara.page', ['view' => $view]);
+    }
+
+    /**
+     * The `<meta name="generator">` value of every built page: `Docara X.Y.Z`
+     * from the VERSION file of the Docara that builds the site, or `Docara`
+     * alone when that file is missing or malformed.
+     */
+    public static function generator(): string
+    {
+        static $generator = null;
+        if ($generator === null) {
+            $version = trim((string) @file_get_contents(dirname(__DIR__, 2) . '/VERSION'));
+            $generator = preg_match('/\A[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?\z/D', $version) === 1
+                ? 'Docara ' . $version
+                : 'Docara';
+        }
+
+        return $generator;
     }
 
     /**

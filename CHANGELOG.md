@@ -17,6 +17,11 @@ All notable changes to Docara are recorded here. The format follows
   eleven languages. A desktop example no longer shows its scroll line in a
   column that already fits its 1280 px.
 
+- **`<meta name="generator" content="Docara X.Y.Z">` on every built page.**
+  Documentation pages, landings, the 404 page and redirect stubs name the
+  version of Docara that built them (its `VERSION` file), right after the
+  charset and viewport tags.
+
 ### Fixed
 
 - **Live examples.**

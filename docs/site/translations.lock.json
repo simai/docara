@@ -2753,11 +2753,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/settings/seo-and-geo.md",
-            "source_sha256": "feec015088a30fc673d0db49081f817e9dcedff86722472d70ab89272a98bb1a",
+            "source_sha256": "cb78fb35a73c73d3aea01d9de86b5550baf8cce24f33a62ab9c569ac0dcd1354",
             "source_structure_sha256": "bb5ab5b1ff5ea3f9bf412b67b1b8762267f617aaf1d92642b00beabf05e82ec5",
             "target_path": "content/en/settings/seo-and-geo.md",
-            "target_sha256": "545ab76cde77ea9846d2705f1d3bfa039ef2277dc23380ce14b83dcc088866b0",
-            "target_structure_sha256": "bb5ab5b1ff5ea3f9bf412b67b1b8762267f617aaf1d92642b00beabf05e82ec5"
+            "target_sha256": "4461591eb0c7ffd68dda6429511d2bcfc700a7d56ae7a90083d131d08e3177a1",
+            "target_structure_sha256": "bb5ab5b1ff5ea3f9bf412b67b1b8762267f617aaf1d92642b00beabf05e82ec5",
+            "translated_at": "2026-12-05"
         },
         {
             "key": "settings/site-address.md",

@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="<?= $view->generator ?>">
     <meta name="docara:documentation-version" content="<?= $view->documentationVersion ?>">
 <?php if ($view->description !== null) { ?>
     <meta name="description" content="<?= $view->description ?>">

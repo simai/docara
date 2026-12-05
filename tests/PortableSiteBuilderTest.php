@@ -16,6 +16,7 @@ use Simai\Docara\Framework\ShellStylesheetCascade;
 use Simai\Docara\I18n\UiCopy;
 use Simai\Docara\Portable\CanonicalJson;
 use Simai\Docara\Portable\PortableConfigurationException;
+use Simai\Docara\PortableSite\DeclarativePortablePagePublisher;
 use Simai\Docara\PortableSite\PortableMarkdownRenderer;
 use Simai\Docara\PortableSite\PortablePagePublisher;
 use Simai\Docara\PortableSite\PortableRedirectPublisher;
@@ -992,6 +993,10 @@ MD);
         // 38 authored pages and 404.html.
         self::assertCount(39, $result);
         self::assertTrue($result->get('/404.html')['not_found'] ?? false);
+        self::assertStringContainsString(
+            '<meta name="generator" content="' . DeclarativePortablePagePublisher::generator() . '">',
+            (string) file_get_contents($this->tmpPath('build_local/404.html')),
+        );
         self::assertFileExists($this->tmpPath('build_local/index.html'));
         self::assertFileExists($this->tmpPath('build_local/guides/getting-started/index.html'));
         self::assertFileExists($this->tmpPath('build_local/guides/platform/configuration/layout/index.html'));
@@ -1304,6 +1309,7 @@ MD);
             self::assertStringContainsString('theme-dark', $html);
             self::assertStringContainsString('data-docara-documentation-version="current"', $html);
             self::assertStringContainsString('<meta name="docara:documentation-version" content="current">', $html);
+            self::assertSame(1, substr_count($html, '<meta name="generator" content="' . DeclarativePortablePagePublisher::generator() . '">'));
             self::assertStringContainsString('href="#docara-main">К содержанию</a>', $html);
             self::assertStringContainsString('id="docara-main" tabindex="-1"', $html);
             self::assertStringContainsString('data-docara-reader-settings-trigger', $html);
@@ -2397,6 +2403,7 @@ MD;
 
         $stub = $build . '/ar/guide-old/index.html';
         $original = (string) file_get_contents($stub);
+        self::assertStringContainsString('<meta name="generator" content="' . DeclarativePortablePagePublisher::generator() . '">', $original);
         foreach (['انتقلت الصفحة' => 'Page moved', 'dir="rtl"' => 'dir="ltr"', 'lang="ar"' => 'lang="en"'] as $before => $after) {
             self::assertStringContainsString($before, $original);
             file_put_contents($stub, str_replace($before, $after, $original));

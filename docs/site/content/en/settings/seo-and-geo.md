@@ -39,6 +39,9 @@ A build with `site_url` gives the site:
 Without `site_url` none of this appears: the build for local preview stays
 as it was.
 
+The `<meta name="generator" content="Docara X.Y.Z">` tag with the version of
+the Docara that built the site is on every page, with or without `site_url`.
+
 ## What you set
 
 1. **`site_url`** in `docara.json` — the public address of the site. It is

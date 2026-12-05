@@ -264,6 +264,7 @@ final readonly class PortableRedirectPublisher
             . '<head>' . "\n"
             . '<meta charset="utf-8">' . "\n"
             . '<meta name="viewport" content="width=device-width, initial-scale=1">' . "\n"
+            . '<meta name="generator" content="' . self::escape(DeclarativePortablePagePublisher::generator()) . '">' . "\n"
             . '<meta name="robots" content="noindex,follow">' . "\n"
             . '<meta name="docara:documentation-version" content="' . $version . '">' . "\n"
             . '<link rel="canonical" href="' . $canonical . '">' . "\n"

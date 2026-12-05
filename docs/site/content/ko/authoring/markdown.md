@@ -49,6 +49,7 @@ translation_key: guide.install
 - `template`은 `docara.authoring.json`의 [페이지 템플릿](/ko/authoring/page-templates/)입니다. 어떤 절을 어떤 순서로 쓸지 지정합니다.
 - `template_omit`에는 이 페이지에서 의도적으로 생략한 템플릿 절을 한 줄로 나열합니다. 예: `template_omit: [classes]`.
 - `composition_recipe`는 프로젝트 기준 Composition Recipe JSON 설명 파일 경로입니다. [Composition Recipe 확장 헤더 예제](/ko/demonstrator-recipes/expanded/)를 참고하세요.
+- `sources`는 페이지가 설명하는 코드 파일로, `sources: [ui-source:src/smart/settings/index.js]`처럼 한 줄 목록으로 작성합니다. `page_sources` 소스가 사용합니다. [문서 최신성](/ko/authoring/documentation-tracking/#페이지가-설명하는-파일)을 참고하세요.
 
 메타데이터에는 레이아웃, HTML, 임의 필드를 넣을 수 없습니다. 오류 메시지에는 원본 파일, 행, 열이 표시됩니다. 나머지 페이지 설정은 같은 디렉터리의 `<page>.page.json`에 지정합니다. [사이트, 섹션, 페이지](/ko/settings/levels-and-inheritance/)를 참고하세요.
 

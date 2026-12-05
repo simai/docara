@@ -223,7 +223,7 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 - `--kind` — 엔터티 유형 필터입니다.
 - `--status` — 보고서의 상태 필터입니다.
 - `--key` — 소스 엔터티의 고정 키입니다.
-- `--route` — 원문 언어 페이지의 공개 경로입니다.
+- `--route` — 원문 언어 페이지의 공개 경로입니다. 키가 이미 페이지 주소인 `page_sources` 소스에는 필요하지 않습니다.
 - `--example` — 필수 사례를 예제에 `case=example/id` 형식으로 연결합니다. 여러 번 지정할 수 있습니다.
 - `--review` — `ai_verified`(기본값) 또는 `human_reviewed`입니다.
 - `--exclude-reason` — 엔터티를 의도적으로 제외하는 구체적인 이유를 지정합니다.
@@ -234,7 +234,7 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 
 소스에 `linkage`를 설정하면 `linkage`가 `simai.linkage` 표준에 따라 문서를 SIMAI Framework 릴리스와 비교합니다. `since` 이후 변경된 컴포넌트를 설명하는 페이지와 변경 이력의 인용문을 제시합니다. 빌드는 같은 내용을 `build_<environment>.docara/framework-linkage.json`에 기록하며 차이가 있어도 계속됩니다.
 
-`status`, `validate`와 빌드는 입력을 읽기만 합니다. 빌드는 `build_<environment>.docara/documentation-status.json`을 생성하지만 편집 상태 때문에 중단되지는 않습니다. `documentation.lock.json`은 입력이 그대로인 해시 기반 계획으로만 수정할 수 있습니다.
+`status`, `validate`와 빌드는 입력을 읽기만 합니다. 빌드는 `build_<environment>.docara/documentation-status.json`을 생성하지만 편집 상태 때문에 중단되지는 않습니다. 예외는 `documentation_tracking.strict_sections`입니다. 엄격 섹션에 `changed` 또는 `missing` 페이지가 있으면 빌드가 중단되고 `status`는 코드 1로 종료합니다. `documentation.lock.json`은 입력이 그대로인 해시 기반 계획으로만 수정할 수 있습니다.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

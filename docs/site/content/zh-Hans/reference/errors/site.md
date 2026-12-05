@@ -59,7 +59,7 @@ description: "网站设置错误码：重定向、语言、lang.json、搜索、
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` 未填写为对象或包含未知值。**处理方法：** 检查字段与[站点设置](/zh-hans/reference/docara-json/#语言与翻译)。 |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | 旧地址（无前缀），需设置重定向，但该地址已被页面占用。**处理方法：** 重命名该页面，或关闭 `legacy_unprefixed_redirects`。 |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `legacy_unprefixed_redirects: true` 且未设置 `strategy: prefixed`。**处理方法：** 仅在使用 `prefixed` 时启用这些重定向，或删除该字段。 |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` 不是 `skip`、`error` 或 `redirect`。**处理方法：** 请指定其中一个值。 |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` 不是 `skip`、`error`、`redirect` 或 `source`。**处理方法：** 请指定其中一个值。 |
 | `LOCALE_PAGE_MISSING` | 该语言下无页面，且 `missing_page_policy` 为 `error`。消息中包含预期路径。**处理方法：** 按此路径创建页面，或设置为 `missing_page_policy: skip`。 |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | 该页面位于所有语言目录之外。**处理方法：** 将页面移动到语言目录中。 |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | 页面或分区的设置中 `locale` 与目录语言不匹配。**处理方法：** 删除 `locale` 或更正它。 |

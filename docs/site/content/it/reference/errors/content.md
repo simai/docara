@@ -8,7 +8,7 @@ Questi errori riguardano una singola pagina. Accanto al codice trovi di solito i
 
 ## Metadati della pagina (front matter)
 
-Il front matter è il blocco tra due righe `---` all’inizio della pagina. Inserisci una chiave ammessa per riga: `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `template`, `template_omit` o `composition_recipe`.
+Il front matter è il blocco tra due righe `---` all’inizio della pagina. Inserisci una chiave ammessa per riga: `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `template`, `template_omit`, `composition_recipe` o `sources`.
 
 | Codice | Causa e rimedio |
 | --- | --- |
@@ -27,6 +27,8 @@ Il front matter è il blocco tra due righe `---` all’inizio della pagina. Inse
 | `FRONT_MATTER_PROFILE_INVALID` | Il profilo è sconosciuto. Scegli `landing`, `article`, `tutorial`, `how_to`, `reference` o `explanation`. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` non è un ID valido. Usa un ID di `docara.authoring.json` composto da lettere latine minuscole, cifre, `_` e `-`. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` non è un elenco tra parentesi quadre o contiene ID non validi. Indica gli ID delle sezioni del modello, per esempio `template_omit: [classes]`. |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` non è scritto come elenco tra parentesi quadre oppure contiene più di 200 percorsi. Scrivi `sources: [ui-source:src/smart/settings/index.js]`. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | Un percorso in `sources` è assoluto, contiene `.`, `..`, `\` o un segmento vuoto, ha un modello `*`/`?` fuori dall’ultimo segmento oppure è ripetuto. Scrivi il percorso dalla sua radice, ad esempio `ui-source:src/smart/settings/*.scss`, oppure `docs/config.json` dalla cartella del sito. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | `composition_recipe` non contiene un percorso relativo sicuro a un file `.json`. Indica il percorso dalla radice del progetto senza `..` o `//`. |
 
 ## Regole comuni dei blocchi

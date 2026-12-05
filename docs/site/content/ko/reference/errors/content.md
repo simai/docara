@@ -8,7 +8,7 @@ description: "Markdown 페이지의 메타데이터, 블록, 컴포넌트와 매
 
 ## 페이지 메타데이터(front matter)
 
-front matter는 페이지 시작 부분의 두 `---` 행 사이에 작성합니다. Docara는 `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `composition_recipe` 키를 한 줄에 하나씩 받습니다.
+front matter는 페이지 시작 부분의 두 `---` 행 사이에 작성합니다. Docara는 `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `template`, `template_omit`, `composition_recipe`, `sources` 키를 한 줄에 하나씩 받습니다.
 
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |
@@ -27,6 +27,8 @@ front matter는 페이지 시작 부분의 두 `---` 행 사이에 작성합니�
 | `FRONT_MATTER_PROFILE_INVALID` | 알 수 없는 페이지 프로필입니다. `landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation` 중 하나를 지정하세요. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` 값이 템플릿 ID 형식이 아닙니다. `docara.authoring.json`에 등록된 ID를 사용하세요. 영문 소문자, 숫자, `_`, `-`를 사용할 수 있습니다. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit`이 대괄호 목록이 아니거나 ID가 잘못됐습니다. `template_omit: [classes]`처럼 템플릿 섹션 ID를 나열하세요. |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources`가 대괄호 목록이 아니거나 경로가 200개를 넘습니다. `sources: [ui-source:src/smart/settings/index.js]`처럼 작성하세요. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | `sources`의 경로가 절대 경로이거나 `.`, `..`, `\` 또는 빈 부분을 포함하거나, 마지막 부분이 아닌 곳에 `*`/`?` 패턴이 있거나, 중복됩니다. `ui-source:src/smart/settings/*.scss`처럼 루트에서 시작하는 경로나 사이트 디렉터리 기준 `docs/config.json`처럼 작성하세요. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | `composition_recipe`가 안전한 `.json` 상대 경로가 아닙니다. 프로젝트 루트를 기준으로 `..`와 `//` 없이 작성하세요. |
 
 ## 블록 공통 규칙

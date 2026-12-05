@@ -59,7 +59,7 @@ description: "리디렉션, 언어, lang.json, 검색, 효과, 404 페이지, �
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing`이 객체가 아니거나 알 수 없는 값이 있습니다. [언어 및 번역 설정](/ko/reference/docara-json/#언어-및-번역)과 비교하세요. |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | 기존 접두사 없는 주소에 리디렉션을 만들어야 하지만 그 주소를 페이지가 사용합니다. 페이지 이름을 변경하거나 `legacy_unprefixed_redirects`를 끄세요. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `strategy: prefixed` 없이 `legacy_unprefixed_redirects: true`를 사용했습니다. `prefixed`에서만 사용하거나 필드를 제거하세요. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` 값이 `skip`, `error`, `redirect` 중 하나가 아닙니다. 이 값 중 하나를 지정하세요. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` 값이 `skip`, `error`, `redirect`, `source` 중 하나가 아닙니다. 이 값 중 하나를 지정하세요. |
 | `LOCALE_PAGE_MISSING` | 한 언어에 페이지가 없는데 `missing_page_policy`가 `error`입니다. 메시지의 경로에 페이지를 만들거나 `missing_page_policy: skip`으로 설정하세요. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | 페이지가 모든 언어 디렉터리 밖에 있습니다. 해당 언어의 디렉터리로 옮기세요. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | 페이지나 섹션 설정의 `locale`이 디렉터리 언어와 다릅니다. `locale`을 제거하거나 수정하세요. |

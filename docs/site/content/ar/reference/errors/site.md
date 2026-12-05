@@ -59,7 +59,7 @@ description: "رموز أخطاء إعدادات الموقع وأسبابها �
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | قيمة `locale_routing` ليست كائنًا أو تتضمن قيمة غير معروفة. **الإصلاح:** راجع الحقول في [إعدادات الموقع](/ar/reference/docara-json/#اللغات-والترجمات). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | تشغل صفحة العنوان القديم الخالي من البادئة والمطلوب تحويله. **الإصلاح:** أعد تسمية الصفحة أو عطّل `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | فُعّل `legacy_unprefixed_redirects: true` من دون `strategy: prefixed`. **الإصلاح:** فعّل هذه التحويلات مع `prefixed` فقط أو أزل الحقل. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | قيمة `locales.missing_page_policy` ليست `skip` أو `error` أو `redirect`. **الإصلاح:** اختر إحدى هذه القيم. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | قيمة `locales.missing_page_policy` ليست `skip` أو `error` أو `redirect` أو `source`. **الإصلاح:** اختر إحدى هذه القيم. |
 | `LOCALE_PAGE_MISSING` | تغيب الصفحة عن إحدى اللغات، وقيمة `missing_page_policy` هي `error`. تعرض الرسالة المسار المتوقع. **الإصلاح:** أنشئ الصفحة في ذلك المسار أو عيّن `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | تقع الصفحة خارج مجلدات المحتوى لجميع اللغات. **الإصلاح:** انقلها إلى مجلد لغتها. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | قيمة `locale` في إعدادات الصفحة أو القسم لا تطابق لغة المجلد. **الإصلاح:** احذف `locale` أو صحّح قيمته. |

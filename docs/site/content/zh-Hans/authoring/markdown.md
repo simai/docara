@@ -49,6 +49,7 @@ translation_key: guide.install
 - `template`：`docara.authoring.json` 中的[页面模板](/zh-hans/authoring/page-templates/)，规定章节及其顺序。
 - `template_omit`：本页有意省略的模板章节，以单行列表指定，如 `template_omit: [classes]`。
 - `composition_recipe`：Composition Recipe 的 JSON 描述文件相对于项目的路径，见[组合配方：展开的页眉](/zh-hans/demonstrator-recipes/expanded/)。
+- `sources`：页面所描述的代码文件，写作单行列表，例如 `sources: [ui-source:src/smart/settings/index.js]`；供 `page_sources` 源使用，见[文档时效性](/zh-hans/authoring/documentation-tracking/#页面描述的文件)。
 
 元数据不允许布局、HTML 或任意自定义字段。元数据错误会指出源文件、行号和列号。其他页面设置应放在相邻的 `<page>.page.json` 文件中，见[网站、章节和页面](/zh-hans/settings/levels-and-inheritance/)。
 

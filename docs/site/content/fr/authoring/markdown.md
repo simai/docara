@@ -49,6 +49,7 @@ Seules les clés suivantes sont admises. Toute autre clé arrête la compilation
 - `template` : [modèle de page](/fr/authoring/page-templates/) de `docara.authoring.json` définissant les sections et leur ordre.
 - `template_omit` : sections du modèle omises volontairement, sous forme de liste sur une seule ligne, par exemple `template_omit: [classes]`.
 - `composition_recipe` : chemin, depuis la racine du projet, du descripteur JSON d’une recette de composition. Consultez la [recette de composition d’un en-tête développé](/fr/demonstrator-recipes/expanded/).
+- `sources` : fichiers de code décrits par la page, sous forme de liste sur une seule ligne, par exemple `sources: [ui-source:src/smart/settings/index.js]`. Utilisé par la source `page_sources` ; consultez [Suivi de la documentation](/fr/authoring/documentation-tracking/#fichiers-décrits-par-une-page).
 
 Les métadonnées n’acceptent ni mise en page, ni HTML, ni champs arbitraires. Les erreurs indiquent le fichier source, la ligne et la colonne. Les autres réglages se placent dans le fichier voisin `<page>.page.json`. Consultez [Site, section et page](/fr/settings/levels-and-inheritance/).
 

@@ -224,7 +224,7 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 - يرشح `--kind` النتائج بحسب نوع الكيان.
 - يرشح `--status` التقرير بحسب الحالة.
 - يحدد `--key` مفتاح الكيان الثابت في المصدر.
-- يحدد `--route` المسار العام للصفحة بلغة المصدر.
+- يحدد `--route` المسار العام للصفحة بلغة المصدر. لا حاجة إليه مع مصدر `page_sources`، لأن مفتاحه هو عنوان الصفحة أصلًا.
 - يربط `--example` حالة مطلوبة بمثال بصيغة `case=example/id`. يمكنك تكرار الخيار.
 - يقبل `--review` القيمة `ai_verified` (الافتراضية) أو `human_reviewed`.
 - يستبعد `--exclude-reason` الكيان عمدا مع بيان سبب واضح.
@@ -235,7 +235,7 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 
 إذا ضُبط `linkage` للمصدر، يقارن إجراء `linkage` الصفحات بإصدار SIMAI Framework وفق معيار `simai.linkage` ويبيّن الصفحات التي تصف مكوّنات تغيّرت منذ الإصدار `since`، مع اقتباس من سجل التغييرات. يكتب البناء النتيجة نفسها في `build_<environment>.docara/framework-linkage.json` ويستمر حتى إن ظهرت تغييرات.
 
-تكتفي أوامر `status` و`validate` والبناء بقراءة المدخلات. ينشئ البناء سجل `build_<environment>.docara/documentation-status.json` ويستمر مهما كانت حالات المراجعة التحريرية. ولا يتغير `documentation.lock.json` إلا بتطبيق خطة مرتبطة ببصمة ما دامت مدخلاتها مطابقة.
+تكتفي أوامر `status` و`validate` والبناء بقراءة المدخلات. ينشئ البناء سجل `build_<environment>.docara/documentation-status.json` ويستمر مهما كانت حالات المراجعة التحريرية. والاستثناء هو `documentation_tracking.strict_sections`: توقف صفحة بالحالة `changed` أو `missing` في قسم صارم البناء، وينتهي `status` بالرمز 1. ولا يتغير `documentation.lock.json` إلا بتطبيق خطة مرتبطة ببصمة ما دامت مدخلاتها مطابقة.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

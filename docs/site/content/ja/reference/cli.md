@@ -223,7 +223,7 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 - `--kind` はエンティティの種類で絞り込みます。
 - `--status` はレポートを状態で絞り込みます。
 - `--key` は情報源内のエンティティの固定キーです。
-- `--route` は原文の言語でのページの公開ルートです。
+- `--route` は原文の言語でのページの公開ルートです。キーがすでにページのアドレスである `page_sources` ソースでは不要です。
 - `--example` は必須のケースを実行例に対応付けます。形式は `case=example/id` で、複数回指定できます。
 - `--review` は `ai_verified`（既定）または `human_reviewed` を指定します。
 - `--exclude-reason` は具体的な理由を付けてエンティティを意図的に除外します。
@@ -234,7 +234,7 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 
 情報源に `linkage` がある場合、`linkage` コマンドは `simai.linkage` 標準に従ってページを SIMAI Framework のリリースと照合します。`since` 以降に変わったコンポーネントをどのページが説明しているか、変更履歴の引用とともに示します。ビルドも同じ内容を `build_<environment>.docara/framework-linkage.json` に書き出します。変更が見つかってもビルドは続行します。
 
-`status`、`validate`、ビルドは入力を読み取るだけです。ビルドは `build_<environment>.docara/documentation-status.json` を生成し、編集上の状態を理由には停止しません。`documentation.lock.json` を変更できるのは、生成後の変更がないハッシュ付き計画を適用した場合だけです。
+`status`、`validate`、ビルドは入力を読み取るだけです。ビルドは `build_<environment>.docara/documentation-status.json` を生成し、編集上の状態を理由には停止しません。例外は `documentation_tracking.strict_sections` です。厳格なセクションに `changed` または `missing` のページがあるとビルドは停止し、`status` はコード 1 で終了します。`documentation.lock.json` を変更できるのは、生成後の変更がないハッシュ付き計画を適用した場合だけです。
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

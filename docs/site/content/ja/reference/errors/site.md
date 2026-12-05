@@ -59,7 +59,7 @@ description: "サイト設定に関するエラーコードと対処方法。リ
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` がオブジェクトではないか、未知の値を含んでいます。 **対処方法:** [サイト設定](/ja/reference/docara-json/#言語と翻訳)と照合してください。 |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | 転送元にするプレフィックスなしの旧 URL が既存ページと重複しています。 **対処方法:** ページを改名するか、`legacy_unprefixed_redirects` を無効にしてください。 |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `strategy: prefixed` がない状態で `legacy_unprefixed_redirects: true` が指定されています。 **対処方法:** これらのリダイレクトは `prefixed` でのみ有効にするか、フィールドを削除してください。 |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` が `skip`、`error`、`redirect` のいずれでもありません。 **対処方法:** これらのいずれかの値を指定してください。 |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` が `skip`、`error`、`redirect`、`source` のいずれでもありません。 **対処方法:** これらのいずれかの値を指定してください。 |
 | `LOCALE_PAGE_MISSING` | ある言語にページがなく、`missing_page_policy` が `error` になっています。メッセージに想定パスが表示されます。 **対処方法:** そのパスにページを作成するか、`missing_page_policy: skip` を指定してください。 |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | ページがすべての言語ディレクトリの外にあります。 **対処方法:** 該当言語のディレクトリに移動してください。 |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | ページまたはセクション設定の `locale` とディレクトリの言語が異なります。 **対処方法:** `locale` を削除するか修正してください。 |

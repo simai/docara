@@ -85,7 +85,7 @@ tags: [오류, scaffold, preview, qa, documentation, mcp, sdk]
 | 코드 | 원인 및 해결 방법 |
 | --- | --- |
 | `DOCUMENTATION_TRACKING_DISABLED` | 추적이 꺼져 있습니다. `docara.json`에서 `documentation_tracking`을 활성화하세요. |
-| `DOCUMENTATION_PROVIDER_UNKNOWN` | 알려지지 않은 소스 공급자입니다. `simai_framework` 또는 `contract_json`을 지정하세요. |
+| `DOCUMENTATION_PROVIDER_UNKNOWN` | 알려지지 않은 소스 공급자입니다. `simai_framework`, `contract_json`, `page_sources` 중 하나를 지정하세요. |
 | `DOCUMENTATION_SOURCE_UNKNOWN`, `DOCUMENTATION_SOURCE_DUPLICATE`, `DOCUMENTATION_SOURCE_ID_MISMATCH` | 소스가 없거나 중복되거나 설정의 `id`가 소스 파일의 `id`와 다릅니다. 한 소스만 등록하고 두 위치의 `id`를 일치시키세요. |
 | `DOCUMENTATION_SOURCE_CONTRACT_INVALID`, `DOCUMENTATION_SOURCE_HASH_MISMATCH` | 소스 파일이 손상됐거나 고정한 버전과 다릅니다. `simai-framework.lock.json`에 명시된 버전의 소스 파일로 복원하세요. |
 | `DOCUMENTATION_FRAMEWORK_LOCK_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_MISSING` | 고정한 SIMAI Framework 버전이 현재 Docara와 호환되지 않습니다. Docara를 업데이트하거나 제공된 잠금 파일을 복원하세요. |
@@ -100,6 +100,15 @@ tags: [오류, scaffold, preview, qa, documentation, mcp, sdk]
 | `DOCUMENTATION_LINKAGE_INVENTORY_INVALID`, `DOCUMENTATION_LINKAGE_CHANGES_INVALID`, `DOCUMENTATION_LINKAGE_JOURNAL_INVALID` | SIMAI Framework 컴포넌트 목록, 변경 보고서 또는 변경 이력의 형식이나 위치가 잘못됐거나 파일이 손상됐습니다. 릴리스의 `simai.framework.unit-inventory`, `simai.framework.unit-change-report` 또는 `simai.change-journal`을 수정 없이 복사하세요. |
 | `DOCUMENTATION_LINKAGE_USAGE_INVALID` | `linkage.usage`의 사용 기록이 `simai.framework.unit-usage` 버전 1 형식과 다릅니다. 메시지에 나열된 필드를 수정하세요. |
 | `DOCUMENTATION_LINKAGE_BASELINE_REQUIRED` | 문서를 마지막으로 맞춘 릴리스를 알 수 없습니다. 해당 릴리스의 컴포넌트 목록을 `linkage.since`로 지정하거나 `linkage.usage`를 설정하세요. |
+| `DOCUMENTATION_PAGE_SOURCES_DUPLICATE` | `documentation_tracking.sources`에 `page_sources` 공급자가 두 번 이상 있습니다. `page_sources` 소스를 하나만 두고 섹션은 `routes` 필드로 지정하세요. |
+| `DOCUMENTATION_PAGE_SOURCE_ROOT_UNKNOWN` | 페이지 `sources`의 경로가 `page_sources` 소스의 `roots`에 정의되지 않은 루트 이름으로 시작합니다. 페이지의 루트 이름을 고치거나 `roots`에 루트를 추가하세요. |
+| `DOCUMENTATION_PAGE_SOURCE_UNSAFE` | `sources`의 파일이 심볼릭 링크를 통해 루트 밖으로 이어지거나 링크가 끊어졌습니다. 루트 안의 실제 파일을 지정하세요. |
+| `DOCUMENTATION_PAGE_SOURCE_NOT_A_FILE` | `sources`의 경로가 디렉터리를 가리킵니다. 파일을 나열하거나 `folder/*.js` 같은 패턴을 사용하세요. |
+| `DOCUMENTATION_PAGE_SOURCES_ROOT_MISSING` | 경고: `roots`의 루트 디렉터리가 없어 그 아래의 모든 파일이 `missing` 상태가 됩니다. 사이트 옆에 소스를 두거나(예: 저장소 복제) 루트 경로를 고치세요. |
+| `DOCUMENTATION_PAGE_SOURCES_TRANSLATION_IGNORED` | 경고: 번역 페이지에 `sources`가 지정되어 있습니다. 소스는 원본 언어 페이지만 선언하며 번역은 번역 추적으로 원본을 따릅니다. `sources`를 `source_locale` 페이지로 옮기세요. |
+| `DOCUMENTATION_PAGE_SOURCES_UNBOUND` | `sources`가 없는 페이지를 승인하려고 합니다. front matter에 `sources`를 추가하거나 `--exclude-reason "…"`으로 페이지를 제외하세요. |
+| `DOCUMENTATION_PAGE_SOURCES_MISSING` | `sources`의 경로 중 파일과 일치하지 않는 것이 있는 상태에서 페이지를 승인하려고 합니다. 경로를 고치거나 파일을 복원한 뒤 `accept --dry-run`을 다시 실행하세요. |
+| `DOCUMENTATION_STRICT_SECTION_BLOCKED` | `documentation_tracking.strict_sections`의 섹션에 `changed` 또는 `missing` 상태의 페이지가 있어 빌드와 `docara documentation status`가 중단됩니다. 표시된 페이지를 수정하고 `docara documentation accept`로 승인하거나 `strict_sections`에서 섹션을 제거하세요. |
 | `DOCUMENTATION_LINKAGE_RELEASE_MISMATCH` | `linkage.inventory`가 `simai-framework.lock.json`에 고정된 릴리스의 목록이 아니라는 경고입니다. 고정된 릴리스의 목록을 사용하세요. |
 | `DOCUMENTATION_PLAN_ID_INVALID`, `DOCUMENTATION_PLAN_INVALID`, `DOCUMENTATION_PLAN_HASH_MISMATCH`, `DOCUMENTATION_PLAN_COLLISION` | `.docara/documentation-plans/`의 계획이 해시와 다르거나 손상됐거나 이미 존재합니다. `--dry-run`의 정확한 `plan_id`를 전달하거나 계획을 다시 만드세요. |
 | `DOCUMENTATION_PLAN_STALE` | `--dry-run` 실행 후 페이지나 소스가 달라졌습니다. `--dry-run`을 다시 실행하고 새 계획을 적용하세요. |

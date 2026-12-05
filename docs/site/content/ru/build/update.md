@@ -234,7 +234,7 @@ php -r 'echo json_decode(file_get_contents("simai-framework.lock.json"), true)["
 ```
 
 Значения `ui-23a7f858ed53` (текущий релиз), `ui-da57c86bfa12` (Docara
-3.21.0), `ui-73df5d1b4d4c` (Docara
+3.21.0–3.22.0), `ui-73df5d1b4d4c` (Docara
 3.20.0), `ui-dc9fc39aeb26` (Docara
 3.18.0–3.19.0), `ui-141822273efe` (Docara
 3.15.0–3.17.0), `ui-7fb26d395af2` (Docara 3.14.3), `ui-b4a77681f0a7` (Docara 3.14.0–3.14.2), `ui-2a671352d67b` (Docara

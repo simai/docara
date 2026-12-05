@@ -8,7 +8,7 @@ description: "Markdown ページのエラーコード。フロントマター、
 
 ## ページのフロントマター
 
-フロントマターはページの先頭で2行の `---` に挟まれたブロックです。Docara は `title`、`description`、`tags`、`draft`、`noindex`、`translation_key`、`profile`、`composition_recipe` のみを受け付けます。1行に1つのキーを指定します。
+フロントマターはページの先頭で2行の `---` に挟まれたブロックです。Docara は `title`、`description`、`tags`、`draft`、`noindex`、`translation_key`、`profile`、`template`、`template_omit`、`composition_recipe`、`sources` のみを受け付けます。1行に1つのキーを指定します。
 
 | コード | 原因と対処方法 |
 | --- | --- |
@@ -27,6 +27,8 @@ description: "Markdown ページのエラーコード。フロントマター、
 | `FRONT_MATTER_PROFILE_INVALID` | ページのプロフィールが指定されていません。**対処方法:** 以下のプロフィールのいずれかを指定してください：`landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation`。 |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` はテンプレートのIDではありません。**対処方法:** `docara.authoring.json`:  small letters, 数字, `_` および `-` からなるテンプレートのIDを指定してください。 |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` は square bracket 内のリストとして記録されていないか、不正な id を含んでいます。**対処方法:** `template_omit: [classes]` を記述し、テンプレートのセクション ID を一覧で指定してください。 |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` が角括弧内のリストとして書かれていないか、200 を超えるパスを含んでいます。**対処方法:** `sources: [ui-source:src/smart/settings/index.js]` と記述してください。 |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | `sources` のパスが絶対パスである、`.`、`..`、`\`、空の部分を含む、最後の部分以外に `*`/`?` のパターンがある、または重複しています。**対処方法:** `ui-source:src/smart/settings/*.scss` のようにルートからのパス、またはサイトのフォルダーからの `docs/config.json` のようなパスを記述してください。 |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | `composition_recipe`へのパスは、`.json`への安全な相対パスではありません。**対処方法:** プロジェクトのルートから直接パスを指定してください。`..`および`//`は含めないでください。 |
 
 ## ブロックの一般的なルール

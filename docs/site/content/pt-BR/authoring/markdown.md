@@ -48,7 +48,8 @@ O bloco aceita apenas as chaves abaixo. Qualquer outra interrompe a compilação
 - `profile` define um [perfil de verificação](/pt-br/authoring/page-profiles/) integrado: `landing`, `article`, `tutorial`, `how_to`, `reference` ou `explanation`;
 - `template` define o [modelo de página](/pt-br/authoring/page-templates/) de `docara.authoring.json` que especifica as seções e sua ordem;
 - `template_omit` lista em uma única linha as seções do modelo omitidas de propósito nesta página, por exemplo `template_omit: [classes]`;
-- `composition_recipe` é o caminho do descritor JSON de uma Composition Recipe, relativo ao projeto. Veja a página [Composition Recipe: cabeçalho ampliado](/pt-br/demonstrator-recipes/expanded/).
+- `composition_recipe` é o caminho do descritor JSON de uma Composition Recipe, relativo ao projeto. Veja a página [Composition Recipe: cabeçalho ampliado](/pt-br/demonstrator-recipes/expanded/);
+- `sources` são os arquivos de código que a página descreve, como uma lista em uma linha, por exemplo `sources: [ui-source:src/smart/settings/index.js]`; usado pela fonte `page_sources`, veja [Atualidade da documentação](/pt-br/authoring/documentation-tracking/#arquivos-que-a-página-descreve).
 
 Os metadados não aceitam layout, HTML nem campos arbitrários. Em caso de erro no bloco, a mensagem informa o arquivo-fonte, a linha e a coluna. Defina as demais opções da página no arquivo `<page>.page.json` ao lado dela. Consulte [Site, seção e página](/pt-br/settings/levels-and-inheritance/).
 

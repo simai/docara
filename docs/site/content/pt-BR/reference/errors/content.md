@@ -8,7 +8,7 @@ Esses erros referem-se a uma mesma página. No comentário após o código, gera
 
 ## Cabeçalho da página (front matter)
 
-Front matter — bloco entre duas linhas `---` no início da página. O Docara aceita apenas as chaves `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile` e `composition_recipe`, uma por linha.
+Front matter — bloco entre duas linhas `---` no início da página. O Docara aceita apenas as chaves `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `template`, `template_omit`, `composition_recipe` e `sources`, uma por linha.
 
 | Código | Causa e como corrigir |
 | --- | --- |
@@ -27,6 +27,8 @@ Front matter — bloco entre duas linhas `---` no início da página. O Docara a
 | `FRONT_MATTER_PROFILE_INVALID` | Perfil de página desconhecido. **Como corrigir:** Indique um dos perfis: `landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation`. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` não é o ID do modelo. **Como corrigir:** Indique o ID do modelo no `docara.authoring.json`: letras latinas minúsculas, dígitos, `_` e `-`. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` registrado não como uma lista entre colchetes ou contém id incorreto. **Como corrigir:** Escreva `template_omit: [classes]`, listando os ids das seções do modelo. |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` não está escrito como uma lista entre colchetes ou contém mais de 200 caminhos. **Como corrigir:** Escreva `sources: [ui-source:src/smart/settings/index.js]`. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | Um caminho em `sources` é absoluto, contém `.`, `..`, `\` ou um segmento vazio, tem um padrão `*`/`?` fora do último segmento ou está repetido. **Como corrigir:** Escreva o caminho a partir da sua raiz, como `ui-source:src/smart/settings/*.scss`, ou `docs/config.json` a partir da pasta do site. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | O caminho em `composition_recipe` não é um caminho relativo seguro para `.json`. **Como corrigir:** Indique o caminho a partir da raiz do projeto sem `..` e `//`. |
 
 ## Regras gerais de blocos

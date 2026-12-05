@@ -85,7 +85,7 @@ Il tracciamento confronta le pagine con le fonti, per esempio i descrittori dei 
 | Codice | Causa e rimedio |
 | --- | --- |
 | `DOCUMENTATION_TRACKING_DISABLED` | Il tracciamento è disattivato. Attiva `documentation_tracking` in `docara.json`. |
-| `DOCUMENTATION_PROVIDER_UNKNOWN` | Il provider della fonte è sconosciuto. Usa `simai_framework` o `contract_json`. |
+| `DOCUMENTATION_PROVIDER_UNKNOWN` | Il provider della fonte è sconosciuto. Usa `simai_framework`, `contract_json` o `page_sources`. |
 | `DOCUMENTATION_SOURCE_UNKNOWN`, `DOCUMENTATION_SOURCE_DUPLICATE`, `DOCUMENTATION_SOURCE_ID_MISMATCH` | La fonte manca, è duplicata o l’`id` nelle impostazioni non coincide con quello nel file. Mantieni una sola fonte con lo stesso `id` in entrambi i punti. |
 | `DOCUMENTATION_SOURCE_CONTRACT_INVALID`, `DOCUMENTATION_SOURCE_HASH_MISMATCH` | Il file sorgente è danneggiato o di una versione diversa. Ripristinalo dalla versione fissata in `simai-framework.lock.json`. |
 | `DOCUMENTATION_FRAMEWORK_LOCK_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_MISSING` | La versione fissata di SIMAI Framework non è adatta a questa versione di Docara. Aggiorna Docara o ripristina il file di blocco distribuito. |
@@ -100,6 +100,15 @@ Il tracciamento confronta le pagine con le fonti, per esempio i descrittori dei 
 | `DOCUMENTATION_LINKAGE_INVENTORY_INVALID`, `DOCUMENTATION_LINKAGE_CHANGES_INVALID`, `DOCUMENTATION_LINKAGE_JOURNAL_INVALID` | L’inventario delle unità, il rapporto o il registro delle modifiche di SIMAI Framework ha un formato errato, è danneggiato o è esterno al progetto. Copia invariato il file del rilascio: `simai.framework.unit-inventory`, `simai.framework.unit-change-report` o `simai.change-journal`. |
 | `DOCUMENTATION_LINKAGE_USAGE_INVALID` | Il record in `linkage.usage` non rispetta `simai.framework.unit-usage` versione 1. Correggi i campi indicati nel messaggio. |
 | `DOCUMENTATION_LINKAGE_BASELINE_REQUIRED` | Manca il rilascio rispetto al quale le pagine sono state aggiornate l’ultima volta. Imposta `linkage.since` sull’inventario di quel rilascio oppure configura `linkage.usage`. |
+| `DOCUMENTATION_PAGE_SOURCES_DUPLICATE` | Il provider `page_sources` compare più di una volta in `documentation_tracking.sources`. Mantieni una sola fonte `page_sources` e indicane le sezioni nel campo `routes`. |
+| `DOCUMENTATION_PAGE_SOURCE_ROOT_UNKNOWN` | Un percorso in `sources` di una pagina inizia con un nome di radice non definito in `roots` della fonte `page_sources`. Correggi il nome della radice nella pagina o aggiungi la radice a `roots`. |
+| `DOCUMENTATION_PAGE_SOURCE_UNSAFE` | Un file di `sources` porta fuori dalla sua radice tramite un collegamento simbolico, oppure il collegamento è interrotto. Indica un file reale all’interno della radice. |
+| `DOCUMENTATION_PAGE_SOURCE_NOT_A_FILE` | Un percorso di `sources` indica una cartella. Elenca i file oppure usa un modello come `folder/*.js`. |
+| `DOCUMENTATION_PAGE_SOURCES_ROOT_MISSING` | Avviso: una cartella radice di `roots` non esiste, quindi tutti i file al suo interno ricevono lo stato `missing`. Metti i sorgenti accanto al sito (ad esempio clonando il repository) oppure correggi il percorso della radice. |
+| `DOCUMENTATION_PAGE_SOURCES_TRANSLATION_IGNORED` | Avviso: `sources` è impostato su una pagina di traduzione. Solo la pagina della lingua sorgente dichiara i sorgenti; le traduzioni la seguono tramite il monitoraggio delle traduzioni. Sposta `sources` nella pagina della `source_locale`. |
+| `DOCUMENTATION_PAGE_SOURCES_UNBOUND` | Si sta accettando una pagina senza `sources`. Aggiungi `sources` al front matter oppure escludi la pagina: `--exclude-reason "…"`. |
+| `DOCUMENTATION_PAGE_SOURCES_MISSING` | Si sta accettando una pagina mentre un percorso dei suoi `sources` non corrisponde a nessun file. Correggi il percorso o ripristina il file, poi ripeti `accept --dry-run`. |
+| `DOCUMENTATION_STRICT_SECTION_BLOCKED` | Una sezione di `documentation_tracking.strict_sections` contiene una pagina con stato `changed` o `missing`; la build e `docara documentation status` si interrompono. Aggiorna le pagine indicate e accettale con `docara documentation accept`, oppure rimuovi la sezione da `strict_sections`. |
 | `DOCUMENTATION_LINKAGE_RELEASE_MISMATCH` | Avviso: l’inventario in `linkage.inventory` non proviene dal rilascio fissato in `simai-framework.lock.json`. Usa l’inventario del rilascio fissato. |
 | `DOCUMENTATION_PLAN_ID_INVALID`, `DOCUMENTATION_PLAN_INVALID`, `DOCUMENTATION_PLAN_HASH_MISMATCH`, `DOCUMENTATION_PLAN_COLLISION` | Il piano in `.docara/documentation-plans/` ha un hash diverso, è danneggiato o esiste già. Passa il `plan_id` esatto da `--dry-run` o rigenera il piano. |
 | `DOCUMENTATION_PLAN_STALE` | Una pagina o la fonte è cambiata dopo `--dry-run`. Ripeti `--dry-run` e applica il nuovo piano. |

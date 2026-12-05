@@ -223,7 +223,7 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 - `--kind` — 按实体类型过滤；
 - `--status` — 按状态过滤报告；
 - `--key` — 源实体的稳定键；
-- `--route` — 源语言环境页面的公开路由；
+- `--route` — 源语言环境页面的公开路由；对于 `page_sources` 源无需指定，其键本身就是页面地址；
 - `--example` — 对应示例场景 `case=example/id`，该参数可重复使用；
 - `--review` 指定 `ai_verified`（默认）或 `human_reviewed`；
 - `--exclude-reason` — 故意排除实体并提供具体原因；
@@ -234,7 +234,7 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 
 `linkage` 根据标准 `simai.linkage` 对页面与 SIMAI Framework版本进行比对，如果源代码中设置了 `linkage`：识别出描述组件变更的页面（自版本 `since` 起变更），并引用变更日志中的说明。构建过程将相同内容写入 `build_<environment>.docara/framework-linkage.json`，并不会因发现匹配项而中止。
 
-`status`、`validate` 和 build 仅读取输入；构建会生成 `build_<environment>.docara/documentation-status.json`，但不会因编辑状态而中止。只有在未更改 hash-bound 计划的情况下，才能修改 `documentation.lock.json`。
+`status`、`validate` 和 build 仅读取输入；构建会生成 `build_<environment>.docara/documentation-status.json`，但不会因编辑状态而中止。例外是 `documentation_tracking.strict_sections`：严格栏目中状态为 `changed` 或 `missing` 的页面会中止构建，`status` 以代码 1 退出。只有在未更改 hash-bound 计划的情况下，才能修改 `documentation.lock.json`。
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

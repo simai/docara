@@ -87,7 +87,7 @@ Docara 3.0은 새 메이저 버전입니다. 2.x 프로젝트는 다음 단계�
 
 #### 패키지에 포함된 Framework
 
-Docara 3.0부터 공개 저장소 `simai/ui`의 고정 릴리스(Core는 `distr/`, Smart는 같은 커밋의 `distr/smart/`)와 Composition Recipe 런타임을 함께 제공합니다. Docara 3.0.0~3.0.5는 `ui-82fc0ba882ba`, 3.1.0~3.5.0은 `ui-25beeb814ae8`, 3.6.0~3.9.1은 `ui-32c7a64e4575`, 3.10.0~3.11.1은 `ui-7153f7a9c092`, 3.12.0~3.12.2는 `ui-c3015f76bcc2`, 3.13.0~3.13.1은 `ui-2a671352d67b`, 3.14.0~3.14.2는 `ui-b4a77681f0a7`, 3.14.3은 `ui-7fb26d395af2`, 3.15.0~3.17.0은 `ui-141822273efe`, 3.18.0~3.19.0은 `ui-dc9fc39aeb26`, 3.20.0은 `ui-73df5d1b4d4c`, 이후 버전은 `ui-da57c86bfa12`를 사용합니다. 별도의 Framework 복사본이 필요 없으므로 빌드와 CI 환경에서 `DOCARA_SIMAI_UI_ROOT`와 `SIMAI_UI_ROOT`를 제거해도 됩니다. 같은 Recipe 사양을 구현한 다른 배포본으로 빌드할 때만 이 선택 변수가 필요합니다.
+Docara 3.0부터 공개 저장소 `simai/ui`의 고정 릴리스(Core는 `distr/`, Smart는 같은 커밋의 `distr/smart/`)와 Composition Recipe 런타임을 함께 제공합니다. Docara 3.0.0~3.0.5는 `ui-82fc0ba882ba`, 3.1.0~3.5.0은 `ui-25beeb814ae8`, 3.6.0~3.9.1은 `ui-32c7a64e4575`, 3.10.0~3.11.1은 `ui-7153f7a9c092`, 3.12.0~3.12.2는 `ui-c3015f76bcc2`, 3.13.0~3.13.1은 `ui-2a671352d67b`, 3.14.0~3.14.2는 `ui-b4a77681f0a7`, 3.14.3은 `ui-7fb26d395af2`, 3.15.0~3.17.0은 `ui-141822273efe`, 3.18.0~3.19.0은 `ui-dc9fc39aeb26`, 3.20.0은 `ui-73df5d1b4d4c`, 3.21.0~3.22.0은 `ui-da57c86bfa12`, 이후 버전은 `ui-23a7f858ed53`을 사용합니다. 별도의 Framework 복사본이 필요 없으므로 빌드와 CI 환경에서 `DOCARA_SIMAI_UI_ROOT`와 `SIMAI_UI_ROOT`를 제거해도 됩니다. 같은 Recipe 사양을 구현한 다른 배포본으로 빌드할 때만 이 선택 변수가 필요합니다.
 
 빌드 컴퓨터에는 Recipe를 실행할 Node.js 20 이상이 필요합니다. `PATH`에 `node`가 없으면 `DOCARA_NODE_BINARY`를 지정하세요. 완성된 사이트는 정적 파일입니다.
 
@@ -153,7 +153,7 @@ php vendor/bin/docara update --apply
 php -r 'echo json_decode(file_get_contents("simai-framework.lock.json"), true)["runtime"]["pair_id"], PHP_EOL;'
 ```
 
-패키지 릴리스와 함께 빌드할 수 있는 값은 다음과 같습니다. `ui-da57c86bfa12`(현재 릴리스), `ui-73df5d1b4d4c`(Docara 3.20.0), `ui-dc9fc39aeb26`(3.18.0~3.19.0), `ui-141822273efe`(3.15.0~3.17.0), `ui-7fb26d395af2`(3.14.3), `ui-b4a77681f0a7`(3.14.0~3.14.2), `ui-2a671352d67b`(3.13.0~3.13.1), `ui-c3015f76bcc2`(3.12.0~3.12.2), `ui-7153f7a9c092`(3.10.0~3.11.1), `ui-32c7a64e4575`(3.6.0~3.9.1), `ui-25beeb814ae8`(3.1.0~3.5.0), `ui-82fc0ba882ba`(3.0.0~3.0.5), `ui-4f5e5067afeb-smart-7d932ed51408`(Docara 2.18의 잠금 파일). 다른 값이라면 잠금 파일을 교체하세요.
+패키지 릴리스와 함께 빌드할 수 있는 값은 다음과 같습니다. `ui-23a7f858ed53`(현재 릴리스), `ui-da57c86bfa12`(Docara 3.21.0~3.22.0), `ui-73df5d1b4d4c`(Docara 3.20.0), `ui-dc9fc39aeb26`(3.18.0~3.19.0), `ui-141822273efe`(3.15.0~3.17.0), `ui-7fb26d395af2`(3.14.3), `ui-b4a77681f0a7`(3.14.0~3.14.2), `ui-2a671352d67b`(3.13.0~3.13.1), `ui-c3015f76bcc2`(3.12.0~3.12.2), `ui-7153f7a9c092`(3.10.0~3.11.1), `ui-32c7a64e4575`(3.6.0~3.9.1), `ui-25beeb814ae8`(3.1.0~3.5.0), `ui-82fc0ba882ba`(3.0.0~3.0.5), `ui-4f5e5067afeb-smart-7d932ed51408`(Docara 2.18의 잠금 파일). 다른 값이라면 잠금 파일을 교체하세요.
 
 ```bash
 cp vendor/simai/docara/stubs/portable/simai-framework.lock.json simai-framework.lock.json

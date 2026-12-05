@@ -223,7 +223,7 @@ Acciones: `status`, `accept` o `linkage`. La configuración opcional `documentat
 - `--kind` — filtro por tipo de entidad;
 - `--status` — filtro de informe por estado;
 - `--key`: clave estable de la entidad en la fuente.
-- `--route`: ruta pública de la página en el idioma original.
+- `--route`: ruta pública de la página en el idioma original; no hace falta para una fuente `page_sources`, cuya clave ya es la dirección de la página.
 - `--example`: vincula un caso obligatorio con el ejemplo `case=example/id`. Puedes repetir la opción.
 - `--review` — `ai_verified` (por defecto) o `human_reviewed`;
 - `--exclude-reason`: excluye una entidad de forma intencionada y registra el motivo.
@@ -234,7 +234,7 @@ Acciones: `status`, `accept` o `linkage`. La configuración opcional `documentat
 
 Cuando la fuente incluye `linkage`, la acción `linkage` compara las páginas con la versión de SIMAI Framework según el estándar `simai.linkage`. Identifica las páginas que describen componentes modificados desde `since` e incluye la cita correspondiente del historial. La compilación escribe esos mismos datos en `build_<environment>.docara/framework-linkage.json` y continúa aunque encuentre cambios.
 
-`status`, `validate` y la compilación solo leen las entradas. La compilación genera el registro `build_<environment>.docara/documentation-status.json` y continúa con independencia de los estados editoriales. Para modificar `documentation.lock.json` hay que aplicar un plan vinculado a un hash que siga intacto.
+`status`, `validate` y la compilación solo leen las entradas. La compilación genera el registro `build_<environment>.docara/documentation-status.json` y continúa con independencia de los estados editoriales. La excepción es `documentation_tracking.strict_sections`: una página `changed` o `missing` en una sección estricta detiene la compilación, y `status` termina con el código 1. Para modificar `documentation.lock.json` hay que aplicar un plan vinculado a un hash que siga intacto.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

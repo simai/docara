@@ -59,7 +59,7 @@ Déclarez les langues dans `locales` et leurs routes dans `locale_routing`. Cons
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` n’est pas un objet ou contient une valeur inconnue. Consultez [Langues et traductions](/fr/reference/docara-json/#langues-et-traductions). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | Une page occupe une ancienne adresse sans préfixe qui devrait rediriger. Renommez-la ou désactivez `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `legacy_unprefixed_redirects: true` est défini sans `strategy: prefixed`. N’activez ces redirections qu’avec `prefixed`, ou retirez le champ. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | La valeur de `locales.missing_page_policy` n’est ni `skip`, ni `error`, ni `redirect`. Utilisez l’une de ces valeurs. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | La valeur de `locales.missing_page_policy` n’est ni `skip`, ni `error`, ni `redirect`, ni `source`. Utilisez l’une de ces valeurs. |
 | `LOCALE_PAGE_MISSING` | Une langue n’a pas la page attendue et `missing_page_policy` vaut `error`. Créez la page au chemin indiqué dans le message ou utilisez `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | La page se trouve hors de tous les répertoires de langue. Déplacez-la dans le répertoire correspondant. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | La valeur de `locale` dans la configuration de la page ou de la section diffère de la langue du répertoire. Corrigez-la ou retirez-la. |

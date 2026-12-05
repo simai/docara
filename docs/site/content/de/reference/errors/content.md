@@ -8,7 +8,7 @@ Diese Fehler betreffen jeweils eine Seite. Die Erläuterung nach dem Code nennt 
 
 ## Frontmatter der Seite
 
-Das Frontmatter steht zwischen zwei `---`-Zeilen am Anfang der Seite. Docara akzeptiert hier die Schlüssel `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile` und `composition_recipe`, jeweils einen pro Zeile.
+Das Frontmatter steht zwischen zwei `---`-Zeilen am Anfang der Seite. Docara akzeptiert hier die Schlüssel `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `template`, `template_omit`, `composition_recipe` und `sources`, jeweils einen pro Zeile.
 
 | Code | Ursache und Abhilfe |
 | --- | --- |
@@ -27,6 +27,8 @@ Das Frontmatter steht zwischen zwei `---`-Zeilen am Anfang der Seite. Docara akz
 | `FRONT_MATTER_PROFILE_INVALID` | Unbekanntes Seitenprofil. **Abhilfe:** Verwenden Sie `landing`, `article`, `tutorial`, `how_to`, `reference` oder `explanation`. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` ist keine gültige Vorlagen-ID. **Abhilfe:** Geben Sie eine ID aus `docara.authoring.json` mit lateinischen Kleinbuchstaben, Ziffern, `_` und `-` an. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` ist keine Liste in eckigen Klammern oder enthält eine ungültige ID. **Abhilfe:** Listen Sie die IDs der Vorlagenabschnitte wie in `template_omit: [classes]` auf. |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` ist keine Liste in eckigen Klammern oder enthält mehr als 200 Pfade. **Abhilfe:** Schreiben Sie `sources: [ui-source:src/smart/settings/index.js]`. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | Ein Pfad in `sources` ist absolut, enthält `.`, `..`, `\` oder ein leeres Segment, hat ein `*`/`?`-Muster außerhalb des letzten Segments oder ist doppelt angegeben. **Abhilfe:** Geben Sie einen Pfad ab seiner Wurzel an, etwa `ui-source:src/smart/settings/*.scss`, oder `docs/config.json` ab dem Website-Ordner. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | `composition_recipe` ist kein sicherer relativer Pfad zu einer `.json`-Datei. **Abhilfe:** Geben Sie einen Pfad ab dem Projektstamm ohne `..` und `//` an. |
 
 ## Allgemeine Regeln für Blöcke

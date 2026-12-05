@@ -223,7 +223,7 @@ Ações: `status`, `accept` ou `linkage`. A configuração opcional `documentati
 - `--kind`: filtra pelo tipo de entidade.
 - `--status`: filtra o relatório por estado.
 - `--key`: chave estável da entidade na fonte.
-- `--route`: rota pública da página no idioma original.
+- `--route`: rota pública da página no idioma original; não é necessário para uma fonte `page_sources`, cuja chave já é o endereço da página.
 - `--example`: relaciona um caso obrigatório a um exemplo no formato `case=example/id`. A opção pode ser repetida.
 - `--review`: `ai_verified` (padrão) ou `human_reviewed`.
 - `--exclude-reason`: exclui uma entidade intencionalmente, com uma justificativa.
@@ -234,7 +234,7 @@ Ações: `status`, `accept` ou `linkage`. A configuração opcional `documentati
 
 Se a fonte definir `linkage`, a ação `linkage` compara as páginas com a versão do SIMAI Framework segundo o padrão `simai.linkage`. Identifica as páginas que descrevem componentes alterados desde `since` e cita o histórico de alterações. A compilação grava os mesmos dados em `build_<environment>.docara/framework-linkage.json` e prossegue mesmo quando encontra mudanças.
 
-`status`, `validate` e a compilação apenas leem as entradas. A compilação gera o registro `build_<environment>.docara/documentation-status.json` e prossegue independentemente dos estados editoriais. Para alterar `documentation.lock.json`, é necessário aplicar um plano vinculado ao hash que continue inalterado.
+`status`, `validate` e a compilação apenas leem as entradas. A compilação gera o registro `build_<environment>.docara/documentation-status.json` e prossegue independentemente dos estados editoriais. A exceção é `documentation_tracking.strict_sections`: uma página `changed` ou `missing` em uma seção estrita interrompe a compilação, e `status` termina com código 1. Para alterar `documentation.lock.json`, é necessário aplicar um plano vinculado ao hash que continue inalterado.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

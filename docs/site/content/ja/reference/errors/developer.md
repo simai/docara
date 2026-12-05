@@ -85,7 +85,7 @@ tags: [error, scaffold, preview, qa, documentation, mcp, sdk]
 | コード | 原因と対処方法 |
 | --- | --- |
 | `DOCUMENTATION_TRACKING_DISABLED` | 追跡が無効です。**対処方法:** `documentation_tracking` を `docara.json` に有効にします。 |
-| `DOCUMENTATION_PROVIDER_UNKNOWN` | 不明なソース提供者です。**対処方法:** `simai_framework` または `contract_json` を指定してください。 |
+| `DOCUMENTATION_PROVIDER_UNKNOWN` | 不明なソース提供者です。**対処方法:** `simai_framework`、`contract_json`、`page_sources` のいずれかを指定してください。 |
 | `DOCUMENTATION_SOURCE_UNKNOWN`, `DOCUMENTATION_SOURCE_DUPLICATE`, `DOCUMENTATION_SOURCE_ID_MISMATCH` | ソースが設定されていない、2回指定されている、または設定内の`id`がファイル内の`id`と一致しない場合です。**対処方法:** 両方の場所で`id`が一致するように1つのソースを残してください。 |
 | `DOCUMENTATION_SOURCE_CONTRACT_INVALID`, `DOCUMENTATION_SOURCE_HASH_MISMATCH` | ソースファイルが損傷しているか、または固定されたバージョンと一致していません。**対処方法:** `simai-framework.lock.json`に指定されたバージョンのソースファイルを再取得してください。 |
 | `DOCUMENTATION_FRAMEWORK_LOCK_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_MISSING` | 固定されたバージョンのSIMAI Frameworkは、このバージョンのDocaraと適合しません。**対処方法:** Docaraをアップデートするか、提供されているロックを解除してください。 |
@@ -100,6 +100,15 @@ tags: [error, scaffold, preview, qa, documentation, mcp, sdk]
 | `DOCUMENTATION_LINKAGE_INVENTORY_INVALID`, `DOCUMENTATION_LINKAGE_CHANGES_INVALID`, `DOCUMENTATION_LINKAGE_JOURNAL_INVALID` | コンポーネント一覧、変更報告書または変更ログがSIMAI Frameworkの形式でない、損傷している、またはプロジェクト外に存在する場合。**対処方法:** 変更なしでバージョンファイル（`simai.framework.unit-inventory`、`simai.framework.unit-change-report`、または`simai.change-journal`）をコピーしてください。 |
 | `DOCUMENTATION_LINKAGE_USAGE_INVALID` | `linkage.usage`での使用記録は`simai.framework.unit-usage`バージョン1と一致しません。メッセージに掲載されたフィールドが示されています。**対処方法:** そのフィールドを修正してください。 |
 | `DOCUMENTATION_LINKAGE_BASELINE_REQUIRED` | ページを最後にどのリリースに合わせたか特定できません。 **対処方法:** `linkage.since` に該当リリースのコンポーネント一覧を指定するか、`linkage.usage` を設定してください。 |
+| `DOCUMENTATION_PAGE_SOURCES_DUPLICATE` | `documentation_tracking.sources` に `page_sources` プロバイダーが複数あります。**対処方法:** `page_sources` ソースは一つにし、セクションはその `routes` フィールドで指定してください。 |
+| `DOCUMENTATION_PAGE_SOURCE_ROOT_UNKNOWN` | ページの `sources` のパスが、`page_sources` ソースの `roots` に定義されていないルート名で始まっています。**対処方法:** ページのルート名を修正するか、`roots` にルートを追加してください。 |
+| `DOCUMENTATION_PAGE_SOURCE_UNSAFE` | `sources` のファイルがシンボリックリンクを通じてルートの外を指しているか、リンクが壊れています。**対処方法:** ルート内の実在するファイルを指定してください。 |
+| `DOCUMENTATION_PAGE_SOURCE_NOT_A_FILE` | `sources` のパスがフォルダーを指しています。**対処方法:** ファイルを列挙するか、`folder/*.js` のようなパターンを使ってください。 |
+| `DOCUMENTATION_PAGE_SOURCES_ROOT_MISSING` | 警告：`roots` のルートフォルダーが存在しないため、その下のすべてのファイルがステータス `missing` になります。**対処方法:** ソースをサイトの隣に置く（たとえばリポジトリをクローンする）か、ルートのパスを修正してください。 |
+| `DOCUMENTATION_PAGE_SOURCES_TRANSLATION_IGNORED` | 警告：翻訳ページに `sources` が指定されています。ソースを宣言するのは原文の言語のページだけで、翻訳は翻訳の追跡を通じて原文に従います。**対処方法:** `sources` を `source_locale` のページに移してください。 |
+| `DOCUMENTATION_PAGE_SOURCES_UNBOUND` | `sources` のないページを承認しようとしています。**対処方法:** フロントマターに `sources` を追加するか、ページを除外してください：`--exclude-reason "…"`。 |
+| `DOCUMENTATION_PAGE_SOURCES_MISSING` | `sources` のパスがどのファイルにも一致しない状態でページを承認しようとしています。**対処方法:** パスを修正するかファイルを復元し、`accept --dry-run` をやり直してください。 |
+| `DOCUMENTATION_STRICT_SECTION_BLOCKED` | `documentation_tracking.strict_sections` のセクションに、ステータスが `changed` または `missing` のページがあります。ビルドと `docara documentation status` は停止します。**対処方法:** 示されたページを更新して `docara documentation accept` で承認するか、そのセクションを `strict_sections` から外してください。 |
 | `DOCUMENTATION_LINKAGE_RELEASE_MISMATCH` | 警告：`linkage.inventory` のリストは、`simai-framework.lock.json` で指定されたバージョンとは異なります。**対処方法:** 指定されたバージョンのリストを取得してください。 |
 | `DOCUMENTATION_PLAN_ID_INVALID`, `DOCUMENTATION_PLAN_INVALID`, `DOCUMENTATION_PLAN_HASH_MISMATCH`, `DOCUMENTATION_PLAN_COLLISION` | `.docara/documentation-plans/`のプランがハッシュと一致しません。破損しているか、既に存在している可能性があります。**対処方法:** `--dry-run`の回答から正確な`plan_id`を提供するか、プランを新たに作成してください。 |
 | `DOCUMENTATION_PLAN_STALE` | ページまたはソースが`--dry-run`の後で変更されました。**対処方法:** `--dry-run`を再実行し、新しいプランを適用してください。 |

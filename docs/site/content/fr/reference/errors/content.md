@@ -8,7 +8,7 @@ Ces erreurs concernent une page précise. Après le code, le message indique gé
 
 ## En-tête de page (front matter)
 
-Le front matter est le bloc délimité par deux lignes `---` en début de page. Docara y accepte les clés `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile` et `composition_recipe`, à raison d’une clé par ligne.
+Le front matter est le bloc délimité par deux lignes `---` en début de page. Docara y accepte les clés `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `template`, `template_omit`, `composition_recipe` et `sources`, à raison d’une clé par ligne.
 
 | Code | Cause et solution |
 | --- | --- |
@@ -27,6 +27,8 @@ Le front matter est le bloc délimité par deux lignes `---` en début de page. 
 | `FRONT_MATTER_PROFILE_INVALID` | Le profil de page est inconnu. Choisissez `landing`, `article`, `tutorial`, `how_to`, `reference` ou `explanation`. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` ne contient pas un identifiant de modèle valide. Reprenez un identifiant de `docara.authoring.json` composé de lettres latines minuscules, de chiffres, de `_` ou de `-`. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` doit être une liste entre crochets dont chaque élément identifie une section du modèle. Écrivez par exemple `template_omit: [classes]`. |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` n’est pas écrit comme une liste entre crochets ou contient plus de 200 chemins. Écrivez par exemple `sources: [ui-source:src/smart/settings/index.js]`. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | Un chemin de `sources` est absolu, contient `.`, `..`, `\` ou un segment vide, comporte un motif `*`/`?` hors du dernier segment ou est répété. Écrivez un chemin depuis sa racine, par exemple `ui-source:src/smart/settings/*.scss`, ou `docs/config.json` depuis le dossier du site. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | `composition_recipe` doit désigner un fichier `.json` par un chemin relatif sûr. Partez de la racine du projet et évitez `..` et `//`. |
 
 ## Règles communes aux blocs

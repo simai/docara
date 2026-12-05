@@ -8,7 +8,7 @@ description: "Markdown 页面错误代码，涵盖前置元数据、内容块、
 
 ## 页面前置元数据（front matter）
 
-前置元数据是页面开头两行 `---` 之间的内容。Docara 只接受 `title`、`description`、`tags`、`draft`、`noindex`、`translation_key`、`profile` 和 `composition_recipe`，每行写一个键。
+前置元数据是页面开头两行 `---` 之间的内容。Docara 只接受 `title`、`description`、`tags`、`draft`、`noindex`、`translation_key`、`profile`、`template`、`template_omit`、`composition_recipe` 和 `sources`，每行写一个键。
 
 | 代码 | 原因和处理方法 |
 | --- | --- |
@@ -27,6 +27,8 @@ description: "Markdown 页面错误代码，涵盖前置元数据、内容块、
 | `FRONT_MATTER_PROFILE_INVALID` | 未知页面配置。**处理方法：** 请选择一个配置：`landing`，`article`，`tutorial`，`how_to`，`reference`，`explanation`。 |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` 不是模板 ID。**处理方法：** 请从 `docara.authoring.json` 中指定模板 ID：仅包含小写拉丁字母、数字、`_` 和 `-`。 |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` 未以方括号形式列出或包含无效的 id。**处理方法：** 写作 `template_omit: [classes]`，列出模板分区的 id。 |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` 未以方括号列表形式书写，或包含超过 200 个路径。**处理方法：** 写作 `sources: [ui-source:src/smart/settings/index.js]`。 |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | `sources` 中的某个路径是绝对路径，包含 `.`、`..`、`\` 或空段，在最后一段之外使用了 `*`/`?` 模式，或者重复出现。**处理方法：** 从其根目录开始书写路径，例如 `ui-source:src/smart/settings/*.scss`，或从网站文件夹开始写 `docs/config.json`。 |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | `composition_recipe` 中的路径不是相对于 `.json` 文件的安全路径。**处理方法：** 请指定从项目根目录开始的路径，不要使用 `..` 和 `//`。 |
 
 ## 内容块通用规则

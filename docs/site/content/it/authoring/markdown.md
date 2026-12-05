@@ -48,7 +48,8 @@ Il blocco ammette solo le chiavi seguenti. Qualsiasi altra chiave interrompe la 
 - `profile`: [profilo di verifica](/it/authoring/page-profiles/) integrato, a scelta fra `landing`, `article`, `tutorial`, `how_to`, `reference` ed `explanation`;
 - `template`: [modello della pagina](/it/authoring/page-templates/) definito in `docara.authoring.json`, che indica le sezioni e il loro ordine;
 - `template_omit`: sezioni del modello omesse intenzionalmente in questa pagina, come elenco su una riga, ad esempio `template_omit: [classes]`;
-- `composition_recipe`: percorso del descrittore JSON della Composition Recipe relativo al progetto. Vedi [Composition Recipe con intestazione estesa](/it/demonstrator-recipes/expanded/).
+- `composition_recipe`: percorso del descrittore JSON della Composition Recipe relativo al progetto. Vedi [Composition Recipe con intestazione estesa](/it/demonstrator-recipes/expanded/);
+- `sources`: file di codice descritti dalla pagina, come elenco su una riga, ad esempio `sources: [ui-source:src/smart/settings/index.js]`; li usa la fonte `page_sources`, vedi [Attualità della documentazione](/it/authoring/documentation-tracking/#file-descritti-da-una-pagina).
 
 Il front matter esclude layout, HTML e campi arbitrari. In caso di errore vengono indicati file sorgente, riga e colonna. Le altre impostazioni si configurano in `<page>.page.json`, accanto alla pagina. Consulta [Sito, sezione e pagina](/it/settings/levels-and-inheritance/).
 

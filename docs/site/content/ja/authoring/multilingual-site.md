@@ -274,7 +274,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 
 ## 翻訳がない場合
 
-`missing_page_policy: "skip"` で `content/ar/guide/install.md` がなければ、アラビア語版のインストールページは生成されず、言語切り替えにも存在しない URL は出ません。全言語で同じ構成を必須にするには `"error"` を指定します。ビルドは不足するファイルの正確なパスを示して停止します。ロシア語の Markdown を暗黙の代替としてコピーしないでください。UI ラベルが `fallbacks` から取得された場合、レポートは取得元のロケールを別に表示し、そのロケール自身の訳は引き続き未翻訳とみなします。
+`missing_page_policy: "skip"` で `content/ar/guide/install.md` がなければ、アラビア語版のインストールページは生成されず、言語切り替えにも存在しない URL は出ません。全言語で同じ構成を必須にするには `"error"` を指定します。ビルドは不足するファイルの正確なパスを示して停止します。ロシア語の Markdown を暗黙の代替としてコピーしないでください。翻訳より先にアドレスが必要な場合は、`"redirect"` または `"source"` を選びます（後述）。UI ラベルが `fallbacks` から取得された場合、レポートは取得元のロケールを別に表示し、そのロケール自身の訳は引き続き未翻訳とみなします。
 
 ## 原稿言語、言語の状態、リダイレクト
 
@@ -297,6 +297,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 - `authoring_locale` はページを執筆する言語です。`default_locale` と異なっても構いません。原文に手を加えずに、既定言語を後から英語に切り替えられます。言語に独自の `fallbacks` がない場合、Docara がチェーンを自動で組み立てます。最初が英語、次が原稿言語です。例では、イタリア語のチェーンは `it → en → ru`、英語のチェーンは `en → ru` です。`translation_tracking` を有効にした場合、その `source_locale` は `authoring_locale` と一致する必要があります。
 - 言語の `state`：`published`（既定）は全員に公開されます。`in_progress` はプレビュー（`docara preview`）でのみページが生成され、通常のビルドには含まれません。`planned` はまったく生成されません。公開されていない言語は、言語切り替え、`hreflang`、サイトマップに表示されません。既定言語は常に公開されている必要があります。
 - `missing_page_policy: "redirect"`：公開済みの言語にページがない場合、そのアドレスはチェーン内でそのページを持つ最初の言語の同じページへ転送されます。例では `/it/guide/install/` は `/en/guide/install/` へ、英語版もなければ `/ru/guide/install/` へ転送されます。どの言語にもページがなければアドレスは作られず、サーバーは 404 ページを返します。
+- `missing_page_policy: "source"`：不足するページのアドレスは転送されず、チェーン内でそのページを持つ最初の言語の同じページをその場で表示します（選び方は `"redirect"` と同じです）。メニュー、ヘッダー、UI はアドレスの言語のまま（`<html lang="it">`）で、記事本文には原文の言語が付きます（`<article lang="en">`）。冒頭には原文へのリンクを含むアドレスの言語の通知が表示されます。これは `lang.json` の `language.fallback_notice` 文字列で、[publish-current モード](#publish-current-厳格モード)と同じものです。ページには `<meta name="robots" content="noindex">` と原文への `<link rel="canonical">` が付き、`sitemap.xml`、`hreflang`、サイト内検索から除かれます。記事の相対リンクが機能するよう、原文の言語のファイルと画像はアドレスの言語のプレフィックスの下に公開されます。ビルドの記録 `resolved-page-plans.json` では、このページに `translation_fallback` が付き、ステータス `missing`、原文のロケール、原文ファイルのパスが記録されます。
 - まだ公開されていない言語のアドレスは既定言語へ転送されます。例では `/de/guide/install/` は `/ru/guide/install/` へ転送されます。
 
 Docara は静的サイトを生成するため、リダイレクトは `<meta http-equiv="refresh">`、`noindex`、転送先ページへの canonical リンクを持つ小さな HTML ページです。その本文はアドレスの言語で書かれます。この方式はどの静的ホスティングでも動作します。302 応答はサーバー側で設定した場合にのみ使えます。リダイレクトはサイトマップと `hreflang` に含まれず、ビルドはすべてのリダイレクトの一覧をほかのビルドレポートと並べて `locale-routes.json` に書き出します。`locale_routing.root: "redirect"` を指定すると、サイトのルート `/` も同じ方法で既定言語へ転送されます。
@@ -363,7 +364,7 @@ Docara は静的サイトを生成するため、リダイレクトは `<meta ht
 
 既存プロジェクトをすぐに移行する必要はありません。`strategy: "default_unprefixed"` は既定ロケールのプレフィックスを空にして、以前の Docara と同様にルートに公開します。`minimal` のひな形もこの方式です。両方式は同じ検証を受けますが、一つの構成内で規則を混在させることはできません。
 
-`locales.missing_page_policy: "skip"` は存在するページだけを公開します。`"error"` は各言語で同じアドレスの集合を要求し、不足すると `LOCALE_PAGE_MISSING` と該当パスを示して停止します。`"redirect"` は不足するページのアドレスを代替言語へ転送します（[前述](#原稿言語-言語の状態-リダイレクト)を参照）。どのモードも他言語からページ本文をコピーしません。
+`locales.missing_page_policy: "skip"` は存在するページだけを公開します。`"error"` は各言語で同じアドレスの集合を要求し、不足すると `LOCALE_PAGE_MISSING` と該当パスを示して停止します。`"redirect"` は不足するページのアドレスを代替言語へ転送し、`"source"` は代替言語のページを通知、`noindex`、原文への canonical リンク付きでそのアドレスに表示します（[前述](#原稿言語-言語の状態-リダイレクト)を参照）。それ以外のモードは他言語からページ本文を取得しません。
 
 ### UI ラベルとフォールバック
 

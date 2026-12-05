@@ -223,7 +223,7 @@ Actions disponibles : `status`, `accept` et `linkage`. Le réglage facultatif `d
 - `--kind` filtre par type d’entité.
 - `--status` filtre les résultats par état.
 - `--key` désigne la clé stable de l’entité dans la source.
-- `--route` indique la route publique de la page dans la langue source.
+- `--route` indique la route publique de la page dans la langue source. Inutile pour une source `page_sources`, dont la clé est déjà l’adresse de la page.
 - `--example` associe un cas obligatoire à un exemple (`case=example/id`). Répétez l’option pour plusieurs cas.
 - `--review` prend la valeur `ai_verified` (par défaut) ou `human_reviewed`.
 - `--exclude-reason` exclut délibérément une entité, avec un motif explicite.
@@ -234,7 +234,7 @@ Actions disponibles : `status`, `accept` et `linkage`. Le réglage facultatif `d
 
 Si la source définit `linkage`, l’action `linkage` compare les pages à la version de SIMAI Framework selon la norme `simai.linkage`. Elle indique les pages qui décrivent des composants modifiés depuis la version `since` et cite le journal des modifications. La génération écrit les mêmes informations dans `build_<environment>.docara/framework-linkage.json` et se poursuit si des changements sont signalés.
 
-`status`, `validate` et la génération laissent les entrées intactes. La génération écrit `build_<environment>.docara/documentation-status.json` et se poursuit quel que soit l’état éditorial. Seul un plan dont les empreintes restent valides peut modifier `documentation.lock.json`.
+`status`, `validate` et la génération laissent les entrées intactes. La génération écrit `build_<environment>.docara/documentation-status.json` et se poursuit quel que soit l’état éditorial. Exception : avec `documentation_tracking.strict_sections`, une page `changed` ou `missing` dans une section stricte arrête la génération, et `status` se termine avec le code 1. Seul un plan dont les empreintes restent valides peut modifier `documentation.lock.json`.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

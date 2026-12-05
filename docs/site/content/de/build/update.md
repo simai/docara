@@ -87,7 +87,7 @@ Docara 3.0 ist eine neue Hauptversion. Führen Sie für ein Projekt mit 2.x die 
 
 #### Das Framework ist im Paket enthalten
 
-Docara 3.x enthält einen festgelegten Release des SIMAI Framework aus dem öffentlichen Repository `simai/ui` samt Laufzeitumgebung für Composition Recipe. Core stammt aus `distr/`, Smart aus `distr/smart/` desselben Commits. Die mitgelieferten Revisionen sind: `ui-82fc0ba882ba` für 3.0.0–3.0.5, `ui-25beeb814ae8` für 3.1.0–3.5.0, `ui-32c7a64e4575` für 3.6.0–3.9.1, `ui-7153f7a9c092` für 3.10.0–3.11.1, `ui-c3015f76bcc2` für 3.12.0–3.12.2, `ui-2a671352d67b` für 3.13.0–3.13.1, `ui-b4a77681f0a7` für 3.14.0–3.14.2, `ui-7fb26d395af2` für 3.14.3, `ui-141822273efe` für 3.15.0–3.17.0, `ui-dc9fc39aeb26` für 3.18.0–3.19.0, `ui-73df5d1b4d4c` für 3.20.0, `ui-da57c86bfa12` für spätere Versionen. Eine separate Framework-Kopie ist nicht mehr erforderlich. Sie können `DOCARA_SIMAI_UI_ROOT` und `SIMAI_UI_ROOT` aus der Build- und CI-Umgebung entfernen. Diese optionalen Variablen benötigen Sie nur für eine andere Distribution, die dieselbe Recipe-Spezifikation implementiert.
+Docara 3.x enthält einen festgelegten Release des SIMAI Framework aus dem öffentlichen Repository `simai/ui` samt Laufzeitumgebung für Composition Recipe. Core stammt aus `distr/`, Smart aus `distr/smart/` desselben Commits. Die mitgelieferten Revisionen sind: `ui-82fc0ba882ba` für 3.0.0–3.0.5, `ui-25beeb814ae8` für 3.1.0–3.5.0, `ui-32c7a64e4575` für 3.6.0–3.9.1, `ui-7153f7a9c092` für 3.10.0–3.11.1, `ui-c3015f76bcc2` für 3.12.0–3.12.2, `ui-2a671352d67b` für 3.13.0–3.13.1, `ui-b4a77681f0a7` für 3.14.0–3.14.2, `ui-7fb26d395af2` für 3.14.3, `ui-141822273efe` für 3.15.0–3.17.0, `ui-dc9fc39aeb26` für 3.18.0–3.19.0, `ui-73df5d1b4d4c` für 3.20.0, `ui-da57c86bfa12` für 3.21.0–3.22.0, `ui-23a7f858ed53` für spätere Versionen. Eine separate Framework-Kopie ist nicht mehr erforderlich. Sie können `DOCARA_SIMAI_UI_ROOT` und `SIMAI_UI_ROOT` aus der Build- und CI-Umgebung entfernen. Diese optionalen Variablen benötigen Sie nur für eine andere Distribution, die dieselbe Recipe-Spezifikation implementiert.
 
 Der Build-Rechner benötigt weiterhin Node.js ab Version 20 für die Recipe-Laufzeitumgebung. Liegt `node` nicht im `PATH`, geben Sie den Pfad mit `DOCARA_NODE_BINARY` an. Die fertige Website bleibt statisch.
 
@@ -153,7 +153,7 @@ Lesen Sie `runtime.pair_id` aus `simai-framework.lock.json`:
 php -r 'echo json_decode(file_get_contents("simai-framework.lock.json"), true)["runtime"]["pair_id"], PHP_EOL;'
 ```
 
-Die oben aufgeführten Revisionen (`ui-da57c86bfa12`, `ui-73df5d1b4d4c`, `ui-dc9fc39aeb26`, `ui-141822273efe`, `ui-7fb26d395af2`, `ui-b4a77681f0a7`, `ui-2a671352d67b`, `ui-c3015f76bcc2`, `ui-7153f7a9c092`, `ui-32c7a64e4575`, `ui-25beeb814ae8`, `ui-82fc0ba882ba`) und `ui-4f5e5067afeb-smart-7d932ed51408` aus der Lockdatei von Docara 2.18 lassen sich mit dem Release des Pakets bauen. Ersetzen Sie die Lockdatei bei jedem anderen Wert:
+Die oben aufgeführten Revisionen (`ui-23a7f858ed53`, `ui-da57c86bfa12`, `ui-73df5d1b4d4c`, `ui-dc9fc39aeb26`, `ui-141822273efe`, `ui-7fb26d395af2`, `ui-b4a77681f0a7`, `ui-2a671352d67b`, `ui-c3015f76bcc2`, `ui-7153f7a9c092`, `ui-32c7a64e4575`, `ui-25beeb814ae8`, `ui-82fc0ba882ba`) und `ui-4f5e5067afeb-smart-7d932ed51408` aus der Lockdatei von Docara 2.18 lassen sich mit dem Release des Pakets bauen. Ersetzen Sie die Lockdatei bei jedem anderen Wert:
 
 ```bash
 cp vendor/simai/docara/stubs/portable/simai-framework.lock.json simai-framework.lock.json

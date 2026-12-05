@@ -87,7 +87,7 @@ Docara 3.0 是新的主版本。请按以下步骤手动迁移 2.x 项目。项�
 
 #### 软件包内置 Framework
 
-Docara 3.0 系列内置来自公共仓库 `simai/ui` 的固定 SIMAI Framework 发行版，以及 Composition Recipe 运行时。Core 来自 `distr/`，Smart 来自同一次提交的 `distr/smart/`。对应关系为：3.0.0–3.0.5 使用 `ui-82fc0ba882ba`，3.1.0–3.5.0 使用 `ui-25beeb814ae8`，3.6.0–3.9.1 使用 `ui-32c7a64e4575`，3.10.0–3.11.1 使用 `ui-7153f7a9c092`，3.12.0–3.12.2 使用 `ui-c3015f76bcc2`，3.13.0–3.13.1 使用 `ui-2a671352d67b`，3.14.0–3.14.2 使用 `ui-b4a77681f0a7`，3.14.3 使用 `ui-7fb26d395af2`，3.15.0–3.17.0 使用 `ui-141822273efe`，3.18.0–3.19.0 使用 `ui-dc9fc39aeb26`，3.20.0 使用 `ui-73df5d1b4d4c`，后续版本使用 `ui-da57c86bfa12`。构建无须额外的 Framework 副本，可从构建环境和 CI 中移除 `DOCARA_SIMAI_UI_ROOT` 和 `SIMAI_UI_ROOT`。这两个可选变量仅用于改用实现相同 Recipe 规范的其他发行包。
+Docara 3.0 系列内置来自公共仓库 `simai/ui` 的固定 SIMAI Framework 发行版，以及 Composition Recipe 运行时。Core 来自 `distr/`，Smart 来自同一次提交的 `distr/smart/`。对应关系为：3.0.0–3.0.5 使用 `ui-82fc0ba882ba`，3.1.0–3.5.0 使用 `ui-25beeb814ae8`，3.6.0–3.9.1 使用 `ui-32c7a64e4575`，3.10.0–3.11.1 使用 `ui-7153f7a9c092`，3.12.0–3.12.2 使用 `ui-c3015f76bcc2`，3.13.0–3.13.1 使用 `ui-2a671352d67b`，3.14.0–3.14.2 使用 `ui-b4a77681f0a7`，3.14.3 使用 `ui-7fb26d395af2`，3.15.0–3.17.0 使用 `ui-141822273efe`，3.18.0–3.19.0 使用 `ui-dc9fc39aeb26`，3.20.0 使用 `ui-73df5d1b4d4c`，3.21.0–3.22.0 使用 `ui-da57c86bfa12`，后续版本使用 `ui-23a7f858ed53`。构建无须额外的 Framework 副本，可从构建环境和 CI 中移除 `DOCARA_SIMAI_UI_ROOT` 和 `SIMAI_UI_ROOT`。这两个可选变量仅用于改用实现相同 Recipe 规范的其他发行包。
 
 构建机仍需安装 Node.js 20+ 以执行 Recipe 运行时。如果 `node` 不在 `PATH` 中，请设置 `DOCARA_NODE_BINARY`。构建后的站点仍是静态站点。
 
@@ -153,7 +153,7 @@ php vendor/bin/docara update --apply
 php -r 'echo json_decode(file_get_contents("simai-framework.lock.json"), true)["runtime"]["pair_id"], PHP_EOL;'
 ```
 
-以下值会使用软件包中的发行版构建：`ui-da57c86bfa12`（当前发行版）、`ui-73df5d1b4d4c`（Docara 3.20.0）、`ui-dc9fc39aeb26`（3.18.0–3.19.0）、`ui-141822273efe`（3.15.0–3.17.0）、`ui-7fb26d395af2`（3.14.3）、`ui-b4a77681f0a7`（3.14.0–3.14.2）、`ui-2a671352d67b`（3.13.0–3.13.1）、`ui-c3015f76bcc2`（3.12.0–3.12.2）、`ui-7153f7a9c092`（3.10.0–3.11.1）、`ui-32c7a64e4575`（3.6.0–3.9.1）、`ui-25beeb814ae8`（3.1.0–3.5.0）、`ui-82fc0ba882ba`（3.0.0–3.0.5），以及 `ui-4f5e5067afeb-smart-7d932ed51408`（Docara 2.18 的锁文件）。如果是其他值，请替换锁文件：
+以下值会使用软件包中的发行版构建：`ui-23a7f858ed53`（当前发行版）、`ui-da57c86bfa12`（Docara 3.21.0–3.22.0）、`ui-73df5d1b4d4c`（Docara 3.20.0）、`ui-dc9fc39aeb26`（3.18.0–3.19.0）、`ui-141822273efe`（3.15.0–3.17.0）、`ui-7fb26d395af2`（3.14.3）、`ui-b4a77681f0a7`（3.14.0–3.14.2）、`ui-2a671352d67b`（3.13.0–3.13.1）、`ui-c3015f76bcc2`（3.12.0–3.12.2）、`ui-7153f7a9c092`（3.10.0–3.11.1）、`ui-32c7a64e4575`（3.6.0–3.9.1）、`ui-25beeb814ae8`（3.1.0–3.5.0）、`ui-82fc0ba882ba`（3.0.0–3.0.5），以及 `ui-4f5e5067afeb-smart-7d932ed51408`（Docara 2.18 的锁文件）。如果是其他值，请替换锁文件：
 
 ```bash
 cp vendor/simai/docara/stubs/portable/simai-framework.lock.json simai-framework.lock.json

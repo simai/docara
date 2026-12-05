@@ -30,6 +30,59 @@ Docara は、どのリファレンスページと動作例が現在の公開 API
 
 組み込みプロバイダー `simai_framework` は、固定された Framework ランタイムがハッシュで指定する契約から、Core、ユーティリティ、通常のコンポーネントと Smart Components を取得します。古いランタイムにその参照がない場合は互換 `rule.json` アダプターを使い、精度が限定される旨を警告します。別のプロジェクトには `provider: "contract_json"` とスキーマ `docara.documentation_source.v1` のファイルを使います。契約に含めるのは安定したキーと公開動作だけなので、内部ソースの書式が変わってもフィンガープリントは変わりません。
 
+## ページが説明するファイル
+
+`page_sources` プロバイダーは任意の言語のコードに使えます。ページは自分が説明するファイルを列挙し、Docara はページの承認時にその内容の SHA-256 を記録します。これらのファイルのいずれかが変わると、ページのステータスは `changed` になり、レポートには変わったファイルが表示されます。
+
+```json
+{
+  "documentation_tracking": {
+    "enabled": true,
+    "source_locale": "ru",
+    "mode": "report",
+    "lock_file": "documentation.lock.json",
+    "strict_sections": ["/guide/"],
+    "sources": [
+      {
+        "id": "pages",
+        "provider": "page_sources",
+        "roots": {"ui-source": "../ui-source"},
+        "routes": ["/guide/", "/reference/"]
+      }
+    ]
+  }
+}
+```
+
+```markdown
+---
+title: Settings
+sources: [ui-source:src/smart/settings/index.js, ui-source:src/smart/settings/*.scss, docara.json]
+---
+```
+
+- `roots` はコードのフォルダーに付ける名前です。サイトのフォルダーからの相対パス（`../ui-source`）または絶対パスで指定します。`root:path` 形式のパスはそのフォルダーを起点とし、ルート名のないパスはサイトのフォルダーを起点とします。
+- `routes` は言語プレフィックスを除いたセクションです。そこに含まれる原文の言語のページに `sources` がなければ、ステータスは `unbound` になります。`routes` がなければ、原文の言語のすべてのページを監視します。
+- `sources` を宣言するのは `source_locale` のページだけです。翻訳は[翻訳の追跡](/ja/authoring/multilingual-site/)を通じて原文に従います。
+- `*` と `?` はパスの最後の部分でのみ使えます（`src/view/*.scss`）。どのファイルにも一致しないパターンや存在しないファイルは、ステータス `missing` になります。
+- パスは相対パスのみです。絶対パス、`..`、`\`、ルートの外を指すシンボリックリンクがあると、チェックはエラーで停止します。
+- ファイルのバイト列はそのままハッシュ化されます。コメントや書式を変えただけでもページは `changed` になります。できるだけ範囲の狭いファイルを指定してください。
+
+承認も同じ計画で行います。ページのキーはそのアドレスです。
+
+```bash
+php vendor/bin/docara documentation accept --source=pages --key=/ru/guide/settings/ \
+  --review=human_reviewed --dry-run
+php vendor/bin/docara documentation accept --apply=<plan-sha256>
+```
+
+コードのないページは理由を付けて除外します：
+`--key=/ru/guide/overview/ --exclude-reason="An overview without code" --dry-run`。
+
+### 厳格なセクション
+
+`strict_sections` には言語プレフィックスを除いたセクションを列挙します。そのセクションにステータスが `changed` または `missing` のページがあると、ビルドは `DOCUMENTATION_STRICT_SECTION_BLOCKED` で停止し、`docara documentation status` は 0 以外のコードで終了します。ステータス `new`、`unverified`、`unbound` のページと、厳格なセクション外のページはレポートに残るだけで、ビルドを停止しません。`strict_sections` がなければ、すべてレポートのみです。
+
 ## ステータス
 
 - `current` — ソース、Markdown、必須の例が承認済みです。
@@ -38,6 +91,9 @@ Docara は、どのリファレンスページと動作例が現在の公開 API
 - `unverified` — 承認済みの Markdown または例が編集されました。
 - `orphan` — 対応するソースの項目がなくなりました。
 - `excluded` — ドキュメントを意図して除外し、理由を記録しています。
+- `unbound` — `page_sources` のセクションにあるページが `sources` を宣言していません。
+
+`page_sources` では、`changed` は宣言したファイルの少なくとも一つが変わったこと（`changed_sources` に列挙）を、`missing` はパスがどのファイルにも一致しないこと（`missing_sources` に列挙）を意味します。
 
 キーの衝突や対応関係が曖昧な場合は、技術的な診断として表示されます。編集上のステータスでこれらの診断が隠れることはありません。
 

@@ -8,7 +8,7 @@ Estos errores corresponden a la misma página. En la explicación que sigue al c
 
 ## Encabezado de la página (front matter)
 
-El front matter es el bloque situado entre dos líneas `---` al inicio de la página. Docara admite las claves `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile` y `composition_recipe`, una por línea.
+El front matter es el bloque situado entre dos líneas `---` al inicio de la página. Docara admite las claves `title`, `description`, `tags`, `draft`, `noindex`, `translation_key`, `profile`, `template`, `template_omit`, `composition_recipe` y `sources`, una por línea.
 
 | Código | Causa y solución |
 | --- | --- |
@@ -27,6 +27,8 @@ El front matter es el bloque situado entre dos líneas `---` al inicio de la pá
 | `FRONT_MATTER_PROFILE_INVALID` | Perfil de página desconocido. **Cómo resolverlo:** Indica uno de los perfiles: `landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation`. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` no es un id de plantilla. **Cómo resolverlo:** Indica el id de plantilla desde `docara.authoring.json`: letras latinas minúsculas, dígitos, `_` y `-`. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` no está escrito como una lista entre corchetes o contiene un ID incorrecto. **Cómo resolverlo:** Escribe `template_omit: [classes]`, enumerando los IDs de las secciones de plantilla. |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` no está escrito como una lista entre corchetes o contiene más de 200 rutas. **Cómo resolverlo:** Escribe `sources: [ui-source:src/smart/settings/index.js]`. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | Una ruta de `sources` es absoluta, contiene `.`, `..`, `\` o un segmento vacío, tiene un patrón `*`/`?` fuera del último segmento o está repetida. **Cómo resolverlo:** Escribe la ruta desde su raíz, como `ui-source:src/smart/settings/*.scss`, o `docs/config.json` desde la carpeta del sitio. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | El valor de `composition_recipe` no es una ruta relativa segura a un archivo `.json`. **Cómo resolverlo:** Indica una ruta desde la raíz del proyecto sin `..` ni `//`. |
 
 ## Reglas generales de bloques

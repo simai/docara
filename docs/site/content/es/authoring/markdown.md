@@ -49,6 +49,7 @@ Solo se admiten estas claves. Una clave desconocida detiene la compilación con 
 - `template`: [plantilla de página](/es/authoring/page-templates/) de `docara.authoring.json`, que indica las secciones y su orden.
 - `template_omit`: secciones de la plantilla que se omiten intencionadamente, en una lista de una sola línea como `template_omit: [classes]`.
 - `composition_recipe`: ruta, relativa al proyecto, del descriptor JSON de una receta de composición. Consulta [Receta de composición: cabecera expandida](/es/demonstrator-recipes/expanded/).
+- `sources`: archivos de código que describe la página, en una lista de una sola línea como `sources: [ui-source:src/smart/settings/index.js]`. Los usa la fuente `page_sources`; consulta [Vigencia de la documentación](/es/authoring/documentation-tracking/#archivos-que-describe-una-página).
 
 Los metadatos no admiten diseños, HTML ni campos arbitrarios. Los errores indican el archivo fuente, la línea y la columna. Los demás ajustes van en el archivo contiguo `<page>.page.json`. Consulta [Sitio, sección y página](/es/settings/levels-and-inheritance/).
 

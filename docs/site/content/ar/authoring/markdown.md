@@ -49,6 +49,7 @@ translation_key: guide.install
 - `template` يختار من `docara.authoring.json` [قالب الصفحة](/ar/authoring/page-templates/) الذي يحدّد أقسامها وترتيبها.
 - `template_omit` قائمة من سطر واحد بأقسام القالب التي تعمّدت حذفها من الصفحة، مثل `template_omit: [classes]`.
 - `composition_recipe` مسار ملف JSON الواصف لـ Composition Recipe بالنسبة إلى جذر المشروع. راجع مثال [Composition Recipe بترويسة موسّعة](/ar/demonstrator-recipes/expanded/).
+- `sources` ملفات الشيفرة التي تصفها الصفحة، في قائمة من سطر واحد مثل `sources: [ui-source:src/smart/settings/index.js]`. يستخدمها المصدر `page_sources`، راجع [حداثة التوثيق](/ar/authoring/documentation-tracking/#الملفات-التي-تصفها-الصفحة).
 
 لا تقبل البيانات الوصفية تخطيط الصفحة أو HTML أو حقولًا إضافية يختارها المؤلف. إذا احتوت الترويسة على خطأ، تحدّد رسالة الخطأ الملف والسطر والعمود. اضبط بقية إعدادات الصفحة في الملف المجاور `<page>.page.json` كما يوضّح دليل [الموقع والقسم والصفحة](/ar/settings/levels-and-inheritance/).
 

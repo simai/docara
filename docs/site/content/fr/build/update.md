@@ -93,7 +93,7 @@ Docara 3.0 embarque une révision précise de SIMAI Framework issue du dépôt p
 
 `ui-c3015f76bcc2` pour Docara 3.12.0 à 3.12.2, `ui-2a671352d67b` pour Docara 3.13.0 à 3.13.1, `ui-b4a77681f0a7` pour Docara 3.14.0 à 3.14.2, `ui-7fb26d395af2` pour Docara 3.14.3.
 
-`ui-141822273efe` pour Docara 3.15.0 à 3.17.0, `ui-dc9fc39aeb26` pour Docara 3.18.0 à 3.19.0, `ui-73df5d1b4d4c` pour Docara 3.20.0, `ui-da57c86bfa12` pour les versions ultérieures.
+`ui-141822273efe` pour Docara 3.15.0 à 3.17.0, `ui-dc9fc39aeb26` pour Docara 3.18.0 à 3.19.0, `ui-73df5d1b4d4c` pour Docara 3.20.0, `ui-da57c86bfa12` pour Docara 3.21.0 à 3.22.0, `ui-23a7f858ed53` pour les versions ultérieures.
 
 Vous pouvez retirer `DOCARA_SIMAI_UI_ROOT` et `SIMAI_UI_ROOT` de l’environnement de génération et de la CI. Une copie externe du framework est désormais facultative. Ces variables servent à sélectionner une autre distribution qui implémente la même spécification Recipe.
 
@@ -161,7 +161,7 @@ Lisez la valeur de `runtime.pair_id` dans `simai-framework.lock.json` :
 php -r 'echo json_decode(file_get_contents("simai-framework.lock.json"), true)["runtime"]["pair_id"], PHP_EOL;'
 ```
 
-Valeurs reconnues : `ui-da57c86bfa12` (version actuelle), `ui-73df5d1b4d4c` (Docara 3.20.0), `ui-dc9fc39aeb26` (Docara 3.18.0 à 3.19.0), `ui-141822273efe` (Docara 3.15.0 à 3.17.0), `ui-7fb26d395af2` (Docara 3.14.3), `ui-b4a77681f0a7` (Docara 3.14.0 à 3.14.2), `ui-2a671352d67b` (Docara 3.13.0 à 3.13.1), `ui-c3015f76bcc2` (Docara 3.12.0 à 3.12.2), `ui-7153f7a9c092` (Docara 3.10.0 à 3.11.1), `ui-32c7a64e4575` (Docara 3.6.0 à 3.9.1), `ui-25beeb814ae8` (Docara 3.1.0 à 3.5.0), `ui-82fc0ba882ba` (Docara 3.0.0 à 3.0.5) et `ui-4f5e5067afeb-smart-7d932ed51408` (verrou de Docara 2.18).
+Valeurs reconnues : `ui-23a7f858ed53` (version actuelle), `ui-da57c86bfa12` (Docara 3.21.0 à 3.22.0), `ui-73df5d1b4d4c` (Docara 3.20.0), `ui-dc9fc39aeb26` (Docara 3.18.0 à 3.19.0), `ui-141822273efe` (Docara 3.15.0 à 3.17.0), `ui-7fb26d395af2` (Docara 3.14.3), `ui-b4a77681f0a7` (Docara 3.14.0 à 3.14.2), `ui-2a671352d67b` (Docara 3.13.0 à 3.13.1), `ui-c3015f76bcc2` (Docara 3.12.0 à 3.12.2), `ui-7153f7a9c092` (Docara 3.10.0 à 3.11.1), `ui-32c7a64e4575` (Docara 3.6.0 à 3.9.1), `ui-25beeb814ae8` (Docara 3.1.0 à 3.5.0), `ui-82fc0ba882ba` (Docara 3.0.0 à 3.0.5) et `ui-4f5e5067afeb-smart-7d932ed51408` (verrou de Docara 2.18).
 
 Ces valeurs permettent la génération avec la distribution du paquet. Pour toute autre valeur, remplacez le fichier de verrouillage :
 

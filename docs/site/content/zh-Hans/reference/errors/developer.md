@@ -85,7 +85,7 @@ tags: [错误, scaffold, preview, qa, documentation, mcp, sdk]
 | 代码 | 原因和处理方法 |
 | --- | --- |
 | `DOCUMENTATION_TRACKING_DISABLED` | 追踪已禁用。**处理方法：** 在 `docara.json` 中启用 `documentation_tracking`。 |
-| `DOCUMENTATION_PROVIDER_UNKNOWN` | 未知的源提供方。 **处理方法：** 请指定 `simai_framework` 或 `contract_json`。 |
+| `DOCUMENTATION_PROVIDER_UNKNOWN` | 未知的源提供方。 **处理方法：** 请指定 `simai_framework`、`contract_json` 或 `page_sources`。 |
 | `DOCUMENTATION_SOURCE_UNKNOWN`, `DOCUMENTATION_SOURCE_DUPLICATE`, `DOCUMENTATION_SOURCE_ID_MISMATCH` | 源未配置、重复指定，或设置中的 `id` 与源文件中的 `id` 不匹配。**处理方法：** 保留一个 `id` 相同的源，确保两者一致。 |
 | `DOCUMENTATION_SOURCE_CONTRACT_INVALID`, `DOCUMENTATION_SOURCE_HASH_MISMATCH` | 源文件已损坏或与锁定版本不匹配。**处理方法：** 从 `simai-framework.lock.json` 中指定的同一版本中重新获取源文件。 |
 | `DOCUMENTATION_FRAMEWORK_LOCK_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_MISSING` | 已锁定的 SIMAI Framework 版本与该版本 Docara 不匹配。**处理方法：** 更新 Docara 或恢复其提供的锁定版本。 |
@@ -100,6 +100,15 @@ tags: [错误, scaffold, preview, qa, documentation, mcp, sdk]
 | `DOCUMENTATION_LINKAGE_INVENTORY_INVALID`, `DOCUMENTATION_LINKAGE_CHANGES_INVALID`, `DOCUMENTATION_LINKAGE_JOURNAL_INVALID` | 组件清单、变更报告或变更日志格式不正确、损坏或未位于项目中。**处理方法：** 保持不变地复制文件：`simai.framework.unit-inventory`，`simai.framework.unit-change-report` 或 `simai.change-journal`。 |
 | `DOCUMENTATION_LINKAGE_USAGE_INVALID` | `linkage.usage` 中的使用记录与 `simai.framework.unit-usage` 版本 1 不匹配；消息中列出了相关字段。**处理方法：** 修正所列字段。 |
 | `DOCUMENTATION_LINKAGE_BASELINE_REQUIRED` | 未知最后一次关联到哪个版本的页面。**处理方法：** 请指定 `linkage.since` — 某版本的组件列表 — 或 `linkage.usage`。 |
+| `DOCUMENTATION_PAGE_SOURCES_DUPLICATE` | `page_sources` 提供程序在 `documentation_tracking.sources` 中出现了不止一次。**处理方法：** 只保留一个 `page_sources` 源，并通过其 `routes` 字段指定栏目。 |
+| `DOCUMENTATION_PAGE_SOURCE_ROOT_UNKNOWN` | 页面 `sources` 中的路径以 `page_sources` 源的 `roots` 未定义的根名称开头。**处理方法：** 修正页面上的根名称，或将该根添加到 `roots`。 |
+| `DOCUMENTATION_PAGE_SOURCE_UNSAFE` | `sources` 中的文件通过符号链接指向其根目录之外，或链接已损坏。**处理方法：** 指定根目录内的真实文件。 |
+| `DOCUMENTATION_PAGE_SOURCE_NOT_A_FILE` | `sources` 中的路径指向一个文件夹。**处理方法：** 列出具体文件，或使用 `folder/*.js` 这样的模式。 |
+| `DOCUMENTATION_PAGE_SOURCES_ROOT_MISSING` | 警告：`roots` 中的根文件夹不存在，其下的所有文件都会得到 `missing` 状态。**处理方法：** 将源代码放在网站旁边（例如克隆仓库），或修正根路径。 |
+| `DOCUMENTATION_PAGE_SOURCES_TRANSLATION_IGNORED` | 警告：在译文页面上设置了 `sources`。只有源语言页面声明源文件；译文通过翻译跟踪跟随源页面。**处理方法：** 将 `sources` 移到 `source_locale` 的页面。 |
+| `DOCUMENTATION_PAGE_SOURCES_UNBOUND` | 正在验收没有 `sources` 的页面。**处理方法：** 在前置元数据中添加 `sources`，或排除该页面：`--exclude-reason "…"`。 |
+| `DOCUMENTATION_PAGE_SOURCES_MISSING` | 正在验收的页面的 `sources` 中有路径没有匹配任何文件。**处理方法：** 修正路径或恢复文件，然后重新运行 `accept --dry-run`。 |
+| `DOCUMENTATION_STRICT_SECTION_BLOCKED` | `documentation_tracking.strict_sections` 中的某个栏目包含状态为 `changed` 或 `missing` 的页面；构建和 `docara documentation status` 会中止。**处理方法：** 更新所列页面并通过 `docara documentation accept` 验收，或将该栏目从 `strict_sections` 中移除。 |
 | `DOCUMENTATION_LINKAGE_RELEASE_MISMATCH` | 警告：`linkage.inventory` 中的列表并非来自 `simai-framework.lock.json` 中锁定的版本。 **处理方法：** 获取已锁定版本的列表。 |
 | `DOCUMENTATION_PLAN_ID_INVALID`, `DOCUMENTATION_PLAN_INVALID`, `DOCUMENTATION_PLAN_HASH_MISMATCH`, `DOCUMENTATION_PLAN_COLLISION` | 计划在 `.docara/documentation-plans/` 中与哈希不匹配，已损坏或已存在。**处理方法：** 请提供来自 `--dry-run` 响应中的准确 `plan_id` 或重新创建计划。 |
 | `DOCUMENTATION_PLAN_STALE` | 页面或来源在执行 `--dry-run` 后已发生变化。**处理方法：** 重新运行 `--dry-run` 并应用新的计划。 |

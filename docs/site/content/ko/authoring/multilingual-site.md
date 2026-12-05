@@ -274,7 +274,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 
 ## 번역이 없는 경우
 
-`missing_page_policy: "skip"`이고 `content/ar/guide/install.md`가 없다면 아랍어 설치 페이지는 생성되지 않으며 언어 전환기도 존재하지 않는 URL을 가리키지 않습니다. 엄격한 일치를 요구하려면 `"error"`를 선택합니다. 빌드가 중단되고 필요한 파일 경로가 표시됩니다. 러시아어 Markdown을 숨은 대체 페이지로 복사하지 마세요. 대체 언어의 UI 문구를 사용하면 번역 보고서가 대체 로캘을 따로 표시하며 해당 언어의 번역은 여전히 누락으로 집계합니다.
+`missing_page_policy: "skip"`이고 `content/ar/guide/install.md`가 없다면 아랍어 설치 페이지는 생성되지 않으며 언어 전환기도 존재하지 않는 URL을 가리키지 않습니다. 엄격한 일치를 요구하려면 `"error"`를 선택합니다. 빌드가 중단되고 필요한 파일 경로가 표시됩니다. 러시아어 Markdown을 숨은 대체 페이지로 복사하지 마세요. 번역보다 먼저 주소가 필요하면 `"redirect"` 또는 `"source"`를 선택합니다(아래 참고). 대체 언어의 UI 문구를 사용하면 번역 보고서가 대체 로캘을 따로 표시하며 해당 언어의 번역은 여전히 누락으로 집계합니다.
 
 ## 작성 언어, 언어 상태, 리디렉션
 
@@ -297,6 +297,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 - `authoring_locale`은 페이지를 작성하는 언어입니다. `default_locale`과 달라도 됩니다. 원본을 건드리지 않고 나중에 기본 언어를 영어로 바꿀 수 있습니다. 언어에 자체 `fallbacks` 목록이 없으면 Docara가 영어, 그다음 작성 언어 순으로 체인을 직접 만듭니다. 예시에서 이탈리아어의 체인은 `it → en → ru`, 영어는 `en → ru`입니다. `translation_tracking`을 켠 경우 `source_locale`은 `authoring_locale`과 같아야 합니다.
 - 언어의 `state`: `published`(기본값)는 모두에게 표시되는 언어이고, `in_progress`는 미리보기(`docara preview`)에서만 페이지를 빌드하며 일반 빌드에는 포함하지 않습니다. `planned`는 언어를 전혀 빌드하지 않습니다. 게시되지 않은 언어는 언어 전환기, `hreflang`, 사이트맵에 나타나지 않습니다. 기본 언어는 항상 게시 상태여야 합니다.
 - `missing_page_policy: "redirect"`: 게시된 언어에 페이지가 없으면 그 주소는 체인에서 해당 페이지가 있는 첫 번째 언어의 같은 페이지로 이동합니다. 예시에서 `/it/guide/install/`은 `/en/guide/install/`로, 영어 페이지도 없으면 `/ru/guide/install/`로 이동합니다. 어느 언어에도 페이지가 없으면 주소도 없으며 서버는 404 페이지로 응답합니다.
+- `missing_page_policy: "source"`: 누락된 페이지의 주소는 이동하지 않고, 체인에서 해당 페이지가 있는 첫 번째 언어의 같은 페이지를 그 자리에 표시합니다(`"redirect"`와 같은 방식으로 선택). 메뉴, 헤더, 인터페이스는 주소의 언어(`<html lang="it">`)로 유지되고, 본문에는 원본 언어가 표시되며(`<article lang="en">`), 맨 앞에 주소의 언어로 된 안내와 원본 링크가 나옵니다. 안내 문구는 `lang.json`의 `language.fallback_notice`로, [publish-current 모드](#publish-current-엄격-모드)와 같은 문구입니다. 이 페이지에는 `<meta name="robots" content="noindex">`와 원본을 가리키는 `<link rel="canonical">`이 붙고 `sitemap.xml`, `hreflang`, 사이트 검색에서 제외됩니다. 본문의 상대 링크가 동작하도록 원본 언어의 파일과 이미지를 주소 언어의 접두사 아래에 게시합니다. 빌드 영수증 `resolved-page-plans.json`에서 이 페이지에는 `missing` 상태, 원본 로캘, 원본 파일 경로가 담긴 `translation_fallback`이 있습니다.
 - 아직 게시되지 않은 언어의 주소는 기본 언어로 이동합니다. 예시에서 `/de/guide/install/`은 `/ru/guide/install/`로 이동합니다.
 
 Docara는 정적 사이트를 빌드하므로 리디렉션은 `<meta http-equiv="refresh">`, `noindex`, 대상 페이지를 가리키는 canonical 링크가 담긴 작은 HTML 페이지입니다. 이 페이지의 문구는 주소의 언어로 표시됩니다. 따라서 어떤 정적 호스팅에서도 작동하며, 302 응답은 서버 자체에서 설정한 경우에만 가능합니다. 리디렉션은 사이트맵과 `hreflang`에 포함되지 않으며, 빌드는 모든 리디렉션 목록을 다른 빌드 보고서 옆의 `locale-routes.json`에 기록합니다. `locale_routing.root: "redirect"`를 지정하면 사이트 루트 `/`도 같은 방식으로 기본 언어로 이동합니다.
@@ -363,7 +364,7 @@ Docara는 정적 사이트를 빌드하므로 리디렉션은 `<meta http-equiv=
 
 기존 프로젝트는 접두사를 바로 도입할 필요가 없습니다. `strategy: "default_unprefixed"`이면 기본 로캘은 접두사 없이 이전 Docara처럼 루트에 게시됩니다. `minimal` 시작 템플릿도 이 방식을 사용합니다. 두 모드 모두 같은 검사를 거치지만 한 설정에서 두 방식의 규칙을 섞을 수 없습니다.
 
-`locales.missing_page_policy: "skip"`은 존재하는 페이지만 게시합니다. `"error"`는 모든 로캘에 같은 주소 집합을 요구하며 누락되면 `LOCALE_PAGE_MISSING`과 필요한 파일 경로를 표시하고 빌드를 중단합니다. `"redirect"`는 누락된 페이지의 주소를 대체 언어로 연결합니다([위](#작성-언어-언어-상태-리디렉션) 참고). 어느 모드에서도 다른 로캘의 본문을 복사하지 않습니다.
+`locales.missing_page_policy: "skip"`은 존재하는 페이지만 게시합니다. `"error"`는 모든 로캘에 같은 주소 집합을 요구하며 누락되면 `LOCALE_PAGE_MISSING`과 필요한 파일 경로를 표시하고 빌드를 중단합니다. `"redirect"`는 누락된 페이지의 주소를 대체 언어로 연결하고, `"source"`는 그 주소에 대체 언어의 페이지를 안내, `noindex`, 원본을 가리키는 canonical 링크와 함께 표시합니다([위](#작성-언어-언어-상태-리디렉션) 참고). 나머지 모드는 다른 로캘의 본문을 가져오지 않습니다.
 
 ### 인터페이스 문구와 대체 언어
 

@@ -1424,10 +1424,10 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/build/update.md",
-            "source_sha256": "7229ab86b834d083a3a0f1053a27bcdb0596eaa2b9c5ee60954773ddf30475fa",
+            "source_sha256": "5bb7fe5cb882fa80aa56a5082b1a8f0bd78a14469aac27ef802f6e669e9b9484",
             "source_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3",
             "target_path": "content/en/build/update.md",
-            "target_sha256": "de46db9985ed599e1a64d1cf9cddc30974a6869b76cddbb231b315fef2d4691f",
+            "target_sha256": "56e7a8443bca14bcf55da735f4f9617702d822390c2ed874e9134e16d4279e4b",
             "target_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3",
             "translated_at": "2026-12-05"
         },

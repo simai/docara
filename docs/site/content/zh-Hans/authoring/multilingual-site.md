@@ -274,7 +274,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 
 ## 没有译本时
 
-若 `missing_page_policy: "skip"` 且缺少 `content/ar/guide/install.md`，则不生成阿拉伯语安装页面，切换器也不会提供不存在的 URL。要强制各语言页面一致，可选用 `"error"`，此时构建会停止并指出所缺文件的确切路径。请勿偷偷复制俄语 Markdown 充当译本。对于确实来自 `fallbacks` 的界面文案，翻译报告会单列回退来源；该语言本身的翻译仍计为缺失。
+若 `missing_page_policy: "skip"` 且缺少 `content/ar/guide/install.md`，则不生成阿拉伯语安装页面，切换器也不会提供不存在的 URL。要强制各语言页面一致，可选用 `"error"`，此时构建会停止并指出所缺文件的确切路径。请勿偷偷复制俄语 Markdown 充当译本：如果在翻译完成前就需要该地址，请选择 `"redirect"` 或 `"source"`（见下文）。对于确实来自 `fallbacks` 的界面文案，翻译报告会单列回退来源；该语言本身的翻译仍计为缺失。
 
 ## 源语言、语言状态与重定向
 
@@ -297,6 +297,7 @@ php vendor/bin/docara serve production --host=127.0.0.1 --port=8000 --no-build
 - `authoring_locale` 是撰写页面所用的语言。它可以与 `default_locale` 不同：以后可以把默认语言切换为英语，而无需改动源文本。如果某种语言没有自己的 `fallbacks` 列表，Docara 会自动构建回退链：先英语，再源语言。在示例中，意大利语的回退链为 `it → en → ru`，英语为 `en → ru`。启用 `translation_tracking` 时，其 `source_locale` 必须与 `authoring_locale` 一致。
 - 语言的 `state`：`published`（默认）表示所有人都能看到该语言；`in_progress` 表示其页面仅在预览（`docara preview`）中构建，常规构建中不包含；`planned` 表示该语言完全不构建。未发布的语言不会出现在语言切换器、`hreflang` 和站点地图中。默认语言必须始终处于已发布状态。
 - `missing_page_policy: "redirect"`：如果已发布的语言缺少某个页面，其地址会跳转到回退链中第一个拥有该页面的语言的同一页面。在示例中，`/it/guide/install/` 跳转到 `/en/guide/install/`；如果英语页面也不存在，则跳转到 `/ru/guide/install/`。如果该页面在所有语言中都不存在，则不生成该地址，服务器返回 404 页面。
+- `missing_page_policy: "source"`：缺失页面的地址不会跳转，而是在原地显示回退链中第一个拥有该页面的语言的同一页面（选择方式与 `"redirect"` 相同）。菜单、页眉和界面保持该地址所属的语言（`<html lang="it">`），正文标注原文的语言（`<article lang="en">`），并在最前面显示一条使用该地址语言、带有原文链接的提示：即 `lang.json` 中的 `language.fallback_notice` 字符串，与[严格发布模式 publish-current](#严格发布模式-publish-current) 中使用的相同。该页面带有 `<meta name="robots" content="noindex">` 和指向原文的 `<link rel="canonical">`，并且不会进入 `sitemap.xml`、`hreflang` 和站内搜索。源语言的文件和图片会发布在该地址语言的前缀下，以便正文中的相对链接正常工作。在构建回执 `resolved-page-plans.json` 中，此类页面带有 `translation_fallback`，其中包含 `missing` 状态、源语言和源文件路径。
 - 尚未发布的语言的地址会跳转到默认语言：在示例中，`/de/guide/install/` 跳转到 `/ru/guide/install/`。
 
 Docara 构建的是静态网站，因此重定向是一个带有 `<meta http-equiv="refresh">`、`noindex` 以及指向目标页面的 canonical 链接的小型 HTML 页面。其文字使用该地址所属的语言。这种方式适用于任何静态托管；只有在服务器本身做了相应配置时才能返回 302 响应。重定向不会进入站点地图和 `hreflang`，构建会把所有重定向的清单写入 `locale-routes.json`，与其他构建报告放在一起。设置 `locale_routing.root: "redirect"` 时，站点根路径 `/` 也会以同样方式跳转到默认语言。
@@ -363,7 +364,7 @@ Docara 构建的是静态网站，因此重定向是一个带有 `<meta http-equ
 
 现有项目可以暂不改用前缀。`strategy: "default_unprefixed"` 可像早期 Docara 一样让主语言使用空前缀、发布到根目录，`minimal` 入门模板也采用此模式。两种模式通过相同的检查，但不能在一份配置中混用两套规则。
 
-`locales.missing_page_policy: "skip"` 仅发布已存在的页面。`"error"` 要求各语言具有完全相同的地址集合，缺页时构建以 `LOCALE_PAGE_MISSING` 停止，并指出预期文件路径。`"redirect"` 会把缺失页面的地址跳转到回退语言（见[上文](#源语言-语言状态与重定向)）。任何缺页策略都不会从其他语言复制正文。
+`locales.missing_page_policy: "skip"` 仅发布已存在的页面。`"error"` 要求各语言具有完全相同的地址集合，缺页时构建以 `LOCALE_PAGE_MISSING` 停止，并指出预期文件路径。`"redirect"` 会把缺失页面的地址跳转到回退语言；`"source"` 则在该地址显示回退语言的页面，并附带提示、`noindex` 以及指向原文的 canonical 链接（见[上文](#源语言-语言状态与重定向)）。其他模式不会从其他语言获取页面正文。
 
 ### 界面文案与回退
 

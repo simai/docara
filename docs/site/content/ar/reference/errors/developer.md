@@ -85,7 +85,7 @@ tags: [أخطاء, scaffold, preview, qa, documentation, mcp, sdk]
 | الرمز | السبب وطريقة الإصلاح |
 | --- | --- |
 | `DOCUMENTATION_TRACKING_DISABLED` | تتبّع التوثيق معطّل. فعّل `documentation_tracking` في `docara.json`. |
-| `DOCUMENTATION_PROVIDER_UNKNOWN` | موفّر المصدر غير معروف. اختر `simai_framework` أو `contract_json`. |
+| `DOCUMENTATION_PROVIDER_UNKNOWN` | موفّر المصدر غير معروف. اختر `simai_framework` أو `contract_json` أو `page_sources`. |
 | `DOCUMENTATION_SOURCE_UNKNOWN`, `DOCUMENTATION_SOURCE_DUPLICATE`, `DOCUMENTATION_SOURCE_ID_MISMATCH` | المصدر غير معرّف أو مكرّر أو تختلف قيمة `id` في الإعدادات عنها في ملف المصدر. احتفظ بتعريف واحد له المعرّف نفسه في الموضعين. |
 | `DOCUMENTATION_SOURCE_CONTRACT_INVALID`, `DOCUMENTATION_SOURCE_HASH_MISMATCH` | ملف المصدر تالف أو لا يطابق الإصدار المثبّت. استعد نسخة الملف الخاصة بالإصدار المحدد في `simai-framework.lock.json`. |
 | `DOCUMENTATION_FRAMEWORK_LOCK_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_INVALID`, `DOCUMENTATION_FRAMEWORK_RULES_MISSING` | لا يتوافق إصدار SIMAI Framework المثبّت مع إصدار Docara. حدّث Docara أو استعد ملف القفل المرفق به. |
@@ -100,6 +100,15 @@ tags: [أخطاء, scaffold, preview, qa, documentation, mcp, sdk]
 | `DOCUMENTATION_LINKAGE_INVENTORY_INVALID`, `DOCUMENTATION_LINKAGE_CHANGES_INVALID`, `DOCUMENTATION_LINKAGE_JOURNAL_INVALID` | قائمة المكوّنات أو تقرير التغييرات أو سجل تغييرات SIMAI Framework تالف أو خارج المشروع أو بتنسيق غير صحيح. انسخ ملف الإصدار كما هو: `simai.framework.unit-inventory` أو `simai.framework.unit-change-report` أو `simai.change-journal`. |
 | `DOCUMENTATION_LINKAGE_USAGE_INVALID` | لا يطابق سجل الاستخدام في `linkage.usage` الإصدار الأول من `simai.framework.unit-usage`. صحّح الحقول الواردة في الرسالة. |
 | `DOCUMENTATION_LINKAGE_BASELINE_REQUIRED` | تعذّر تحديد آخر إصدار حُدّثت الصفحات لتطابقه. عيّن `linkage.since` إلى قائمة مكوّنات ذلك الإصدار أو حدّد `linkage.usage`. |
+| `DOCUMENTATION_PAGE_SOURCES_DUPLICATE` | يظهر المزوّد `page_sources` في `documentation_tracking.sources` أكثر من مرة. احتفظ بمصدر `page_sources` واحد، وحدّد أقسامه في الحقل `routes`. |
+| `DOCUMENTATION_PAGE_SOURCE_ROOT_UNKNOWN` | يبدأ مسار في `sources` الخاص بالصفحة باسم جذر غير معرّف في `roots` لمصدر `page_sources`. صحّح اسم الجذر في الصفحة أو أضف الجذر إلى `roots`. |
+| `DOCUMENTATION_PAGE_SOURCE_UNSAFE` | يقود ملف من `sources` خارج جذره عبر رابط رمزي، أو الرابط معطوب. اذكر ملفًا حقيقيًا داخل الجذر. |
+| `DOCUMENTATION_PAGE_SOURCE_NOT_A_FILE` | يشير مسار من `sources` إلى مجلد. اذكر الملفات أو استخدم نمطًا مثل `folder/*.js`. |
+| `DOCUMENTATION_PAGE_SOURCES_ROOT_MISSING` | تحذير: مجلد جذر من `roots` غير موجود، لذلك يحصل كل ملف تحته على الحالة `missing`. ضع المصادر بجوار الموقع (مثلًا استنسخ المستودع) أو صحّح مسار الجذر. |
+| `DOCUMENTATION_PAGE_SOURCES_TRANSLATION_IGNORED` | تحذير: حُدّد `sources` في صفحة ترجمة. تعلن صفحة لغة المصدر وحدها عن المصادر، وتتبعها الترجمات عبر تتبّع الترجمات. انقل `sources` إلى صفحة `source_locale`. |
+| `DOCUMENTATION_PAGE_SOURCES_UNBOUND` | تُعتمد صفحة لا تحتوي على `sources`. أضف `sources` إلى ترويسة الصفحة أو استبعد الصفحة: `--exclude-reason "…"`. |
+| `DOCUMENTATION_PAGE_SOURCES_MISSING` | تُعتمد صفحة بينما لا يطابق أحد مسارات `sources` فيها أي ملف. صحّح المسار أو استعد الملف، ثم كرّر `accept --dry-run`. |
+| `DOCUMENTATION_STRICT_SECTION_BLOCKED` | يحتوي قسم من `documentation_tracking.strict_sections` على صفحة بالحالة `changed` أو `missing`، فيتوقف البناء و`docara documentation status`. حدّث الصفحات المذكورة واعتمدها بالأمر `docara documentation accept`، أو أزل القسم من `strict_sections`. |
 | `DOCUMENTATION_LINKAGE_RELEASE_MISMATCH` | تحذير: قائمة `linkage.inventory` تخص إصدارًا مختلفًا عن الإصدار المثبّت في `simai-framework.lock.json`. استخدم قائمة الإصدار المثبّت. |
 | `DOCUMENTATION_PLAN_ID_INVALID`, `DOCUMENTATION_PLAN_INVALID`, `DOCUMENTATION_PLAN_HASH_MISMATCH`, `DOCUMENTATION_PLAN_COLLISION` | الخطة في `.docara/documentation-plans/` لا تطابق البصمة أو أنها تالفة أو موجودة مسبقًا. مرّر `plan_id` بدقة من نتيجة `--dry-run` أو أنشئ خطة جديدة. |
 | `DOCUMENTATION_PLAN_STALE` | تغيّرت الصفحة أو المصدر بعد `--dry-run`. أعد تشغيله وطبّق الخطة الجديدة. |

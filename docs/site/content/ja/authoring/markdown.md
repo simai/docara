@@ -49,6 +49,7 @@ translation_key: guide.install
 - `template` は `docara.authoring.json` に定義する[ページテンプレート](/ja/authoring/page-templates/)です。セクションの種類と順序を定めます。
 - `template_omit` は意図的に省くテンプレートのセクションです。`template_omit: [classes]` のように 1 行のリストで指定します。
 - `composition_recipe` はプロジェクトからの相対パスで指定する Composition Recipe の JSON 記述ファイルです。[Composition Recipe：拡張ヘッダー](/ja/demonstrator-recipes/expanded/)に例があります。
+- `sources` はページが説明するコードファイルです。`sources: [ui-source:src/smart/settings/index.js]` のように 1 行のリストで指定します。`page_sources` ソースで使われます。[ドキュメントの鮮度](/ja/authoring/documentation-tracking/#ページが説明するファイル)を参照してください。
 
 メタデータにレイアウト、HTML、任意のフィールドは書けません。エラーにはソースファイル、行、列が表示されます。その他の設定は隣の `<page>.page.json` に記述します。[サイト、セクション、ページ](/ja/settings/levels-and-inheritance/)を参照してください。
 

@@ -49,6 +49,7 @@ Der Block erlaubt nur die folgenden Schlüssel. Jeder andere stoppt den Build mi
 - `template` verweist auf eine [Seitenvorlage](/de/authoring/page-templates/) aus `docara.authoring.json`, die Abschnitte und Reihenfolge festlegt.
 - `template_omit` nennt bewusst ausgelassene Vorlagenabschnitte in einer einzeiligen Liste, etwa `template_omit: [classes]`.
 - `composition_recipe` ist der projektbezogene Pfad zum JSON-Deskriptor einer Composition Recipe. Ein Beispiel zeigt [Composition Recipe: erweiterte Kopfzeile](/de/demonstrator-recipes/expanded/).
+- `sources` sind die Codedateien, die die Seite beschreibt, als einzeilige Liste wie `sources: [ui-source:src/smart/settings/index.js]`. Die Quelle `page_sources` verwendet sie, siehe [Aktualität der Dokumentation](/de/authoring/documentation-tracking/#dateien-die-eine-seite-beschreibt).
 
 Layout, HTML und beliebige Zusatzfelder sind in den Metadaten nicht zulässig. Fehler nennen Quelldatei, Zeile und Spalte. Weitere Seiteneinstellungen stehen in der benachbarten `<page>.page.json` (siehe [Website, Abschnitt und Seite](/de/settings/levels-and-inheritance/)).
 

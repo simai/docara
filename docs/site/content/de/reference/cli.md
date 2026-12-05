@@ -223,7 +223,7 @@ Aktion: `status`, `accept` oder `linkage`. Das optionale `documentation_tracking
 - `--kind` filtert nach Entitätstyp.
 - `--status` filtert den Bericht nach Status.
 - `--key` gibt den stabilen Entitätsschlüssel der Quelle an.
-- `--route` gibt die öffentliche Seitenroute in der Ausgangssprache an.
+- `--route` gibt die öffentliche Seitenroute in der Ausgangssprache an. Für eine `page_sources`-Quelle ist sie nicht nötig, da deren Schlüssel bereits die Seitenadresse ist.
 - `--example` ordnet einem Pflichtfall ein Beispiel zu (`case=example/id`). Die Option kann mehrfach angegeben werden.
 - `--review` wählt `ai_verified` (Standard) oder `human_reviewed`.
 - `--exclude-reason` schließt eine Entität ausdrücklich aus und erfordert eine aussagekräftige Begründung.
@@ -234,7 +234,7 @@ Aktion: `status`, `accept` oder `linkage`. Das optionale `documentation_tracking
 
 Ist für die Quelle `linkage` konfiguriert, gleicht `linkage` die Seiten gemäß dem Standard `simai.linkage` mit der Version von SIMAI Framework ab. Der Bericht nennt die Seiten zu Komponenten, die sich seit der mit `since` angegebenen Version geändert haben, und zitiert den zugehörigen Eintrag im Änderungsprotokoll. Der Build schreibt dieselben Informationen nach `build_<environment>.docara/framework-linkage.json` und läuft bei Treffern weiter.
 
-`status`, `validate` und der Build lesen die Eingaben. Der Build erzeugt den Nachweis `build_<environment>.docara/documentation-status.json` und läuft bei redaktionellen Statusmeldungen weiter. Änderungen an `documentation.lock.json` erfordern einen unveränderten, an die Prüfsumme gebundenen Plan.
+`status`, `validate` und der Build lesen die Eingaben. Der Build erzeugt den Nachweis `build_<environment>.docara/documentation-status.json` und läuft bei redaktionellen Statusmeldungen weiter. Die Ausnahme ist `documentation_tracking.strict_sections`: Eine Seite mit `changed` oder `missing` in einem strengen Abschnitt bricht den Build ab, und `status` endet mit Exit-Code 1. Änderungen an `documentation.lock.json` erfordern einen unveränderten, an die Prüfsumme gebundenen Plan.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

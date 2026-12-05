@@ -8,7 +8,7 @@ description: "رموز أخطاء صفحات Markdown وأسبابها وطرق 
 
 ## ترويسة الصفحة (front matter)
 
-ترويسة الصفحة كتلة بين سطرين يحتوي كل منهما على `---` في بداية الملف. يقبل Docara المفاتيح `title` و`description` و`tags` و`draft` و`noindex` و`translation_key` و`profile` و`composition_recipe`، بمعدل مفتاح واحد في كل سطر.
+ترويسة الصفحة كتلة بين سطرين يحتوي كل منهما على `---` في بداية الملف. يقبل Docara المفاتيح `title` و`description` و`tags` و`draft` و`noindex` و`translation_key` و`profile` و`template` و`template_omit` و`composition_recipe` و`sources`، بمعدل مفتاح واحد في كل سطر.
 
 | الرمز | السبب وطريقة الإصلاح |
 | --- | --- |
@@ -27,6 +27,8 @@ description: "رموز أخطاء صفحات Markdown وأسبابها وطرق 
 | `FRONT_MATTER_PROFILE_INVALID` | ملف تعريف الصفحة غير معروف. **الإصلاح:** اختر أحد الملفات التالية: `landing` أو `article` أو `tutorial` أو `how_to` أو `reference` أو `explanation`. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | لا تمثّل `template` معرّف قالب. **الإصلاح:** أدخل معرّف قالب من `docara.authoring.json` مكوّنا من حروف لاتينية صغيرة أو أرقام أو `_` أو `-`. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | قيمة `template_omit` ليست قائمة بين قوسين مربعين، أو تحتوي على معرّف غير صالح. **الإصلاح:** أدرج معرّفات أقسام القالب بهذه الصيغة: `template_omit: [classes]`. |
+| `FRONT_MATTER_SOURCES_INVALID` | قيمة `sources` ليست قائمة بين قوسين مربعين، أو تحتوي على أكثر من 200 مسار. **الإصلاح:** اكتب `sources: [ui-source:src/smart/settings/index.js]`. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | مسار في `sources` مطلق، أو يحتوي على `.` أو `..` أو `\` أو جزء فارغ، أو فيه نمط `*`/`?` خارج الجزء الأخير، أو مكرّر. **الإصلاح:** اكتب المسار انطلاقا من جذره، مثل `ui-source:src/smart/settings/*.scss`، أو `docs/config.json` انطلاقا من مجلد الموقع. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | المسار في `composition_recipe` ليس مسارا نسبيا آمنا إلى ملف `.json`. **الإصلاح:** اذكر المسار انطلاقا من جذر المشروع من دون `..` أو `//`. |
 
 ## القواعد العامة للكتل

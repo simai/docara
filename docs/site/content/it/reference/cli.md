@@ -223,7 +223,7 @@ Le azioni sono `status`, `accept` e `linkage`. L’opzione facoltativa `document
 - `--kind` — filtra per tipo di entità;
 - `--status` — filtra il rapporto per stato;
 - `--key` — chiave stabile di un’entità della fonte;
-- `--route` — percorso pubblico della pagina nella lingua sorgente;
+- `--route` — percorso pubblico della pagina nella lingua sorgente; non serve per una fonte `page_sources`, la cui chiave è già l’indirizzo della pagina;
 - `--example` — associa un caso richiesto a un esempio con `case=example/id`. L’opzione è ripetibile;
 - `--review` — `ai_verified` (predefinito) o `human_reviewed`;
 - `--exclude-reason` — esclude intenzionalmente un’entità con una motivazione esplicita;
@@ -234,7 +234,7 @@ Le azioni sono `status`, `accept` e `linkage`. L’opzione facoltativa `document
 
 Se una fonte definisce `linkage`, il comando `linkage` confronta le pagine con un rilascio di SIMAI Framework secondo lo standard `simai.linkage`. Indica quali pagine descrivono unità modificate dopo il rilascio `since` e riporta la citazione del registro modifiche. La build scrive le stesse informazioni in `build_<environment>.docara/framework-linkage.json` e non si interrompe per i risultati.
 
-`status`, `validate` e build leggono gli input. La build crea la ricevuta `build_<environment>.docara/documentation-status.json` e gli stati editoriali non la interrompono. Per modificare `documentation.lock.json` serve un piano vincolato all’hash e rimasto invariato.
+`status`, `validate` e build leggono gli input. La build crea la ricevuta `build_<environment>.docara/documentation-status.json` e gli stati editoriali non la interrompono. Fa eccezione `documentation_tracking.strict_sections`: una pagina `changed` o `missing` in una sezione rigorosa interrompe la build e `status` termina con il codice 1. Per modificare `documentation.lock.json` serve un piano vincolato all’hash e rimasto invariato.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

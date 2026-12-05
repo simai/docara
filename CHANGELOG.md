@@ -6,10 +6,13 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
-## [3.21.0] - 2026-12-02
+## [3.22.0] - 2026-12-05
 
 ### Added
 
+- **Docara documentation in eleven languages.** docara.io now reads in
+  Russian, English, Simplified Chinese, Spanish, Brazilian Portuguese,
+  German, French, Italian, Japanese, Korean and Arabic (right to left).
 - **SIMAI localization standard 1.0 in the engine.**
   - `authoring_locale` names the language that pages are written in. It can
     differ from `default_locale`. A language without its own `fallbacks` gets
@@ -34,6 +37,13 @@ All notable changes to Docara are recorded here. The format follows
     - a duplicate key;
     - a page without its source;
     - an interface string missing in English.
+
+### Changed
+
+- Every workflow that builds the site, and the test suite, runs PHP without a
+  memory cap: the eleven-language site needs about 3.2 GB at its peak.
+- The documentation site tests pin the Russian and English product matrix;
+  the other editions are built and verified by the site workflows.
 
 ## [3.21.0] - 2026-12-02
 

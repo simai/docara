@@ -4,6 +4,166 @@
     "max_image_bytes": 1300000,
     "image_oversize_ratio": 2.5,
     "pages": {
+        "/ar/": {
+            "max_page_bytes": 10600000,
+            "reason": "The ar translation of /en/, with the same components and the same budget."
+        },
+        "/ar/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The ar translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/ar/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The ar translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/ar/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ar translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/ar/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The ar translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/ar/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The ar translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/ar/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ar translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/ar/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The ar translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/ar/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ar translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/ar/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ar translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/ar/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The ar translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/ar/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The ar translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/ar/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ar translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/ar/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ar translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/ar/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ar translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/ar/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ar translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/ar/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ar translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/ar/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ar translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/ar/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ar translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/ar/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ar translation of /en/examples/smart-button/, with the same components and the same budget."
+        },
+        "/de/": {
+            "max_page_bytes": 10600000,
+            "reason": "The de translation of /en/, with the same components and the same budget."
+        },
+        "/de/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The de translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/de/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The de translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/de/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The de translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/de/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The de translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/de/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The de translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/de/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The de translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/de/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The de translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/de/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The de translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/de/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The de translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/de/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The de translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/de/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The de translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/de/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The de translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/de/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The de translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/de/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The de translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/de/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The de translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/de/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The de translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/de/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The de translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/de/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The de translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/de/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The de translation of /en/examples/smart-button/, with the same components and the same budget."
+        },
         "/en/": {
             "max_page_bytes": 10600000,
             "reason": "10.14 MB: the home page shows the publication diagram, so Mermaid (3.57 MB) loads on it; measured for Docara 3.19.0 on ui-dc9fc39aeb26."
@@ -84,6 +244,486 @@
             "max_page_bytes": 8199999,
             "reason": "7.84 MB: the example frame shows a whole demonstrator page with its own shell sheets, counted again for the frame; over the default from ui-dc9fc39aeb26, whose component sheets doubled."
         },
+        "/es/": {
+            "max_page_bytes": 10600000,
+            "reason": "The es translation of /en/, with the same components and the same budget."
+        },
+        "/es/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The es translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/es/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The es translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/es/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The es translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/es/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The es translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/es/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The es translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/es/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The es translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/es/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The es translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/es/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The es translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/es/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The es translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/es/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The es translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/es/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The es translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/es/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The es translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/es/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The es translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/es/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The es translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/es/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The es translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/es/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The es translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/es/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The es translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/es/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The es translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/es/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The es translation of /en/examples/smart-button/, with the same components and the same budget."
+        },
+        "/fr/": {
+            "max_page_bytes": 10600000,
+            "reason": "The fr translation of /en/, with the same components and the same budget."
+        },
+        "/fr/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The fr translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/fr/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The fr translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/fr/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The fr translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/fr/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The fr translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/fr/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The fr translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/fr/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The fr translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/fr/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The fr translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/fr/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The fr translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/fr/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The fr translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/fr/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The fr translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/fr/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The fr translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/fr/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The fr translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/fr/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The fr translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/fr/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The fr translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/fr/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The fr translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/fr/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The fr translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/fr/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The fr translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/fr/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The fr translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/fr/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The fr translation of /en/examples/smart-button/, with the same components and the same budget."
+        },
+        "/it/": {
+            "max_page_bytes": 10600000,
+            "reason": "The it translation of /en/, with the same components and the same budget."
+        },
+        "/it/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The it translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/it/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The it translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/it/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The it translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/it/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The it translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/it/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The it translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/it/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The it translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/it/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The it translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/it/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The it translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/it/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The it translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/it/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The it translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/it/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The it translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/it/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The it translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/it/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The it translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/it/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The it translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/it/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The it translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/it/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The it translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/it/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The it translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/it/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The it translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/it/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The it translation of /en/examples/smart-button/, with the same components and the same budget."
+        },
+        "/ja/": {
+            "max_page_bytes": 10600000,
+            "reason": "The ja translation of /en/, with the same components and the same budget."
+        },
+        "/ja/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The ja translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/ja/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The ja translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/ja/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ja translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/ja/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The ja translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/ja/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The ja translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/ja/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ja translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/ja/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The ja translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/ja/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ja translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/ja/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ja translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/ja/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The ja translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/ja/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The ja translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/ja/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ja translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/ja/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ja translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/ja/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ja translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/ja/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ja translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/ja/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ja translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/ja/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ja translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/ja/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ja translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/ja/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ja translation of /en/examples/smart-button/, with the same components and the same budget."
+        },
+        "/ko/": {
+            "max_page_bytes": 10600000,
+            "reason": "The ko translation of /en/, with the same components and the same budget."
+        },
+        "/ko/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The ko translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/ko/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The ko translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/ko/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ko translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/ko/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The ko translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/ko/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The ko translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/ko/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ko translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/ko/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The ko translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/ko/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ko translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/ko/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ko translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/ko/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The ko translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/ko/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The ko translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/ko/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ko translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/ko/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ko translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/ko/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The ko translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/ko/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ko translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/ko/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ko translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/ko/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ko translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/ko/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The ko translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/ko/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The ko translation of /en/examples/smart-button/, with the same components and the same budget."
+        },
+        "/pt-br/": {
+            "max_page_bytes": 10600000,
+            "reason": "The pt-br translation of /en/, with the same components and the same budget."
+        },
+        "/pt-br/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The pt-br translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/pt-br/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The pt-br translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/pt-br/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The pt-br translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/pt-br/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The pt-br translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/pt-br/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The pt-br translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/pt-br/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The pt-br translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/pt-br/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The pt-br translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/pt-br/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The pt-br translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/pt-br/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The pt-br translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/pt-br/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The pt-br translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/pt-br/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The pt-br translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/pt-br/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The pt-br translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/pt-br/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The pt-br translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/pt-br/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The pt-br translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/pt-br/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The pt-br translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/pt-br/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The pt-br translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/pt-br/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The pt-br translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/pt-br/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The pt-br translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/pt-br/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The pt-br translation of /en/examples/smart-button/, with the same components and the same budget."
+        },
         "/ru/": {
             "max_page_bytes": 10700000,
             "reason": "10.26 MB: the home page shows the publication diagram, so Mermaid (3.57 MB) loads on it; measured for Docara 3.19.0 on ui-dc9fc39aeb26."
@@ -163,6 +803,86 @@
         "/ru/examples/smart-button/": {
             "max_page_bytes": 8300000,
             "reason": "7.96 MB: the example frame shows a whole demonstrator page with its own shell sheets, counted again for the frame; over the default from ui-dc9fc39aeb26, whose component sheets doubled."
+        },
+        "/zh-hans/": {
+            "max_page_bytes": 10600000,
+            "reason": "The zh-hans translation of /en/, with the same components and the same budget."
+        },
+        "/zh-hans/components/code-and-data/diagram-gallery/": {
+            "max_page_bytes": 11100000,
+            "reason": "The zh-hans translation of /en/components/code-and-data/diagram-gallery/, with the same components and the same budget."
+        },
+        "/zh-hans/components/code-and-data/diagram/": {
+            "max_page_bytes": 10600000,
+            "reason": "The zh-hans translation of /en/components/code-and-data/diagram/, with the same components and the same budget."
+        },
+        "/zh-hans/components/inline/icon/": {
+            "max_page_bytes": 8700000,
+            "reason": "The zh-hans translation of /en/components/inline/icon/, with the same components and the same budget."
+        },
+        "/zh-hans/components/layout/surface/": {
+            "max_page_bytes": 7600000,
+            "reason": "The zh-hans translation of /en/components/layout/surface/, with the same components and the same budget."
+        },
+        "/zh-hans/development/composition/": {
+            "max_page_bytes": 9400000,
+            "reason": "The zh-hans translation of /en/development/composition/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/composition-inheritance/": {
+            "max_page_bytes": 8199999,
+            "reason": "The zh-hans translation of /en/examples/composition-inheritance/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/extensions/": {
+            "max_page_bytes": 9700000,
+            "reason": "The zh-hans translation of /en/examples/extensions/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/inheritance/": {
+            "max_page_bytes": 8300000,
+            "reason": "The zh-hans translation of /en/examples/inheritance/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/page-recipe/": {
+            "max_page_bytes": 8300000,
+            "reason": "The zh-hans translation of /en/examples/page-recipe/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/preset-docs/": {
+            "max_page_bytes": 8100000,
+            "reason": "The zh-hans translation of /en/examples/preset-docs/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/preset-landing/": {
+            "max_page_bytes": 8500000,
+            "reason": "The zh-hans translation of /en/examples/preset-landing/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/region-aside/": {
+            "max_page_bytes": 8700000,
+            "reason": "The zh-hans translation of /en/examples/region-aside/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/region-footer/": {
+            "max_page_bytes": 8300000,
+            "reason": "The zh-hans translation of /en/examples/region-footer/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/region-header/": {
+            "max_page_bytes": 8300000,
+            "reason": "The zh-hans translation of /en/examples/region-header/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/region-sidebar/": {
+            "max_page_bytes": 8199999,
+            "reason": "The zh-hans translation of /en/examples/region-sidebar/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/regions-composed/": {
+            "max_page_bytes": 8199999,
+            "reason": "The zh-hans translation of /en/examples/regions-composed/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/regions-disabled/": {
+            "max_page_bytes": 8199999,
+            "reason": "The zh-hans translation of /en/examples/regions-disabled/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/smart-alert/": {
+            "max_page_bytes": 8700000,
+            "reason": "The zh-hans translation of /en/examples/smart-alert/, with the same components and the same budget."
+        },
+        "/zh-hans/examples/smart-button/": {
+            "max_page_bytes": 8199999,
+            "reason": "The zh-hans translation of /en/examples/smart-button/, with the same components and the same budget."
         }
     }
 }

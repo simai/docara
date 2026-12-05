@@ -74,6 +74,15 @@ final class PortableMarkdownRenderer
 
     private ExamplePreviewPolicy $examplePreviewPolicy;
 
+    /**
+     * Example ids already given on the page being rendered, per source file.
+     * A page renders node by node in source order; a node at or above the
+     * last line seen starts a new pass over the file, and the count restarts.
+     *
+     * @var array<string, array{line: int, ids: array<string, int>}>
+     */
+    private array $exampleIdsByFile = [];
+
     private CodeLinePresenter $codeLines;
 
     public const INTERNAL_PREVIEW_DEFAULT_TITLE = 'Example result';
@@ -260,6 +269,11 @@ final class PortableMarkdownRenderer
         }
         // A :::preserved block renders nothing (PRESERVED_NOT_SHOWN).
         $markdown = PreservedBlocks::strip($markdown);
+        $pass = $sourceFile ?? '';
+        if (! isset($this->exampleIdsByFile[$pass]) || $location->line <= $this->exampleIdsByFile[$pass]['line']) {
+            $this->exampleIdsByFile[$pass] = ['line' => $location->line, 'ids' => []];
+        }
+        $this->exampleIdsByFile[$pass]['line'] = $location->line;
         $this->assertRawHtmlPolicy($markdown, $this->diagnosticSource($sourceRoot, $sourceFile));
 
         return $this->renderCompiled($markdown, $sourceRoot, $sourceFile, $location->line, $exampleSettings, $codeSettings);
@@ -790,6 +804,21 @@ final class PortableMarkdownRenderer
             . '</span></a>';
     }
 
+    /**
+     * Two examples with the same source on one page would share an id: the
+     * second's tabs, captions and remembered height would drive the first.
+     * The second and later get -2, -3… in source order.
+     */
+    private function pageUniqueExampleId(string $id, ?string $sourceFile): string
+    {
+        $pass = $sourceFile ?? '';
+        $this->exampleIdsByFile[$pass] ??= ['line' => 0, 'ids' => []];
+        $count = ($this->exampleIdsByFile[$pass]['ids'][$id] ?? 0) + 1;
+        $this->exampleIdsByFile[$pass]['ids'][$id] = $count;
+
+        return $count === 1 ? $id : $id . '-' . $count;
+    }
+
     /** @param array<string,string> $attributes */
     private function renderExample(
         string $markdown,
@@ -873,7 +902,10 @@ final class PortableMarkdownRenderer
         }
 
         $previewDecision = $this->examplePreviewPolicy->resolve($sources, $exampleId !== '', $requestedPreview, $ownTheme, $desktop);
-        $renderId = 'markdown-example-' . substr(hash('sha256', $exampleId !== '' ? $exampleId : $markdown), 0, 12);
+        $renderId = $this->pageUniqueExampleId(
+            'markdown-example-' . substr(hash('sha256', $exampleId !== '' ? $exampleId : $markdown), 0, 12),
+            $sourceFile,
+        );
         if ($this->projectExamples instanceof ProjectExampleRepository && is_string($sourceFile) && $sourceFile !== '') {
             $hashSources = $sources;
             ksort($hashSources, SORT_STRING);
@@ -1155,7 +1187,10 @@ final class PortableMarkdownRenderer
             . ($defaultLabel ? ' data-docara-example-default-label' : '')
             . ' data-docara-example-frame data-docara-example-page data-sf-observer="ignore"'
             . ' class="w-full border-0 bg-surface-page" allow="clipboard-write" loading="lazy"></iframe>';
-        $renderId = 'markdown-example-' . substr(hash('sha256', $src . "\n" . $markdown), 0, 12);
+        $renderId = $this->pageUniqueExampleId(
+            'markdown-example-' . substr(hash('sha256', $src . "\n" . $markdown), 0, 12),
+            $sourceFile,
+        );
 
         return $this->examples->render(
             id: $renderId,
@@ -1583,7 +1618,8 @@ var value=tokens[name];
 if(!/^--sf-[a-z0-9_\\/.-]+$/.test(name)||typeof value!=='string'||value===''||value.length>512||/url\s*\(|@import|expression\s*\(/i.test(value))return;
 root.style.setProperty(name,value);
 });
-if(typeof data.rootFontSize==='string'&&/^\d+(?:\.\d+)?px$/.test(data.rootFontSize)){root.style.fontSize=data.rootFontSize}
+/* The page's root font size enters at the lowest priority, in a :where() rule ahead of every stylesheet, so the reader text-scale setting and the example's own styles still win inside the frame. */
+if(typeof data.rootFontSize==='string'&&/^\d+(?:\.\d+)?px$/.test(data.rootFontSize)){var rootFont=document.getElementById('docara-example-root-font');if(!rootFont){rootFont=document.createElement('style');rootFont.id='docara-example-root-font';(document.head||root).insertBefore(rootFont,(document.head||root).firstChild)}rootFont.textContent=':where(html){font-size:'+data.rootFontSize+'}'}
 /* The preview's padding, moved into the frame so a shadow at the sample's edge draws in it; 0 in the viewer, where the frame takes a device width. */
 if(typeof data.inset==='string'&&/^\d+(?:\.\d+)?px$/.test(data.inset)){root.style.setProperty('--docara-example-inset',data.inset)}
 /* The frame takes the page's font families with the other tokens. Its opaque origin cannot fetch site fonts without CORS, so the shell sends the faces the frame's text needs as bytes; a face it cannot send falls back to the family's local faces. */
@@ -1737,6 +1773,8 @@ var layerPlaces=typeof WeakMap==='function'?new WeakMap():{get:function(){},set:
 function naturalBlockSize(layer){var parts=[layer],saved,size;Array.from(layer.querySelectorAll('*')).forEach(function(part){if(part.scrollHeight>part.clientHeight+1&&/^(auto|scroll)$/.test(getComputedStyle(part).overflowY))parts.push(part)});saved=parts.map(function(part){var kept=[part.style.getPropertyValue('max-block-size'),part.style.getPropertyPriority('max-block-size')];part.style.setProperty('max-block-size','none','important');return kept});size=Math.max(layer.getBoundingClientRect().height,layer.scrollHeight);parts.forEach(function(part,index){if(saved[index][0])part.style.setProperty('max-block-size',saved[index][0],saved[index][1]);else part.style.removeProperty('max-block-size')});if(bodyObserver)bodyObserver.takeRecords();return size}
 /* A positioned menu is fitted to the room the frame has: its positioner writes a max-height, and with too little room below its field it flips above it, squeezed. Its natural size is its height without that inline cap, under its stylesheet's own caps. */
 function naturalMenuSize(layer){var value=layer.style.getPropertyValue('max-height'),priority=layer.style.getPropertyPriority('max-height'),size;if(value==='')return layer.getBoundingClientRect().height;layer.style.removeProperty('max-height');size=layer.getBoundingClientRect().height;layer.style.setProperty('max-height',value,priority);if(bodyObserver)bodyObserver.takeRecords();return size}
+/* A full-screen viewer, such as a gallery's lightbox (an open dialog or popover, or a fixed block holding a dialog), takes the frame's whole viewport and sizes itself to it: if it counted, the frame would grow, the viewer with it, and the frame would chase it. It shows at the frame's current height and does not feed it. */
+function fillsFrame(rect){return rect.top<=1&&rect.bottom>=innerHeight-1&&rect.height>=innerHeight-2}
 function bottomPinned(layer){try{var map=layer.computedStyleMap();return map.get('position').toString()==='fixed'&&map.get('top').toString()==='auto'&&map.get('bottom').toString()!=='auto'}catch(error){return false}}
 function measureNow(){
 var style=getComputedStyle(body),rect=body.getBoundingClientRect();
@@ -1746,6 +1784,7 @@ Array.from(body.children).forEach(function(child){
 /* An open popover or dialog is measured with the top layer below. */
 var open=false;try{open=child.matches(':popover-open,dialog[open]')}catch(error){}if(open)return;
 var childRect=child.getBoundingClientRect(),childStyle=getComputedStyle(child);
+if(childStyle.position==='fixed'&&fillsFrame(childRect)&&(child.matches('[role=dialog],[aria-modal=true]')||child.querySelector('[role=dialog],[aria-modal=true]')))return;
 /* A block fixed to the frame's bottom edge, such as a toast container, moves down as far as the frame grows: it counts with its own height and its gap to that edge, and an empty one not at all. */
 if(childStyle.position==='fixed'&&bottomPinned(child)){if(childRect.height>0)pinnedExtent=Math.max(pinnedExtent,Math.max(0,innerHeight-childRect.bottom)+naturalBlockSize(child));return}
 contentTop=Math.min(contentTop,childRect.top-(parseFloat(childStyle.marginTop)||0));
@@ -1756,7 +1795,7 @@ contentBottom=Math.max(contentBottom,contentTop+pinnedExtent);
 var layers=[],flowBottom=contentBottom,overlays=[];try{layers=Array.from(document.querySelectorAll(':popover-open,dialog[open]'))}catch(error){}
 /* A squeezed menu (smaller than its natural size) asks for room for that size below the frame's flow, as much as the page's screen would give it there: in that room it opens below its field at full size, and the next measure keeps just the room it takes. The page shows only the menu's drawn box over what follows, so the room it asked for and does not fill takes no presses. A menu on a narrow screen and one on a desktop width are measured the same way. */
 /* A layer pinned to the frame's bottom edge, such as a notification area, moves down as far as the frame grows: it needs its own height and its gap to that edge, not room below its bottom, or the frame would chase it. Its top gap is the room its cap leaves above it, at least 12: a sheet capped at the frame's height less 24 needs those 24 to show whole. A sheet taller than the page's screen stops at the screen's height and scrolls inside, as on a phone. */
-layers.forEach(function(layer){var layerRect=layer.getBoundingClientRect();var seen=layerPlaces.get(layer),viewport=innerHeight;if(!seen){seen={pinned:bottomPinned(layer)};layerPlaces.set(layer,seen)}else if(seen.viewport!==viewport&&Math.abs((layerRect.top-seen.top)-(viewport-seen.viewport))<1)seen.pinned=true;seen.viewport=viewport;seen.top=layerRect.top;if(seen.pinned){var below=Math.max(0,viewport-layerRect.bottom),cap=parseFloat(getComputedStyle(layer).maxBlockSize),gap=Math.max(12,Number.isFinite(cap)&&cap<viewport?viewport-cap-below:0),need=naturalBlockSize(layer)+gap;if(pageHeight>0)need=Math.min(need,Math.max(pageHeight-below,layerRect.height+gap));contentBottom=Math.max(contentBottom,contentTop+below+need);return}var drawn=layerRect.bottom+12,reach=drawn,open=false;try{open=layer.matches(':popover-open')}catch(error){}var natural=open?naturalMenuSize(layer):layerRect.height;if(natural>layerRect.height+1){var room=Math.max(layerRect.height,Math.min(natural,pageHeight>0?pageHeight:(screen&&screen.availHeight)||layerRect.height));reach=Math.max(reach,flowBottom+room+12)}if(reach>contentBottom)contentBottom=reach;overlays.push([Math.floor(layerRect.left-12),Math.floor(layerRect.top-contentTop-12),Math.ceil(layerRect.right+12),Math.ceil(drawn-contentTop)])});
+layers.forEach(function(layer){var layerRect=layer.getBoundingClientRect();if(fillsFrame(layerRect))return;var seen=layerPlaces.get(layer),viewport=innerHeight;if(!seen){seen={pinned:bottomPinned(layer)};layerPlaces.set(layer,seen)}else if(seen.viewport!==viewport&&Math.abs((layerRect.top-seen.top)-(viewport-seen.viewport))<1)seen.pinned=true;seen.viewport=viewport;seen.top=layerRect.top;if(seen.pinned){var below=Math.max(0,viewport-layerRect.bottom),cap=parseFloat(getComputedStyle(layer).maxBlockSize),gap=Math.max(12,Number.isFinite(cap)&&cap<viewport?viewport-cap-below:0),need=naturalBlockSize(layer)+gap;if(pageHeight>0)need=Math.min(need,Math.max(pageHeight-below,layerRect.height+gap));contentBottom=Math.max(contentBottom,contentTop+below+need);return}var drawn=layerRect.bottom+12,reach=drawn,open=false;try{open=layer.matches(':popover-open')}catch(error){}var natural=open?naturalMenuSize(layer):layerRect.height;if(natural>layerRect.height+1){var room=Math.max(layerRect.height,Math.min(natural,pageHeight>0?pageHeight:(screen&&screen.availHeight)||layerRect.height));reach=Math.max(reach,flowBottom+room+12)}if(reach>contentBottom)contentBottom=reach;overlays.push([Math.floor(layerRect.left-12),Math.floor(layerRect.top-contentTop-12),Math.ceil(layerRect.right+12),Math.ceil(drawn-contentTop)])});
 var height=Math.ceil(Math.max(0,contentBottom-contentTop)),flow=Math.ceil(Math.max(0,flowBottom-contentTop)),report=height+'/'+flow+'/'+overlays.join(';');
 if(report===lastHeight)return;
 lastHeight=report;

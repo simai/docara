@@ -63,6 +63,32 @@ MD);
     }
 
     #[Test]
+    public function equal_examples_on_one_page_get_their_own_ids(): void
+    {
+        $renderer = new PortableMarkdownRenderer;
+        $page = <<<'MD'
+:::example {label=Same}
+```html
+<strong>Twin</strong>
+```
+:::
+
+:::example {label=Same}
+```html
+<strong>Twin</strong>
+```
+:::
+MD;
+        $html = $renderer->render($page);
+        preg_match_all('/<section data-docara-example="([^"]+)"/', $html, $ids);
+        self::assertCount(2, $ids[1]);
+        self::assertSame($ids[1][0] . '-2', $ids[1][1]);
+        // A new pass over the same page gives the same ids again.
+        preg_match_all('/<section data-docara-example="([^"]+)"/', $renderer->render($page), $again);
+        self::assertSame($ids[1], $again[1]);
+    }
+
+    #[Test]
     public function inline_example_headings_nest_under_the_page_and_keep_their_look(): void
     {
         $renderer = new PortableMarkdownRenderer;
@@ -496,9 +522,17 @@ MD);
         self::assertStringContainsString('body.style.overflow=&apos;hidden&apos;', $web);
         self::assertStringContainsString('function applyDesignEnvironment(data)', $web);
         self::assertStringContainsString('data&amp;&amp;data.designTokens', $web);
-        self::assertStringContainsString('root.style.fontSize=data.rootFontSize', $web);
+        // The page's root font size is the lowest-priority rule in the frame:
+        // the reader text-scale setting inside an example still changes it.
+        self::assertStringNotContainsString('root.style.fontSize=data.rootFontSize', $web);
+        self::assertStringContainsString('rootFont.textContent=&apos;:where(html){font-size:&apos;+data.rootFontSize+&apos;}&apos;', $web);
         self::assertStringNotContainsString('body.scrollHeight,root.scrollHeight', $web);
         self::assertStringContainsString('function measureSettled()', $web);
+        // A full-screen viewer takes the frame's whole viewport: it neither
+        // grows the frame nor counts as a layer, or the frame would chase it.
+        self::assertStringContainsString('function fillsFrame(rect){return rect.top&lt;=1&amp;&amp;rect.bottom&gt;=innerHeight-1', $web);
+        self::assertStringContainsString('if(childStyle.position===&apos;fixed&apos;&amp;&amp;fillsFrame(childRect)&amp;&amp;(child.matches(&apos;[role=dialog],[aria-modal=true]&apos;)', $web);
+        self::assertStringContainsString('var layerRect=layer.getBoundingClientRect();if(fillsFrame(layerRect))return;', $web);
         // An open menu sits in the top layer, which the frame clips; the frame
         // reaches the menu's drawn box. Rows the list scrolls stay out, or a
         // list capped to the viewport would grow the frame without end; a

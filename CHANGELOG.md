@@ -6,6 +6,19 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Live examples.**
+  - The page's root font size reaches an example frame as its lowest-priority
+    rule (`:where(html)`), so the reader text-scale setting and the example's
+    own styles change it inside the example.
+  - Two examples with the same source on one page get their own ids (the
+    second `-2`, the third `-3`, in source order): the second no longer drives
+    the first's tabs, caption or remembered height.
+  - An open full-screen viewer, such as a gallery's lightbox, does not feed
+    the frame's height: it shows at the frame's current height instead of
+    growing the frame without end.
+
 ## [3.23.0] - 2026-12-05
 
 ### Added

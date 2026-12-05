@@ -128,7 +128,7 @@ final class PageBuilderTest extends TestCase
                 ]))->types(),
         );
         self::assertSame(
-            'aa836887d0be65d5a3435172f6301a0091b03399579154ef9ba9c50fbc578715',
+            '963a0a7ade4e39c8f398a305e619565c3a72a928bf6927f520f8287bf93ad215',
             hash('sha256', $result->contentHtml),
         );
         foreach ($result->componentArtifacts as $artifact) {

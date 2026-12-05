@@ -779,4 +779,92 @@ JS;
         self::assertSame('0px', $result['page']);
         self::assertSame('0px', $result['nopanel']);
     }
+
+    public function test_the_example_head_keeps_a_third_of_a_step_above_and_below_its_tab_row(): void
+    {
+        $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/portable/declarative-shell.css');
+
+        // Inline and in the full-screen viewer alike: the rules do not depend on the viewer state.
+        self::assertStringContainsString('.docara-example-preview__header>.sf-tabs-top-container,.docara-example-log__head>.sf-tabs-top-container{--sf-tabs-top-container--padding-inline-start:var(--sf-space-1);--sf-tabs-top-container--padding-inline-end:var(--sf-space-1);--sf-tabs-top-container--padding-top:var(--sf-space-1\/3);--sf-tabs-top-container--padding-bottom:var(--sf-space-1\/3)}', $css);
+        // The selected tab's underline drops by the bottom inset, so it stays on the bar's line.
+        self::assertStringContainsString(':is(.docara-example-preview__header,.docara-example-log__head)>.sf-tabs-top-container>.sf-tabs-top .sf-button{--sf-tabs--line-drop:calc(var(--sf-button--padding-bottom) + var(--sf-space-1\/3))}', $css);
+        self::assertStringContainsString(':is(.docara-example-preview__header,.docara-example-log__head)>.sf-tabs-top-container>.sf-tabs-top :is(.sf-tabs-squeezed>.sf-button,.sf-button[data-sf-tabs-squeezed]){--sf-tabs--line-drop:var(--sf-space-1\/3)}', $css);
+    }
+
+    public function test_page_tokens_enter_the_frame_at_the_lowest_priority(): void
+    {
+        $renderer = (string) file_get_contents(dirname(__DIR__, 2) . '/src/PortableSite/PortableMarkdownRenderer.php');
+        self::assertSame(1, preg_match('/\nfunction applyDesignEnvironment\(data\)\{\n.*?\n\}\n/s', $renderer, $match));
+        // Tokens are no longer inline on the root, where nothing in the frame could override them.
+        self::assertStringNotContainsString('root.style.setProperty(name,value)', $match[0]);
+        $node = (new ExecutableFinder)->find('node');
+        self::assertIsString($node, 'The token check runs the function in Node.js.');
+
+        $script = <<<'JS'
+            const inline={};
+            const head={children:[],get firstChild(){return this.children[0]||null},insertBefore(node,before){this.children.splice(before?this.children.indexOf(before):0,0,node)}};
+            globalThis.document={documentElement:{style:{setProperty(n,v){inline[n]=v}}},head,createElement:()=>({id:'',textContent:''}),getElementById:id=>head.children.find(node=>node.id===id)||null};
+            globalThis.CSS={escape:name=>name.replace(/[^a-zA-Z0-9_-]/g,c=>'\\'+c)};
+            applyDesignEnvironment({designTokens:{'--sf-primary':'#123','--sf-space-1/3':'0.5rem','--sf-bad':'red;}body{color:red','--sf-comment':'1px/*','--other':'1px'},rootFontSize:'18px',inset:'20px'});
+            const first=head.children.map(node=>[node.id,node.textContent]);
+            applyDesignEnvironment({designTokens:{'--sf-primary':'#456'}});
+            process.stdout.write(JSON.stringify({first,second:head.children.map(node=>[node.id,node.textContent]),inline}));
+            JS;
+        $process = new Process([$node, '-e', $match[0] . $script]);
+        $process->mustRun();
+        $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+
+        // One token rule ahead of every stylesheet: names escaped for the
+        // rule's text, values that could leave the rule dropped, one
+        // declaration per line.
+        self::assertSame([
+            ['docara-example-root-font', ':where(html){font-size:18px}'],
+            ['docara-example-tokens', ":where(:root){--sf-primary:#123\n;--sf-space-1\\/3:0.5rem}"],
+        ], $result['first']);
+        // The next update rewrites the same rule.
+        self::assertSame([
+            ['docara-example-root-font', ':where(html){font-size:18px}'],
+            ['docara-example-tokens', ':where(:root){--sf-primary:#456}'],
+        ], $result['second']);
+        // The preview inset stays on the root as before.
+        self::assertSame(['--docara-example-inset' => '20px'], $result['inline']);
+    }
+
+    public function test_a_wheel_at_the_edge_of_a_scrolling_part_stays_in_the_frame(): void
+    {
+        $renderer = (string) file_get_contents(dirname(__DIR__, 2) . '/src/PortableSite/PortableMarkdownRenderer.php');
+        self::assertSame(1, preg_match("/\naddEventListener\\('wheel',function\\(event\\)\\{\n.*?\n\\},\\{passive:false\\}\\);\n/s", $renderer, $match));
+        self::assertStringContainsString("addEventListener('submit',function(event){if(!event.defaultPrevented)event.preventDefault()});", $renderer);
+        $node = (new ExecutableFinder)->find('node');
+        self::assertIsString($node, 'The wheel check runs the handler in Node.js.');
+
+        $prelude = 'let handler;const addEventListener=(type,fn)=>{handler=fn};const body={nodeType:1};const document={documentElement:{nodeType:1}};';
+        $script = <<<'JS'
+            function part(overflow,top){return{nodeType:1,overflow,scrollTop:top,scrollHeight:500,clientHeight:100,scrollLeft:0,scrollWidth:100,clientWidth:100}}
+            globalThis.getComputedStyle=node=>({overflowY:node.overflow||'visible',overflowX:'visible',direction:'ltr'});
+            function wheel(path,deltaY){let prevented=false;handler({deltaX:0,deltaY,shiftKey:false,ctrlKey:false,defaultPrevented:false,composedPath:()=>[...path,body,document.documentElement],preventDefault(){prevented=true}});return prevented}
+            const list=part('auto',0),end=part('auto',400),clip=part('hidden',0),text={nodeType:1};
+            const fits={nodeType:1,overflow:'auto',scrollTop:0,scrollHeight:100,clientHeight:100};
+            process.stdout.write(JSON.stringify({
+              inside:wheel([text,list],50),top:wheel([text,list],-50),bottom:wheel([text,end],50),back:wheel([text,end],-50),
+              plain:wheel([text],50),fits:wheel([text,fits],50),hidden:wheel([text,clip],50),nearest:wheel([text,list,end],50)
+            }));
+            JS;
+        $process = new Process([$node, '-e', $prelude . $match[0] . $script]);
+        $process->mustRun();
+        $result = json_decode($process->getOutput(), true, flags: JSON_THROW_ON_ERROR);
+
+        // Only a wheel that would push a scrolling part past its edge is
+        // held; a wheel over anything else scrolls the page.
+        self::assertSame([
+            'inside' => false,
+            'top' => true,
+            'bottom' => true,
+            'back' => false,
+            'plain' => false,
+            'fits' => false,
+            'hidden' => false,
+            'nearest' => false,
+        ], $result);
+    }
 }

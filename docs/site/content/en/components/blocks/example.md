@@ -390,6 +390,22 @@ clash with another example or a shell element stops the build with the
 error `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE`. Rename the `id` or set
 `preview=sandbox`.
 
+### What the frame cannot use
+
+The example frame is isolated from the site: its document has no address of
+its own (an opaque origin). So inside the frame:
+
+- there is no `localStorage`, `sessionStorage`, cookies or IndexedDB: using
+  them saves nothing or throws an error;
+- `history.replaceState()` and `history.pushState()` with an address, even
+  a bare `#anchor`, throw an error: the example does not change the page
+  address;
+- forms fire the `submit` event, but the submission itself goes nowhere —
+  handle the event in the example's script.
+
+Keep the example's state in memory, for example in script variables. After
+the page reloads, the example starts over.
+
 ## States
 
 ### Checking at different widths

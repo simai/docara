@@ -18,6 +18,24 @@ All notable changes to Docara are recorded here. The format follows
   - An open full-screen viewer, such as a gallery's lightbox, does not feed
     the frame's height: it shows at the frame's current height instead of
     growing the frame without end.
+  - The page's design tokens reach an example frame as one lowest-priority
+    rule (`:where(:root)`) ahead of every stylesheet instead of inline styles
+    on the root, so the example's own styles and the reader settings applied
+    inside the frame override them. The rule stays outside the Framework's
+    cascade layers, so it still wins over the Framework's token defaults.
+  - The example head keeps a third of a step above and below its tab row and
+    a step at its sides, inline and in the full-screen viewer, with the
+    selected tab's underline on the head's line.
+  - A wheel over a part of an example that scrolls no longer scrolls the
+    documentation page once that part reaches its edge. A wheel over the rest
+    of the example still scrolls the page.
+  - Example frames allow forms (`sandbox="allow-scripts allow-forms"`), so a
+    form's `submit` event reaches the example's script. The frame's origin
+    stays opaque, and a submission the example does not handle is cancelled
+    instead of loading the example's folder into the frame.
+  - The interactive example page explains what the frame cannot use: no
+    `localStorage`, cookies or IndexedDB, no `history.replaceState()` with an
+    address; an example keeps its state in memory.
 
 ## [3.23.0] - 2026-12-05
 

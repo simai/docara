@@ -58,7 +58,7 @@ final class PortableMarkdownRendererTest extends TestCase
 MD);
         // Both frames load when the reader nears them.
         self::assertStringContainsString('sandbox loading="lazy" data-docara-srcdoc=', $sandboxed);
-        self::assertStringContainsString('sandbox="allow-scripts" allow="clipboard-write" scrolling="no" loading="lazy" data-docara-srcdoc=', $sandboxed);
+        self::assertStringContainsString('sandbox="allow-scripts allow-forms" allow="clipboard-write" scrolling="no" loading="lazy" data-docara-srcdoc=', $sandboxed);
         self::assertStringNotContainsString(' srcdoc=', $sandboxed);
     }
 
@@ -392,7 +392,7 @@ MD);
         self::assertStringContainsString('data-docara-example-viewports', $markdown);
         self::assertStringContainsString('<div data-docara-example-inline-preview>', $markdown);
         self::assertSame(1, substr_count($markdown, '<iframe data-docara-example-responsive-frame title="Пример"'));
-        self::assertMatchesRegularExpression('~<iframe data-docara-example-responsive-frame [^>]*data-docara-example-frame [^>]*sandbox="allow-scripts"[^>]*data-docara-srcdoc="~', $markdown);
+        self::assertMatchesRegularExpression('~<iframe data-docara-example-responsive-frame [^>]*data-docara-example-frame [^>]*sandbox="allow-scripts allow-forms"[^>]*data-docara-srcdoc="~', $markdown);
         self::assertStringNotContainsString(' srcdoc="', $markdown);
         self::assertStringContainsString('data-docara-example-wrap', $markdown);
         self::assertStringContainsString('<sf-icon icon="wrap_text" aria-hidden="true"></sf-icon>', $markdown);
@@ -510,7 +510,7 @@ document.querySelector('#hello').dataset.ready = 'true';
 :::
 MD);
 
-        self::assertStringContainsString('sandbox="allow-scripts"', $web);
+        self::assertStringContainsString('sandbox="allow-scripts allow-forms"', $web);
         self::assertStringContainsString('data-docara-example-frame', $web);
         self::assertStringContainsString('data-sf-observer="ignore"', $web);
         self::assertStringContainsString('type:&apos;docara:example-height&apos;', $web);
@@ -2605,7 +2605,7 @@ MD);
         $page = $renderer->render("::::example {src=\"/demo/\"}\n### A\n\ntext\n::::\n");
 
         self::assertStringContainsString('data-docara-example-preview-resolved="sandbox"', $framed);
-        self::assertMatchesRegularExpression('~<iframe [^>]*data-docara-example-frame [^>]*sandbox="allow-scripts" allow="clipboard-write" ~', $framed);
+        self::assertMatchesRegularExpression('~<iframe [^>]*data-docara-example-frame [^>]*sandbox="allow-scripts allow-forms" allow="clipboard-write" ~', $framed);
         self::assertStringContainsString('data-docara-example-preview-resolved="inline"', $responsive);
         self::assertMatchesRegularExpression('~<iframe data-docara-example-responsive-frame [^>]*allow="clipboard-write"~', $responsive);
         self::assertMatchesRegularExpression('~<iframe src="/demo/"[^>]*data-docara-example-page[^>]*allow="clipboard-write"~', $page);

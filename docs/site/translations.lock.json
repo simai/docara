@@ -1509,11 +1509,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/blocks/example.md",
-            "source_sha256": "d8d75b1796af52d0306478d7b9352ad90fbf2b223c300951c040c165dcd70006",
-            "source_structure_sha256": "0f19220426d441d126af255949086fedba8b54cc1852e73196eab3022e747827",
+            "source_sha256": "7bad4408e981e69233fdac843f06a8227c8bda3ebf35fc69616da1109c0f8521",
+            "source_structure_sha256": "7377ddb1d2c23b9b7cbc5cafefeb6219e566a640389bb80e9bdfef8b0195b3bf",
             "target_path": "content/en/components/blocks/example.md",
-            "target_sha256": "9d721ba8b0bd42fda0f30ef9f167bc299838d121999b221f6fbb63a6fcd579e6",
-            "target_structure_sha256": "0f19220426d441d126af255949086fedba8b54cc1852e73196eab3022e747827"
+            "target_sha256": "197905f299359c121ad23b5b92f13f77a16e5eccf0fd3d0f5b1cb2eb280ae28a",
+            "target_structure_sha256": "7377ddb1d2c23b9b7cbc5cafefeb6219e566a640389bb80e9bdfef8b0195b3bf",
+            "translated_at": "2026-12-05"
         },
         {
             "key": "components/blocks/steps.md",

@@ -1399,7 +1399,7 @@ final class PortableMarkdownRenderer
             // frame at once even with loading="lazy", so the shell moves it to
             // srcdoc when the frame nears the screen. The document then
             // announces itself and the shell sizes the frame.
-            . ' data-docara-example-frame data-sf-observer="ignore" class="w-full border-0 bg-surface-page" sandbox="allow-scripts" allow="clipboard-write" scrolling="no" loading="lazy" data-docara-srcdoc="'
+            . ' data-docara-example-frame data-sf-observer="ignore" class="w-full border-0 bg-surface-page" sandbox="allow-scripts allow-forms" allow="clipboard-write" scrolling="no" loading="lazy" data-docara-srcdoc="'
             . $this->escapeHtml($document) . '"></iframe>';
     }
 
@@ -1611,13 +1611,38 @@ applyFrameTheme(theme);
 document.documentElement.setAttribute('data-docara-example-frame','');
 document.documentElement.style.overflow='hidden';
 body.style.overflow='hidden';
+/* A form in the frame submits (sandbox allow-forms), so its submit event reaches the example. A submission the example leaves to the browser would load the example's folder into the frame and blank it, so the frame cancels it after the example's own handlers. */
+addEventListener('submit',function(event){if(!event.defaultPrevented)event.preventDefault()});
+/* A wheel turned over a part of the example that scrolls stays in the example, as with overscroll-behavior: contain: at that part's edge the page does not scroll on. The frame's root never scrolls and a contain rule on it would hold the wheel over every example, so the frame cancels the wheel only when the first scrolling part under the pointer, on the wheel's axis, is at its edge. A wheel over the rest of the example scrolls the page. */
+addEventListener('wheel',function(event){
+if(event.defaultPrevented||event.ctrlKey)return;
+var dx=event.deltaX,dy=event.deltaY,path=typeof event.composedPath==='function'?event.composedPath():[event.target];
+if(event.shiftKey&&!dx){dx=dy;dy=0}
+var vertical=Math.abs(dy)>=Math.abs(dx),delta=vertical?dy:dx;
+if(!delta)return;
+for(var index=0;index<path.length;index++){
+var node=path[index];
+if(!node||node.nodeType!==1||node===body||node===document.documentElement)continue;
+var style=getComputedStyle(node),range=vertical?node.scrollHeight-node.clientHeight:node.scrollWidth-node.clientWidth;
+if(!/^(auto|scroll)$/.test(vertical?style.overflowY:style.overflowX)||range<=1)continue;
+var position=vertical?node.scrollTop:(style.direction==='rtl'?range+node.scrollLeft:node.scrollLeft);
+if(delta>0?position>=range-1:position<=0)event.preventDefault();
+return;
+}
+},{passive:false});
 function applyDesignEnvironment(data){
-var root=document.documentElement,tokens=data&&data.designTokens&&typeof data.designTokens==='object'?data.designTokens:{},names=Object.keys(tokens).sort().slice(0,4096);
+var root=document.documentElement,tokens=data&&data.designTokens&&typeof data.designTokens==='object'?data.designTokens:{},names=Object.keys(tokens).sort().slice(0,4096),declarations=[];
 names.forEach(function(name){
 var value=tokens[name];
-if(!/^--sf-[a-z0-9_\\/.-]+$/.test(name)||typeof value!=='string'||value===''||value.length>512||/url\s*\(|@import|expression\s*\(/i.test(value))return;
-root.style.setProperty(name,value);
+if(!/^--sf-[a-z0-9_\\/.-]+$/.test(name)||typeof value!=='string'||value===''||value.length>512||/url\s*\(|@import|expression\s*\(|[{};<]|\/\*/i.test(value))return;
+/* A token name such as --sf-space-1/3 is escaped for the rule's text (--sf-space-1\\/3). */
+declarations.push((typeof CSS==='object'&&CSS&&typeof CSS.escape==='function'?CSS.escape(name):name.replace(/[^a-zA-Z0-9_-]/g,function(character){return '\\'+character}))+':'+value);
 });
+/* The page's design tokens enter at the lowest priority too: one :where(:root) rule ahead of every stylesheet. Being outside the Framework's cascade layers it still wins over the Framework's own token defaults in the frame, while the example's own styles and the reader settings applied inside the frame win over it. */
+var tokenStyle=document.getElementById('docara-example-tokens');
+if(!tokenStyle){tokenStyle=document.createElement('style');tokenStyle.id='docara-example-tokens';(document.head||root).insertBefore(tokenStyle,(document.head||root).firstChild)}
+/* Each declaration starts on its own line, so a value with an unclosed string or a trailing backslash spoils only itself. */
+tokenStyle.textContent=declarations.length?':where(:root){'+declarations.join('\n;')+'}':'';
 /* The page's root font size enters at the lowest priority, in a :where() rule ahead of every stylesheet, so the reader text-scale setting and the example's own styles still win inside the frame. */
 if(typeof data.rootFontSize==='string'&&/^\d+(?:\.\d+)?px$/.test(data.rootFontSize)){var rootFont=document.getElementById('docara-example-root-font');if(!rootFont){rootFont=document.createElement('style');rootFont.id='docara-example-root-font';(document.head||root).insertBefore(rootFont,(document.head||root).firstChild)}rootFont.textContent=':where(html){font-size:'+data.rootFontSize+'}'}
 /* The preview's padding, moved into the frame so a shadow at the sample's edge draws in it; 0 in the viewer, where the frame takes a device width. */

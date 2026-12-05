@@ -107,6 +107,8 @@
     "viewer_dialog": "Visualização responsiva do exemplo",
     "desktop_scroll": "1280 · 100% · rolagem",
     "desktop_scroll_label": "Exemplo com 1280 pixels de largura e rolagem horizontal",
+    "tablet_scroll": "768 · 100% · rolagem",
+    "tablet_scroll_label": "Exemplo com 768 pixels de largura e rolagem horizontal",
     "viewport_group": "Largura do exemplo",
     "viewport_desktop": "Computador",
     "viewport_tablet": "Tablet",

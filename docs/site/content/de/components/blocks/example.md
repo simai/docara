@@ -272,6 +272,16 @@ Die Attribute `on*`, `href`, `src`, `srcdoc`, `style`, `action`, `formaction`, `
 
 Die `id` eines eingebetteten Beispiels gehört zum gemeinsamen Namensraum der Seite. Kollisionen mit anderen Beispielen oder Elementen der Seitenschale führen zum Build-Fehler `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE`. Ändern Sie die `id` oder setzen Sie `preview=sandbox`.
 
+### Was im Frame nicht verfügbar ist
+
+Der Frame eines Beispiels ist von der Website isoliert: Sein Dokument hat keine eigene Adresse (ein opaker Ursprung). Deshalb gilt im Frame:
+
+- `localStorage`, `sessionStorage`, Cookies und IndexedDB gibt es nicht: Ein Zugriff darauf speichert nichts oder endet mit einem Fehler;
+- `history.replaceState()` und `history.pushState()` mit einer Adresse, auch nur mit einem `#Anker`, enden mit einem Fehler: Das Beispiel ändert die Adresse der Seite nicht;
+- Formulare lösen das Ereignis `submit` aus, aber das Absenden selbst geht nirgendwohin – behandeln Sie das Ereignis im Skript des Beispiels.
+
+Halten Sie den Zustand des Beispiels im Speicher, etwa in Variablen des Skripts. Nach dem Neuladen der Seite beginnt das Beispiel von vorn.
+
 ## Zustände
 
 ### Verschiedene Bildschirmbreiten prüfen
@@ -340,6 +350,24 @@ Kopfzeilen, Menüleisten und Seitenlayouts sind oft für breite Bildschirme entw
 :::
 
 Dieses Beispiel erhält immer einen isolierten Frame. Docara erkennt breite Beispiele nicht automatisch. Kennzeichnen Sie sie ausdrücklich.
+
+### Beispiel für das Tablet
+
+`viewport=tablet` macht dasselbe für ein Tablet: Das Beispiel erscheint 768 px breit – wie die Auswahl „Tablet“ in der Geräteansicht. In Spalten unter 768 px, aber über 512 px lässt sich der Frame horizontal scrollen, und über dem Beispiel steht „768 · 100 % · horizontal scrollbar“. In Spalten ab 768 px erscheint das Beispiel 768 px breit ohne Scrollen. In Spalten unter 512 px und in der Geräteansicht verhält es sich wie ein Desktopbeispiel.
+
+:::example {viewport=tablet label="Karte: auf dem Tablet stehen Foto und Text nebeneinander"}
+```html
+<div class="md:hidden p-1 bg-surface-container radius-1">
+  Smartphone: das Foto über dem Text.
+</div>
+<div class="hidden md:flex gap-2 p-1 bg-surface-container radius-1">
+  <strong>Foto</strong>
+  <span>Tablet: Foto und Text nebeneinander, ab 704 px.</span>
+</div>
+```
+:::
+
+Auch dieses Beispiel erhält immer einen isolierten Frame.
 
 ### Laden
 

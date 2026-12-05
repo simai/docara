@@ -272,6 +272,16 @@ Gli attributi `on*`, `href`, `src`, `srcdoc`, `style`, `action`, `formaction`, `
 
 Gli `id` degli esempi incorporati condividono lo spazio dei nomi della pagina. Un conflitto con un altro esempio o con l’interfaccia del sito causa `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE`. Rinomina l’`id` o specifica `preview=sandbox`.
 
+### Cosa non è disponibile nel riquadro
+
+Il riquadro dell’esempio è isolato dal sito: il suo documento non ha un indirizzo proprio (un’origine opaca). Per questo, nel riquadro:
+
+- non ci sono `localStorage`, `sessionStorage`, cookie e IndexedDB: usarli non salva nulla o genera un errore;
+- `history.replaceState()` e `history.pushState()` con un indirizzo, anche solo un `#ancora`, generano un errore: l’esempio non cambia l’indirizzo della pagina;
+- i moduli generano l’evento `submit`, ma l’invio vero e proprio non va da nessuna parte: gestite l’evento nello script dell’esempio.
+
+Tenete lo stato dell’esempio in memoria, per esempio nelle variabili dello script. Dopo il ricaricamento della pagina l’esempio ricomincia da capo.
+
 ## Stati
 
 ### Verifica a diverse larghezze
@@ -340,6 +350,24 @@ Per mostrare un’intestazione, una barra di navigazione o un layout progettato 
 :::
 
 Questi esempi vengono sempre mostrati in un riquadro isolato. Indica esplicitamente quando l’esempio è progettato per il desktop.
+
+### Esempio per tablet
+
+`viewport=tablet` fa lo stesso per un tablet: l’esempio appare largo 768 px, come la scelta «Tablet» nell’anteprima per dispositivi. In una colonna più stretta di 768 px ma più larga di 512 px il riquadro scorre in orizzontale e sopra l’esempio compare «768 · 100% · scorrimento». In una colonna di 768 px o più l’esempio appare largo 768 px senza scorrimento. In una colonna più stretta di 512 px e nell’anteprima per dispositivi si comporta come un esempio desktop.
+
+:::example {viewport=tablet label="Scheda: sul tablet la foto sta accanto al testo"}
+```html
+<div class="md:hidden p-1 bg-surface-container radius-1">
+  Telefono: la foto sopra il testo.
+</div>
+<div class="hidden md:flex gap-2 p-1 bg-surface-container radius-1">
+  <strong>Foto</strong>
+  <span>Tablet: la foto accanto al testo, da 704 px.</span>
+</div>
+```
+:::
+
+Anche questo esempio riceve sempre un riquadro isolato.
 
 ### Caricamento
 

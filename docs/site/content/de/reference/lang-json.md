@@ -141,6 +141,8 @@ Fehlt ein Text in `lang.json`, verwendet Docara für Russisch den eingebauten ru
 | `examples.viewer_dialog` – Name des Fensters zum Testen der Ansichtsbreite | Responsive example preview | Responsive Vorschau des Beispiels |
 | `examples.desktop_scroll` – Beschriftung über einem horizontal scrollbar dargestellten Desktopbeispiel | 1280 · 100 % · scroll | 1280 · 100 % · horizontal scrollbar |
 | `examples.desktop_scroll_label` – Name des horizontalen Scrollbereichs im Desktopbeispiel | Example 1280 px wide, scrolls sideways | Beispiel mit 1280 Pixeln Breite, horizontal scrollbar |
+| `examples.tablet_scroll` – Beschriftung über einem horizontal scrollbar dargestellten Tabletbeispiel | 768 · 100 % · scroll | 768 · 100 % · horizontal scrollbar |
+| `examples.tablet_scroll_label` – Name des horizontalen Scrollbereichs im Tabletbeispiel | Example 768 px wide, scrolls sideways | Beispiel mit 768 Pixeln Breite, horizontal scrollbar |
 | `examples.viewport_group` – Beschriftung der Breitenauswahl | Preview width | Vorschaubreite |
 | `examples.viewport_desktop` – Option für Desktopbreite | Desktop | Desktop |
 | `examples.viewport_tablet` – Option für Tabletbreite | Tablet | Tablet |

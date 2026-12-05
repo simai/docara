@@ -107,6 +107,8 @@
     "viewer_dialog": "Responsive Vorschau des Beispiels",
     "desktop_scroll": "1280 · 100 % · horizontal scrollbar",
     "desktop_scroll_label": "Beispiel mit 1280 Pixeln Breite, horizontal scrollbar",
+    "tablet_scroll": "768 · 100 % · horizontal scrollbar",
+    "tablet_scroll_label": "Beispiel mit 768 Pixeln Breite, horizontal scrollbar",
     "viewport_group": "Vorschaubreite",
     "viewport_desktop": "Desktop",
     "viewport_tablet": "Tablet",

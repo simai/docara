@@ -144,7 +144,7 @@ Front matter — блок между двумя строками `---` в нач
 | `MARKDOWN_EXAMPLE_SOURCE_DUPLICATE` | Два блока кода одного языка. **Что сделать:** Объедините их в один. |
 | `MARKDOWN_EXAMPLE_LABEL_INVALID` | Подпись примера пустая. **Что сделать:** Напишите подпись или удалите атрибут. |
 | `MARKDOWN_EXAMPLE_PREVIEW_INVALID` | `preview` не равен `auto`, `inline` или `sandbox`. **Что сделать:** Укажите одно из трёх значений. |
-| `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED` | Указан `preview=inline`, но пример запускает скрипт или стили либо меняет свою тему (`theme_switch=true`), либо сделан для рабочего стола (`viewport=desktop`), а для этого нужна изолированная рамка. **Что сделать:** Уберите `preview=inline` или укажите `preview=sandbox`. |
+| `MARKDOWN_EXAMPLE_INLINE_NOT_ADMITTED` | Указан `preview=inline`, но пример запускает скрипт или стили либо меняет свою тему (`theme_switch=true`), либо сделан для рабочего стола или планшета (`viewport=desktop`, `viewport=tablet`), а для этого нужна изолированная рамка. **Что сделать:** Уберите `preview=inline` или укажите `preview=sandbox`. |
 | `MARKDOWN_EXAMPLE_ID_INVALID` | `id` примера из каталога `examples/` записан неверно. **Что сделать:** Укажите путь строчными буквами через `/` внутри `examples/`. |
 | `MARKDOWN_EXAMPLE_ID_BODY_CONFLICT` | У примера одновременно `id` и код внутри блока. **Что сделать:** Оставьте что-то одно. |
 | `MARKDOWN_EXAMPLE_SRC_UNSAFE` | Адрес страницы в `src` примера ведёт на другой сайт или записан неверно. **Что сделать:** Укажите путь от корня этого сайта, например `/ru/demo/`. |

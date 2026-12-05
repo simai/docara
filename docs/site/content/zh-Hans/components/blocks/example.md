@@ -272,6 +272,16 @@ SIMAI 文档站点将脚本、图片和 `manifest.json` 保存在站点的 `asse
 
 内嵌示例与整个页面共享 `id` 命名空间。若某个 `id` 与另一个示例或页面外壳中的元素重复，构建会停止并报告 `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE`。请修改 `id` 或设置 `preview=sandbox`。
 
+### 框架中不可用的功能
+
+示例框架与站点相互隔离：它的文档没有自己的地址（不透明来源）。因此在框架中：
+
+- 没有 `localStorage`、`sessionStorage`、Cookie 和 IndexedDB：使用它们不会保存任何内容，或者会报错；
+- 带地址的 `history.replaceState()` 和 `history.pushState()` 会报错，即使只有一个 `#锚点`：示例不会改变页面地址；
+- 表单会触发 `submit` 事件，但提交本身不会发送到任何地方：请在示例的脚本中处理该事件。
+
+请把示例的状态保存在内存中，例如脚本变量里。页面重新加载后，示例会从头开始。
+
 ## 状态
 
 ### 在不同设备宽度下预览
@@ -340,6 +350,24 @@ SIMAI 文档站点将脚本、图片和 `manifest.json` 保存在站点的 `asse
 :::
 
 桌面宽度示例始终在隔离框架中打开。需要手动指定此模式，Docara 不会自动识别宽屏示例。
+
+### 平板宽度示例
+
+`viewport=tablet` 对平板做同样的处理：示例以 768 px 宽显示，与设备预览中的“平板”选项相同。在窄于 768 px 但宽于 512 px 的栏中，框架可横向滚动，示例上方显示“768 · 100% · 可滚动”。在 768 px 及以上的栏中，示例以 768 px 宽显示，无需滚动。在窄于 512 px 的栏中以及在设备预览中，它的行为与桌面宽度示例相同。
+
+:::example {viewport=tablet label="卡片：在平板上照片与文字并排"}
+```html
+<div class="md:hidden p-1 bg-surface-container radius-1">
+  手机：照片在文字上方。
+</div>
+<div class="hidden md:flex gap-2 p-1 bg-surface-container radius-1">
+  <strong>照片</strong>
+  <span>平板：从 704 px 起照片与文字并排。</span>
+</div>
+```
+:::
+
+此类示例同样始终使用隔离框架。
 
 ### 加载
 

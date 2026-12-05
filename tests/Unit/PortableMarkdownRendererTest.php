@@ -2741,6 +2741,38 @@ MD);
     }
 
     #[Test]
+    public function a_tablet_example_draws_at_the_viewer_tablet_width(): void
+    {
+        $renderer = new PortableMarkdownRenderer;
+        $markdown = ":::example {viewport=tablet label=\"Card\"}\n```markdown\nText\n```\n:::\n";
+        $html = $renderer->render($markdown);
+
+        self::assertStringContainsString('data-docara-example-preview-reason="tablet_viewport"', $html);
+        self::assertSame(
+            [['id' => '', 'mode' => 'inline', 'requested_preview' => 'auto', 'resolved_preview' => 'sandbox', 'reason' => 'tablet_viewport']],
+            $renderer->examplePreviews($markdown),
+        );
+        self::assertMatchesRegularExpression('~<section [^>]* data-docara-example-tablet[ >]~', $html);
+        self::assertStringNotContainsString('data-docara-example-desktop', $html);
+        self::assertMatchesRegularExpression(
+            '~<div data-docara-example-scroll class="docara-example-scroll"><div data-docara-example-scroll-body data-docara-example-scrolling="false" class="docara-example-scroll__body"><iframe [^>]*data-docara-example-frame~',
+            $html,
+        );
+        self::assertStringContainsString('<span data-docara-example-tablet-chip hidden class="docara-example-preview__chip">768 · 100 % · scroll</span>', $html);
+
+        // The shell takes the width from the viewer's own device widths and
+        // the chip and region words from the tablet strings.
+        $shell = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/portable/declarative-shell.js');
+        self::assertStringContainsString("var fixedViewport=example.hasAttribute('data-docara-example-desktop')?'desktop':(example.hasAttribute('data-docara-example-tablet')?'tablet':'');", $shell);
+        self::assertStringContainsString("message('examples.'+fixedViewport+'_scroll_label')", $shell);
+        self::assertStringContainsString("var chipKey='examples.'+fixedViewport+'_scroll'", $shell);
+
+        $this->expectException(PortableConfigurationException::class);
+        $this->expectExceptionMessage('viewport=tablet');
+        $renderer->render(":::example {viewport=tablet preview=inline}\n```html\n<p>Text</p>\n```\n:::\n");
+    }
+
+    #[Test]
     public function a_desktop_example_gets_a_frame_that_scrolls_sideways_under_a_chip(): void
     {
         $renderer = new PortableMarkdownRenderer;
@@ -2768,8 +2800,8 @@ MD);
         // The shell scrolls the body only from a 512 column, fades the side
         // that still hides content and sets the frame back in the viewer.
         $shell = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/portable/declarative-shell.js');
-        self::assertStringContainsString('var scrolls=!viewer&&width>=512;', $shell);
-        self::assertStringContainsString("previewFrame.style.inlineSize=exampleViewportWidths.desktop+'px'", $shell);
+        self::assertStringContainsString('var fixed=!viewer&&width>=512,scrolls=fixed&&width<exampleViewportWidths[fixedViewport];', $shell);
+        self::assertStringContainsString("previewFrame.style.inlineSize=exampleViewportWidths[fixedViewport]+'px'", $shell);
         self::assertStringContainsString("desktopBody.parentElement.toggleAttribute('data-more-end',hidden>1&&left<hidden-1);", $shell);
         self::assertStringContainsString("fitPageFrame();\n      fitDesktopFrame();", $shell);
         $css = (string) file_get_contents(dirname(__DIR__, 2) . '/resources/portable/declarative-shell.css');

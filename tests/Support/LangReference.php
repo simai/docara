@@ -127,6 +127,8 @@ final class LangReference
         'examples.viewer_dialog' => 'Подпись окна проверки ширины',
         'examples.desktop_scroll' => 'Подпись над примером рабочего стола, который прокручивается вбок',
         'examples.desktop_scroll_label' => 'Имя области прокрутки примера рабочего стола',
+        'examples.tablet_scroll' => 'Подпись над примером планшета, который прокручивается вбок',
+        'examples.tablet_scroll_label' => 'Имя области прокрутки примера планшета',
         'examples.viewport_group' => 'Подпись переключателя ширины',
         'examples.viewport_desktop' => 'Вариант ширины «компьютер»',
         'examples.viewport_tablet' => 'Вариант ширины «планшет»',

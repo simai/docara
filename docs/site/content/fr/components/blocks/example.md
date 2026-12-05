@@ -274,6 +274,16 @@ Les attributs `on*`, `href`, `src`, `srcdoc`, `style`, `action`, `formaction`, `
 L’`id` d’un exemple intégré doit être unique sur toute la page. Un doublon avec un autre exemple ou un élément de l’interface interrompt la génération avec `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE`. Renommez l’`id` ou utilisez
 `preview=sandbox`.
 
+### Ce qui n’est pas disponible dans le cadre
+
+Le cadre de l’exemple est isolé du site : son document n’a pas d’adresse propre (une origine opaque). Dans le cadre :
+
+- il n’y a ni `localStorage`, ni `sessionStorage`, ni cookies, ni IndexedDB : y accéder n’enregistre rien ou provoque une erreur ;
+- `history.replaceState()` et `history.pushState()` avec une adresse, même une simple `#ancre`, provoquent une erreur : l’exemple ne change pas l’adresse de la page ;
+- les formulaires déclenchent l’événement `submit`, mais l’envoi lui-même ne va nulle part : traitez l’événement dans le script de l’exemple.
+
+Gardez l’état de l’exemple en mémoire, par exemple dans des variables du script. Après le rechargement de la page, l’exemple repart de zéro.
+
 ## États
 
 ### Tester plusieurs largeurs d’écran
@@ -343,6 +353,24 @@ Les en-têtes, les barres de menus et les mises en page sont souvent conçus pou
 :::
 
 Ce mode utilise toujours un cadre isolé. Docara ne détecte pas automatiquement les exemples prévus pour les grands écrans. Indiquez-les vous-même.
+
+### Exemple pour tablette
+
+`viewport=tablet` fait de même pour une tablette : l’exemple s’affiche sur 768 px de large, comme le choix « Tablette » de l’aperçu par appareil. Dans une colonne de moins de 768 px mais de plus de 512 px, le cadre défile horizontalement et la mention « 768 · 100 % · défilement » s’affiche au-dessus de l’exemple. Dans une colonne de 768 px ou plus, l’exemple s’affiche sur 768 px sans défilement. Dans une colonne de moins de 512 px et dans l’aperçu par appareil, il se comporte comme un exemple pour ordinateur.
+
+:::example {viewport=tablet label="Carte : sur tablette, la photo est à côté du texte"}
+```html
+<div class="md:hidden p-1 bg-surface-container radius-1">
+  Téléphone : la photo au-dessus du texte.
+</div>
+<div class="hidden md:flex gap-2 p-1 bg-surface-container radius-1">
+  <strong>Photo</strong>
+  <span>Tablette : la photo à côté du texte, dès 704 px.</span>
+</div>
+```
+:::
+
+Cet exemple reçoit lui aussi toujours un cadre isolé.
 
 ### Chargement
 

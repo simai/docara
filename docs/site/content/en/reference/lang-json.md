@@ -167,6 +167,8 @@ If a string is missing from `lang.json`, Docara takes the built-in text: Russian
 | `examples.viewer_dialog` — The label of the width check window | Responsive example preview | — |
 | `examples.desktop_scroll` — The line above a desktop example that scrolls sideways | 1280 · 100 % · scroll | — |
 | `examples.desktop_scroll_label` — The name of a desktop example's scroll area | Example 1280 px wide, scrolls sideways | — |
+| `examples.tablet_scroll` — The line above a tablet example that scrolls sideways | 768 · 100 % · scroll | — |
+| `examples.tablet_scroll_label` — The name of a tablet example's scroll area | Example 768 px wide, scrolls sideways | — |
 | `examples.viewport_group` — The label of the width switcher | Preview width | — |
 | `examples.viewport_desktop` — The "desktop" width option | Desktop | — |
 | `examples.viewport_tablet` — The "tablet" width option | Tablet | — |

@@ -101,6 +101,8 @@
         "viewer_dialog": "Адаптивный просмотр примера",
         "desktop_scroll": "1280 · 100 % · прокрутка",
         "desktop_scroll_label": "Пример шириной 1280, прокручивается вбок",
+        "tablet_scroll": "768 · 100 % · прокрутка",
+        "tablet_scroll_label": "Пример шириной 768, прокручивается вбок",
         "viewport_group": "Ширина примера",
         "viewport_desktop": "Десктоп",
         "viewport_tablet": "Планшет",

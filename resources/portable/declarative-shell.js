@@ -910,9 +910,10 @@
       panel.style.blockSize=Math.round(800*scale)+'px';
     }
     if(pageFrame&&typeof ResizeObserver==='function'){new ResizeObserver(fitPageFrame).observe(pageFrame.parentElement)}
-    /* A desktop example (viewport=desktop, owner decision C111) draws at 1280 at full scale in a column of 512 or more: the body under the frame scrolls sideways and takes focus, a fade marks a side that still hides content, and the head chip says so. A narrower column and the viewer show it at their own width. */
-    var desktopBody=example.hasAttribute('data-docara-example-desktop')&&previewFrame?previewFrame.closest('[data-docara-example-scroll-body]'):null;
-    var desktopChip=owned('[data-docara-example-desktop-chip]')[0]||null;
+    /* A desktop example (viewport=desktop, owner decision C111) draws at 1280 at full scale in a column of 512 or more: the body under the frame scrolls sideways and takes focus, a fade marks a side that still hides content, and the head chip says so. A tablet example (viewport=tablet) does the same at the viewer's tablet width, 768. A column at least that wide shows the frame at that width without scrolling; a narrower column than 512 and the viewer show it at their own width. */
+    var fixedViewport=example.hasAttribute('data-docara-example-desktop')?'desktop':(example.hasAttribute('data-docara-example-tablet')?'tablet':'');
+    var desktopBody=fixedViewport&&previewFrame?previewFrame.closest('[data-docara-example-scroll-body]'):null;
+    var desktopChip=fixedViewport?owned('[data-docara-example-'+fixedViewport+'-chip]')[0]||null:null;
     function desktopEdges(){
       if(!desktopBody)return;
       var hidden=desktopBody.scrollWidth-desktopBody.clientWidth,left=Math.abs(desktopBody.scrollLeft);
@@ -923,15 +924,15 @@
       if(!desktopBody)return;
       var viewer=isViewerOpen(),width=desktopBody.clientWidth;
       if(!width&&!viewer)return;
-      var scrolls=!viewer&&width>=512;
+      var fixed=!viewer&&width>=512,scrolls=fixed&&width<exampleViewportWidths[fixedViewport];
       if(!viewer){
-        if(scrolls){previewFrame.style.inlineSize=exampleViewportWidths.desktop+'px';previewFrame.style.maxInlineSize='none'}
+        if(fixed){previewFrame.style.inlineSize=exampleViewportWidths[fixedViewport]+'px';previewFrame.style.maxInlineSize='none'}
         else{previewFrame.style.removeProperty('inline-size');previewFrame.style.removeProperty('max-inline-size')}
       }
       desktopBody.dataset.docaraExampleScrolling=scrolls?'true':'false';
-      if(scrolls){desktopBody.tabIndex=0;desktopBody.setAttribute('role','region');desktopBody.setAttribute('aria-label',message('examples.desktop_scroll_label'))}
+      if(scrolls){desktopBody.tabIndex=0;desktopBody.setAttribute('role','region');desktopBody.setAttribute('aria-label',message('examples.'+fixedViewport+'_scroll_label'))}
       else{desktopBody.removeAttribute('tabindex');desktopBody.removeAttribute('role');desktopBody.removeAttribute('aria-label');desktopBody.scrollLeft=0}
-      if(desktopChip){var chip=message('examples.desktop_scroll');if(chip!=='examples.desktop_scroll')desktopChip.textContent=chip;desktopChip.hidden=!scrolls}
+      if(desktopChip){var chipKey='examples.'+fixedViewport+'_scroll',chip=message(chipKey);if(chip!==chipKey)desktopChip.textContent=chip;desktopChip.hidden=!scrolls}
       desktopEdges();
       requestExampleHeight(previewFrame);
     }

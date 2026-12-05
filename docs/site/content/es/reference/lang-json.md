@@ -141,6 +141,8 @@ Si falta un texto en `lang.json`, Docara emplea el valor integrado en ruso para 
 | `examples.viewer_dialog` — Nombre de la ventana de prueba del ancho | Responsive example preview | Vista adaptable del ejemplo |
 | `examples.desktop_scroll` — Etiqueta sobre el ejemplo de escritorio con desplazamiento horizontal | 1280 · 100 % · scroll | 1280 · 100 % · desplazamiento |
 | `examples.desktop_scroll_label` — Nombre del área de desplazamiento del ejemplo de escritorio | Example 1280 px wide, scrolls sideways | Ejemplo de 1280 píxeles de ancho con desplazamiento horizontal |
+| `examples.tablet_scroll` — Etiqueta sobre el ejemplo de tableta con desplazamiento horizontal | 768 · 100 % · scroll | 768 · 100 % · desplazamiento |
+| `examples.tablet_scroll_label` — Nombre del área de desplazamiento del ejemplo de tableta | Example 768 px wide, scrolls sideways | Ejemplo de 768 píxeles de ancho con desplazamiento horizontal |
 | `examples.viewport_group` — Etiqueta del selector de ancho | Preview width | Anchura del ejemplo |
 | `examples.viewport_desktop` — Opción de ancho de escritorio | Desktop | Escritorio |
 | `examples.viewport_tablet` — Opción de ancho de tableta | Tablet | Tableta |

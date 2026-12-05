@@ -107,6 +107,8 @@
     "viewer_dialog": "معاينة المثال بأحجام شاشة مختلفة",
     "desktop_scroll": "١٢٨٠ · ١٠٠٪ · تمرير أفقي",
     "desktop_scroll_label": "مثال بعرض ١٢٨٠ بكسل يمكن تمريره أفقيًا",
+    "tablet_scroll": "٧٦٨ · ١٠٠٪ · تمرير أفقي",
+    "tablet_scroll_label": "مثال بعرض ٧٦٨ بكسل يمكن تمريره أفقيًا",
     "viewport_group": "عرض المعاينة",
     "viewport_desktop": "حاسوب",
     "viewport_tablet": "جهاز لوحي",

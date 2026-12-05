@@ -106,6 +106,8 @@
     "viewer_dialog": "Aperçu adaptatif de l’exemple",
     "desktop_scroll": "1280 · 100 % · défilement",
     "desktop_scroll_label": "Exemple de 1280 pixels de large avec défilement horizontal",
+    "tablet_scroll": "768 · 100 % · défilement",
+    "tablet_scroll_label": "Exemple de 768 pixels de large avec défilement horizontal",
     "viewport_group": "Largeur de l’exemple",
     "viewport_desktop": "Ordinateur",
     "viewport_tablet": "Tablette",

@@ -107,6 +107,8 @@
     "viewer_dialog": "예제 반응형 미리보기",
     "desktop_scroll": "1280 · 100% · 가로로 스크롤",
     "desktop_scroll_label": "너비 1280픽셀의 예제. 가로로 스크롤할 수 있습니다.",
+    "tablet_scroll": "768 · 100% · 가로로 스크롤",
+    "tablet_scroll_label": "너비 768픽셀의 예제. 가로로 스크롤할 수 있습니다.",
     "viewport_group": "미리보기 너비",
     "viewport_desktop": "데스크톱",
     "viewport_tablet": "태블릿",

@@ -141,6 +141,8 @@ Docara에는 별도의 언어 팩이나 `language_pack` 필드, `languages/` 디
 | `examples.viewer_dialog` — 반응형 보기 대화 상자의 이름 | Responsive example preview | 예제 반응형 미리보기 |
 | `examples.desktop_scroll` — 데스크톱 보기에서 스크롤 | 1280 · 100 % · scroll | 1280 · 100% · 가로로 스크롤 |
 | `examples.desktop_scroll_label` — 데스크톱 스크롤 영역의 이름 | Example 1280 px wide, scrolls sideways | 너비 1280픽셀의 예제. 가로로 스크롤할 수 있습니다. |
+| `examples.tablet_scroll` — 태블릿 보기에서 스크롤 | 768 · 100 % · scroll | 768 · 100% · 가로로 스크롤 |
+| `examples.tablet_scroll_label` — 태블릿 스크롤 영역의 이름 | Example 768 px wide, scrolls sideways | 너비 768픽셀의 예제. 가로로 스크롤할 수 있습니다. |
 | `examples.viewport_group` — 미리보기 화면 크기 선택 그룹 | Preview width | 미리보기 너비 |
 | `examples.viewport_desktop` — 데스크톱 너비 선택지 | Desktop | 데스크톱 |
 | `examples.viewport_tablet` — 태블릿 너비 선택지 | Tablet | 태블릿 |

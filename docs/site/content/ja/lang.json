@@ -107,6 +107,8 @@
     "viewer_dialog": "画面幅を変えて使用例を確認",
     "desktop_scroll": "1280 · 100% · スクロール",
     "desktop_scroll_label": "幅 1280 ピクセルで横スクロールできる使用例",
+    "tablet_scroll": "768 · 100% · スクロール",
+    "tablet_scroll_label": "幅 768 ピクセルで横スクロールできる使用例",
     "viewport_group": "使用例の表示幅",
     "viewport_desktop": "デスクトップ",
     "viewport_tablet": "タブレット",

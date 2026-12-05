@@ -287,6 +287,16 @@ outro exemplo ou um elemento da estrutura do site, a compilação para com
 `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE`. Renomeie `id` ou defina
 `preview=sandbox`.
 
+### O que não está disponível no quadro
+
+O quadro do exemplo é isolado do site: o documento dele não tem endereço próprio (uma origem opaca). Por isso, dentro do quadro:
+
+- não há `localStorage`, `sessionStorage`, cookies nem IndexedDB: usá-los não salva nada ou gera um erro;
+- `history.replaceState()` e `history.pushState()` com um endereço, mesmo que seja só uma `#âncora`, geram um erro: o exemplo não muda o endereço da página;
+- os formulários disparam o evento `submit`, mas o envio em si não vai a lugar nenhum: trate o evento no script do exemplo.
+
+Guarde o estado do exemplo na memória, por exemplo em variáveis do script. Depois que a página é recarregada, o exemplo começa de novo.
+
 ## Estados
 
 ### Visualização responsiva
@@ -360,6 +370,24 @@ reduzi-lo. Em colunas com mais de 512 px, é possível rolar o quadro na horizon
 :::
 
 Esses exemplos sempre usam um quadro isolado. Ative a opção explicitamente. O Docara não detecta layouts largos de forma automática.
+
+### Exemplo para tablet
+
+`viewport=tablet` faz o mesmo para um tablet: o exemplo aparece com 768 px de largura, como a opção “Tablet” da visualização por dispositivo. Em uma coluna com menos de 768 px, mas com mais de 512 px, o quadro rola na horizontal e acima do exemplo aparece “768 · 100% · rolagem”. Em uma coluna com 768 px ou mais, o exemplo aparece com 768 px de largura, sem rolagem. Em uma coluna com menos de 512 px e na visualização por dispositivo, ele se comporta como um exemplo de desktop.
+
+:::example {viewport=tablet label="Cartão: no tablet a foto fica ao lado do texto"}
+```html
+<div class="md:hidden p-1 bg-surface-container radius-1">
+  Celular: a foto acima do texto.
+</div>
+<div class="hidden md:flex gap-2 p-1 bg-surface-container radius-1">
+  <strong>Foto</strong>
+  <span>Tablet: a foto ao lado do texto, a partir de 704 px.</span>
+</div>
+```
+:::
+
+Esse exemplo também sempre recebe um quadro isolado.
 
 ### Carregamento
 

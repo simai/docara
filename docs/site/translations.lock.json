@@ -277,6 +277,32 @@
             "target_structure_sha256": "44e194478eef1bdbd7567d0cf92c6aa09c6ff3a713a572f870a8c3e3e0263687"
         },
         {
+            "key": "examples.tablet_scroll",
+            "kind": "lang",
+            "locale": "en",
+            "review": "ai_verified",
+            "source_path": "content/ru/lang.json#/examples/tablet_scroll",
+            "source_sha256": "5563041990810a31153248eb82f162ef8bbd1128d93c06a03988bd4762aa65aa",
+            "source_structure_sha256": "44e194478eef1bdbd7567d0cf92c6aa09c6ff3a713a572f870a8c3e3e0263687",
+            "target_path": "content/en/lang.json#/examples/tablet_scroll",
+            "target_sha256": "dedfc4c54fe1ad05d15d4eb6dc9f61cc870a7808b4ae7b8dc79765a952bae121",
+            "target_structure_sha256": "44e194478eef1bdbd7567d0cf92c6aa09c6ff3a713a572f870a8c3e3e0263687",
+            "translated_at": "2026-12-05"
+        },
+        {
+            "key": "examples.tablet_scroll_label",
+            "kind": "lang",
+            "locale": "en",
+            "review": "ai_verified",
+            "source_path": "content/ru/lang.json#/examples/tablet_scroll_label",
+            "source_sha256": "0d8c094815181c2ef74df279faf9aa84e721d9441c269fba51a41917178a18c3",
+            "source_structure_sha256": "44e194478eef1bdbd7567d0cf92c6aa09c6ff3a713a572f870a8c3e3e0263687",
+            "target_path": "content/en/lang.json#/examples/tablet_scroll_label",
+            "target_sha256": "a727377430ef7f7e67f61be62e1e6d2b9089aad45ac17bf220bf93ddeb4a2688",
+            "target_structure_sha256": "44e194478eef1bdbd7567d0cf92c6aa09c6ff3a713a572f870a8c3e3e0263687",
+            "translated_at": "2026-12-05"
+        },
+        {
             "key": "examples.viewer",
             "kind": "lang",
             "locale": "en",
@@ -1509,11 +1535,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/components/blocks/example.md",
-            "source_sha256": "7bad4408e981e69233fdac843f06a8227c8bda3ebf35fc69616da1109c0f8521",
-            "source_structure_sha256": "7377ddb1d2c23b9b7cbc5cafefeb6219e566a640389bb80e9bdfef8b0195b3bf",
+            "source_sha256": "6134d75610bd10daf726ab773e01da20df316a3350934c7a793a7ad98b51713a",
+            "source_structure_sha256": "aee63f70da372cafd9f878e5b9dc97cdf1ad8de0b811044c5f6b491f23084fae",
             "target_path": "content/en/components/blocks/example.md",
-            "target_sha256": "197905f299359c121ad23b5b92f13f77a16e5eccf0fd3d0f5b1cb2eb280ae28a",
-            "target_structure_sha256": "7377ddb1d2c23b9b7cbc5cafefeb6219e566a640389bb80e9bdfef8b0195b3bf",
+            "target_sha256": "808279dc058538757e8f84a13daf70801135656732efbbf4483085296a251f09",
+            "target_structure_sha256": "aee63f70da372cafd9f878e5b9dc97cdf1ad8de0b811044c5f6b491f23084fae",
             "translated_at": "2026-12-05"
         },
         {
@@ -2448,10 +2474,10 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/content.md",
-            "source_sha256": "b4e0ceacb7f533776b00dc9d7eeee1217a403826bd084f65cc4d018613aaaa4b",
+            "source_sha256": "f7ef33281bd68db579d91a142e86d5a2391c5ee09a969dfd7d09cde3dab8ab5e",
             "source_structure_sha256": "703f8755004114fd9cb89baae9293749f4b29859201c235055a83a2f1bb3a4fa",
             "target_path": "content/en/reference/errors/content.md",
-            "target_sha256": "98fce596536b70ae811333faa1363fc2771942669957f840efde4677b494b8e4",
+            "target_sha256": "8540b8fb816a071fa255695b6aadbdfe8e016080755102c9135bacb70bb739d9",
             "target_structure_sha256": "703f8755004114fd9cb89baae9293749f4b29859201c235055a83a2f1bb3a4fa",
             "translated_at": "2026-12-05"
         },
@@ -2582,11 +2608,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/lang-json.md",
-            "source_sha256": "7987431d2ccd8269d319876feba30cfa0446d049ef07612d0a8fa7df0c0aea5e",
-            "source_structure_sha256": "3428c534c760acb59869a7d0e4f96d78abd434dc56ca4ad7492c928140d7a19d",
+            "source_sha256": "2c8dff3c54905a6c70a61a395c589290da05fb85497e3037145a0639c92dc82f",
+            "source_structure_sha256": "fdbb9e4889dd9830e82049b1b414d03707a49982ee65b100c7950f4c11b7ec4b",
             "target_path": "content/en/reference/lang-json.md",
-            "target_sha256": "aa1acf28863d4c9786abbd9797357125b2641a538b38be4d1f040e083a740616",
-            "target_structure_sha256": "3428c534c760acb59869a7d0e4f96d78abd434dc56ca4ad7492c928140d7a19d"
+            "target_sha256": "2d8af2809d7fba1be9352e9cc3e07311a8dcdbab7f489e5be8fd783713949722",
+            "target_structure_sha256": "fdbb9e4889dd9830e82049b1b414d03707a49982ee65b100c7950f4c11b7ec4b",
+            "translated_at": "2026-12-05"
         },
         {
             "key": "reference/schemas.md",

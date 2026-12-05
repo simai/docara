@@ -6,6 +6,17 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **`:::example {viewport=tablet}`.** An example made for a tablet shows
+  768 px wide, the device preview's tablet width, in a frame of its own. In a
+  column narrower than 768 px (and at least 512 px) the frame scrolls
+  sideways under a "768 · 100 % · scroll" line; in a wider column it shows
+  768 wide without scrolling. The new interface strings
+  `examples.tablet_scroll` and `examples.tablet_scroll_label` come in all
+  eleven languages. A desktop example no longer shows its scroll line in a
+  column that already fits its 1280 px.
+
 ### Fixed
 
 - **Live examples.**

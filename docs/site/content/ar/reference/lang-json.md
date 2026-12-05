@@ -141,6 +141,8 @@ php vendor/bin/docara verify-static build_production
 | `examples.viewer_dialog` — اسم نافذة المعاينة بأحجام مختلفة | Responsive example preview | معاينة المثال بأحجام شاشة مختلفة |
 | `examples.desktop_scroll` — تسمية فوق مثال سطح المكتب القابل للتمرير أفقيًا | 1280 · 100 % · scroll | ١٢٨٠ · ١٠٠٪ · تمرير أفقي |
 | `examples.desktop_scroll_label` — الاسم المتاح لمنطقة التمرير في مثال سطح المكتب | Example 1280 px wide, scrolls sideways | مثال بعرض ١٢٨٠ بكسل يمكن تمريره أفقيًا |
+| `examples.tablet_scroll` — تسمية فوق مثال الجهاز اللوحي القابل للتمرير أفقيًا | 768 · 100 % · scroll | ٧٦٨ · ١٠٠٪ · تمرير أفقي |
+| `examples.tablet_scroll_label` — الاسم المتاح لمنطقة التمرير في مثال الجهاز اللوحي | Example 768 px wide, scrolls sideways | مثال بعرض ٧٦٨ بكسل يمكن تمريره أفقيًا |
 | `examples.viewport_group` — تسمية أداة تحديد عرض المعاينة | Preview width | عرض المعاينة |
 | `examples.viewport_desktop` — خيار عرض سطح المكتب | Desktop | حاسوب |
 | `examples.viewport_tablet` — خيار عرض الجهاز اللوحي | Tablet | جهاز لوحي |

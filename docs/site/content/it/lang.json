@@ -107,6 +107,8 @@
     "viewer_dialog": "Anteprima dell’esempio a diverse larghezze",
     "desktop_scroll": "1280 · 100% · scorrimento",
     "desktop_scroll_label": "Esempio largo 1280 pixel con scorrimento orizzontale",
+    "tablet_scroll": "768 · 100% · scorrimento",
+    "tablet_scroll_label": "Esempio largo 768 pixel con scorrimento orizzontale",
     "viewport_group": "Larghezza dell’anteprima",
     "viewport_desktop": "Computer",
     "viewport_tablet": "Tablet",

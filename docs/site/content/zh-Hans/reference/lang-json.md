@@ -141,6 +141,8 @@ Docara 没有独立的语言包、`language_pack` 字段或 `languages/` 目录�
 | `examples.viewer_dialog` — 响应式预览对话框的名称 | Responsive example preview | 示例响应式预览 |
 | `examples.desktop_scroll` — 桌面预览可横向滚动时的提示 | 1280 · 100 % · scroll | 1280 · 100% · 可滚动 |
 | `examples.desktop_scroll_label` — 桌面预览横向滚动区域的无障碍名称 | Example 1280 px wide, scrolls sideways | 宽度为 1280 的示例，可横向滚动 |
+| `examples.tablet_scroll` — 平板预览可横向滚动时的提示 | 768 · 100 % · scroll | 768 · 100% · 可滚动 |
+| `examples.tablet_scroll_label` — 平板预览横向滚动区域的无障碍名称 | Example 768 px wide, scrolls sideways | 宽度为 768 的示例，可横向滚动 |
 | `examples.viewport_group` — 预览窗口尺寸选择区域的名称 | Preview width | 示例宽度 |
 | `examples.viewport_desktop` — 桌面预览选项 | Desktop | 桌面设备 |
 | `examples.viewport_tablet` — 平板电脑预览选项 | Tablet | 平板电脑 |

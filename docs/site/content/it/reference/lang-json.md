@@ -141,6 +141,8 @@ Quando manca una stringa in `lang.json`, Docara usa il testo integrato: russo pe
 | `examples.viewer_dialog` — Etichetta della finestra di verifica della larghezza | Responsive example preview | Anteprima dell’esempio a diverse larghezze |
 | `examples.desktop_scroll` — Testo sopra un esempio desktop con scorrimento orizzontale | 1280 · 100 % · scroll | 1280 · 100% · scorrimento |
 | `examples.desktop_scroll_label` — Nome dell’area di scorrimento di un esempio desktop | Example 1280 px wide, scrolls sideways | Esempio largo 1280 pixel con scorrimento orizzontale |
+| `examples.tablet_scroll` — Testo sopra un esempio tablet con scorrimento orizzontale | 768 · 100 % · scroll | 768 · 100% · scorrimento |
+| `examples.tablet_scroll_label` — Nome dell’area di scorrimento di un esempio tablet | Example 768 px wide, scrolls sideways | Esempio largo 768 pixel con scorrimento orizzontale |
 | `examples.viewport_group` — Etichetta del selettore di larghezza | Preview width | Larghezza dell’anteprima |
 | `examples.viewport_desktop` — Opzione di larghezza desktop | Desktop | Computer |
 | `examples.viewport_tablet` — Opzione di larghezza tablet | Tablet | Tablet |

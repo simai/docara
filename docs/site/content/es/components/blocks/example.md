@@ -287,6 +287,16 @@ otro ejemplo o un elemento de la estructura del sitio, la compilación se detien
 `MARKDOWN_EXAMPLE_INLINE_ID_DUPLICATE`. Cambia el nombre de `id` o establece
 `preview=sandbox`.
 
+### Qué no está disponible en el marco
+
+El marco del ejemplo está aislado del sitio: su documento no tiene dirección propia (un origen opaco). Por eso, dentro del marco:
+
+- no hay `localStorage`, `sessionStorage`, cookies ni IndexedDB: usarlos no guarda nada o produce un error;
+- `history.replaceState()` y `history.pushState()` con una dirección, aunque sea solo un `#ancla`, producen un error: el ejemplo no cambia la dirección de la página;
+- los formularios lanzan el evento `submit`, pero el envío en sí no va a ninguna parte: gestione el evento en el script del ejemplo.
+
+Guarde el estado del ejemplo en memoria, por ejemplo en variables del script. Al recargar la página, el ejemplo empieza de nuevo.
+
 ## Estados
 
 ### Vista adaptable
@@ -360,6 +370,24 @@ reducirlo. En una columna de más de 512 px, el marco se desplaza horizontalment
 :::
 
 Estos ejemplos siempre usan un marco aislado. Activa la opción expresamente: Docara no detecta automáticamente los diseños anchos.
+
+### Ejemplo para tableta
+
+`viewport=tablet` hace lo mismo para una tableta: el ejemplo se muestra con 768 px de ancho, como la opción «Tableta» de la vista por dispositivos. En una columna de menos de 768 px pero de más de 512 px, el marco se desplaza en horizontal y sobre el ejemplo aparece «768 · 100 % · desplazamiento». En una columna de 768 px o más, el ejemplo se muestra con 768 px de ancho sin desplazamiento. En una columna de menos de 512 px y en la vista por dispositivos se comporta como un ejemplo de escritorio.
+
+:::example {viewport=tablet label="Tarjeta: en la tableta la foto queda junto al texto"}
+```html
+<div class="md:hidden p-1 bg-surface-container radius-1">
+  Teléfono: la foto encima del texto.
+</div>
+<div class="hidden md:flex gap-2 p-1 bg-surface-container radius-1">
+  <strong>Foto</strong>
+  <span>Tableta: la foto junto al texto, desde 704 px.</span>
+</div>
+```
+:::
+
+Este ejemplo también recibe siempre un marco aislado.
 
 ### Carga
 

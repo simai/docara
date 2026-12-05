@@ -865,7 +865,9 @@ final class PortableMarkdownRenderer
         // viewport=desktop (owner decision C111) marks an example made for a
         // desktop screen, such as a site header: it draws at 1280 in a frame
         // of its own and scrolls sideways in the column.
-        $desktop = $this->catalogueChoice(trim($attributes['viewport'] ?? 'column'), 'example', 'viewport') === 'desktop';
+        // viewport=tablet does the same at the responsive viewer's tablet
+        // width, 768.
+        $viewport = $this->catalogueChoice(trim($attributes['viewport'] ?? 'column'), 'example', 'viewport');
         $log = $this->exampleLog($attributes);
         // theme_switch=true gives the example a theme of its own: its frame
         // starts in the page's theme and its own switch changes only itself.
@@ -909,7 +911,7 @@ final class PortableMarkdownRenderer
             );
         }
 
-        $previewDecision = $this->examplePreviewPolicy->resolve($sources, $exampleId !== '', $requestedPreview, $ownTheme, $desktop);
+        $previewDecision = $this->examplePreviewPolicy->resolve($sources, $exampleId !== '', $requestedPreview, $ownTheme, $viewport);
         $renderId = $this->pageUniqueExampleId(
             'markdown-example-' . substr(hash('sha256', $exampleId !== '' ? $exampleId : $markdown), 0, 12),
             $sourceFile,
@@ -1015,7 +1017,7 @@ final class PortableMarkdownRenderer
             responsive: $responsive,
             wide: $wide,
             log: $log,
-            desktop: $desktop,
+            viewport: $viewport,
         );
     }
 
@@ -1149,7 +1151,7 @@ final class PortableMarkdownRenderer
                 $exampleId !== '',
                 trim($attributes['preview'] ?? 'auto'),
                 $ownTheme,
-                $this->catalogueChoice(trim($attributes['viewport'] ?? 'column'), 'example', 'viewport') === 'desktop',
+                $this->catalogueChoice(trim($attributes['viewport'] ?? 'column'), 'example', 'viewport'),
             );
             $previews[] = [
                 'id' => $exampleId,

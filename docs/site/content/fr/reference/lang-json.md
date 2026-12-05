@@ -141,6 +141,8 @@ Lorsqu’une chaîne manque dans `lang.json`, Docara utilise son texte intégré
 | `examples.viewer_dialog` — Nom de la fenêtre de l’aperçu adaptatif | Responsive example preview | Aperçu adaptatif de l’exemple |
 | `examples.desktop_scroll` — Indication au-dessus de l’aperçu pour ordinateur à défilement horizontal | 1280 · 100 % · scroll | 1280 · 100 % · défilement |
 | `examples.desktop_scroll_label` — Nom de la zone de défilement de cet aperçu | Example 1280 px wide, scrolls sideways | Exemple de 1280 pixels de large avec défilement horizontal |
+| `examples.tablet_scroll` — Indication au-dessus de l’aperçu pour tablette à défilement horizontal | 768 · 100 % · scroll | 768 · 100 % · défilement |
+| `examples.tablet_scroll_label` — Nom de la zone de défilement de cet aperçu pour tablette | Example 768 px wide, scrolls sideways | Exemple de 768 pixels de large avec défilement horizontal |
 | `examples.viewport_group` — Nom du sélecteur de largeur | Preview width | Largeur de l’exemple |
 | `examples.viewport_desktop` — Largeur pour ordinateur | Desktop | Ordinateur |
 | `examples.viewport_tablet` — Largeur pour tablette | Tablet | Tablette |

@@ -141,6 +141,8 @@ Quando falta um texto em `lang.json`, o Docara usa o texto integrado em russo pa
 | `examples.viewer_dialog` — Nome da janela de teste de largura | Responsive example preview | Visualização responsiva do exemplo |
 | `examples.desktop_scroll` — Rótulo acima do exemplo de desktop com rolagem horizontal | 1280 · 100 % · scroll | 1280 · 100% · rolagem |
 | `examples.desktop_scroll_label` — Nome da área de rolagem do exemplo de desktop | Example 1280 px wide, scrolls sideways | Exemplo com 1280 pixels de largura e rolagem horizontal |
+| `examples.tablet_scroll` — Rótulo acima do exemplo de tablet com rolagem horizontal | 768 · 100 % · scroll | 768 · 100% · rolagem |
+| `examples.tablet_scroll_label` — Nome da área de rolagem do exemplo de tablet | Example 768 px wide, scrolls sideways | Exemplo com 768 pixels de largura e rolagem horizontal |
 | `examples.viewport_group` — Rótulo do seletor de largura | Preview width | Largura do exemplo |
 | `examples.viewport_desktop` — Opção de largura para desktop | Desktop | Computador |
 | `examples.viewport_tablet` — Opção de largura para tablet | Tablet | Tablet |

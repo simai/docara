@@ -44,7 +44,7 @@ final class PortableExampleRenderer
         bool $responsive = false,
         bool $wide = false,
         ?ExampleLog $log = null,
-        bool $desktop = false,
+        string $viewport = 'column',
     ): string {
         $safeId = preg_replace('/[^a-z0-9_-]+/i', '-', $id) ?: 'example';
         $previewTabId = $safeId . '-tab-example';
@@ -53,8 +53,10 @@ final class PortableExampleRenderer
         // scale: in a column of 512 or more the shell sets that width and the
         // body under the frame scrolls sideways, with a fade on a side that
         // still hides content. The chip's words come from
-        // examples.desktop_scroll in the page's language.
-        if ($desktop) {
+        // examples.desktop_scroll in the page's language. A tablet example
+        // (viewport=tablet) does the same at 768, with examples.tablet_scroll.
+        $fixedWidth = in_array($viewport, ['desktop', 'tablet'], true) ? $viewport : null;
+        if ($fixedWidth !== null) {
             $preview = '<div data-docara-example-scroll class="docara-example-scroll">'
                 . '<div data-docara-example-scroll-body data-docara-example-scrolling="false" class="docara-example-scroll__body">'
                 . $preview . '</div></div>';
@@ -110,7 +112,7 @@ final class PortableExampleRenderer
             . '" data-docara-example-fullscreen="' . ($fullscreen ? 'true' : 'false')
             . '" data-docara-example-wrap="' . ($wrap ? 'true' : 'false')
             . '" data-docara-outline-exclude data-source-active="false"'
-            . ($desktop ? ' data-docara-example-desktop' : '')
+            . ($fixedWidth === null ? '' : ' data-docara-example-' . $fixedWidth)
             // A wide example takes the page's full width like a full-width
             // surface; the shell's data-docara-width rule does the breakout.
             // With a caption the figure around the frame does the breakout.
@@ -131,7 +133,7 @@ final class PortableExampleRenderer
             . ($caption === null ? 'aria-label="' . $this->escape($exampleLabel) . '"' : 'aria-labelledby="' . $captionId . '"')
             . ' class="sf-tabs-top docara-example-preview__tabs flex">' . implode('', $tabs) . '</nav>'
             . '<div class="docara-example-preview__actions">'
-            . ($desktop ? '<span data-docara-example-desktop-chip hidden class="docara-example-preview__chip">' . $this->escape($this->copy['examples.desktop_scroll']) . '</span>' : '')
+            . ($fixedWidth === null ? '' : '<span data-docara-example-' . $fixedWidth . '-chip hidden class="docara-example-preview__chip">' . $this->escape($this->copy['examples.' . $fixedWidth . '_scroll']) . '</span>')
             // The width switcher is one choice of three, so it is a Framework
             // sf-segmented with icon-only items (owner decision C211), not
             // three pressed toggles: the selected width takes the plate and

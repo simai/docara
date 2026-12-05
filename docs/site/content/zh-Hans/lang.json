@@ -106,6 +106,8 @@
     "viewer_dialog": "示例响应式预览",
     "desktop_scroll": "1280 · 100% · 可滚动",
     "desktop_scroll_label": "宽度为 1280 的示例，可横向滚动",
+    "tablet_scroll": "768 · 100% · 可滚动",
+    "tablet_scroll_label": "宽度为 768 的示例，可横向滚动",
     "viewport_group": "示例宽度",
     "viewport_desktop": "桌面设备",
     "viewport_tablet": "平板电脑",

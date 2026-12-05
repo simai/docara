@@ -106,6 +106,8 @@
     "viewer_dialog": "Vista adaptable del ejemplo",
     "desktop_scroll": "1280 · 100 % · desplazamiento",
     "desktop_scroll_label": "Ejemplo de 1280 píxeles de ancho con desplazamiento horizontal",
+    "tablet_scroll": "768 · 100 % · desplazamiento",
+    "tablet_scroll_label": "Ejemplo de 768 píxeles de ancho con desplazamiento horizontal",
     "viewport_group": "Anchura del ejemplo",
     "viewport_desktop": "Escritorio",
     "viewport_tablet": "Tableta",

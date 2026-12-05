@@ -499,6 +499,29 @@ device's width.
 Such an example always gets an isolated frame. Docara does not detect wide
 examples on its own: mark them yourself.
 
+### Tablet example
+
+`viewport=tablet` does the same for a tablet: the example shows 768 px wide,
+like the Tablet choice in the device preview. In a column narrower than
+768 px but wider than 512 px, the frame scrolls sideways and the line above
+the example reads "768 · 100 % · scroll". In a column of 768 px or more, the
+example shows 768 wide without scrolling. In a column narrower than 512 px
+and in the device preview it behaves like a desktop example.
+
+:::example {viewport=tablet label="Card: on a tablet the photo sits beside the text"}
+```html
+<div class="md:hidden p-1 bg-surface-container radius-1">
+  Phone: the photo above the text.
+</div>
+<div class="hidden md:flex gap-2 p-1 bg-surface-container radius-1">
+  <strong>Photo</strong>
+  <span>Tablet: the photo beside the text, from 704 px.</span>
+</div>
+```
+:::
+
+Such an example always gets an isolated frame too.
+
 ### Loading
 
 An isolated frame loads when it comes close to the screen (within 600 px),
@@ -535,7 +558,7 @@ surrounding documentation.
 | `wrap` | `true`, `false` | — | The button for wrapping long lines in the source code. |
 | `sources` | `true`, `false` | `true` | The source code tabs; `false` shows only the result. |
 | `layout` | `column`, `wide` | `column` | The example's width: `column` follows the text column, `wide` spans the window edge to edge on a landing page. |
-| `viewport` | `column`, `desktop` | `column` | The screen the example is made for: `column` is the text column, `desktop` a 1280-wide desktop. Such an example keeps its width and scrolls sideways; in a column narrower than 512 it takes the column's width. |
+| `viewport` | `column`, `tablet`, `desktop` | `column` | The screen the example is made for: `column` is the text column, `tablet` a 768-wide tablet, `desktop` a 1280-wide desktop. Such an example keeps its width and scrolls sideways; in a column narrower than 512 it takes the column's width. |
 | `height` | integer | — | The example frame's height in pixels (32 to 4000) while the example loads, so the page does not jump on a first visit. Once the example has drawn, the frame takes its real height, and the site remembers it for the reader's next visits. Applies to examples in their own frame. |
 | `log` | string | — | The example log: event names separated by spaces that are recorded from the example's root, for example `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | The "Console" tab in the log: the example's `console.log`, `info`, `warn` and `error`. Turns the log on even without `log`. |

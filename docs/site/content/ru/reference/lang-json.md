@@ -164,6 +164,8 @@ Docara нет.
 | `examples.viewer_dialog` — Подпись окна проверки ширины | Responsive example preview | Адаптивный просмотр примера |
 | `examples.desktop_scroll` — Подпись над примером рабочего стола, который прокручивается вбок | 1280 · 100 % · scroll | 1280 · 100 % · прокрутка |
 | `examples.desktop_scroll_label` — Имя области прокрутки примера рабочего стола | Example 1280 px wide, scrolls sideways | Пример шириной 1280, прокручивается вбок |
+| `examples.tablet_scroll` — Подпись над примером планшета, который прокручивается вбок | 768 · 100 % · scroll | 768 · 100 % · прокрутка |
+| `examples.tablet_scroll_label` — Имя области прокрутки примера планшета | Example 768 px wide, scrolls sideways | Пример шириной 768, прокручивается вбок |
 | `examples.viewport_group` — Подпись переключателя ширины | Preview width | Ширина примера |
 | `examples.viewport_desktop` — Вариант ширины «компьютер» | Desktop | Десктоп |
 | `examples.viewport_tablet` — Вариант ширины «планшет» | Tablet | Планшет |

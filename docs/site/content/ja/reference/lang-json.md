@@ -141,6 +141,8 @@ Docara が認識する文字列の一覧です。表のキーは `lang.json` で
 | `examples.viewer_dialog` — 画面幅のプレビュー画面の名前 | Responsive example preview | 画面幅を変えて使用例を確認 |
 | `examples.desktop_scroll` — 横スクロールするデスクトップ用の例の上に表示するラベル | 1280 · 100 % · scroll | 1280 · 100% · スクロール |
 | `examples.desktop_scroll_label` — デスクトップ用の例のスクロール領域の名前 | Example 1280 px wide, scrolls sideways | 幅 1280 ピクセルで横スクロールできる使用例 |
+| `examples.tablet_scroll` — 横スクロールするタブレット用の例の上に表示するラベル | 768 · 100 % · scroll | 768 · 100% · スクロール |
+| `examples.tablet_scroll_label` — タブレット用の例のスクロール領域の名前 | Example 768 px wide, scrolls sideways | 幅 768 ピクセルで横スクロールできる使用例 |
 | `examples.viewport_group` — 画面幅切り替えのラベル | Preview width | 使用例の表示幅 |
 | `examples.viewport_desktop` — デスクトップ幅の選択肢 | Desktop | デスクトップ |
 | `examples.viewport_tablet` — タブレット幅の選択肢 | Tablet | タブレット |

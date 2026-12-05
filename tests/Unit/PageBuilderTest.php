@@ -108,6 +108,7 @@ final class PageBuilderTest extends TestCase
             $root,
             FrameworkComponentRuntime::fromLock($plan->frameworkLock),
             3,
+            locale: 'ru',
         );
 
         self::assertNotNull($result->document);
@@ -128,7 +129,7 @@ final class PageBuilderTest extends TestCase
                 ]))->types(),
         );
         self::assertSame(
-            '963a0a7ade4e39c8f398a305e619565c3a72a928bf6927f520f8287bf93ad215',
+            '058f4153fcfa56ba29935cb9ad34ba6f413124587ca481a36c6b2be687ef270a',
             hash('sha256', $result->contentHtml),
         );
         foreach ($result->componentArtifacts as $artifact) {

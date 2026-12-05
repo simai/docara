@@ -36,6 +36,12 @@ All notable changes to Docara are recorded here. The format follows
   - The interactive example page explains what the frame cannot use: no
     `localStorage`, cookies or IndexedDB, no `history.replaceState()` with an
     address; an example keeps its state in memory.
+- **A badge's value is announced with its label to screen readers.** The
+  value of `:badge[name]{value=…}` opens with the Framework's hidden
+  `.sf-badge-value-label` word in the page language («значение», "value"), so
+  a screen reader says "Docara, value 3.23" instead of running name and value
+  together. The word comes from the bundled Framework language files; a
+  language without one uses English.
 
 ## [3.23.0] - 2026-12-05
 

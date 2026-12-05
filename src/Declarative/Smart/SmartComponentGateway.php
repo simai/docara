@@ -52,6 +52,12 @@ final readonly class SmartComponentGateway
         ]));
     }
 
+    /** The same gateway, rendering content components for a page in this language. */
+    public function withContentLocale(string $locale): self
+    {
+        return new self($this->smarts, $this->resolvers, $this->content->withLocale($locale));
+    }
+
     public function resolve(SmartCallNode $call): ResolvedSmartPlan
     {
         return $this->resolveAt($call, null, 0, []);

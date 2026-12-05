@@ -10,7 +10,19 @@ use Simai\Docara\Portable\PortableConfigurationException;
 
 final readonly class ContentComponentRenderer
 {
-    public function __construct(private ContentComponentRegistry $registry = new ContentComponentRegistry) {}
+    /**
+     * @param  string  $locale  the page language; a template reads it as
+     *                          `$locale` for words a reader hears, not sees
+     */
+    public function __construct(
+        private ContentComponentRegistry $registry = new ContentComponentRegistry,
+        private string $locale = 'en',
+    ) {}
+
+    public function withLocale(string $locale): self
+    {
+        return new self($this->registry, $locale);
+    }
 
     public function render(ComponentNode $node): RenderArtifact
     {
@@ -229,6 +241,7 @@ final readonly class ContentComponentRenderer
         string $title = '',
         string $content = '',
     ): string {
+        $locale = $this->locale;
         ob_start();
         try {
             require $path;

@@ -1254,14 +1254,25 @@ MD);
             . '<span class="sf-badge-text-container flex items-center justify-center"><span class="sf-badge-text">@simai-studio/view</span></span>';
 
         // sf-badge's class form (decisions C317-C319): the divider and the
-        // value follow the name inside the one badge.
+        // value follow the name inside the one badge, and the value opens with
+        // the hidden word a screen reader says before it (English by default).
         self::assertStringContainsString(
-            $open . '<span class="sf-badge-divider" aria-hidden="true"></span><span class="sf-badge-value">1.19.1</span></span>',
+            $open . '<span class="sf-badge-divider" aria-hidden="true"></span>'
+                . '<span class="sf-badge-value"><span class="sf-badge-value-label">, value </span>1.19.1</span></span>',
             $renderer->render(":badge[@simai-studio/view]{value=1.19.1 variant=outline scheme=neutral size=1}\n"),
         );
+        // The word is the Framework's, in the page language; a language the
+        // Framework has no file for falls back to English.
+        foreach (['ru' => 'значение', 'de' => 'Wert', 'pt-BR' => 'valor', 'zh-Hans' => '值', 'en' => 'value', 'nl' => 'value'] as $locale => $word) {
+            self::assertStringContainsString(
+                '<span class="sf-badge-value"><span class="sf-badge-value-label">, ' . $word . ' </span>3.23</span>',
+                $renderer->withUiCopy([], $locale)->render(":badge[Docara]{value=3.23}\n"),
+                $locale,
+            );
+        }
         // The value is text: its characters are escaped, not read as markup.
         self::assertStringContainsString(
-            '<span class="sf-badge-value">1 &lt; 2 &amp; &quot;x&quot;</span>',
+            '<span class="sf-badge-value-label">, value </span>1 &lt; 2 &amp; &quot;x&quot;</span>',
             $renderer->render(":badge[Name]{value=\"1 < 2 & \\\"x\\\"\"}\n"),
         );
 

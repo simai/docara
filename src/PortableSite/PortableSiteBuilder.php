@@ -458,6 +458,7 @@ final readonly class PortableSiteBuilder
                     (int) data_get($plan->configuration, 'reading.toc_depth', 3),
                     $compositionRecipe,
                     $pageCopy,
+                    $pageLocale,
                 );
             } catch (\Throwable $exception) {
                 throw new PortableConfigurationException(

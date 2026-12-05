@@ -137,12 +137,20 @@ final class PortableMarkdownRenderer
         $this->codeLines = new CodeLinePresenter;
     }
 
-    /** @param  array<string, string>  $uiCopy */
-    public function withUiCopy(array $uiCopy): self
+    /**
+     * @param  array<string, string>  $uiCopy
+     * @param  string|null  $locale  the page language, for the words content
+     *                               components say to screen readers
+     */
+    public function withUiCopy(array $uiCopy, ?string $locale = null): self
     {
         $renderer = clone $this;
         $renderer->uiCopy = $uiCopy + $this->uiCopy;
         $renderer->examples = new PortableExampleRenderer($renderer->uiCopy);
+        if ($locale !== null) {
+            $renderer->components = $this->components->withContentLocale($locale);
+            $renderer->inlineComponents = new InlineComponentRenderer(components: $renderer->components);
+        }
 
         return $renderer;
     }

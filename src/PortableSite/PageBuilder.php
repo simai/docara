@@ -42,13 +42,14 @@ final readonly class PageBuilder
         int $tocDepth,
         ?array $compositionRecipe = null,
         array $uiCopy = [],
+        ?string $locale = null,
     ): PageBuilderResult {
         $document = $this->compiler->compile(
             $compositionRecipe === null ? $plan->markdown : self::RECIPE_PAGE_MARKDOWN,
             $plan->page,
         );
         $renderers = $this->renderers ?? DocumentRendererRegistry::bundled(
-            $this->markdown->withUiCopy($uiCopy),
+            $this->markdown->withUiCopy($uiCopy, $locale),
             $this->smartRenderer,
         );
         $rendered = $renderers->render(

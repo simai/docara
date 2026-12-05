@@ -171,42 +171,17 @@ final readonly class PortableLocaleRoutePublisher
         if ($policy?->value !== LocaleMissingPagePolicy::REDIRECT) {
             return [];
         }
-        $byKey = [];
-        foreach ($this->translatablePages($pages) as $page) {
-            $byKey[(string) $page['translation_key']][(string) $page['locale']] = $page;
-        }
-        ksort($byKey, SORT_STRING);
-        $reserved = array_fill_keys($reservedOutputs, true);
         $records = [];
-        foreach ($byKey as $owners) {
-            foreach ($locales->all() as $tag => $locale) {
-                if (isset($owners[$tag])) {
-                    continue;
-                }
-                $target = null;
-                foreach ($locales->fallbackChain($tag) as $fallback) {
-                    if (isset($owners[$fallback->tag->value()])) {
-                        $target = $owners[$fallback->tag->value()];
-                        break;
-                    }
-                }
-                if ($target === null) {
-                    continue;
-                }
-                $relative = $this->relativeOutput($locales, (string) $target['locale'], (string) $target['output']);
-                $output = $urls->output($tag, $relative);
-                if (isset($pageOutputs[$output]) || isset($reserved[$output])) {
-                    continue;
-                }
-                $records[] = [[
-                    'kind' => 'missing_translation',
-                    'from' => substr($output, 0, -strlen('/index.html')),
-                    'to' => (string) $target['locale'],
-                    'url' => $urls->deploymentBase() . substr($output, 0, -strlen('index.html')),
-                    'target_url' => (string) $target['url'],
-                    'output' => $output,
-                ], $tag];
-            }
+        foreach ($this->missingTranslations($pages, $locales, $urls, [...array_keys($pageOutputs), ...$reservedOutputs]) as $missing) {
+            $target = $missing['source'];
+            $records[] = [[
+                'kind' => 'missing_translation',
+                'from' => substr($missing['output'], 0, -strlen('/index.html')),
+                'to' => (string) $target['locale'],
+                'url' => $missing['url'],
+                'target_url' => (string) $target['url'],
+                'output' => $missing['output'],
+            ], $missing['locale']];
         }
 
         return $records;
@@ -264,6 +239,66 @@ final readonly class PortableLocaleRoutePublisher
      * @param  list<array<string, mixed>>  $pages
      * @return list<array<string, mixed>>
      */
+    /**
+     * Every address a published locale lacks: for each page of the build,
+     * each locale without it and the first page of its fallback chain that
+     * has it. Used by locales.missing_page_policy redirect and source.
+     *
+     * @param  list<array<string, mixed>>  $pages
+     * @param  list<string>  $takenOutputs  outputs already written by a page or another publisher
+     * @param  bool  $authoredOnly  only pages written in their own language may stand in
+     * @return list<array{locale:string,source:array<string,mixed>,output:string,relative_output:string,url:string}>
+     */
+    public function missingTranslations(
+        array $pages,
+        LocaleRegistry $locales,
+        LocaleUrlProjector $urls,
+        array $takenOutputs = [],
+        bool $authoredOnly = false,
+    ): array {
+        $byKey = [];
+        foreach ($this->translatablePages($pages) as $page) {
+            if ($authoredOnly && ($page['translation_fallback'] ?? null) !== null) {
+                continue;
+            }
+            $byKey[(string) $page['translation_key']][(string) $page['locale']] = $page;
+        }
+        ksort($byKey, SORT_STRING);
+        $taken = array_fill_keys($takenOutputs, true);
+        $missing = [];
+        foreach ($byKey as $owners) {
+            foreach ($locales->all() as $tag => $locale) {
+                if (isset($owners[$tag])) {
+                    continue;
+                }
+                $target = null;
+                foreach ($locales->fallbackChain($tag) as $fallback) {
+                    if (isset($owners[$fallback->tag->value()])) {
+                        $target = $owners[$fallback->tag->value()];
+                        break;
+                    }
+                }
+                if ($target === null) {
+                    continue;
+                }
+                $relative = $this->relativeOutput($locales, (string) $target['locale'], (string) $target['output']);
+                $output = $urls->output($tag, $relative);
+                if (isset($taken[$output])) {
+                    continue;
+                }
+                $missing[] = [
+                    'locale' => $tag,
+                    'source' => $target,
+                    'output' => $output,
+                    'relative_output' => $relative,
+                    'url' => $urls->deploymentBase() . substr($output, 0, -strlen('index.html')),
+                ];
+            }
+        }
+
+        return $missing;
+    }
+
     private function translatablePages(array $pages): array
     {
         return array_values(array_filter(

@@ -351,7 +351,8 @@ With `missing_page_policy: "skip"`, if `content/ar/guide/install.md` is
 missing, the Arabic installation page is not created and the switcher does
 not lead to a made-up URL. For strict symmetry choose `"error"`: the build
 stops with the exact expected path. Do not copy the Russian Markdown as a
-hidden fallback. If an interface label really comes from `fallbacks`, the
+hidden fallback: when the address is needed before the translation, choose
+`"redirect"` or `"source"` (see below). If an interface label really comes from `fallbacks`, the
 translation report shows the fallback locale separately and still counts the
 own translation as missing.
 
@@ -394,6 +395,21 @@ sees text in another language under the address of their own language.
   and when there is no English page either, to `/ru/guide/install/`. When the
   page exists in no language, there is no address and the server answers with
   the 404 page.
+- `missing_page_policy: "source"`: the address of a missing page does not
+  redirect; it shows, in place, the same page from the first language of the
+  chain that has it (the same choice as `"redirect"`). The menu, header and
+  interface stay in the language of the address (`<html lang="it">`), the
+  article text is marked with the language of the original
+  (`<article lang="en">`), and a notice in the language of the address with a
+  link to the original comes first: the `language.fallback_notice` string from
+  `lang.json`, the same one as in [publish-current mode](#strict-publish-current-mode).
+  The page gets `<meta name="robots" content="noindex">` and
+  `<link rel="canonical">` to the original and is left out of `sitemap.xml`,
+  `hreflang` and the site search. The files and images of the source language
+  are published under the prefix of the address's language so that the
+  article's relative links work. In the build receipt
+  `resolved-page-plans.json` such a page has `translation_fallback` with the
+  status `missing`, the source locale and the path of the source file.
 - Addresses of a language that is not published yet lead to the default
   language: in the example `/de/guide/install/` leads to `/ru/guide/install/`.
 
@@ -490,8 +506,10 @@ rules cannot be mixed in one configuration.
 `"error"` value requires the same set of addresses in all locales and stops
 the build with `LOCALE_PAGE_MISSING` and the expected file path. The
 `"redirect"` value sends the address of a missing page to a fallback
-language (see [above](#authoring-language-language-state-and-redirects)). No
-mode copies page text from another locale.
+language, and `"source"` shows the fallback language's page at that address
+with a notice, `noindex` and a canonical link to the original (see
+[above](#authoring-language-language-state-and-redirects)). The other modes
+take no page text from another locale.
 
 ### Interface labels and fallback
 

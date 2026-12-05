@@ -97,13 +97,16 @@ final class PortableConfigurationLoader
      * the configuration a Markdown file at $page would inherit, with
      * Markdown and front matter that come from Docara instead of a file.
      *
-     * @param  array{title?:string,description?:string,noindex?:bool}  $frontMatter
+     * A page that stands in for another one takes that page's own settings
+     * file (`$sidecarOf`, its `.page.json`) instead of the absent one at $page.
+     *
+     * @param  array<string, mixed>  $frontMatter
      */
-    public function resolveGenerated(string $page, string $source, string $markdown, array $frontMatter): ResolvedPagePlan
+    public function resolveGenerated(string $page, string $source, string $markdown, array $frontMatter, ?string $sidecarOf = null): ResolvedPagePlan
     {
         $page = $this->normalizePage($page);
         [$configuration, $frameworkLock, $trace, $provenance] =
-            $this->resolveInheritedConfiguration($page);
+            $this->resolveInheritedConfiguration($page, $sidecarOf === null ? null : $this->normalizePage($sidecarOf));
         $trace[] = $this->trace('content', $source, $markdown, null);
         foreach (array_keys($frontMatter) as $field) {
             $provenance['/front_matter/' . $field] = $source;
@@ -139,7 +142,7 @@ final class PortableConfigurationLoader
      *     3: array<string, string>
      * }
      */
-    private function resolveInheritedConfiguration(string $page): array
+    private function resolveInheritedConfiguration(string $page, ?string $sidecarOf = null): array
     {
         $trace = [];
 
@@ -214,7 +217,7 @@ final class PortableConfigurationLoader
             $provenance = $result->provenance;
         }
 
-        $sidecar = $this->pageSidecar($page);
+        $sidecar = $this->pageSidecar($sidecarOf ?? $page);
         [$pageConfiguration, $pageTrace] = $this->loadJson($sidecar, 'page.schema.json', 'page', false);
         if ($pageConfiguration !== null) {
             $trace[] = $pageTrace;

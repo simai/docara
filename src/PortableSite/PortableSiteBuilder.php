@@ -345,10 +345,30 @@ final readonly class PortableSiteBuilder
         $frameworkLockCanonical = null;
         $runtime = null;
         $declarativePipeline = null;
-        foreach ($pagePaths as $pagePath) {
+        // locales.missing_page_policy source: once every written page is
+        // built, each address a locale lacks gets the page of its fallback
+        // chain, built in that locale like a held-back translation.
+        $buildQueue = $pagePaths;
+        $missingSources = [];
+        $missingSourcesPlanned = $missingPagePolicy->value !== LocaleMissingPagePolicy::SOURCE || $selectedPageUrl !== null;
+        for ($queueIndex = 0; ; $queueIndex++) {
+            if (! isset($buildQueue[$queueIndex])) {
+                if ($missingSourcesPlanned) {
+                    break;
+                }
+                $missingSourcesPlanned = true;
+                $missingSources = $this->missingSourcePublications($pages, $localeRegistry, $localeUrls, array_keys($outputs));
+                array_push($buildQueue, ...array_keys($missingSources));
+                if (! isset($buildQueue[$queueIndex])) {
+                    break;
+                }
+            }
+            $pagePath = $buildQueue[$queueIndex];
             $this->observe('page.build', $pagePath);
-            $isNotFound = $notFoundPage !== null && $pagePath === $notFoundPage->sourcePath;
-            $publication = $isNotFound && $notFoundGenerated ? null : $translationGate?->decision($pagePath);
+            $missingSource = $missingSources[$pagePath] ?? null;
+            $isNotFound = $missingSource === null && $notFoundPage !== null && $pagePath === $notFoundPage->sourcePath;
+            $publication = $missingSource
+                ?? ($isNotFound && $notFoundGenerated ? null : $translationGate?->decision($pagePath));
             if (($publication['action'] ?? null) === TranslationPublicationGate::WITHHELD) {
                 continue;
             }
@@ -359,7 +379,16 @@ final readonly class PortableSiteBuilder
                     $notFoundPage->markdown($notFoundCopy),
                     $notFoundPage->frontMatter($notFoundCopy),
                 )
-                : $loader->resolve($pagePath);
+                : ($missingSource !== null
+                    // The settings of the locale's section with the source page's own settings file.
+                    ? $loader->resolveGenerated(
+                        $pagePath,
+                        (string) $missingSource['source_path'],
+                        '',
+                        [],
+                        sidecarOf: (string) $missingSource['source_path'],
+                    )
+                    : $loader->resolve($pagePath));
             if ($isNotFound) {
                 $plan = $notFoundPage->plan($plan);
             }
@@ -371,12 +400,11 @@ final readonly class PortableSiteBuilder
                 );
             }
             $localeDefinition = $localeRegistry->get($pageLocale);
-            $route = $isNotFound ? $notFoundPage->route() : $this->route(
-                $plan,
-                $localeDefinition->contentRoot,
-                $localeUrls,
-                $pageLocale,
-            );
+            $route = match (true) {
+                $isNotFound => $notFoundPage->route(),
+                $missingSource !== null => ['url' => (string) $missingSource['url'], 'output' => (string) $missingSource['output']],
+                default => $this->route($plan, $localeDefinition->contentRoot, $localeUrls, $pageLocale),
+            };
             if (($plan->frontMatter['draft'] ?? false) === true) {
                 if ($selectedPageUrl !== null) {
                     throw new PortableConfigurationException(
@@ -979,6 +1007,7 @@ final readonly class PortableSiteBuilder
                 ...$this->contentAssets($context['path'], array_keys($outputs), $context['prefix']),
             );
         }
+        $contentAssets = $this->withStandInAssets($contentAssets, $contextPages, $contentContexts, array_keys($outputs));
         $contentAssets = $this->withDocumentLocalAssets(
             $contentAssets,
             $contextPages,
@@ -1995,6 +2024,52 @@ final readonly class PortableSiteBuilder
     }
 
     /**
+     * locales.missing_page_policy source: each address a published locale
+     * lacks, keyed by the Markdown path the page would have in that locale,
+     * with the page of the fallback chain that stands in for it (the same
+     * page `redirect` sends readers to). Only pages written in their own
+     * language stand in.
+     *
+     * @param  list<array<string, mixed>>  $pages
+     * @param  list<string>  $takenOutputs
+     * @return array<string, array{action:string,status:string,key:string,locale:string,source_path:string,target_path:string,url:string,output:string}>
+     */
+    private function missingSourcePublications(
+        array $pages,
+        LocaleRegistry $locales,
+        LocaleUrlProjector $urls,
+        array $takenOutputs,
+    ): array {
+        $builtPaths = array_fill_keys(array_map(static fn (array $page): string => (string) $page['page_path'], $pages), true);
+        $publications = [];
+        $missing = (new PortableLocaleRoutePublisher($this->files))
+            ->missingTranslations($pages, $locales, $urls, $takenOutputs, authoredOnly: true);
+        foreach ($missing as $record) {
+            $source = $record['source'];
+            $sourcePath = (string) $source['page_path'];
+            $sourceRoot = rtrim($locales->get((string) $source['locale'])->contentRoot, '/') . '/';
+            $relativePath = str_starts_with($sourcePath, $sourceRoot) ? substr($sourcePath, strlen($sourceRoot)) : basename($sourcePath);
+            $targetPath = rtrim($locales->get($record['locale'])->contentRoot, '/') . '/' . $relativePath;
+            if (isset($builtPaths[$targetPath]) || isset($publications[$targetPath])) {
+                // The locale has a file there under another translation key.
+                continue;
+            }
+            $slug = (string) preg_replace('#(?:^|/)index\.html\z#', '', $record['relative_output']);
+            $publications[$targetPath] = [
+                'action' => TranslationPublicationGate::SOURCE_FALLBACK,
+                'status' => LocaleMissingPagePolicy::MISSING_STATUS,
+                'key' => (string) $source['translation_key'],
+                'locale' => $record['locale'],
+                'source_path' => $sourcePath,
+                'target_path' => $targetPath,
+                ...$urls->page($record['locale'], $slug),
+            ];
+        }
+
+        return $publications;
+    }
+
+    /**
      * The plan of a target page whose translation is held back: the target's
      * route and settings with the source page's text. The page is kept out of
      * the search index, hreflang and the discovery files.
@@ -2018,7 +2093,10 @@ final readonly class PortableSiteBuilder
             ...(is_array($configuration['search'] ?? null) ? $configuration['search'] : []),
             'indexed' => false,
         ];
-        $trace = $target->trace;
+        // An absent page has no text of its own: only the source's counts.
+        $trace = ($publication['status'] ?? null) === LocaleMissingPagePolicy::MISSING_STATUS
+            ? array_values(array_filter($target->trace, static fn (array $record): bool => ($record['role'] ?? null) !== 'content'))
+            : $target->trace;
         foreach ($source->trace as $record) {
             if (($record['role'] ?? null) === 'content') {
                 $trace[] = $record;
@@ -2780,6 +2858,49 @@ final readonly class PortableSiteBuilder
             $this->files->ensureDirectoryExists(dirname($target));
             $this->files->copy($asset['source'], $target);
         }
+    }
+
+    /**
+     * locales.missing_page_policy source: a page standing in for a missing
+     * translation links its images and files relative to its own address, so
+     * the source locale's content files are published under the locale's
+     * prefix too. The locale's own file of the same name wins.
+     *
+     * @param  list<array{source: string, relative: string}>  $assets
+     * @param  list<array<string, mixed>>  $pages
+     * @param  array<string, array<string, mixed>>  $contexts
+     * @param  list<string>  $outputs
+     * @return list<array{source: string, relative: string}>
+     */
+    private function withStandInAssets(array $assets, array $pages, array $contexts, array $outputs): array
+    {
+        $pairs = [];
+        foreach ($pages as $page) {
+            $fallback = $page['translation_fallback'] ?? null;
+            if (is_array($fallback) && ($fallback['status'] ?? null) === LocaleMissingPagePolicy::MISSING_STATUS) {
+                $pairs[(string) $page['locale']][(string) $fallback['source_locale']] = true;
+            }
+        }
+        if ($pairs === []) {
+            return $assets;
+        }
+        $indexed = [];
+        foreach ($assets as $asset) {
+            $indexed[$asset['relative']] = $asset;
+        }
+        foreach ($pairs as $locale => $sources) {
+            foreach (array_keys($sources) as $source) {
+                if (! isset($contexts[$locale], $contexts[$source])) {
+                    continue;
+                }
+                foreach ($this->contentAssets((string) $contexts[$source]['path'], $outputs, (string) $contexts[$locale]['prefix']) as $asset) {
+                    $indexed[$asset['relative']] ??= $asset;
+                }
+            }
+        }
+        ksort($indexed, SORT_STRING);
+
+        return array_values($indexed);
     }
 
     /**

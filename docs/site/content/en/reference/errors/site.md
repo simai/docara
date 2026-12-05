@@ -64,7 +64,7 @@ More in [Multilingual site](/en/authoring/multilingual-site/).
 | `LOCALE_ROUTING_INVALID`, `LOCALE_ROUTING_STRATEGY_INVALID`, `LOCALE_ROOT_ROUTE_INVALID` | `locale_routing` is not written as an object or holds an unknown value. **What to do:** Compare the fields with the [site settings](/en/reference/docara-json/#languages-and-translations). |
 | `LEGACY_LOCALE_REDIRECT_COLLISION` | An old unprefixed address that needs a redirect is taken by a page. **What to do:** Rename the page or turn off `legacy_unprefixed_redirects`. |
 | `LEGACY_UNPREFIXED_REDIRECTS_REQUIRE_PREFIXED_ROUTING` | `legacy_unprefixed_redirects: true` without `strategy: prefixed`. **What to do:** Turn these redirects on only with `prefixed`, or remove the field. |
-| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` is not `skip`, `error` or `redirect`. **What to do:** Give one of these values. |
+| `LOCALE_MISSING_PAGE_POLICY_INVALID` | `locales.missing_page_policy` is not `skip`, `error`, `redirect` or `source`. **What to do:** Give one of these values. |
 | `LOCALE_PAGE_MISSING` | A page is missing in one of the languages, and `missing_page_policy` is `error`. The message has the expected path. **What to do:** Create a page at that path or give `missing_page_policy: skip`. |
 | `PAGE_OUTSIDE_LOCALE_CONTENT_ROOTS` | A page lies outside the folders of all languages. **What to do:** Move the page into a language folder. |
 | `PAGE_LOCALE_CONTENT_ROOT_MISMATCH` | `locale` in the page or section settings does not match the language of the folder. **What to do:** Remove `locale` or fix it. |

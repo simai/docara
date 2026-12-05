@@ -96,7 +96,7 @@
             "properties": {
                 "missing_page_policy": {
                     "type": "string",
-                    "enum": ["skip", "error", "redirect"]
+                    "enum": ["skip", "error", "redirect", "source"]
                 }
             },
             "patternProperties": {

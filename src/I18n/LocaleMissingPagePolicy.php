@@ -15,12 +15,22 @@ final readonly class LocaleMissingPagePolicy
     /** A missing page sends readers to the same page in the fallback chain. */
     public const REDIRECT = 'redirect';
 
+    /**
+     * A missing page shows the same page of the fallback chain at its own
+     * address, with a notice in its language, noindex and a canonical link to
+     * the original; it stays out of sitemap.xml, hreflang and search.
+     */
+    public const SOURCE = 'source';
+
+    /** The translation status of a page that stands in under `source`. */
+    public const MISSING_STATUS = 'missing';
+
     public function __construct(public string $value)
     {
-        if (! in_array($value, [self::SKIP, self::ERROR, self::REDIRECT], true)) {
+        if (! in_array($value, [self::SKIP, self::ERROR, self::REDIRECT, self::SOURCE], true)) {
             throw new PortableConfigurationException(
                 'LOCALE_MISSING_PAGE_POLICY_INVALID',
-                "locales.missing_page_policy must be skip, error or redirect; [$value] given.",
+                "locales.missing_page_policy must be skip, error, redirect or source; [$value] given.",
             );
         }
     }

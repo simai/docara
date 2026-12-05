@@ -6,6 +6,20 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **`locales.missing_page_policy: "source"`.** The address of a missing
+  translation shows, in place, the same page from the first fallback language
+  that has it (the page `redirect` would lead to).
+  - The header, navigation and interface stay in the language of the address;
+    the article keeps the `lang` of the original.
+  - A notice in the language of the address links the original. Its text is
+    `language.fallback_notice`, as in publish-current mode.
+  - The page carries `noindex` and a canonical link to the original. It never
+    appears in `sitemap.xml`, `hreflang` or the site search.
+  - The build receipt records it as `translation_fallback` with the status
+    `missing`.
+
 ## [3.22.0] - 2026-12-05
 
 ### Added

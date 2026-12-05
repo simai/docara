@@ -1278,12 +1278,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/authoring/multilingual-site.md",
-            "source_sha256": "7d1680c5308bb4f8505e7f61f87b3fe836a356efc1a090841b2cbf29b28189e4",
-            "source_structure_sha256": "caee3d746055aa0fa5cfe455a16e62e6278e0e46d01e6a0ecffa1914910fd91c",
+            "source_sha256": "4e7870409b8c920a99cc8f13c11d3834ddfbaedd59e3287a39dc2fe623496b47",
+            "source_structure_sha256": "bf051cf56347bf76563d5aab6cc7becabf40d371ddd50702da481e4e5a82133f",
             "target_path": "content/en/authoring/multilingual-site.md",
-            "target_sha256": "047959136c0c067db6e59923f642444f68a34ea51fd5c3600e4b7a2b415ae882",
-            "target_structure_sha256": "caee3d746055aa0fa5cfe455a16e62e6278e0e46d01e6a0ecffa1914910fd91c",
-            "translated_at": "2026-12-04"
+            "target_sha256": "065e3b4fce327d30ef64c221fbe20f0b77be7c5667900d376b48a002e73359cb",
+            "target_structure_sha256": "bf051cf56347bf76563d5aab6cc7becabf40d371ddd50702da481e4e5a82133f",
+            "translated_at": "2026-12-05"
         },
         {
             "key": "authoring/navigation.md",
@@ -2518,12 +2518,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/site.md",
-            "source_sha256": "4f7e3c8af4a5276f864a891f3c03642325f14b53a39e61d34baf9b94cda819ce",
+            "source_sha256": "e41680c69abbb37128dfbb2af41f6fb4915db1f8f5b93efefb565553622021ce",
             "source_structure_sha256": "97262a2089047bd334081809524f791aee08f46f03144eb95f4c4c223d1b5f1a",
             "target_path": "content/en/reference/errors/site.md",
-            "target_sha256": "adbe8f86e2a409cd982279fbfc3255efaae2a9ca235a227c94f0f237c602ff59",
+            "target_sha256": "99c9da4bfd0ddf127d24b93679bb9fa4455c421fe0e57f80e5e534e6404d2675",
             "target_structure_sha256": "97262a2089047bd334081809524f791aee08f46f03144eb95f4c4c223d1b5f1a",
-            "translated_at": "2026-12-04"
+            "translated_at": "2026-12-05"
         },
         {
             "key": "reference/errors/upgrade.md",

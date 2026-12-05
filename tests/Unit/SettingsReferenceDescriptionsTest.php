@@ -64,7 +64,7 @@ final class SettingsReferenceDescriptionsTest extends TestCase
 
         self::assertSame('English text.', $descriptions->description($record, 'en'));
         self::assertStringStartsWith('Полный публичный адрес сайта', (string) $descriptions->description($record, 'ru-RU'));
-        self::assertNull($descriptions->derivedDefault($record, 'de'));
+        self::assertNull($descriptions->derivedDefault($record, 'nl'));
     }
 
     #[Test]

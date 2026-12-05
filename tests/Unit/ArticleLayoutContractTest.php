@@ -107,10 +107,13 @@ final class ArticleLayoutContractTest extends TestCase
             $css,
         );
         self::assertStringNotContainsString('.docara-prose code{', $css);
-        // The one rule on all inline code is the RTL bidi isolation: a path
-        // such as .git/ must not show mirrored on an Arabic page.
-        self::assertSame(1, substr_count($css, '.docara-prose :not(pre)>code{'));
-        self::assertStringContainsString('[dir="rtl"] .docara-prose :not(pre)>code{direction:ltr;unicode-bidi:isolate}', $css);
+        self::assertStringNotContainsString('.docara-prose :not(pre)>code{', $css);
+        // On an RTL page inline code is isolated left to right, so a path
+        // such as .git/ does not show mirrored on an Arabic page.
+        self::assertStringContainsString(
+            '.docara-prose:dir(rtl) :not(pre)>code:not(:where(.docara-example-inline *)){direction:ltr;unicode-bidi:isolate}',
+            $css,
+        );
     }
 
     #[Test]

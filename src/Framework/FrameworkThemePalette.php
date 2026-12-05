@@ -47,8 +47,15 @@ final class FrameworkThemePalette
     /**
      * The site's theme stylesheet and its receipt.
      *
+     * `swatches` holds, for a theme with choices, the colour each option of
+     * the reader's colour field stands for: the primary colour (tone 40 in
+     * the light theme, 80 in the dark one, the tones core's --sf-primary
+     * reads) of `site` and of every choice, as sf-settings 1.13 draws an
+     * option's swatch. `site` is the site's own palette, or the Framework's
+     * default one when the theme sets no colour.
+     *
      * @param  array<string, mixed>  $frameworkLock  the project lock (a superseded lock resolves to the bundled release)
-     * @return array{content: string, receipt: array<string, mixed>}
+     * @return array{content: string, receipt: array<string, mixed>, swatches: array<string, array{light: string, dark: string}>}
      */
     public function stylesheet(array $frameworkLock, SiteTheme $theme): array
     {
@@ -68,9 +75,11 @@ final class FrameworkThemePalette
         $modules = self::sharedModules();
         $content = '';
         $palette = null;
+        $swatches = [];
         if ($theme->color !== null) {
             $main = $this->palette($source, $modules, $theme->input());
             $palette = $main['palette'];
+            $swatches['site'] = $main['primary'];
             $content = '/* docara-theme: ' . $theme->color . ' (hue ' . $palette['hue'] . ', chroma ' . $palette['chroma']
                 . '), SIMAI Framework ' . $pair . ' SF.ThemePalette.themeToCss */' . "\n" . $main['css'];
             $count = $main['count'];
@@ -78,6 +87,12 @@ final class FrameworkThemePalette
         // A reader's colour choice: the same palette, under the root marked
         // with the choice, after the site's own rule so it wins.
         $choices = [];
+        if ($theme->choices !== [] && ! isset($swatches['site'])) {
+            $default = self::defaultPrimary($repository);
+            if ($default !== null) {
+                $swatches['site'] = $default;
+            }
+        }
         foreach ($theme->choices as $choice) {
             $made = $this->palette($source, $modules, [
                 'color' => $choice['color'],
@@ -89,6 +104,7 @@ final class FrameworkThemePalette
                 . ' (hue ' . $made['palette']['hue'] . ', chroma ' . $made['palette']['chroma'] . ') */' . "\n"
                 . $selector . substr($made['css'], strlen(':root'));
             $choices[] = ['id' => $choice['id'], ...$made['palette']];
+            $swatches[$choice['id']] = $made['primary'];
             $count ??= $made['count'];
         }
         $sha256 = hash('sha256', $content);
@@ -111,7 +127,33 @@ final class FrameworkThemePalette
                     'variables' => $count ?? 0,
                 ],
             ],
+            'swatches' => $swatches,
         ];
+    }
+
+    /**
+     * The primary colour of the Framework's default palette, as the bundled
+     * core stylesheet declares its tones 40 and 80; null when it declares
+     * them as anything but #rrggbb.
+     *
+     * @return array{light: string, dark: string}|null
+     */
+    private static function defaultPrimary(FrameworkManifestRepository $repository): ?array
+    {
+        try {
+            $css = $repository->bundledRuntimeAsset('core/css/core.css');
+        } catch (FrameworkComponentException) {
+            return null;
+        }
+        $tones = [];
+        foreach (['light' => 40, 'dark' => 80] as $scheme => $tone) {
+            if (preg_match('/--sf-primary-' . $tone . ':\s*(#[0-9a-f]{6})\s*;/i', $css, $match) !== 1) {
+                return null;
+            }
+            $tones[$scheme] = strtolower($match[1]);
+        }
+
+        return $tones;
     }
 
     /**
@@ -119,7 +161,7 @@ final class FrameworkThemePalette
      *
      * @param  array<string, string>  $modules
      * @param  array{color: string|null, hue: int|null, chroma: int|null}  $input
-     * @return array{css: string, palette: array{hue: int, chroma: int}, count: int}
+     * @return array{css: string, palette: array{hue: int, chroma: int}, count: int, primary: array{light: string, dark: string}}
      */
     private function palette(string $source, array $modules, array $input): array
     {
@@ -143,7 +185,12 @@ final class FrameworkThemePalette
             );
         }
 
-        return ['css' => $css, 'palette' => ['hue' => $read['hue'], 'chroma' => $read['chroma']], 'count' => count($variables)];
+        return [
+            'css' => $css,
+            'palette' => ['hue' => $read['hue'], 'chroma' => $read['chroma']],
+            'count' => count($variables),
+            'primary' => ['light' => $variables['--sf-primary-40'], 'dark' => $variables['--sf-primary-80']],
+        ];
     }
 
     /**

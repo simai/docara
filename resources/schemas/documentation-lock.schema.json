@@ -25,7 +25,12 @@
         "source_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "page_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
         "examples_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-        "review": {"enum": ["ai_verified", "human_reviewed"]}
+        "review": {"enum": ["ai_verified", "human_reviewed"]},
+        "source_files": {
+          "description": "page_sources: the sha256 of every declared source file at the last accept.",
+          "type": "object",
+          "additionalProperties": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
       }
     },
     "exclusion": {

@@ -318,7 +318,8 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 - `--kind` — фильтр по виду сущности;
 - `--status` — фильтр отчёта по статусу;
 - `--key` — стабильный ключ сущности источника;
-- `--route` — публичный route страницы в исходной локали;
+- `--route` — публичный route страницы в исходной локали; для источника
+  `page_sources` не нужен: ключ уже равен адресу страницы;
 - `--example` — соответствие обязательного случая примеру `case=example/id`,
   параметр можно повторять;
 - `--review` — `ai_verified` (по умолчанию) или `human_reviewed`;
@@ -336,8 +337,10 @@ php vendor/bin/docara documentation linkage [--source=<id>] [--today=<yyyy-mm-dd
 
 `status`, `validate` и build только читают входы; сборка создаёт квитанцию
 `build_<environment>.docara/documentation-status.json`, но не останавливается из-за редакционных
-статусов. Изменить `documentation.lock.json` можно только неизменившимся
-hash-bound планом.
+статусов. Исключение — `documentation_tracking.strict_sections`: страница
+`changed` или `missing` в строгом разделе останавливает сборку, а `status`
+завершается с кодом 1. Изменить `documentation.lock.json` можно только
+неизменившимся hash-bound планом.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

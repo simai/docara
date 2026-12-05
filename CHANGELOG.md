@@ -20,6 +20,42 @@ All notable changes to Docara are recorded here. The format follows
   - The build receipt records it as `translation_fallback` with the status
     `missing`.
 
+- **A page can name the code files it describes, and the documentation report
+  says when they change.** The new `documentation_tracking` provider
+  `page_sources` (docs freshness Level 1) reads the front matter key
+  `sources: [ui-source:src/smart/settings/index.js, docara.json]` on
+  source-locale pages: `root:path` items start from a folder named in the
+  provider's `roots` (`{"ui-source": "../ui-source"}`), plain paths from the
+  site, and `*`/`?` may stand in the last segment. Status and build hash the
+  raw bytes (SHA-256) and compare them with the digests `docara documentation
+  accept --source=pages --key=/ru/guide/settings/ --dry-run` / `--apply`
+  recorded in the same `documentation.lock.json`: `current`, `changed` with
+  `changed_sources`, `missing` with `missing_sources`, and the new `unbound`
+  for a page in the provider's `routes` without `sources`. The new
+  `documentation_tracking.strict_sections` (for example `["/guide/"]`) stops
+  the build and makes `docara documentation status` exit 1 when a page under
+  it is `changed` or `missing` (`DOCUMENTATION_STRICT_SECTION_BLOCKED`);
+  without it everything stays a report. No AI and no network at build time;
+  absolute paths, `..` and links leading out of a root are refused
+  (`FRONT_MATTER_SOURCE_PATH_INVALID`, `DOCUMENTATION_PAGE_SOURCE_UNSAFE`).
+
+### Changed
+
+- **SIMAI Framework pair `ui-23a7f858ed53`.** Docara pins Framework group
+  build 22 (core.runtime 1.72.0; runtime projection of 2,918 files; contract
+  registry bound at `7a9e9a4ce`; npm `@simai-studio/ui` 5.20261129.1334). In
+  the reader settings each option of the colour field («Цвет») shows the
+  colour it stands for as a swatch (sf-settings 1.13.1 `swatch`): the primary
+  colour of the choice's palette in the light and the dark theme (tones 40 and
+  80), and for «Site» the site's own palette, or the Framework's default one
+  when `theme` sets no colour. The settings panel now draws the option and
+  setting glyphs. The universal menu of sf-menu 1.17.1 (C436) leaves the
+  documentation tree and the header row as they were: the tree is a static
+  menu list and the header row keeps `collapse="none"`, so a phone opens one
+  header drawer. The admitted `ui.*` manifests name the new release and keep
+  their settings. The lock Docara 3.21.0 and 3.22.0 shipped (`ui-da57c86bfa12`) keeps
+  building with the bundled release.
+
 ## [3.22.0] - 2026-12-05
 
 ### Added
@@ -88,24 +124,6 @@ All notable changes to Docara are recorded here. The format follows
   `_docara/examples/<id>/`. A language file for an undeclared language stops
   the build with `PROJECT_EXAMPLE_FILE_FORBIDDEN`, and a language file without
   the base `index.html` with the new `PROJECT_EXAMPLE_BASE_SOURCE_MISSING`.
-- **A page can name the code files it describes, and the documentation report
-  says when they change.** The new `documentation_tracking` provider
-  `page_sources` (docs freshness Level 1) reads the front matter key
-  `sources: [ui-source:src/smart/settings/index.js, docara.json]` on
-  source-locale pages: `root:path` items start from a folder named in the
-  provider's `roots` (`{"ui-source": "../ui-source"}`), plain paths from the
-  site, and `*`/`?` may stand in the last segment. Status and build hash the
-  raw bytes (SHA-256) and compare them with the digests `docara documentation
-  accept --source=pages --key=/ru/guide/settings/ --dry-run` / `--apply`
-  recorded in the same `documentation.lock.json`: `current`, `changed` with
-  `changed_sources`, `missing` with `missing_sources`, and the new `unbound`
-  for a page in the provider's `routes` without `sources`. The new
-  `documentation_tracking.strict_sections` (for example `["/guide/"]`) stops
-  the build and makes `docara documentation status` exit 1 when a page under
-  it is `changed` or `missing` (`DOCUMENTATION_STRICT_SECTION_BLOCKED`);
-  without it everything stays a report. No AI and no network at build time;
-  absolute paths, `..` and links leading out of a root are refused
-  (`FRONT_MATTER_SOURCE_PATH_INVALID`, `DOCUMENTATION_PAGE_SOURCE_UNSAFE`).
 - **A badge can carry a value: `:badge[@simai-studio/view]{value=1.19.1}`.**
   The badge draws the SIMAI Framework name and value badge (sf-badge,
   decisions C317-C319): after the name a `.sf-badge-divider` as high as the

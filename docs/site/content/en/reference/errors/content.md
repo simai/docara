@@ -13,8 +13,8 @@ pages.
 
 Front matter is the block between two `---` lines at the start of a page.
 Docara accepts only the keys `title`, `description`, `tags`, `draft`,
-`noindex`, `translation_key`, `profile` and `composition_recipe` in it, one
-per line.
+`noindex`, `translation_key`, `profile`, `template`, `template_omit`,
+`composition_recipe` and `sources` in it, one per line.
 
 | Code | Cause and what to do |
 | --- | --- |
@@ -33,6 +33,8 @@ per line.
 | `FRONT_MATTER_PROFILE_INVALID` | An unknown page profile. **What to do:** Give one of the profiles: `landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation`. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` is not a template id. **What to do:** Give a template id from `docara.authoring.json`: lowercase Latin letters, digits, `_` and `-`. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` is not written as a list in square brackets, or it holds an invalid id. **What to do:** Write `template_omit: [classes]`, listing the ids of template sections. |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` is not written as a list in square brackets, or it holds more than 200 paths. **What to do:** Write `sources: [ui-source:src/smart/settings/index.js]`. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | A path in `sources` is absolute, contains `.`, `..`, `\` or an empty segment, has a `*`/`?` pattern outside the last segment, or is repeated. **What to do:** Write a path from its root, such as `ui-source:src/smart/settings/*.scss`, or `docs/config.json` from the site folder. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | The path in `composition_recipe` is not a safe relative path to a `.json` file. **What to do:** Give a path from the project root without `..` and `//`. |
 
 ## General block rules

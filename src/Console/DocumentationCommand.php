@@ -64,6 +64,13 @@ final class DocumentationCommand extends Command
                 } else {
                     $this->renderReport($report);
                 }
+                if (($report['strict_sections']['blocking'] ?? []) !== []) {
+                    if (! (bool) $this->input->getOption('json')) {
+                        $this->console->error(count($report['strict_sections']['blocking']) . ' page(s) under documentation_tracking.strict_sections are changed or missing.');
+                    }
+
+                    return self::FAILURE;
+                }
 
                 return self::SUCCESS;
             }
@@ -157,8 +164,13 @@ final class DocumentationCommand extends Command
         }
         foreach ($report['items'] as $item) {
             if ($item['status'] !== 'current') {
-                $this->console->write(sprintf('- %-18s %s:%s', $item['status'], $item['source'], $item['key']));
+                $files = [...($item['changed_sources'] ?? []), ...($item['missing_sources'] ?? [])];
+                $this->console->write(sprintf('- %-18s %s:%s', $item['status'], $item['source'], $item['key'])
+                    . ($files === [] ? '' : ' [' . implode(', ', $files) . ']'));
             }
+        }
+        foreach ($report['strict_sections']['blocking'] ?? [] as $item) {
+            $this->console->write(sprintf('! strict section    %s (%s)', $item['route'], $item['status']));
         }
     }
 }

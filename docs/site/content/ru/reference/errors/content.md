@@ -12,8 +12,8 @@ description: Коды ошибок в страницах Markdown — front matt
 
 Front matter — блок между двумя строками `---` в начале страницы. Docara
 принимает в нём только ключи `title`, `description`, `tags`, `draft`,
-`noindex`, `translation_key`, `profile` и `composition_recipe`, по одному на
-строку.
+`noindex`, `translation_key`, `profile`, `template`, `template_omit`,
+`composition_recipe` и `sources`, по одному на строку.
 
 | Код | Причина и что сделать |
 | --- | --- |
@@ -32,6 +32,8 @@ Front matter — блок между двумя строками `---` в нач
 | `FRONT_MATTER_PROFILE_INVALID` | Неизвестный профиль страницы. **Что сделать:** Укажите один из профилей: `landing`, `article`, `tutorial`, `how_to`, `reference`, `explanation`. |
 | `FRONT_MATTER_TEMPLATE_INVALID` | `template` не является id шаблона. **Что сделать:** Укажите id шаблона из `docara.authoring.json`: строчные латинские буквы, цифры, `_` и `-`. |
 | `FRONT_MATTER_TEMPLATE_OMIT_INVALID` | `template_omit` записан не списком в квадратных скобках или содержит неверный id. **Что сделать:** Пишите `template_omit: [classes]`, перечисляя id разделов шаблона. |
+| `FRONT_MATTER_SOURCES_INVALID` | `sources` записан не списком в квадратных скобках или в нём больше 200 путей. **Что сделать:** Пишите `sources: [ui-source:src/smart/settings/index.js]`. |
+| `FRONT_MATTER_SOURCE_PATH_INVALID` | Путь в `sources` абсолютный, содержит `.`, `..`, `\` или пустой сегмент, шаблон `*`/`?` стоит не в последнем сегменте, или путь повторяется. **Что сделать:** Пишите путь от корня, например `ui-source:src/smart/settings/*.scss` или `docs/config.json` от папки сайта. |
 | `FRONT_MATTER_COMPOSITION_RECIPE_INVALID` | Путь в `composition_recipe` не является безопасным относительным путём к `.json`. **Что сделать:** Укажите путь от корня проекта без `..` и `//`. |
 
 ## Общие правила блоков

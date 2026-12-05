@@ -186,6 +186,13 @@ final readonly class PortableSiteBuilder
         // translation_tracking mode publish-current: held-back translations
         // show the source text. Other modes build exactly as before.
         $translationGate = TranslationPublicationGate::fromSite($root, $site);
+        // documentation_tracking.strict_sections: a changed or missing page
+        // under a strict section stops the build before anything is written.
+        $documentationStatus = null;
+        if (($site['documentation_tracking']['enabled'] ?? false) === true && ($site['documentation_tracking']['strict_sections'] ?? []) !== []) {
+            $documentationStatus = (new DocumentationStatusService)->report($root);
+            DocumentationStatusService::assertStrictSections($documentationStatus);
+        }
         if ($translationGate !== null) {
             $contentLanguages->withSourceStrings(
                 $localeRegistry->get($translationGate->sourceLocale),
@@ -543,11 +550,18 @@ final readonly class PortableSiteBuilder
                     'theme_stylesheet_url' => rtrim($localeUrls->deploymentBase(), '/') . '/_docara/'
                         . $themeStylesheet['receipt']['stylesheet']['filename'],
                 ]),
-                // The reader's colour choices, titled in the page's language.
+                // The reader's colour choices, titled in the page's language,
+                // with the colour each stands for (and the site's own).
                 'theme_choices' => array_map(static fn (array $choice): array => [
                     'id' => $choice['id'],
                     'title' => SiteTheme::choiceTitle($choice, $pageLocale),
+                    ...(isset($themeStylesheet['swatches'][$choice['id']])
+                        ? ['swatch' => $themeStylesheet['swatches'][$choice['id']]]
+                        : []),
                 ], $siteTheme?->choices ?? []),
+                ...(isset($themeStylesheet['swatches']['site'])
+                    ? ['theme_site_swatch' => $themeStylesheet['swatches']['site']]
+                    : []),
                 'content_html' => $contentHtml,
                 'document_artifact' => $pageResult->documentArtifact,
                 'document_ir' => $pageResult->document,
@@ -1205,7 +1219,7 @@ final readonly class PortableSiteBuilder
             if (($site['documentation_tracking']['enabled'] ?? false) === true) {
                 $this->files->put(
                     rtrim($destination, '/\\') . '/.docara/documentation-status.json',
-                    $this->prettyCanonicalJson((new DocumentationStatusService)->report($root)),
+                    $this->prettyCanonicalJson($documentationStatus ?? (new DocumentationStatusService)->report($root)),
                 );
             }
             // Framework linkage (standard simai.linkage): which pages describe

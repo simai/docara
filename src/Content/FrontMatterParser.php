@@ -9,7 +9,7 @@ use Simai\Docara\Portable\PortableConfigurationException;
 
 final readonly class FrontMatterParser
 {
-    private const KEYS = ['title', 'description', 'tags', 'draft', 'noindex', 'translation_key', 'profile', 'template', 'template_omit', 'composition_recipe'];
+    private const KEYS = ['title', 'description', 'tags', 'draft', 'noindex', 'translation_key', 'profile', 'template', 'template_omit', 'composition_recipe', 'sources'];
 
     public function parse(string $markdown, string $source): FrontMatterDocument
     {
@@ -108,6 +108,9 @@ final readonly class FrontMatterParser
 
             return $tags;
         }
+        if ($key === 'sources') {
+            return $this->sources($value, $source, $line, $column);
+        }
         if ($key === 'template_omit') {
             if (preg_match('/^\[(.*)]$/u', $value, $match) !== 1) {
                 $this->fail('FRONT_MATTER_TEMPLATE_OMIT_INVALID', $source, $line, $column, 'Use an inline list of section ids such as template_omit: [classes].');
@@ -149,6 +152,58 @@ final readonly class FrontMatterParser
         }
 
         return $value;
+    }
+
+    /**
+     * The source files a page documents (docs freshness Level 1), as an
+     * inline list of `root:path` or site-relative `path` items. Only a safe
+     * relative path is allowed: no absolute path, no `.` or `..` segment, no
+     * backslash; `*` and `?` may appear in the last segment only.
+     *
+     * @return list<string>
+     */
+    private function sources(string $value, string $source, int $line, int $column): array
+    {
+        if (preg_match('/^\[(.*)]$/u', $value, $match) !== 1) {
+            $this->fail('FRONT_MATTER_SOURCES_INVALID', $source, $line, $column, 'Use an inline list such as sources: [ui-source:src/smart/settings/index.js].');
+        }
+        $inside = trim($match[1]);
+        $items = $inside === '' ? [] : array_map('trim', explode(',', $inside));
+        if (count($items) > 200) {
+            $this->fail('FRONT_MATTER_SOURCES_INVALID', $source, $line, $column, 'List at most 200 source paths.');
+        }
+        foreach ($items as $item) {
+            if (! self::validSourcePath($item)) {
+                $this->fail(
+                    'FRONT_MATTER_SOURCE_PATH_INVALID',
+                    $source,
+                    $line,
+                    $column,
+                    "Source path [$item] must be a relative path, optionally prefixed with a root name (root:path), without . or .. segments, backslashes or an absolute start; * and ? are allowed in the last segment only.",
+                );
+            }
+        }
+        if (count($items) !== count(array_unique($items))) {
+            $this->fail('FRONT_MATTER_SOURCE_PATH_INVALID', $source, $line, $column, 'Remove duplicate source paths.');
+        }
+
+        return $items;
+    }
+
+    public static function validSourcePath(string $item): bool
+    {
+        if (preg_match('/^(?:[a-z][a-z0-9-]*:)?([^:]+)$/D', $item, $match) !== 1) {
+            return false;
+        }
+        $segments = explode('/', $match[1]);
+        foreach ($segments as $index => $segment) {
+            $pattern = $index === count($segments) - 1 ? '/^[A-Za-z0-9._@+=~*?-]+$/D' : '/^[A-Za-z0-9._@+=~-]+$/D';
+            if ($segment === '.' || $segment === '..' || preg_match($pattern, $segment) !== 1) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private function scalar(string $value, string $source, int $line, int $column): string

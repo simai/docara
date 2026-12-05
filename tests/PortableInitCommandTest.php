@@ -189,13 +189,13 @@ class PortableInitCommandTest extends TestCase
 
         $this->assertSame('docara.framework_lock.v1', $lock['schema']);
         $this->assertSame('larena.ui.frontend_runtime_lock.v3', $lock['runtime']['schema']);
-        $this->assertSame('ui-da57c86bfa12', $lock['runtime']['pair_id']);
-        $this->assertSame('da57c86bfa12fe4449c50b5a412028220d5beb3b', $lock['runtime']['ui']['commit']);
-        $this->assertSame('da57c86bfa12fe4449c50b5a412028220d5beb3b', $lock['runtime']['ui_smart']['commit']);
-        $this->assertSame('cd0a3bce4da73a3abcaa319add5a94bb8c5c3e11', $lock['runtime']['framework_registry']['source']['commit']);
+        $this->assertSame('ui-23a7f858ed53', $lock['runtime']['pair_id']);
+        $this->assertSame('23a7f858ed53bfdbf42a7a187dc97ccd15d61de0', $lock['runtime']['ui']['commit']);
+        $this->assertSame('23a7f858ed53bfdbf42a7a187dc97ccd15d61de0', $lock['runtime']['ui_smart']['commit']);
+        $this->assertSame('7a9e9a4ce64769cd1ccce8e357149c14f18966d2', $lock['runtime']['framework_registry']['source']['commit']);
         $this->assertSame('4b055d09926fec4c32f2ae43b2e7e0a6f64d7663', $lock['manifests']['ui.button']['provider_revision']);
-        $this->assertSame('f637f1fd8c8e78f1888d35cb4c60ccf336023539868e96e13b32c8b23a25f6b1', $lock['manifests']['ui.button']['sha256']);
-        $this->assertSame('748a0b96c73def03e59bd710f8b8a53c797478e3f658a29a4a317ae041f3930b', $lock['manifests']['ui.alert']['sha256']);
+        $this->assertSame('f3aad63a975d818ef76b263ab8be0281ac2de2b5280ba1a392eaa3af667bebc5', $lock['manifests']['ui.button']['sha256']);
+        $this->assertSame('2696d4c7fc7dbb76689864974a3dc76fda3087adc2ecd54700a6439830eb8cd4', $lock['manifests']['ui.alert']['sha256']);
         $this->assertSame('docara.framework_asset_projection.v1', $lock['asset_projection']['schema']);
         $this->assertSame('_docara/framework-runtime', $lock['asset_projection']['mount']);
         $this->assertSame('simai/ui', $lock['asset_projection']['source']['provider']);

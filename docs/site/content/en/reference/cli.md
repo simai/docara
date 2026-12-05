@@ -325,7 +325,8 @@ source project.
 - `--kind` — a filter by entity kind;
 - `--status` — a filter of the report by status;
 - `--key` — the stable key of a source entity;
-- `--route` — the public route of the page in the source locale;
+- `--route` — the public route of the page in the source locale; not needed for a
+  `page_sources` source, whose key already is the page address;
 - `--example` — maps a required case to an example, `case=example/id`; the
   option can repeat;
 - `--review` — `ai_verified` (the default) or `human_reviewed`;
@@ -344,8 +345,10 @@ does not stop because of what it finds.
 
 `status`, `validate` and build only read the inputs; the build creates the
 receipt `build_<environment>.docara/documentation-status.json` but does not
-stop because of editorial statuses. You can change `documentation.lock.json`
-only with an unchanged hash-bound plan.
+stop because of editorial statuses. The exception is
+`documentation_tracking.strict_sections`: a `changed` or `missing` page in a
+strict section stops the build, and `status` exits with code 1. You can change
+`documentation.lock.json` only with an unchanged hash-bound plan.
 
 ```bash
 php vendor/bin/docara documentation status --source=simai-framework --kind=component --json

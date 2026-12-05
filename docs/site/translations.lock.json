@@ -1254,11 +1254,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/authoring/documentation-tracking.md",
-            "source_sha256": "1b830ae08489454e4ff5f3f76c28bdfd62c0bd51f9e5161a82df1aa5e424f339",
-            "source_structure_sha256": "0e6d66270211979b608a9ac146b4aa8dc2989bf4ab9596d49ce1c8824fab4ac6",
+            "source_sha256": "c3e514c8f88cebd461533f5368ac4a83b5b2d198dbc1f2457b855b1502f79109",
+            "source_structure_sha256": "67e25aea2a040b0918932f71ec12a49f555f184c942905935cb981013910c027",
             "target_path": "content/en/authoring/documentation-tracking.md",
-            "target_sha256": "8f79daeb0c361934183aa422f9ca7353c3915a6750d9459ba11b8131a4828445",
-            "target_structure_sha256": "0e6d66270211979b608a9ac146b4aa8dc2989bf4ab9596d49ce1c8824fab4ac6"
+            "target_sha256": "d797267b596394a0a32bbdb07326fff74487c48a30afd5b07ee7357d471aa01a",
+            "target_structure_sha256": "67e25aea2a040b0918932f71ec12a49f555f184c942905935cb981013910c027"
         },
         {
             "key": "authoring/markdown.md",
@@ -1266,11 +1266,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/authoring/markdown.md",
-            "source_sha256": "0b27ac9c1ccd3fea75ff50839878081b4bcef5cd0c2a9e8e98c241412d1b7fe5",
-            "source_structure_sha256": "43d2e2e2a16338ebc034942a9249c195395b23b5c11652772e27fc04994dfeb4",
+            "source_sha256": "768375e0ebbfc2c61fe6ba4b5cd3caa60bc386e3f623320a18d9bf72b974c6be",
+            "source_structure_sha256": "501ee8f0a2e2921daa41c11aa34ae5321344998f3d419bf5cfc3582281d7ea35",
             "target_path": "content/en/authoring/markdown.md",
-            "target_sha256": "d9421c000a9194de7d7f56053dd99303b77e30bdd443965d1fc4b105152c9bd1",
-            "target_structure_sha256": "43d2e2e2a16338ebc034942a9249c195395b23b5c11652772e27fc04994dfeb4"
+            "target_sha256": "a230397fbcd5d8496a9873057d9b3eb3ce40cf8e559317b9a06a32170f841960",
+            "target_structure_sha256": "501ee8f0a2e2921daa41c11aa34ae5321344998f3d419bf5cfc3582281d7ea35"
         },
         {
             "key": "authoring/multilingual-site.md",
@@ -1424,11 +1424,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/build/update.md",
-            "source_sha256": "bec638c8751406f1690e1c9cee0b09c032cb79ff1e59f1931d5108d909464c02",
+            "source_sha256": "7229ab86b834d083a3a0f1053a27bcdb0596eaa2b9c5ee60954773ddf30475fa",
             "source_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3",
             "target_path": "content/en/build/update.md",
-            "target_sha256": "ee5601885aee129c9a7c1e5c4d8e8127da99f75c295e8735048826b3ccb4a84b",
-            "target_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3"
+            "target_sha256": "de46db9985ed599e1a64d1cf9cddc30974a6869b76cddbb231b315fef2d4691f",
+            "target_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3",
+            "translated_at": "2026-12-05"
         },
         {
             "key": "build/verify.md",
@@ -2396,12 +2397,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/cli.md",
-            "source_sha256": "1671f54732d2c63eddd7229e49d0407063cca5c3c93e62d30f92c14508d842e9",
+            "source_sha256": "dc94f99469c470a8886c709bba07a4fb847690109f73b181bcd981f1ba648ebc",
             "source_structure_sha256": "4016bc600e356ba43839e35071ad5f11d83ff0a4837555a315a0d0512cca6151",
             "target_path": "content/en/reference/cli.md",
-            "target_sha256": "4494527a2f02ac1731c431a8cafb952412b76a29380c85a98faa102fd2283440",
+            "target_sha256": "6b2e32fad80a3ba2f506c2bae867cf9a5e8efd714c04d2dbc2c9bfc3d7d60a32",
             "target_structure_sha256": "4016bc600e356ba43839e35071ad5f11d83ff0a4837555a315a0d0512cca6151",
-            "translated_at": "2026-12-04"
+            "translated_at": "2026-12-05"
         },
         {
             "key": "reference/docara-json.md",
@@ -2446,11 +2447,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/content.md",
-            "source_sha256": "0b30f68f5dd0e8cf20f058acfb8129c2834e40a3627eb6156748a79f75e0c749",
-            "source_structure_sha256": "6c5c688b193e39dfd2717d193bfb15c7031c2f76fc0f57be8ba872de364f1f6b",
+            "source_sha256": "b4e0ceacb7f533776b00dc9d7eeee1217a403826bd084f65cc4d018613aaaa4b",
+            "source_structure_sha256": "703f8755004114fd9cb89baae9293749f4b29859201c235055a83a2f1bb3a4fa",
             "target_path": "content/en/reference/errors/content.md",
-            "target_sha256": "0a1e1de57f34d71db986efcbc681bf6a4add32662de04e6e050227955bbff42e",
-            "target_structure_sha256": "6c5c688b193e39dfd2717d193bfb15c7031c2f76fc0f57be8ba872de364f1f6b"
+            "target_sha256": "98fce596536b70ae811333faa1363fc2771942669957f840efde4677b494b8e4",
+            "target_structure_sha256": "703f8755004114fd9cb89baae9293749f4b29859201c235055a83a2f1bb3a4fa",
+            "translated_at": "2026-12-05"
         },
         {
             "key": "reference/errors/developer.md",
@@ -2458,11 +2460,11 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/reference/errors/developer.md",
-            "source_sha256": "7a1961d4f03962379006ca642cd672842498254d43724790e59e7fec8c55c6b2",
-            "source_structure_sha256": "e57a78060c73eb9885b67569cce402603522a9964eb1850d0f5ca252f80e00d6",
+            "source_sha256": "26f1477fdc56d1fe161427730a9901985ba5397fcbe0058ed8067296ed69d2e0",
+            "source_structure_sha256": "3b09a34f67dd7e6b06b8531c26bdbb3d14d5ae1bfbe83cf99550e0e3af875d7e",
             "target_path": "content/en/reference/errors/developer.md",
-            "target_sha256": "841a9a20d19f6500799f802b0271d9049d8baa1ec7d49049d6e1696cc3bc55f8",
-            "target_structure_sha256": "e57a78060c73eb9885b67569cce402603522a9964eb1850d0f5ca252f80e00d6"
+            "target_sha256": "b8dd32f36af9d8ffc277bc2edad72ed0a955cc3a00655ed046ce140bf804bee2",
+            "target_structure_sha256": "3b09a34f67dd7e6b06b8531c26bdbb3d14d5ae1bfbe83cf99550e0e3af875d7e"
         },
         {
             "key": "reference/errors/extend.md",

@@ -46,7 +46,9 @@ final class PreferencesContextAdapter implements SmartContextAdapter
                 // One setting of the Framework sf-settings element, for both
                 // views: a choice whose value is the chosen option's id. The
                 // menu opens its options a level down; the side panel's panel
-                // look lists them under its name.
+                // look lists them under its name. A colour option carries the
+                // colour it stands for as its swatch (sf-settings 1.13.1), one
+                // per theme.
                 $items[] = [
                     'id' => (string) $field['id'],
                     'type' => 'choice',
@@ -58,6 +60,11 @@ final class PreferencesContextAdapter implements SmartContextAdapter
                         'text' => (string) $option['title'],
                     ] + (isset(self::OPTION_ICONS[(string) $field['id']][(string) $option['value']])
                         ? ['icon' => self::OPTION_ICONS[(string) $field['id']][(string) $option['value']]]
+                        : []) + (is_array($option['swatch'] ?? null)
+                        ? ['swatch' => [
+                            'light' => (string) $option['swatch']['light'],
+                            'dark' => (string) $option['swatch']['dark'],
+                        ]]
                         : []), $field['options']),
                 ];
                 $fields[] = [

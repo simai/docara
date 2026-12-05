@@ -25,7 +25,7 @@
     },
     "gap": {
         "owner": "simai/docara",
-        "reason": "The Framework tabs reach a Markdown page through the typed :::tabs block, which renders sf-tabs with the items setting and one <div role=\"tabpanel\" data-entry=\"<item id>\"> per tab, the panel route of the sf-tabs manifest (slots.panels, sf-tabs 1.6.2 at ui-da57c86bfa12). A direct :::ui.tabs call stays unavailable: a :::ui.* directive carries only a JSON object of scalar settings, its manifest contract admits no list-typed prop such as items, and it cannot hold the Markdown of the panels.",
+        "reason": "The Framework tabs reach a Markdown page through the typed :::tabs block, which renders sf-tabs with the items setting and one <div role=\"tabpanel\" data-entry=\"<item id>\"> per tab, the panel route of the sf-tabs manifest (slots.panels, sf-tabs 1.6.2 at ui-23a7f858ed53). A direct :::ui.tabs call stays unavailable: a :::ui.* directive carries only a JSON object of scalar settings, its manifest contract admits no list-typed prop such as items, and it cannot hold the Markdown of the panels.",
         "fallback": "Use the typed :::tabs block with level-three headings; it renders the Framework sf-tabs with a page panel per tab.",
         "admission": "Only if a page needs sf-tabs settings that :::tabs does not carry: Docara lets a Framework manifest declare a list-typed prop with its item fields and gives a :::ui.* directive a place for panel content; ui.tabs then lands with its manifest, consumer policy, tests, a docs page with a live example and a catalogue entry, and this record is removed."
     }

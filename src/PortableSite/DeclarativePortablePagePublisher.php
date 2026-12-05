@@ -130,12 +130,20 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
             }
         }
         // A site with theme.choices brings the colour field; its option titles
-        // are the choices' own titles in the page's language.
+        // are the choices' own titles in the page's language. Each option
+        // carries the colour it stands for as its swatch, when the build
+        // computed one.
         $themeChoices = [];
+        $siteSwatch = self::swatch($page['theme_site_swatch'] ?? null);
+        $colorSwatches = $siteSwatch === null ? [] : ['site' => $siteSwatch];
         foreach (is_array($page['theme_choices'] ?? null) ? $page['theme_choices'] : [] as $choice) {
             if (is_array($choice) && is_string($choice['id'] ?? null) && is_string($choice['title'] ?? null)) {
                 $themeChoices[$choice['id']] = $choice['title'];
                 $copy['reader.color_choice.' . $choice['id']] = $choice['title'];
+                $swatch = self::swatch($choice['swatch'] ?? null);
+                if ($swatch !== null) {
+                    $colorSwatches[$choice['id']] = $swatch;
+                }
             }
         }
         $readerPreferences = $this->preferenceCompiler->withColorChoices(array_keys($themeChoices))->compile(
@@ -163,7 +171,7 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
                         'title' => (string) $copy['reader.panel_title'],
                         'close_label' => (string) $copy['reader.close'],
                         'reset_label' => (string) $copy['reader.reset_all'],
-                        'groups' => $readerPreferences['groups'],
+                        'groups' => self::withSwatches($readerPreferences['groups'], $colorSwatches),
                         'manifest' => $readerPreferences,
                     ],
                     $readerPreferences['view'] === 'side-panel' ? 'side-panel' : 'menu',
@@ -909,5 +917,55 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
     private function escape(string $value): string
     {
         return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+
+    /**
+     * A swatch the build computed: a light and a dark #rrggbb colour.
+     *
+     * @return array{light: string, dark: string}|null
+     */
+    private static function swatch(mixed $swatch): ?array
+    {
+        if (! is_array($swatch)) {
+            return null;
+        }
+        foreach (['light', 'dark'] as $scheme) {
+            if (! is_string($swatch[$scheme] ?? null) || preg_match('/\A#[0-9a-f]{6}\z/D', $swatch[$scheme]) !== 1) {
+                return null;
+            }
+        }
+
+        return ['light' => $swatch['light'], 'dark' => $swatch['dark']];
+    }
+
+    /**
+     * The compiled groups with each colour option's swatch.
+     *
+     * @param  list<array<string, mixed>>  $groups
+     * @param  array<string, array{light: string, dark: string}>  $swatches
+     * @return list<array<string, mixed>>
+     */
+    private static function withSwatches(array $groups, array $swatches): array
+    {
+        if ($swatches === []) {
+            return $groups;
+        }
+        foreach ($groups as &$group) {
+            foreach ($group['fields'] as &$field) {
+                if ($field['id'] !== ReaderPreferenceCompiler::COLOR_FIELD) {
+                    continue;
+                }
+                foreach ($field['options'] as &$option) {
+                    if (isset($swatches[(string) $option['value']])) {
+                        $option['swatch'] = $swatches[(string) $option['value']];
+                    }
+                }
+                unset($option);
+            }
+            unset($field);
+        }
+        unset($group);
+
+        return $groups;
     }
 }

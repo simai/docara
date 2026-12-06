@@ -6,6 +6,8 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+## [3.24.0] - 2026-12-07
+
 ### Added
 
 - **The AI-agent skill ships with the package.** The Docara skill for
@@ -52,6 +54,12 @@ All notable changes to Docara are recorded here. The format follows
   Mermaid runtime (about 1.1 MB) in a `docara-diagram-runtime` meta tag
   instead of loading it in the head; the shell loads it once a diagram comes
   within a screen of view, or on the reader's first press.
+- **Dark-theme icons no longer fetch the 3.9 MB variable icon font.** The
+  dark theme's icon grade (`-25`) and an optical size other than 24 sent every
+  icon to the full Material Symbols font. Only fill and weight now choose the
+  face; grade and optical size are drawn at 0 and 24 by the light faces. The
+  docara.io home page drops from about 8.9 MB to about 3.9 MB with this and the
+  Mermaid change.
 
 ### Fixed
 

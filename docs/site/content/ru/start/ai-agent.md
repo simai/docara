@@ -12,16 +12,21 @@ tags: [ии, ai, агент, навык, skill, claude, codex]
 
 ## Установка
 
-Навык — это папка `skills/docara` в репозитории
-[simai/ai-skill-docara](https://github.com/simai/ai-skill-docara). Скопируйте её
-в папку навыков вашего агента:
+Навык входит в пакет Docara: после `composer require simai/docara` он лежит в
+папке `vendor/simai/docara/skills/docara` вашего проекта. Подключите его
+ссылкой из корня проекта — тогда навык обновляется вместе с Docara при каждом
+`composer update`:
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code, для всех проектов
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code, только для этого проекта
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 Навык подходит и другим агентам, которые поддерживают формат

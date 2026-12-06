@@ -9,14 +9,18 @@ Docara スキルを追加すると、AI エージェントがプロジェクト�
 
 ## インストール
 
-スキルは [simai/ai-skill-docara](https://github.com/simai/ai-skill-docara) リポジトリの `skills/docara` ディレクトリにあります。お使いのエージェントのスキル用ディレクトリにコピーしてください。
+スキルは Docara パッケージに同梱されています。`composer require simai/docara` を実行すると、プロジェクトの `vendor/simai/docara/skills/docara` ディレクトリに配置されます。プロジェクトのルートからシンボリックリンクを作成すれば、`composer update` のたびにスキルも Docara と一緒に更新されます。
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code（すべてのプロジェクト用）
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code（このプロジェクトのみ）
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 [Agent Skills](https://agentskills.io/specification) 形式に対応した他のエージェントでも使えます。格納先はエージェントのドキュメントを参照してください。ビルドには手作業の場合と同じ [PHP、Composer、Node.js](/ja/start/templates/) が必要です。

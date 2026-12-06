@@ -9,14 +9,18 @@ tags: [ai, 智能体, 技能, skill, claude, codex]
 
 ## 安装
 
-技能位于 [simai/ai-skill-docara](https://github.com/simai/ai-skill-docara) 仓库的 `skills/docara` 目录中。将它复制到智能体的技能目录：
+技能随 Docara 软件包一起提供：执行 `composer require simai/docara` 后，它位于项目的 `vendor/simai/docara/skills/docara` 目录中。在项目根目录中为它创建符号链接，这样每次执行 `composer update` 时，技能都会随 Docara 一起更新：
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code，用于所有项目
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code，仅用于当前项目
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 其他支持 [Agent Skills](https://agentskills.io/specification) 格式的智能体也可以使用这项技能。技能目录的位置请参阅相应智能体的文档。无论是否使用智能体，构建网站都需要 [PHP、Composer 和 Node.js](/zh-hans/start/templates/)。

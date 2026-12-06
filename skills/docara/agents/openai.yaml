@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docara"
+  short_description: "Build and evolve standalone Docara 3 sites"
+  default_prompt: "Use $docara to make the requested Docara project change and verify the exact static output."

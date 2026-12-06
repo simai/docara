@@ -9,14 +9,18 @@ A habilidade do Docara ensina um agente de IA a criar um projeto de documentaç�
 
 ## Instalação
 
-A habilidade fica na pasta `skills/docara` do repositório [simai/ai-skill-docara](https://github.com/simai/ai-skill-docara). Copie-a para o diretório de habilidades do seu agente:
+A habilidade vem incluída no pacote do Docara: depois de `composer require simai/docara`, ela fica na pasta `vendor/simai/docara/skills/docara` do seu projeto. Crie um link para ela a partir da raiz do projeto, e a habilidade será atualizada junto com o Docara a cada `composer update`:
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code, para todos os projetos
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code, apenas para este projeto
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 Você também pode usá-la com outros agentes compatíveis com o formato [Agent Skills](https://agentskills.io/specification). Consulte a documentação do agente para localizar a pasta de habilidades. A compilação requer as mesmas ferramentas usadas sem agente: [PHP, Composer e Node.js](/pt-br/start/templates/).

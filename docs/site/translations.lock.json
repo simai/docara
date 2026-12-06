@@ -2790,11 +2790,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/start/ai-agent.md",
-            "source_sha256": "158626e98efd382bd9eca5647194f73fbe62cadca7fb694dbe9d1d9430372748",
-            "source_structure_sha256": "a9530b71f31d9db7dac18e8c93f62fd3edd49c15b5d6a461b75a639e20c2eb32",
+            "source_sha256": "f8bbc93b9941ca6d20c42a578ba2cc49ed16ee6a7113caf9ce9867c6702dfb5e",
+            "source_structure_sha256": "7920498c123be8d0716530ceb3a0f5401df46a6782b07950809886183a5974bc",
             "target_path": "content/en/start/ai-agent.md",
-            "target_sha256": "6a83f6ee74c58b31212925578b70cad3139ff05fc451c96b630ffdd3d4b0b55a",
-            "target_structure_sha256": "a9530b71f31d9db7dac18e8c93f62fd3edd49c15b5d6a461b75a639e20c2eb32"
+            "target_sha256": "8a28f82a9f230896e8ed4c46d802a357ea1729ffb0ceb4b59c98573449e3b74a",
+            "target_structure_sha256": "7920498c123be8d0716530ceb3a0f5401df46a6782b07950809886183a5974bc",
+            "translated_at": "2026-12-06"
         },
         {
             "key": "start/component-model.md",

@@ -9,14 +9,18 @@ La compétence Docara apprend à un agent d’IA à créer un projet de document
 
 ## Installation
 
-La compétence se trouve dans le dossier `skills/docara` du dépôt [simai/ai-skill-docara](https://github.com/simai/ai-skill-docara). Copiez-la dans le répertoire des compétences de votre agent :
+La compétence est fournie avec le paquet Docara : après `composer require simai/docara`, elle se trouve dans le dossier `vendor/simai/docara/skills/docara` de votre projet. Créez un lien vers elle depuis la racine du projet : la compétence sera mise à jour avec Docara à chaque `composer update` :
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code, pour tous les projets
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code, pour ce projet uniquement
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 Vous pouvez également l’utiliser avec d’autres agents compatibles avec le format [Agent Skills](https://agentskills.io/specification). Consultez leur documentation pour repérer le répertoire des compétences. La compilation nécessite les mêmes outils qu’en l’absence d’agent : [PHP, Composer et Node.js](/fr/start/templates/).

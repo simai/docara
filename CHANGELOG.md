@@ -8,6 +8,15 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Added
 
+- **The AI-agent skill ships with the package.** The Docara skill for
+  Claude Code, Codex and other agents that read the Agent Skills format is
+  now in `skills/docara/` and comes with every install at
+  `vendor/simai/docara/skills/docara`. Link it with `ln -s` into
+  `~/.claude/skills/docara`, a project's `.claude/skills/docara` or
+  `~/.codex/skills/docara`, and it updates with `composer update`. The
+  `AGENTS.md` that `init` writes points to this folder instead of a separate
+  repository. See "Working with an AI agent" in the documentation.
+
 - **`:::example {height=480 scroll=true}`.** A new boolean `scroll`
   (default `false`) keeps the example frame at exactly `height` pixels and
   lets the example's page scroll inside it, as on a screen of that height:

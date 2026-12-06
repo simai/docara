@@ -12,6 +12,7 @@
     "examples/composition-recipe-site/",
     "resources/",
     "scripts/verify-static-build.php",
+    "skills/",
     "src/",
     "stubs/",
     "tools/mcp-docara/"

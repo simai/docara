@@ -9,14 +9,18 @@ Mit dem Docara-Skill kann ein KI-Agent eine Dokumentationswebsite betreuen. Er l
 
 ## Installation
 
-Der Skill liegt im Ordner `skills/docara` des Repositorys [simai/ai-skill-docara](https://github.com/simai/ai-skill-docara). Kopieren Sie ihn in den Skill-Ordner Ihres Agenten:
+Der Skill ist im Docara-Paket enthalten: Nach `composer require simai/docara` liegt er im Ordner `vendor/simai/docara/skills/docara` Ihres Projekts. Verlinken Sie ihn aus dem Projektstamm, dann wird der Skill bei jedem `composer update` zusammen mit Docara aktualisiert:
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code, für alle Projekte
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code, nur für dieses Projekt
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 Der Skill funktioniert auch mit anderen Agenten, die das Format [Agent Skills](https://agentskills.io/specification) unterstützen. Den jeweiligen Skill-Ordner finden Sie in der Dokumentation Ihres Agenten. Für den Build gelten dieselben Voraussetzungen für [PHP, Composer und Node.js](/de/start/templates/) wie beim Arbeiten ohne Agenten.

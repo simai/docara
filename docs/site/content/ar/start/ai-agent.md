@@ -9,14 +9,18 @@ tags: [ai, وكيل, مهارة, skill, claude, codex]
 
 ## التثبيت
 
-توجد المهارة في مجلد `skills/docara` داخل مستودع [simai/ai-skill-docara](https://github.com/simai/ai-skill-docara). استنسخ المستودع، ثم استخدم أمر النسخ المناسب لوكيلك:
+تأتي المهارة مع حزمة Docara: بعد تنفيذ `composer require simai/docara` تجدها في المجلد `vendor/simai/docara/skills/docara` داخل مشروعك. أنشئ رابطًا إليها من جذر المشروع، وستتحدّث المهارة مع Docara عند كل تنفيذ لـ `composer update`:
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code، لجميع المشاريع
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code، لهذا المشروع فقط
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 يمكن استخدام المهارة أيضًا مع وكلاء آخرين يدعمون مواصفة [Agent Skills](https://agentskills.io/specification). راجع توثيق الوكيل لمعرفة مسار مجلد المهارات. ويتطلب بناء الموقع أدوات [PHP وComposer وNode.js](/ar/start/templates/) نفسها التي تستخدمها عند العمل دون وكيل.

@@ -125,6 +125,42 @@ final class ComposerPackageSurfaceTest extends TestCase
     }
 
     #[Test]
+    public function the_ai_agent_skill_ships_with_the_package(): void
+    {
+        $root = dirname(__DIR__, 2);
+        $skill = (string) file_get_contents($root . '/skills/docara/SKILL.md');
+
+        self::assertMatchesRegularExpression('/\A---\nname: docara\ndescription: "[^"\n]+"\n/', $skill);
+        self::assertGreaterThan(0, preg_match_all('#\]\(\./(references/[^)\#]+)#', $skill, $links));
+        foreach ($links[1] as $reference) {
+            self::assertFileExists($root . '/skills/docara/' . $reference);
+        }
+
+        $composer = json_decode((string) file_get_contents($root . '/composer.json'), true, 512, JSON_THROW_ON_ERROR);
+        foreach ($composer['archive']['exclude'] as $path) {
+            self::assertStringStartsNotWith('/skills', (string) $path, 'Composer archive must keep the agent skill.');
+        }
+        self::assertStringNotContainsString('/skills export-ignore', (string) file_get_contents($root . '/.gitattributes'));
+
+        $surface = json_decode((string) file_get_contents($root . '/resources/release/package-surface.json'), true, 512, JSON_THROW_ON_ERROR);
+        self::assertContains('skills/', $surface['include']);
+    }
+
+    #[Test]
+    public function the_ai_agent_skill_holds_no_internal_workspace_references(): void
+    {
+        $directory = dirname(__DIR__, 2) . '/skills/docara';
+        $files = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator($directory, \FilesystemIterator::SKIP_DOTS));
+
+        foreach ($files as $file) {
+            $text = (string) file_get_contents((string) $file);
+            foreach (['/Users/', 'Larena', 'larena', 'Federation', 'simai work', 'simai checkpoint', 'work-id'] as $needle) {
+                self::assertStringNotContainsString($needle, $text, "[$needle] in " . $file);
+            }
+        }
+    }
+
+    #[Test]
     public function the_ignore_rules_do_not_ignore_tracked_files(): void
     {
         $root = dirname(__DIR__, 2);

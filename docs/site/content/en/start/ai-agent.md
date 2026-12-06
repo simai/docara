@@ -12,16 +12,21 @@ under the Apache 2.0 license, and needs no tools other than Docara itself.
 
 ## Installation
 
-The skill is the `skills/docara` folder in the
-[simai/ai-skill-docara](https://github.com/simai/ai-skill-docara) repository.
-Copy it into your agent's skills folder:
+The skill comes with the Docara package: after `composer require simai/docara`
+it is in your project's `vendor/simai/docara/skills/docara` folder. Link it from
+the project root, and the skill updates together with Docara on every
+`composer update`:
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code, for all projects
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code, for this project only
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 The skill also suits other agents that support the

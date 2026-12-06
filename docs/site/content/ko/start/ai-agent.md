@@ -9,14 +9,18 @@ Docara 스킬을 사용하면 AI 에이전트가 문서 사이트의 프로젝�
 
 ## 설치
 
-[simai/ai-skill-docara](https://github.com/simai/ai-skill-docara) 저장소의 `skills/docara` 폴더를 사용하는 에이전트의 스킬 디렉터리로 복사하세요.
+스킬은 Docara 패키지에 함께 들어 있습니다. `composer require simai/docara`를 실행하면 프로젝트의 `vendor/simai/docara/skills/docara` 폴더에 설치됩니다. 프로젝트 루트에서 심볼릭 링크로 연결하면 `composer update`를 실행할 때마다 스킬도 Docara와 함께 업데이트됩니다.
 
 ```bash
-git clone https://github.com/simai/ai-skill-docara.git
-# Claude Code
-cp -R ai-skill-docara/skills/docara ~/.claude/skills/docara
+# Claude Code, 모든 프로젝트용
+mkdir -p ~/.claude/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.claude/skills/docara
+# Claude Code, 이 프로젝트 전용
+mkdir -p .claude/skills
+ln -s ../../vendor/simai/docara/skills/docara .claude/skills/docara
 # Codex
-cp -R ai-skill-docara/skills/docara ~/.codex/skills/docara
+mkdir -p ~/.codex/skills
+ln -s "$PWD/vendor/simai/docara/skills/docara" ~/.codex/skills/docara
 ```
 
 [Agent Skills](https://agentskills.io/specification) 형식을 지원하는 다른 에이전트에서도 사용할 수 있습니다. 스킬 경로는 해당 에이전트의 문서를 참고하세요. 빌드에는 직접 실행할 때와 같은 [PHP, Composer와 Node.js](/ko/start/templates/)가 필요합니다.

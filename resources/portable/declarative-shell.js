@@ -274,6 +274,9 @@
       element.dataset.docaraRenderError='math';
     }
   });
+  /* Mermaid (about a megabyte) is named in the head, not loaded with the page: it loads once a diagram comes within a screen of view, or on the reader's first press, so the page paints without it. */
+  var diagramRuntime=document.querySelector('meta[name="docara-diagram-runtime"]');
+  var startDiagrams=function(){
   if(window.mermaid&&typeof window.mermaid.initialize==='function'){
     window.mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'default'});
     /* Mermaid measures its labels as it draws: a diagram in a hidden tab or a closed details block measures nothing and comes out a 16px box. Only diagrams that have a width are drawn; the rest wait. Tabs may rebuild their panels after this script runs, so a waiting diagram is found again by query, not held: after a tab switch, a details toggle or a resize, every shown diagram that is not drawn yet is drawn once. */
@@ -299,6 +302,27 @@
       window.addEventListener('hashchange',diagramSoon);
       window.addEventListener('resize',diagramSoon);
     }
+  }
+  };
+  if(window.mermaid)startDiagrams();
+  else if(diagramRuntime&&diagramRuntime.content&&document.querySelector('[data-docara-diagram-source]')){
+    var diagramRuntimeLoading=false;
+    var loadDiagramRuntime=function(){
+      if(diagramRuntimeLoading)return;
+      diagramRuntimeLoading=true;
+      var script=document.createElement('script');
+      script.src=diagramRuntime.content;
+      script.onload=startDiagrams;
+      script.onerror=function(){document.querySelectorAll('[data-docara-diagram-source]').forEach(function(diagram){diagram.dataset.docaraRenderError='diagram';});};
+      document.head.appendChild(script);
+    };
+    if(typeof IntersectionObserver==='function'){
+      var diagramWatch=new IntersectionObserver(function(entries){
+        if(entries.some(function(entry){return entry.isIntersecting;})){diagramWatch.disconnect();loadDiagramRuntime();}
+      },{rootMargin:'100% 0px'});
+      document.querySelectorAll('[data-docara-diagram-source]').forEach(function(diagram){diagramWatch.observe(diagram);});
+    }else loadDiagramRuntime();
+    ['pointerdown','keydown','toggle','hashchange'].forEach(function(type){(type==='hashchange'?window:document).addEventListener(type,function(){if(document.querySelector('[data-docara-diagram-source]:not([data-processed])'))loadDiagramRuntime();},{capture:true,once:true});});
   }
   var docaraExamples=Array.from(document.querySelectorAll('[data-docara-example]'));
   var docaraExampleFrames=Array.from(document.querySelectorAll('iframe[data-docara-example-frame]'));

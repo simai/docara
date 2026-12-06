@@ -130,7 +130,7 @@ final class InitTemplateBuildTest extends TestCase
         self::assertStringContainsString('href="/docara/writing/">writing pages</a>', $html);
         self::assertMatchesRegularExpression('#<a\b[^>]*\bhref="/docara/writing/"[^>]*data-docara-menu-link|<a\b[^>]*data-docara-menu-link[^>]*\bhref="/docara/writing/"#', $html);
         self::assertDoesNotMatchRegularExpression('#\b(?:href|src)="/(?!docara/)#', $html);
-        self::assertStringContainsString('src="/docara/_docara/vendor/mermaid/mermaid.min.js?', $html);
+        self::assertStringContainsString('<meta name="docara-diagram-runtime" content="/docara/_docara/vendor/mermaid/mermaid.min.js?', $html);
         self::assertFileExists($site . '/build_production/_docara/vendor/mermaid/mermaid.min.js');
         self::assertFileExists($site . '/build_production/_docara/vendor/katex/katex.min.js');
     }

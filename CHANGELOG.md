@@ -46,6 +46,13 @@ All notable changes to Docara are recorded here. The format follows
   version of Docara that built them (its `VERSION` file), right after the
   charset and viewport tags.
 
+### Changed
+
+- **Pages with diagrams paint before Mermaid loads.** The page names the
+  Mermaid runtime (about 1.1 MB) in a `docara-diagram-runtime` meta tag
+  instead of loading it in the head; the shell loads it once a diagram comes
+  within a screen of view, or on the reader's first press.
+
 ### Fixed
 
 - **Live examples.**

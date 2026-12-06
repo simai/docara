@@ -537,10 +537,13 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
     private function contentRuntimeHead(string $mainHtml, string $assetBase): string
     {
         $head = '';
+        // Mermaid weighs about a megabyte: the page names it and the shell
+        // loads it when a diagram comes near the screen, so it never holds
+        // up the first paint.
         if (str_contains($mainHtml, 'data-docara-block="diagram"')) {
-            $head .= '<script src="'
+            $head .= '<meta name="docara-diagram-runtime" content="'
                 . $this->publisherAssetUrl($assetBase, 'vendor/mermaid/mermaid.min.js')
-                . '"></script>';
+                . '">';
         }
         if (str_contains($mainHtml, 'data-docara-block="math"')) {
             $head .= '<link rel="stylesheet" href="'

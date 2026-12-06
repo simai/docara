@@ -787,8 +787,8 @@ JS;
         // Inline and in the full-screen viewer alike: the rules do not depend on the viewer state.
         self::assertStringContainsString('.docara-example-preview__header>.sf-tabs-top-container,.docara-example-log__head>.sf-tabs-top-container{--sf-tabs-top-container--padding-inline-start:var(--sf-space-1);--sf-tabs-top-container--padding-inline-end:var(--sf-space-1);--sf-tabs-top-container--padding-top:var(--sf-space-1\/3);--sf-tabs-top-container--padding-bottom:var(--sf-space-1\/3)}', $css);
         // The selected tab's underline drops by the bottom inset, so it stays on the bar's line.
-        self::assertStringContainsString(':is(.docara-example-preview__header,.docara-example-log__head)>.sf-tabs-top-container>.sf-tabs-top .sf-button{--sf-tabs--line-drop:calc(var(--sf-button--padding-bottom) + var(--sf-space-1\/3))}', $css);
-        self::assertStringContainsString(':is(.docara-example-preview__header,.docara-example-log__head)>.sf-tabs-top-container>.sf-tabs-top :is(.sf-tabs-squeezed>.sf-button,.sf-button[data-sf-tabs-squeezed]){--sf-tabs--line-drop:var(--sf-space-1\/3)}', $css);
+        self::assertStringContainsString('.docara-example-preview__header>.sf-tabs-top-container>.sf-tabs-top .sf-button,.docara-example-log__head>.sf-tabs-top-container>.sf-tabs-top .sf-button{--sf-tabs--line-drop:calc(var(--sf-button--padding-bottom) + var(--sf-space-1\/3))}', $css);
+        self::assertStringContainsString('.docara-example-preview__header>.sf-tabs-top-container>.sf-tabs-top .sf-tabs-squeezed>.sf-button,.docara-example-preview__header>.sf-tabs-top-container>.sf-tabs-top .sf-button[data-sf-tabs-squeezed],.docara-example-log__head>.sf-tabs-top-container>.sf-tabs-top .sf-tabs-squeezed>.sf-button,.docara-example-log__head>.sf-tabs-top-container>.sf-tabs-top .sf-button[data-sf-tabs-squeezed]{--sf-tabs--line-drop:var(--sf-space-1\/3)}', $css);
     }
 
     public function test_page_tokens_enter_the_frame_at_the_lowest_priority(): void

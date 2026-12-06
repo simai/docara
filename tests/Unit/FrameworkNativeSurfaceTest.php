@@ -70,7 +70,10 @@ final class FrameworkNativeSurfaceTest extends TestCase
         }
 
         self::assertDoesNotMatchRegularExpression(
-            '~\.(?:sf-button|sf-icon-button|sf-input|sf-radio-button|sf-breadcrumbs)(?=[\s.#:{>,])[^{}]*\{[^}]*(?:min-(?:inline|block)-size|(?:inline|block)-size|font-size|line-height|font-weight|padding)~',
+            // Declarations only: a custom property that names a Framework
+            // variable in its value (var(--sf-button--padding-bottom)) sets no
+            // geometry of the component.
+            '~\.(?:sf-button|sf-icon-button|sf-input|sf-radio-button|sf-breadcrumbs)(?=[\s.#:{>,\[])[^{}]*\{(?:[^}]*;)?\s*(?:min-(?:inline|block)-size|(?:inline|block)-size|font-size|line-height|font-weight|padding(?:-[a-z-]+)?)\s*:~',
             $css,
         );
     }

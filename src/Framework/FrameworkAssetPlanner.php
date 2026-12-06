@@ -2367,11 +2367,15 @@ final readonly class FrameworkAssetPlanner
             // takes the catalogue.
             // An icon without a name yet (a Framework checkbox mark before
             // it is checked) has no glyph to fetch; the subset face covers it.
+            // Only fill and weight decide the face. Grade (the dark theme sets
+            // -25) and optical size are fine-tuning the static faces do not
+            // carry; drawing them at grade 0 and size 24 costs a hair of stroke,
+            // while honouring them fetches the 3.9 MB variable font on every page.
             // measure() only reads and family() only writes, so a batch of
             // icons reads every computed style first and then writes every
             // class: one style recalculation per batch, not one per icon.
             . 'function measure(icon){var variant=icon.classList.contains("sf-icon-rounded")?"rounded":icon.classList.contains("sf-icon-shape")?"shape":"outlined",name=iconName(icon),filled=icon.matches(".sf-icon-filled,.sf-icon--filled,.sf-icon-solid")?1:0,style=getComputedStyle(icon),weight=parseFloat(style.fontWeight)||400;'
-            . 'return{variant:variant,name:name,filled:filled,weight:weight,drawn:axis(style,"--sf-icon--fill",0)===filled&&axis(style,"--sf-icon--grade",0)===0&&axis(style,"--sf-icon--optical-size",24)===24&&catalogWeights.indexOf(weight)!==-1}}'
+            . 'return{variant:variant,name:name,filled:filled,weight:weight,drawn:axis(style,"--sf-icon--fill",0)===filled&&catalogWeights.indexOf(weight)!==-1}}'
             . 'function family(icon,measured){var variant=measured.variant,name=measured.name,filled=measured.filled,weight=measured.weight,drawn=measured.drawn;'
             . 'if(!drawn&&(variant==="outlined"||variants[variant])){classSet(icon,"sf-icon-complete",false);classSet(icon,"sf-icon-full-font",true);return variant==="outlined"?{family:"Material Symbols Outlined Full",weight:weight,full:"full"}:{family:variants[variant],weight:weight,full:variant+"-full"}}'
             . 'classSet(icon,"sf-icon-full-font",false);var complete=variant==="outlined"&&!filled&&beyondSubset.test(name);classSet(icon,"sf-icon-complete",complete);'

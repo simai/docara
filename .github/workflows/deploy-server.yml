@@ -68,8 +68,8 @@ jobs:
         run: |
           set -euo pipefail
           out=docs/site/build_production
-          mkdir -p "$out/.simai"
-          printf '%s\n' '{"schema":"simai-app/1","profile":"static","health":{"path":"/ru/"}}' > "$out/.simai/app.json"
+          # Versioned assets get a year of cache; pages keep the server default.
+          php scripts/deploy-app-manifest.php "$out" /ru/
           install -m 600 /dev/null "$RUNNER_TEMP/key" && printf '%s\n' "$DEPLOY_KEY" > "$RUNNER_TEMP/key"
           printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$RUNNER_TEMP/known_hosts"
           tar -C "$out" -czf "$RUNNER_TEMP/site.tgz" .

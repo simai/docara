@@ -491,13 +491,13 @@
     if(resolved.origin!==location.origin)return null;
     var entry=exampleScripts[resolved.href];
     if(!entry){
-      entry=exampleScripts[resolved.href]={text:null};
-      pageScriptArrived(resolved.href).then(function(){return fetch(resolved.href,{credentials:'same-origin',cache:'force-cache'})}).then(function(response){
+      entry=exampleScripts[resolved.href]={text:null,ready:null};
+      entry.ready=pageScriptArrived(resolved.href).then(function(){return fetch(resolved.href,{credentials:'same-origin',cache:'force-cache'})}).then(function(response){
         if(!response.ok)throw new Error('Script request failed');
         return response.text();
       }).then(function(text){entry.text=text},function(){});
     }
-    return entry.text;
+    return entry;
   }
   /* The page loads the same font files itself. Waiting for its own font loads and then reading through the HTTP cache lets the transfer reuse those responses instead of requesting each file again. */
   var exampleFontsSettled=document.fonts&&document.fonts.ready?document.fonts.ready.catch(function(){}):Promise.resolve();
@@ -597,12 +597,12 @@
       try{if(rule.cssRules){collectExampleTokenNames(rule.cssRules,names,declared,widthScoped,scoped)}}catch(error){}
     });
   }
-  function exampleDesignTokens(){
-    var root=document.documentElement,computed=getComputedStyle(root),names=new Set(['--sf-text--size','--sf-text--height']),declared=Object.create(null),widthScoped=new Set();
-    for(var index=0;index<computed.length;index++){
-      var name=computed[index];
-      if(typeof name==='string'&&name.indexOf('--sf-')===0&&/^--sf-[a-z0-9_\\/.-]+$/.test(name)){names.add(name)}
-    }
+  /* Which tokens the stylesheets declare, and which of them follow the width, changes only when a stylesheet arrives or its rules change; a theme or a reader setting changes values. So the walk over every rule of every stylesheet runs once per set of stylesheets, not once per frame and update: on a page with nine examples it was most of the script time of the load. */
+  var exampleTokenIndex=null;
+  function exampleTokenNames(){
+    var key=Array.from(document.styleSheets).map(function(sheet){var count=0;try{count=sheet.cssRules.length}catch(error){}return(sheet.href||'inline')+'#'+count}).join('|');
+    if(exampleTokenIndex&&exampleTokenIndex.key===key)return exampleTokenIndex;
+    var names=new Set(['--sf-text--size','--sf-text--height']),declared=Object.create(null),widthScoped=new Set();
     Array.from(document.styleSheets).forEach(function(sheet){try{collectExampleTokenNames(sheet.cssRules,names,declared,widthScoped,Boolean(sheet.media&&/width/i.test(sheet.media.mediaText||'')))}catch(error){}});
     var changed=true;
     while(changed){
@@ -611,6 +611,15 @@
         if(widthScoped.has(name))return;
         if(declared[name].some(function(value){var reference=/var\(\s*(--sf-[a-z0-9_\\/.-]+)/gi,match;while((match=reference.exec(value))!==null){if(widthScoped.has(match[1]))return true}return false})){widthScoped.add(name);changed=true}
       });
+    }
+    exampleTokenIndex={key:key,names:names,widthScoped:widthScoped};
+    return exampleTokenIndex;
+  }
+  function exampleDesignTokens(){
+    var root=document.documentElement,computed=getComputedStyle(root),index=exampleTokenNames(),names=new Set(index.names),widthScoped=index.widthScoped;
+    for(var position=0;position<computed.length;position++){
+      var name=computed[position];
+      if(typeof name==='string'&&name.indexOf('--sf-')===0&&/^--sf-[a-z0-9_\\/.-]+$/.test(name)){names.add(name)}
     }
     var tokens=Object.create(null);
     Array.from(names).sort().slice(0,4096).forEach(function(name){
@@ -633,8 +642,6 @@
     }
     return state;
   }
-  /* The page starts reading the script text as soon as it has example frames, so the frames that boot later find it ready. */
-  if(document.querySelector('iframe[data-docara-example-frame]'))Array.from(document.querySelectorAll('script[data-docara-framework-asset][src]')).forEach(function(script){portableExampleScript(script.src)});
   function exampleEnvironment(frame){
     var state=exampleFrameState(frame),source=frame.getAttribute('srcdoc')||frame.getAttribute('data-docara-srcdoc')||'',codepoints=exampleCodepoints(source);
     var icons=Boolean(state.icons.outlined||state.icons.rounded||state.icons.shape||state.icons.full||state.icons['rounded-full']||state.icons['shape-full']||Object.keys(state.faces).length);
@@ -699,12 +706,15 @@
         return{key:item.key,content:portable.content,fonts:portable.fonts};
       })})).then(function(linkedStyles){
         environment.inlineStyles=styles.concat(linkedStyles.filter(Boolean));
-        /* Script text goes to a frame once per document, like font bytes. */
-        environment.scripts.forEach(function(src){
-          var content=portableExampleScript(src);
-          if(typeof content==='string'&&content!==''&&fresh('script:'+src))environment.scriptTexts[src]=content;
+        /* Script text goes to a frame once per document, like font bytes. The page reads it when its first frame boots, not at page start: a page whose examples are all below the screen reads nothing while it loads. */
+        var entries=environment.scripts.map(function(src){return portableExampleScript(src)});
+        return Promise.all(entries.map(function(entry){return entry?entry.ready:null})).then(function(){
+          environment.scripts.forEach(function(src,position){
+            var content=entries[position]?entries[position].text:null;
+            if(typeof content==='string'&&content!==''&&fresh('script:'+src))environment.scriptTexts[src]=content;
+          });
+          return environment;
         });
-        return environment;
       });
     });
   }

@@ -59,9 +59,16 @@ final class ExampleRuntimeContractTest extends TestCase
         self::assertStringContainsString('if(resolved.origin!==location.origin)return null;', $shell);
         self::assertStringContainsString("if(performance.getEntriesByName(href,'resource').length){done();return}", $shell);
         self::assertStringContainsString("document.addEventListener('DOMContentLoaded',done,{once:true});", $shell);
-        // A frame never waits for script text: what the page does not hold yet goes by URL.
+        // The page reads script text when its first frame boots, not at page start; the
+        // frame's environment waits for those reads (they come from the page's HTTP cache),
+        // and a script that could not be read goes by URL.
         self::assertStringContainsString("if(typeof content==='string'&&content!==''&&fresh('script:'+src))environment.scriptTexts[src]=content;", $shell);
-        self::assertStringContainsString("Array.from(document.querySelectorAll('script[data-docara-framework-asset][src]')).forEach(function(script){portableExampleScript(script.src)});", $shell);
+        self::assertStringContainsString('return Promise.all(entries.map(function(entry){return entry?entry.ready:null})).then(function(){', $shell);
+        self::assertStringNotContainsString(".forEach(function(script){portableExampleScript(script.src)});", $shell);
+        // The stylesheet walk for token names runs once per set of stylesheets.
+        self::assertStringContainsString('if(exampleTokenIndex&&exampleTokenIndex.key===key)return exampleTokenIndex;', $shell);
+        // A frame without its document yet gets no environment.
+        self::assertStringContainsString("if(!frame.hasAttribute('srcdoc'))return;", $shell);
         self::assertStringContainsString('scriptTexts:{},', $shell);
 
         // Boot queue: at most two example frames boot at once, nearest first; a boot ends on styled or after 4 s.

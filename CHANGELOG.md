@@ -6,6 +6,15 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **A page with live examples loads with far less script time.** The shell
+  walked every rule of every stylesheet to list design tokens once per example
+  frame and update, also for frames not on screen yet. It now walks them once
+  per set of stylesheets, prepares a frame's styles only when the frame has
+  its document, and reads the Framework script text for frames when the first
+  frame boots instead of at page start.
+
 ## [3.24.0] - 2026-12-07
 
 ### Added

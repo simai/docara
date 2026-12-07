@@ -493,11 +493,11 @@ final class FrameworkTypographyProjectionTest extends TestCase
             self::assertMatchesRegularExpression('/^[a-f0-9]{64}$/', $assets[$assetKey]['sha256']);
         }
         self::assertStringContainsString(
-            '/_docara/vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.1923885bcfbdb6f0ece3.woff2',
+            '/_docara/vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.f4b0a5643b65a4429f2f.woff2',
             $assets['simai.framework.icon_font.css']['content'],
         );
         self::assertStringContainsString(
-            '@font-face{font-family:"Material Symbols Outlined Subset 1923885bcfbd"',
+            '@font-face{font-family:"Material Symbols Outlined Subset f4b0a5643b65"',
             $assets['simai.framework.icon_font.css']['content'],
         );
         $icons = $repository->iconProjection();
@@ -514,13 +514,13 @@ final class FrameworkTypographyProjectionTest extends TestCase
             $icons['files']['outlined']['sha256'],
         );
         self::assertStringContainsString(
-            '/_docara/vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.1923885bcfbdb6f0ece3.woff2',
+            '/_docara/vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.f4b0a5643b65a4429f2f.woff2',
             $assets['simai.framework.icon_font.css']['content'],
         );
-        self::assertSame(247824, $plan->preload['icons']['font_size']);
+        self::assertSame(10360, $plan->preload['icons']['font_size']);
         self::assertSame('icon_catalog_then_local_full_font', $plan->preload['icons']['fallback']);
         self::assertSame(
-            '6084d652c50f78e38bec4a5c0ddc0215660ee239ec7dd46885d7c7ba666ede8f',
+            '35d6363ed5194712b84bf73fc614d297936694c4ebac47782fe41a0e03bde95d',
             $plan->preload['icons']['catalog']['index_sha256'],
         );
         self::assertSame(3926, $plan->preload['icons']['catalog']['icons']);
@@ -540,7 +540,7 @@ final class FrameworkTypographyProjectionTest extends TestCase
             $catalogCss,
         );
         self::assertStringContainsString(
-            '@font-face{font-family:"Material Symbols Outlined Subset 1923885bcfbd";src:url("/_docara/vendor/docara/icon-catalog/',
+            '@font-face{font-family:"Material Symbols Outlined Subset f4b0a5643b65";src:url("/_docara/vendor/docara/icon-catalog/',
             $catalogCss,
         );
         self::assertStringContainsString('font-weight:300;font-display:block}', $catalogCss);
@@ -615,10 +615,14 @@ final class FrameworkTypographyProjectionTest extends TestCase
             'document.fonts.load(key,current||undefined):Promise.resolve([]))}).catch(function(){})}',
             $assets['simai.framework.icon_font.ready']['content'],
         );
-        // The subset draws every name written with its own characters; only
-        // a name with another character leaves it.
+        // The subset draws exactly the names its manifest lists, at the
+        // weights it carries; any other name or weight leaves it.
         self::assertStringContainsString(
-            'beyondSubset=/[^_abcdefghijklmnoprstuvwxy]/',
+            '"format_size":1',
+            $assets['simai.framework.icon_font.ready']['content'],
+        );
+        self::assertStringContainsString(
+            'subsetWeights=[400,500]',
             $assets['simai.framework.icon_font.ready']['content'],
         );
         // A component names an icon after it was first seen (a checkbox mark
@@ -894,9 +898,9 @@ final class FrameworkTypographyProjectionTest extends TestCase
     public function changed_shell_icon_subset_files_fail_before_render(): void
     {
         $cases = [
-            'material-symbols-outlined.1923885bcfbdb6f0ece3.manifest.json' => 'FRAMEWORK_ICON_SUBSET_MANIFEST_HASH_MISMATCH',
-            'material-symbols-outlined.1923885bcfbdb6f0ece3.css' => 'FRAMEWORK_ICON_SUBSET_CSS_HASH_MISMATCH',
-            'material-symbols-outlined.1923885bcfbdb6f0ece3.woff2' => 'FRAMEWORK_PORTABLE_ASSET_HASH_MISMATCH',
+            'material-symbols-outlined.f4b0a5643b65a4429f2f.manifest.json' => 'FRAMEWORK_ICON_SUBSET_MANIFEST_HASH_MISMATCH',
+            'material-symbols-outlined.f4b0a5643b65a4429f2f.css' => 'FRAMEWORK_ICON_SUBSET_CSS_HASH_MISMATCH',
+            'material-symbols-outlined.f4b0a5643b65a4429f2f.woff2' => 'FRAMEWORK_PORTABLE_ASSET_HASH_MISMATCH',
         ];
 
         foreach ($cases as $file => $expectedCode) {

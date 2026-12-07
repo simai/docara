@@ -10,25 +10,26 @@
       24
     ],
     "wght": [
-      400
+      400,
+      500
     ]
   },
   "family": "outlined",
   "files": {
     "css": {
-      "path": "material-symbols-outlined.1923885bcfbdb6f0ece3.css",
-      "sha256": "9f37808fa10acc16264294b8b48ee140f380f2856ff7e9416933d68b3b45d78c"
+      "path": "material-symbols-outlined.f4b0a5643b65a4429f2f.css",
+      "sha256": "c8fa59270a85e486cc4c112b2326cce4a354b6af07c96849f72011778c3b5cea"
     },
     "font": {
-      "path": "material-symbols-outlined.1923885bcfbdb6f0ece3.woff2",
-      "sha256": "1923885bcfbdb6f0ece375c0cada4bc180b77ba6336359718312f6db9ec93699",
-      "size": 247824
+      "path": "material-symbols-outlined.f4b0a5643b65a4429f2f.woff2",
+      "sha256": "f4b0a5643b65a4429f2f1fed33cf54c180de09bf0c03db124cf9bc83a89d201e",
+      "size": 10360
     }
   },
-  "font_family": "Material Symbols Outlined Subset 1923885bcfbd",
+  "font_family": "Material Symbols Outlined Subset f4b0a5643b65",
   "generator": {
-    "id": "@simai/ui-builder/subset-font@2.6.0",
-    "revision": "sha256:1ffe5e6ef676c31b96a405a5bcc1e84c07a127c4460ae90020e5d698faa79bc5"
+    "id": "@simai/ui-builder/hb-subset@0.10.3",
+    "revision": "sha256:e0a399cca26b6fe34ec82c78f65615fa311804330d943abd8c07a32bdfa65cf5"
   },
   "icons": [
     "add",
@@ -62,6 +63,7 @@
     "favorite",
     "folder",
     "folder_open",
+    "format_size",
     "format_text_overflow",
     "foundation",
     "health_and_safety",
@@ -88,6 +90,7 @@
     "navigation",
     "notifications",
     "open_in_new",
+    "package_2",
     "people",
     "person",
     "photo_camera",
@@ -111,7 +114,7 @@
     "wrap_text"
   ],
   "license": "Apache-2.0",
-  "packet_sha256": "ab13403d3b78df4f13e35249307d09e3154b2dd43f3d004ad0ba44e7d6feff44",
+  "packet_sha256": "44aeafb2b306a206d680f5bf1f1629b400659b8d25b94b72388f96f5456fdef5",
   "provenance": "google/material-design-icons",
   "schema": "sf.icon_subset.v1",
   "selector": ".sf-icon:not(.sf-icon-rounded):not(.sf-icon-shape)",

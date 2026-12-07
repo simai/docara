@@ -22,11 +22,11 @@ final readonly class FrameworkAssetPlanner
     /** Loader rules that match code markup (`<pre><code>`, `language-*`). */
     private const CODE_MARKUP_RULES = ['highlight'];
 
-    private const ICON_SUBSET_MANIFEST = 'vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.1923885bcfbdb6f0ece3.manifest.json';
+    private const ICON_SUBSET_MANIFEST = 'vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.f4b0a5643b65a4429f2f.manifest.json';
 
-    private const ICON_SUBSET_MANIFEST_SHA256 = 'a874fabe777d87aae248407d65a7417ffaebf327fbea52813fcb6667d43cfae5';
+    private const ICON_SUBSET_MANIFEST_SHA256 = '240f96d6204981a3c9430ae1d6b2afc5fbeca7655fbc610993fccec9928b22b9';
 
-    private const ICON_SUBSET_PACKET_SHA256 = 'ab13403d3b78df4f13e35249307d09e3154b2dd43f3d004ad0ba44e7d6feff44';
+    private const ICON_SUBSET_PACKET_SHA256 = '44aeafb2b306a206d680f5bf1f1629b400659b8d25b94b72388f96f5456fdef5';
 
     /*
      * Static instances of every icon name, one per family, weight and fill
@@ -35,7 +35,7 @@ final readonly class FrameworkAssetPlanner
      */
     private const ICON_CATALOG_INDEX = IconNameCatalog::INDEX;
 
-    private const ICON_CATALOG_INDEX_SHA256 = '6084d652c50f78e38bec4a5c0ddc0215660ee239ec7dd46885d7c7ba666ede8f';
+    private const ICON_CATALOG_INDEX_SHA256 = '35d6363ed5194712b84bf73fc614d297936694c4ebac47782fe41a0e03bde95d';
 
     private const ICON_CATALOG_FAMILIES = ['outlined', 'rounded', 'sharp'];
 
@@ -658,7 +658,8 @@ final readonly class FrameworkAssetPlanner
      *   revision:string,
      *   index_sha256:string,
      *   tag:string,
-     *   subset_characters:string,
+     *   subset_icons:list<string>,
+     *   subset_weights:list<int>,
      *   urls:array<string,array<int,array<int,string>>>,
      *   receipt:array<string,mixed>
      * }
@@ -745,7 +746,8 @@ final readonly class FrameworkAssetPlanner
             'revision' => $revision,
             'index_sha256' => $indexSha256,
             'tag' => substr($indexSha256, 0, 12),
-            'subset_characters' => $characters,
+            'subset_icons' => $subset['manifest']['icons'],
+            'subset_weights' => $subset['manifest']['axes']['wght'] ?? [400],
             'urls' => $urls,
             'receipt' => [
                 'schema' => 'docara.icon_catalog.v1',
@@ -2226,9 +2228,12 @@ final readonly class FrameworkAssetPlanner
     private function iconSubsetCss(array $subset): string
     {
         $family = (string) $subset['manifest']['font_family'];
+        // The weights the subset draws: one value, or a range of the variable font.
+        $weights = array_values(array_filter((array) ($subset['manifest']['axes']['wght'] ?? [400]), 'is_int')) ?: [400];
+        $weight = min($weights) === max($weights) ? (string) min($weights) : min($weights) . ' ' . max($weights);
 
         return '@font-face{font-family:"' . $family . '";src:url("' . $subset['font_url']
-            . '") format("woff2");font-style:normal;font-weight:400;font-display:block}'
+            . '") format("woff2");font-style:normal;font-weight:' . $weight . ';font-display:block}'
             . 'html body .sf-icon:not(.sf-icon-rounded):not(.sf-icon-shape):not(.sf-icon-full-font){'
             . '--sf-icon--font-family:"' . $family . '";font-family:"' . $family . '"!important;'
             . 'font-feature-settings:"liga"!important;font-variation-settings:"FILL" var(--sf-icon--fill,0),'
@@ -2343,7 +2348,8 @@ final readonly class FrameworkAssetPlanner
         );
 
         return '(function(){var variants=' . $variants . ',loaded={},subsetFamily=' . $subsetFamily
-            . ',beyondSubset=/[^' . $catalog['subset_characters'] . ']/,catalog=' . $catalogJson . ',catalogWeights=' . $weights
+            . ',subsetIcons=' . json_encode(array_fill_keys($catalog['subset_icons'], 1), JSON_THROW_ON_ERROR)
+            . ',subsetWeights=' . json_encode($catalog['subset_weights'], JSON_THROW_ON_ERROR) . ',catalog=' . $catalogJson . ',catalogWeights=' . $weights
             . ',fallbackCss=' . $fallbackCss . ',fallbackPending=null,framed=document.documentElement.hasAttribute("data-docara-example-frame"),framePending={};'
             . 'function iconName(icon){return String(icon.getAttribute("icon")||icon.textContent||"").trim()}'
             // A sandboxed example frame cannot fetch fonts from the site, so
@@ -2378,8 +2384,8 @@ final readonly class FrameworkAssetPlanner
             . 'return{variant:variant,name:name,filled:filled,weight:weight,drawn:axis(style,"--sf-icon--fill",0)===filled&&catalogWeights.indexOf(weight)!==-1}}'
             . 'function family(icon,measured){var variant=measured.variant,name=measured.name,filled=measured.filled,weight=measured.weight,drawn=measured.drawn;'
             . 'if(!drawn&&(variant==="outlined"||variants[variant])){classSet(icon,"sf-icon-complete",false);classSet(icon,"sf-icon-full-font",true);return variant==="outlined"?{family:"Material Symbols Outlined Full",weight:weight,full:"full"}:{family:variants[variant],weight:weight,full:variant+"-full"}}'
-            . 'classSet(icon,"sf-icon-full-font",false);var complete=variant==="outlined"&&!filled&&beyondSubset.test(name);classSet(icon,"sf-icon-complete",complete);'
-            . 'if(variant==="outlined"&&!filled&&!complete&&weight===400)return{family:subsetFamily,weight:400};'
+            . 'classSet(icon,"sf-icon-full-font",false);var complete=variant==="outlined"&&!filled&&name!==""&&subsetIcons[name]!==1;classSet(icon,"sf-icon-complete",complete);'
+            . 'if(variant==="outlined"&&!filled&&!complete&&subsetWeights.indexOf(weight)!==-1)return{family:subsetFamily,weight:weight};'
             // Without the variable variant fonts, the face CSS matches.
             . 'if(catalogWeights.indexOf(weight)===-1)weight=weight<400?300:500;'
             . 'return{family:catalog[variant][filled],weight:weight,id:(variant==="shape"?"sharp":variant)+"-"+weight+"-"+filled}}'

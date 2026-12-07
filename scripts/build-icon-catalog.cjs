@@ -237,10 +237,10 @@ async function main()
     for (const name of names)
     {
         const drawn = outline(subset.font, name) !== null;
-        const written = [...name].every(character => characters.includes(character));
-        if (drawn !== written)
+        const listed = subsetManifest.icons.includes(name);
+        if (drawn !== listed)
         {
-            throw new Error(`The shell subset ${drawn ? "draws" : "lacks"} ${name}, against the character rule`);
+            throw new Error(`The shell subset ${drawn ? "draws" : "lacks"} ${name}, against its manifest`);
         }
         covered += drawn ? 1 : 0;
     }

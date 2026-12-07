@@ -268,9 +268,9 @@
   "license": "Apache-2.0",
   "schema": "docara.icon_catalog.v1",
   "shell_subset": {
-    "characters": "2_abcdefghijklmnoprstuvwxyz",
-    "covered": 80,
-    "font_sha256": "f4b0a5643b65a4429f2f1fed33cf54c180de09bf0c03db124cf9bc83a89d201e"
+    "characters": "2_abcdefghijklmnopqrstuvwxyz",
+    "covered": 250,
+    "font_sha256": "28f99b0d15466078103a40b4b5ac196ea0b08c56fb6afbf09bcd2a4bfcf14edc"
   },
   "source": {
     "provider": "google/material-design-icons",

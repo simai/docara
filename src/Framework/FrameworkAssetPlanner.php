@@ -22,11 +22,11 @@ final readonly class FrameworkAssetPlanner
     /** Loader rules that match code markup (`<pre><code>`, `language-*`). */
     private const CODE_MARKUP_RULES = ['highlight'];
 
-    private const ICON_SUBSET_MANIFEST = 'vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.f4b0a5643b65a4429f2f.manifest.json';
+    private const ICON_SUBSET_MANIFEST = 'vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.28f99b0d15466078103a.manifest.json';
 
-    private const ICON_SUBSET_MANIFEST_SHA256 = '240f96d6204981a3c9430ae1d6b2afc5fbeca7655fbc610993fccec9928b22b9';
+    private const ICON_SUBSET_MANIFEST_SHA256 = '29602a46a49fa5da143134eaab056f754f1d0f2f1ace046582e57cb77b0c51d0';
 
-    private const ICON_SUBSET_PACKET_SHA256 = '44aeafb2b306a206d680f5bf1f1629b400659b8d25b94b72388f96f5456fdef5';
+    private const ICON_SUBSET_PACKET_SHA256 = 'fbc9ba4a00c0f3868234b65d3b36dce3ceb1c70b5de0ea48d2de1a03413a0a3b';
 
     /*
      * Static instances of every icon name, one per family, weight and fill
@@ -35,7 +35,7 @@ final readonly class FrameworkAssetPlanner
      */
     private const ICON_CATALOG_INDEX = IconNameCatalog::INDEX;
 
-    private const ICON_CATALOG_INDEX_SHA256 = '35d6363ed5194712b84bf73fc614d297936694c4ebac47782fe41a0e03bde95d';
+    private const ICON_CATALOG_INDEX_SHA256 = '100f5dc55cde6f90b3b5ba2116d6540593a6e6aa788c5c7c6c3c0070c068f944';
 
     private const ICON_CATALOG_FAMILIES = ['outlined', 'rounded', 'sharp'];
 

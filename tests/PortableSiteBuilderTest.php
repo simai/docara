@@ -1387,7 +1387,7 @@ MD);
                 $html,
             );
             self::assertStringContainsString(
-                '/_docara/vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.f4b0a5643b65a4429f2f.woff2',
+                '/_docara/vendor/docara/icon-subset/50f0603134ce7b70b2d71b686cc13e8b57ccb74c/material-symbols-outlined.28f99b0d15466078103a.woff2',
                 $html,
             );
             self::assertStringNotContainsString(

@@ -14,15 +14,15 @@ All notable changes to Docara are recorded here. The format follows
   per set of stylesheets, prepares a frame's styles only when the frame has
   its document, and reads the Framework script text for frames when the first
   frame boots instead of at page start.
-- **The shell icon font is 10 KB instead of 248 KB.** The bundled subset was
+- **The shell icon font is 28 KB instead of 248 KB.** The bundled subset was
   made by an old generator that kept every icon spelled with the letters of
   its 78 names (3,478 glyphs). It is rebuilt with the current
-  `@simai/ui-builder` generator: 80 icons (`package_2` and `format_size`
-  added), weights 400 and 500. The icon runtime now asks the subset only for
-  the names its manifest lists; any other icon, weight or fill goes to the
-  icon catalogue faces as before. A page that needed one icon outside the
-  subset no longer pulls about 1 MB of fonts. `scripts/build-icon-shell-subset.cjs`
-  rebuilds the subset.
+  `@simai/ui-builder` generator: 250 icons (every icon the shell, the reader
+  settings and the starter templates name), weights 400 and 500. The icon
+  runtime now asks the subset only for the names its manifest lists; any
+  other icon, weight or fill goes to the icon catalogue faces as before. A
+  page that needed one icon outside the subset no longer pulls about 1 MB of
+  fonts. `scripts/build-icon-shell-subset.cjs` rebuilds the subset.
 
 ## [3.24.0] - 2026-12-07
 

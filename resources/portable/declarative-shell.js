@@ -723,6 +723,8 @@
   function requestExampleHeight(frame){
     /* A page example shows a built page of the site: it keeps the frame height the stylesheet gives it. */
     if(!frame.contentWindow||frame.hasAttribute('data-docara-example-page'))return;
+    /* A frame the lazy loader has not reached holds no example document yet: preparing the page's styles for it only costs the page time. Its document asks for them once it starts (docara:example-ready). */
+    if(!frame.hasAttribute('srcdoc'))return;
     var state=exampleFrameState(frame),generation=state.generation;
     /* Environments reach a frame in the order they were requested: boot state goes out once, in the first one, and must arrive before any later update loads Core. */
     state.queue=state.queue.then(function(){

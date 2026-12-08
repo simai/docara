@@ -2270,9 +2270,10 @@ final readonly class FrameworkAssetPlanner
     /**
      * Every catalogue face, named by family and fill and told apart by
      * weight, so the browser fetches only the instance an icon's computed
-     * font-weight matches. The shell subset's family gains the light and
-     * medium faces, so an outlined icon the subset names keeps the subset at
-     * regular weight. Each face is tagged with its instance for the example
+     * font-weight matches. The shell subset's family gains the catalogue
+     * face of each weight the subset does not draw itself (light; medium too
+     * for a subset of one weight), so an outlined icon the subset names stays
+     * in one family at every weight. Each face is tagged with its instance for the example
      * frame bridge, which sends a frame only the faces it asks for.
      *
      * @param  array<string,mixed>  $subset
@@ -2284,7 +2285,12 @@ final readonly class FrameworkAssetPlanner
             . '@font-face{font-family:"' . $family . '";src:url("' . $url . '") format("woff2");'
             . 'font-style:normal;font-weight:' . $weight . ';font-display:block}';
         $css = '';
+        // A weight the subset font draws itself needs no catalogue face in its family.
+        $own = (array) ($subset['manifest']['axes']['wght'] ?? [400]);
         foreach ([300, 500] as $weight) {
+            if ($weight >= min($own) && $weight <= max($own)) {
+                continue;
+            }
             $css .= $face(
                 'outlined-' . $weight . '-0',
                 (string) $subset['manifest']['font_family'],

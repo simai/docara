@@ -527,7 +527,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
         // Every family, weight and fill an author can ask for has a static
         // instance of every icon; the browser picks one by font-weight.
         $catalogCss = $assets['simai.framework.icon_catalog.css']['content'];
-        self::assertSame(20, substr_count($catalogCss, '@font-face{'));
+        // The subset family adds one catalogue face: light. The subset draws regular and medium itself.
+        self::assertSame(19, substr_count($catalogCss, '@font-face{'));
         foreach (['outlined', 'rounded', 'sharp'] as $family) {
             foreach ([300, 400, 500] as $weight) {
                 foreach ([0, 1] as $fill) {

@@ -448,7 +448,7 @@ button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }))
 | `sources` | `true`, `false` | `true` | 소스 코드 탭을 제어합니다. `false`이면 결과만 표시합니다. |
 | `layout` | `column`, `wide` | `column` | `column`은 본문 열에 맞추고 `wide`는 랜딩 페이지에서 창 너비만큼 확장합니다. |
 | `viewport` | `column`, `desktop` | `column` | 대상 화면입니다. `column`은 본문 열, `desktop`은 1280px 데스크톱입니다. 데스크톱 예제는 가로로 스크롤하며, 512px보다 좁은 열에서는 열 너비에 맞춥니다. |
-| `height` | 정수 | — | 예제를 로드하는 동안 사용할 프레임 높이(32~4000px)입니다. 첫 로드 시 레이아웃이 밀리지 않게 합니다. 렌더링이 끝나면 실제 높이에 맞추고 독자의 브라우저에 다음 방문용으로 저장합니다. 별도 프레임의 예제에서 작동합니다. |
+| `height` | 정수 | — | 예제를 로드하는 동안 사용할 프레임 높이(32~4000px)입니다. 첫 로드 시 레이아웃이 밀리지 않게 합니다. 렌더링이 끝나면 실제 높이에 맞추고 독자의 브라우저에 다음 방문용으로 저장합니다. 별도 프레임의 예제에서 작동합니다. 높이는 예제의 `html`이나 `body`에 `min-height`를 주지 말고 여기에서 확보하세요. 프레임 높이는 내용을 따르므로 프레임이 그 값을 초기화합니다. |
 | `scroll` | `true`, `false` | `false` | 프레임 안에서 스크롤. `true`이면 프레임이 `height` 높이를 유지하고, 예제 페이지는 그 높이의 화면처럼 프레임 안에서 스크롤됩니다. `height`가 없으면 빌드가 `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED`로 중단됩니다. 기기별 미리보기에서는 프레임이 창 높이 전체를 차지합니다. |
 | `log` | 문자열 | — | 예제 루트에서 기록할 이벤트의 이름을 공백으로 구분합니다. 예: `"click sf-button-press"`. |
 | `log_console` | `true`, `false` | `false` | 로그의 ‘콘솔’ 탭에 예제의 `console.log`, `info`, `warn`, `error` 출력을 표시합니다. `log`를 생략해도 로그를 활성화합니다. |

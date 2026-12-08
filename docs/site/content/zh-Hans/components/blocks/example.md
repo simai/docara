@@ -448,7 +448,7 @@ button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }))
 | `sources` | `true`, `false` | `true` | 控制源代码选项卡，`false` 表示只显示结果。 |
 | `layout` | `column`, `wide` | `column` | 示例宽度：`column` 适应正文栏，`wide` 在落地页上延伸至窗口两侧。 |
 | `viewport` | `column`, `desktop` | `column` | 目标视口：`column` 适应正文栏；`desktop` 使用 1280 像素宽的桌面视口，允许横向滚动。在不足 512 像素的栏中，示例适应栏宽。 |
-| `height` | 整数 | — | 独立框架加载期间的预留高度，以像素为单位，范围为 32–4000，可避免初次打开时发生布局跳动。示例渲染后，框架会调整为实际高度，站点会为读者记住该高度，供下次打开时使用。 |
+| `height` | 整数 | — | 独立框架加载期间的预留高度，以像素为单位，范围为 32–4000，可避免初次打开时发生布局跳动。示例渲染后，框架会调整为实际高度，站点会为读者记住该高度，供下次打开时使用。 请在这里预留高度，不要给示例的 `html` 或 `body` 设置 `min-height`：框架的高度跟随内容，因此会重置它们。 |
 | `scroll` | `true`, `false` | `false` | 框架内滚动：为 `true` 时，框架保持 `height` 的高度，示例页面在框架内滚动，就像在这个高度的屏幕上一样。缺少 `height` 时，构建会以 `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` 停止。在设备预览中，框架占满窗口高度。 |
 | `log` | 字符串 | — | 启用示例日志并在根节点监听事件，名称以空格分隔，例如 `"click sf-button-press"`。 |
 | `log_console` | `true`, `false` | `false` | 在日志中添加“控制台”选项卡，记录示例的 `console.log`、`info`、`warn` 和 `error`。单独使用也可启用日志。 |

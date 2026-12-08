@@ -468,7 +468,7 @@ button.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }))
 | `sources` | `true`, `false` | `true` | ソースコードのタブ。`false` を指定すると結果のみを表示します。 |
 | `layout` | `column`, `wide` | `column` | 例の幅。`column` はカラム幅、`wide` はランディングページでウィンドウの全幅を使います。 |
 | `viewport` | `column`, `desktop` | `column` | 想定する画面。`column` は本文カラム、`desktop` は幅 1280 px のデスクトップを表します。後者は水平スクロールでき、幅 512 px 未満のカラムでは使用可能な幅に収まります。 |
-| `height` | 整数 | — | 隔離フレームの初期高さを 32～4000 px で指定します。初回読み込み時のレイアウトのずれを防ぎます。結果が表示されると実際の高さに合わせ、以後の訪問用にブラウザーに保存します。 |
+| `height` | 整数 | — | 隔離フレームの初期高さを 32～4000 px で指定します。初回読み込み時のレイアウトのずれを防ぎます。結果が表示されると実際の高さに合わせ、以後の訪問用にブラウザーに保存します。 高さの確保はここで指定し、サンプルの `html` や `body` の `min-height` では指定しないでください。フレームの高さは内容に従うため、フレームがそれらをリセットします。 |
 | `scroll` | `true`, `false` | `false` | フレーム内のスクロール。`true` を指定すると、フレームは `height` の高さを保ち、使用例のページはその高さの画面のようにフレーム内でスクロールします。`height` がないと、ビルドは `MARKDOWN_EXAMPLE_SCROLL_HEIGHT_REQUIRED` で停止します。デバイス別プレビューでは、フレームはウィンドウの高さいっぱいに広がります。 |
 | `log` | 文字列 | — | 例のログ。例のルートで捕捉するイベント名を `"click sf-button-press"` のように空白区切りで指定します。 |
 | `log_console` | `true`, `false` | `false` | ログの「コンソール」タブに例の `console.log`、`info`、`warn`、`error` を記録します。`log` がなくてもログが有効になります。 |

@@ -6,6 +6,8 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+## [3.25.0] - 2026-12-09
+
 ### Changed
 
 - **A page with live examples loads with far less script time.** The shell
@@ -23,6 +25,11 @@ All notable changes to Docara are recorded here. The format follows
   other icon, weight or fill goes to the icon catalogue faces as before. A
   page that needed one icon outside the subset no longer pulls about 1 MB of
   fonts. `scripts/build-icon-shell-subset.cjs` rebuilds the subset.
+  The subset font is variable over both weights, so an icon at weight 500
+  no longer fetches the catalogue's medium face (297 KB) as well.
+- **The example reference says where a height reserve belongs.** The frame
+  clears `min-height` on the example's `html` and `body`, because its height
+  follows its content; a reserve goes on the frame through `height`.
 
 ## [3.24.0] - 2026-12-07
 

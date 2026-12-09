@@ -64,7 +64,7 @@ final class ExampleRuntimeContractTest extends TestCase
         // and a script that could not be read goes by URL.
         self::assertStringContainsString("if(typeof content==='string'&&content!==''&&fresh('script:'+src))environment.scriptTexts[src]=content;", $shell);
         self::assertStringContainsString('return Promise.all(entries.map(function(entry){return entry?entry.ready:null})).then(function(){', $shell);
-        self::assertStringNotContainsString(".forEach(function(script){portableExampleScript(script.src)});", $shell);
+        self::assertStringNotContainsString('.forEach(function(script){portableExampleScript(script.src)});', $shell);
         // The stylesheet walk for token names runs once per set of stylesheets.
         self::assertStringContainsString('if(exampleTokenIndex&&exampleTokenIndex.key===key)return exampleTokenIndex;', $shell);
         // A frame without its document yet gets no environment.

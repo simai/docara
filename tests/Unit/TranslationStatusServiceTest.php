@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Unit;
 
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Simai\Docara\I18n\ContentLanguageRepository;
 use Simai\Docara\I18n\LocaleRegistry;
@@ -84,6 +85,47 @@ final class TranslationStatusServiceTest extends TestCase
             file_put_contents($this->tmpPath('content/en/index.md'), str_replace($from, $to, $original));
             self::assertSame('structure_mismatch', $this->item($service->report($this->tmp, 'en'), 'page', 'guide.start')['status'], $to);
             file_put_contents($this->tmpPath('content/en/index.md'), $original);
+        }
+    }
+
+    /** @return list<array{string,string,string}> */
+    public static function regionalLocaleSuffixes(): array
+    {
+        return [
+            ['zh-Hans', 'zh-hans', 'zh-Hans'],
+            ['pt-BR', 'pt-br', 'pt-BR'],
+            ['pt-BR', 'brasil', 'pt-br'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('regionalLocaleSuffixes')]
+    public function localized_file_suffixes_use_locale_tags_independently_of_route_prefixes(string $locale, string $prefix, string $suffix): void
+    {
+        $this->project();
+        $config = json_decode(file_get_contents($this->tmpPath('docara.json')), true, flags: JSON_THROW_ON_ERROR);
+        $config['locales'][$locale] = [...$config['locales']['en'], 'public_prefix' => $prefix];
+        unset($config['locales']['en']);
+        file_put_contents($this->tmpPath('docara.json'), json_encode($config, JSON_THROW_ON_ERROR));
+        $source = "# Guide\n\n:::code {src=../Data/Recipe.json lang=json}\n:::\n\n[Demo](/ru/Demo/)\n";
+        file_put_contents($this->tmpPath('content/ru/index.md'), $source);
+        $target = str_replace(['Recipe.json', '/ru/'], ["Recipe.$suffix.json", "/$prefix/"], $source);
+        $file = $this->tmpPath('content/en/index.md');
+        file_put_contents($file, $target);
+        $service = new TranslationStatusService;
+        self::assertSame('unverified', $this->item($service->report($this->tmp, $locale), 'page', 'index.md')['status']);
+
+        $changes = [
+            'Data/' => 'data/',
+            'Recipe.' => 'recipe.',
+            '.json' => '.JSON',
+            '/Demo/' => '/demo/',
+            "/$prefix/" => '/' . strtoupper($prefix) . '/',
+            ".$suffix." => '.brasil.',
+        ];
+        foreach ($changes as $from => $to) {
+            file_put_contents($file, str_replace($from, $to, $target));
+            self::assertSame('structure_mismatch', $this->item($service->report($this->tmp, $locale), 'page', 'index.md')['status'], $to);
         }
     }
 

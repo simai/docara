@@ -52,11 +52,16 @@ final class TranslationStatusService
         }
 
         $prefixes = [];
+        $tags = [];
         foreach ($registry->all() as $definition) {
+            $tags[] = preg_quote($definition->tag->value(), '#');
             if ($definition->publicPrefix !== '') {
                 $prefixes[] = preg_quote(trim($definition->publicPrefix, '/'), '#');
             }
         }
+        // Only a registered language suffix is case-insensitive. File names,
+        // extensions and configured route prefixes retain their exact spelling.
+        $localeSuffixPattern = '#\.(?i:' . implode('|', $tags) . ')(?=\.[A-Za-z0-9]+$)#';
         $pages = [];
         $parser = new FrontMatterParser;
         $locator = new PageSourceLocator($root, $registry);
@@ -69,7 +74,7 @@ final class TranslationStatusService
                 }
                 $relative = substr($source->path, strlen(rtrim($definition->contentRoot, '/') . '/'));
                 $key = (string) ($document->metadata['translation_key'] ?? $relative);
-                $pages[$localeCode][$key][] = $this->sourceRecord($source->path, $contents, $prefixes);
+                $pages[$localeCode][$key][] = $this->sourceRecord($source->path, $contents, $prefixes, $localeSuffixPattern);
             }
         }
 
@@ -531,14 +536,14 @@ final class TranslationStatusService
 
     /** @return array<string,mixed> */
     /** @param list<string> $prefixes */
-    private function sourceRecord(string $path, string $contents, array $prefixes): array
+    private function sourceRecord(string $path, string $contents, array $prefixes, string $localeSuffixPattern): array
     {
         $normalized = $this->withoutGeneratedRegions($this->normalizeForHash($contents), $path);
 
         return [
             'path' => $path,
             'sha256' => hash('sha256', $normalized),
-            'structure_sha256' => hash('sha256', CanonicalJson::encode($this->structure($normalized, $prefixes))),
+            'structure_sha256' => hash('sha256', CanonicalJson::encode($this->structure($normalized, $prefixes, $localeSuffixPattern))),
         ];
     }
 
@@ -721,7 +726,7 @@ final class TranslationStatusService
      * @param  list<string>  $prefixes
      * @return array<string,mixed>
      */
-    private function structure(string $markdown, array $prefixes): array
+    private function structure(string $markdown, array $prefixes, string $localeSuffixPattern): array
     {
         preg_match_all('/^(#{1,6})\h+/m', $markdown, $headings);
         preg_match_all('/^:{3,}(?<name>[a-z][a-z0-9_.-]*)(?:\h+\{(?<attrs>[^}]*)})?/m', $markdown, $directives, PREG_SET_ORDER);
@@ -737,7 +742,7 @@ final class TranslationStatusService
             // /ru/, or a localized sibling file such as inputs.en.json.
             $attrs = preg_replace_callback(
                 '/\b(src|href)=(?:"(?<quoted>[^"]*)"|(?<bare>[^\s}]+))/u',
-                static fn (array $match): string => $match[1] . '=' . self::comparableAddress($match['quoted'] !== '' ? $match['quoted'] : ($match['bare'] ?? ''), $prefixes),
+                static fn (array $match): string => $match[1] . '=' . self::comparableAddress($match['quoted'] !== '' ? $match['quoted'] : ($match['bare'] ?? ''), $prefixes, $localeSuffixPattern),
                 (string) $attrs,
             );
             $directiveRecords[] = [$directive['name'], trim((string) $attrs)];
@@ -755,14 +760,14 @@ final class TranslationStatusService
     }
 
     /** @param list<string> $prefixes */
-    private static function comparableAddress(string $url, array $prefixes): string
+    private static function comparableAddress(string $url, array $prefixes, string $localeSuffixPattern): string
     {
         $url = self::comparableLink($url, $prefixes);
-        if ($prefixes === [] || preg_match('#^[a-z][a-z0-9+.-]*:#i', $url) === 1) {
+        if (preg_match('#^[a-z][a-z0-9+.-]*:#i', $url) === 1) {
             return $url;
         }
 
-        return preg_replace('#\.(?:' . implode('|', $prefixes) . ')(?=\.[A-Za-z0-9]+$)#', '', $url) ?? $url;
+        return preg_replace($localeSuffixPattern, '', $url) ?? $url;
     }
 
     /** @param list<string> $prefixes */

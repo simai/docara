@@ -6,6 +6,13 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- **Translated pages with regional language files are no longer flagged as
+  mismatched.** Translation tracking recognizes localized file suffixes such as
+  `index.zh-Hans.js` and `catalog.pt-BR.json` by the registered language tag,
+  in any letter case, even when the site uses a different public URL prefix.
+
 ## [3.25.0] - 2026-12-09
 
 ### Changed

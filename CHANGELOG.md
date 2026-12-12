@@ -6,6 +6,8 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+## [3.25.1] - 2026-12-12
+
 ### Fixed
 
 - **Translated pages with regional language files are no longer flagged as

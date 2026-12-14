@@ -19,6 +19,9 @@ final readonly class FrameworkAssetPlanner
     /** Source prefix of a Docara Smart stylesheet carried in the shell. */
     public const DOCARA_SMART_CSS_SOURCE = 'docara-smart/';
 
+    /** Key of a shell segment the page links after its first paint. */
+    public const AFTER_PAINT_SHELL_CSS_KEY = 'docara.framework.shell.after_paint.css';
+
     /** Loader rules that match code markup (`<pre><code>`, `language-*`). */
     private const CODE_MARKUP_RULES = ['highlight'];
 
@@ -1160,54 +1163,10 @@ final readonly class FrameworkAssetPlanner
      */
     private function productionHtmlPlan(string $html, array $runtime, string $cacheVersion): array
     {
-        $scanHtml = preg_match('~<body\b[^>]*>.*</body\s*>~is', $html, $bodyMatch) === 1
-            ? (string) $bodyMatch[0]
-            : $html;
-        $exampleHtml = '';
-        if (preg_match_all(
-            '~<iframe\b(?=[^>]*\bdata-docara-example-frame\b)[^>]*\b(?:data-docara-)?srcdoc\s*=\s*(["\'])(.*?)\1[^>]*>~is',
-            $scanHtml,
-            $exampleMatches,
-            PREG_SET_ORDER,
-        ) === false) {
-            throw new FrameworkComponentException('FRAMEWORK_ASSET_PLAN_HTML_INVALID');
-        }
-        foreach ($exampleMatches as $exampleMatch) {
-            $exampleHtml .= "\n" . html_entity_decode(
-                (string) ($exampleMatch[2] ?? ''),
-                ENT_QUOTES | ENT_HTML5,
-                'UTF-8',
-            );
-        }
-        $scanHtml = preg_replace(
-            '/\b(?:data-docara-)?srcdoc\s*=\s*(?:"[^"]*"|\'[^\']*\')/is',
-            '',
-            $scanHtml,
-        );
-        if (! is_string($scanHtml)) {
-            throw new FrameworkComponentException('FRAMEWORK_ASSET_PLAN_HTML_INVALID');
-        }
-        // The Docara Smart elements the page itself draws (not its examples).
-        $docaraSmartCss = $this->docaraSmartCssInputs($scanHtml);
-        $scanHtml .= $exampleHtml;
-        // Code blocks are left out of the scan below, so that the text of a
-        // code sample never selects a component. The Loader's own rules for
-        // code markup (`<pre><code>`, `language-*`) still match the page in
-        // the browser, so those rules alone are matched against the markup
-        // with its code blocks kept.
-        $codeScanHtml = preg_replace('~<(script|style)\b[^>]*>.*?</\1\s*>~is', '', $scanHtml);
-        if (! is_string($codeScanHtml)) {
-            throw new FrameworkComponentException('FRAMEWORK_ASSET_PLAN_HTML_INVALID');
-        }
-        $scanHtml = preg_replace(
-            '~<(pre|code|script|style)\b[^>]*>.*?</\1\s*>~is',
-            '',
-            $scanHtml,
-        );
-        if (! is_string($scanHtml)) {
-            throw new FrameworkComponentException('FRAMEWORK_ASSET_PLAN_HTML_INVALID');
-        }
-        $classTokens = $this->htmlClassTokens($scanHtml);
+        $page = $this->scanMarkup($html);
+        $firstScreen = $this->scanMarkup(self::firstScreenHtml($html));
+        $docaraSmartCss = $page['docara_smart_css'];
+        $scanHtml = $page['scan'];
         $ruleBytes = $this->repository->bundledRuntimeAsset('rule/rule.json');
         try {
             $rules = json_decode($ruleBytes, true, 512, JSON_THROW_ON_ERROR);
@@ -1220,7 +1179,25 @@ final readonly class FrameworkAssetPlanner
 
         $byName = [];
         $selected = [];
+        $firstScreenSelected = [];
         $tagToRule = [];
+        // Whether a scan of the markup selects a rule by its tag or its
+        // Loader regex.
+        $selects = function (array $scan, string $name, array $rule): bool {
+            foreach ($rule['tags'] ?? [] as $tag) {
+                if (preg_match('/<\s*' . preg_quote($tag, '/') . '\b/i', $scan['scan']) === 1) {
+                    return true;
+                }
+            }
+            $loaderRegex = $rule['regex'] ?? null;
+
+            return $loaderRegex !== null && $this->loaderRegexMatches(
+                $loaderRegex,
+                $name,
+                in_array($name, self::CODE_MARKUP_RULES, true) ? $scan['code'] : $scan['scan'],
+                ($rule['type'] ?? 'utility') === 'utility' ? $scan['class_tokens'] : [],
+            );
+        };
         foreach ($rules as $order => $rule) {
             $name = is_array($rule) ? ($rule['name'] ?? null) : null;
             if (! is_string($name)
@@ -1244,19 +1221,12 @@ final readonly class FrameworkAssetPlanner
                     throw new FrameworkComponentException('FRAMEWORK_RULE_REGISTRY_TAG_CONFLICT', $tag);
                 }
                 $tagToRule[$tag] = $name;
-                if (preg_match('/<\s*' . preg_quote($tag, '/') . '\b/i', $scanHtml) === 1) {
-                    $selected[$name] = true;
-                }
             }
-
-            $loaderRegex = $rule['regex'] ?? null;
-            if ($loaderRegex !== null && $this->loaderRegexMatches(
-                $loaderRegex,
-                $name,
-                in_array($name, self::CODE_MARKUP_RULES, true) ? $codeScanHtml : $scanHtml,
-                ($rule['type'] ?? 'utility') === 'utility' ? $classTokens : [],
-            )) {
+            if ($selects($page, $name, $rule)) {
                 $selected[$name] = true;
+                if ($selects($firstScreen, $name, $rule)) {
+                    $firstScreenSelected[$name] = true;
+                }
             }
         }
         foreach (array_values($byName) as $ownerRule) {
@@ -1287,129 +1257,146 @@ final readonly class FrameworkAssetPlanner
             }
         }
 
-        if (preg_match_all(
-            '/\bdata-sf-require\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i',
-            $scanHtml,
-            $matches,
-            PREG_SET_ORDER,
-        ) === false) {
-            throw new FrameworkComponentException('FRAMEWORK_EXPLICIT_REQUIREMENT_INVALID');
-        }
-        foreach ($matches as $match) {
-            $raw = ($match[1] ?? '') !== '' ? (string) $match[1] : (string) ($match[2] ?? '');
-            foreach (preg_split('/[\s,]+/', trim($raw)) ?: [] as $token) {
-                if ($token === '') {
-                    continue;
-                }
-                if (preg_match('/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)?$/D', $token) !== 1) {
-                    throw new FrameworkComponentException('FRAMEWORK_EXPLICIT_REQUIREMENT_INVALID', $token);
-                }
-                if (str_starts_with($token, 'utility.')) {
-                    $family = substr($token, strlen('utility.'));
-                    $matched = false;
-                    foreach (array_keys($byName) as $candidate) {
-                        if (str_starts_with($candidate, $family . '/')) {
-                            $selected[$candidate] = true;
-                            $matched = true;
-                        }
+        // The rules a markup asks for by name (data-sf-require).
+        $requiredRules = static function (string $markup) use ($byName): array {
+            $required = [];
+            if (preg_match_all(
+                '/\bdata-sf-require\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i',
+                $markup,
+                $requirements,
+                PREG_SET_ORDER,
+            ) === false) {
+                throw new FrameworkComponentException('FRAMEWORK_EXPLICIT_REQUIREMENT_INVALID');
+            }
+            foreach ($requirements as $match) {
+                $raw = ($match[1] ?? '') !== '' ? (string) $match[1] : (string) ($match[2] ?? '');
+                foreach (preg_split('/[\s,]+/', trim($raw)) ?: [] as $token) {
+                    if ($token === '') {
+                        continue;
                     }
-                    if (! $matched) {
+                    if (preg_match('/^[a-z][a-z0-9-]*(?:\.[a-z][a-z0-9-]*)?$/D', $token) !== 1) {
+                        throw new FrameworkComponentException('FRAMEWORK_EXPLICIT_REQUIREMENT_INVALID', $token);
+                    }
+                    if (str_starts_with($token, 'utility.')) {
+                        $family = substr($token, strlen('utility.'));
+                        $matched = false;
+                        foreach (array_keys($byName) as $candidate) {
+                            if (str_starts_with($candidate, $family . '/')) {
+                                $required[$candidate] = true;
+                                $matched = true;
+                            }
+                        }
+                        if (! $matched) {
+                            throw new FrameworkComponentException('FRAMEWORK_EXPLICIT_REQUIREMENT_UNKNOWN', $token);
+                        }
+
+                        continue;
+                    }
+                    $candidate = str_starts_with($token, 'smart.')
+                        ? 'cl-' . substr($token, strlen('smart.'))
+                        : (str_starts_with($token, 'component.')
+                            ? substr($token, strlen('component.'))
+                            : $token);
+                    if (! isset($byName[$candidate])) {
                         throw new FrameworkComponentException('FRAMEWORK_EXPLICIT_REQUIREMENT_UNKNOWN', $token);
                     }
-
-                    continue;
+                    $required[$candidate] = true;
                 }
-                $candidate = str_starts_with($token, 'smart.')
-                    ? 'cl-' . substr($token, strlen('smart.'))
-                    : (str_starts_with($token, 'component.')
-                        ? substr($token, strlen('component.'))
-                        : $token);
-                if (! isset($byName[$candidate])) {
-                    throw new FrameworkComponentException('FRAMEWORK_EXPLICIT_REQUIREMENT_UNKNOWN', $token);
-                }
-                $selected[$candidate] = true;
             }
-        }
 
-        $ordered = [];
-        $visiting = [];
-        $visited = [];
-        $visit = function (string $name) use (&$visit, &$ordered, &$visiting, &$visited, $byName): void {
-            if (isset($visited[$name])) {
-                return;
-            }
-            if (isset($visiting[$name])) {
-                // The Framework loader registry contains intentional mutual
-                // relations (for example clipboard <-> highlight). They mean
-                // "load together", not an invalid executable dependency
-                // cycle. The first traversal still emits every member once.
-                return;
-            }
-            $rule = $byName[$name] ?? null;
-            if (! is_array($rule)) {
-                throw new FrameworkComponentException('FRAMEWORK_RUNTIME_DEPENDENCY_MISSING', $name);
-            }
-            $visiting[$name] = true;
-            $relations = $rule['relation'] ?? [];
-            if (! is_array($relations) || ! array_is_list($relations)) {
-                throw new FrameworkComponentException('FRAMEWORK_RUNTIME_DEPENDENCY_INVALID', $name);
-            }
-            foreach ($relations as $relation) {
-                $dependency = is_array($relation) ? ($relation['name'] ?? null) : null;
-                if (! is_string($dependency)) {
+            return $required;
+        };
+        $selected += $requiredRules($scanHtml);
+        $firstScreenSelected += array_intersect_key($requiredRules($firstScreen['scan']), $selected);
+
+        // The ordered closure of the rules a markup selects: their eager
+        // relations first, each rule once.
+        $closureOf = function (array $selected) use ($rules, $byName): array {
+            $ordered = [];
+            $visiting = [];
+            $visited = [];
+            $visit = function (string $name) use (&$visit, &$ordered, &$visiting, &$visited, $byName): void {
+                if (isset($visited[$name])) {
+                    return;
+                }
+                if (isset($visiting[$name])) {
+                    // The Framework loader registry contains intentional mutual
+                    // relations (for example clipboard <-> highlight). They mean
+                    // "load together", not an invalid executable dependency
+                    // cycle. The first traversal still emits every member once.
+                    return;
+                }
+                $rule = $byName[$name] ?? null;
+                if (! is_array($rule)) {
+                    throw new FrameworkComponentException('FRAMEWORK_RUNTIME_DEPENDENCY_MISSING', $name);
+                }
+                $visiting[$name] = true;
+                $relations = $rule['relation'] ?? [];
+                if (! is_array($relations) || ! array_is_list($relations)) {
                     throw new FrameworkComponentException('FRAMEWORK_RUNTIME_DEPENDENCY_INVALID', $name);
                 }
-                if (self::isLazyRelation($relation)) {
+                foreach ($relations as $relation) {
+                    $dependency = is_array($relation) ? ($relation['name'] ?? null) : null;
+                    if (! is_string($dependency)) {
+                        throw new FrameworkComponentException('FRAMEWORK_RUNTIME_DEPENDENCY_INVALID', $name);
+                    }
+                    if (self::isLazyRelation($relation)) {
+                        continue;
+                    }
+                    $visit($dependency);
+                }
+                unset($visiting[$name]);
+                $visited[$name] = true;
+                $ordered[] = $name;
+            };
+            foreach ($rules as $rule) {
+                $name = (string) $rule['name'];
+                if (isset($selected[$name])) {
+                    $visit($name);
+                }
+            }
+            // A Smart element on the page reaches another one lazily (sf-language
+            // opens sf-menu-context), and the Loader links that one's stylesheets
+            // when it loads it. A stylesheet-only component of such an element
+            // (context-menu, kbd) is preloaded, so it sits in the shell and in
+            // SF_PRELOADED and the Loader links nothing more. The lazily reached
+            // element itself, with its script, stays with the Loader.
+            foreach ($ordered as $name) {
+                if (($byName[$name]['type'] ?? null) !== 'smart') {
                     continue;
                 }
-                $visit($dependency);
-            }
-            unset($visiting[$name]);
-            $visited[$name] = true;
-            $ordered[] = $name;
-        };
-        foreach ($rules as $rule) {
-            $name = (string) $rule['name'];
-            if (isset($selected[$name])) {
-                $visit($name);
-            }
-        }
-        // A Smart element on the page reaches another one lazily (sf-language
-        // opens sf-menu-context), and the Loader links that one's stylesheets
-        // when it loads it. A stylesheet-only component of such an element
-        // (context-menu, kbd) is preloaded, so it sits in the shell and in
-        // SF_PRELOADED and the Loader links nothing more. The lazily reached
-        // element itself, with its script, stays with the Loader.
-        foreach ($ordered as $name) {
-            if (($byName[$name]['type'] ?? null) !== 'smart') {
-                continue;
-            }
-            foreach (($byName[$name]['relation'] ?? []) as $relation) {
-                $lazyName = is_array($relation) ? ($relation['name'] ?? null) : null;
-                if (! self::isLazyRelation($relation)
-                    || ! is_string($lazyName)
-                    || ($byName[$lazyName]['type'] ?? null) !== 'smart'
-                ) {
-                    continue;
-                }
-                foreach (($byName[$lazyName]['relation'] ?? []) as $lazyRelation) {
-                    $dependency = is_array($lazyRelation) ? ($lazyRelation['name'] ?? null) : null;
-                    $dependencyRule = is_string($dependency) ? ($byName[$dependency] ?? null) : null;
-                    if (! self::isLazyRelation($lazyRelation)
-                        && is_array($dependencyRule)
-                        && ($dependencyRule['type'] ?? null) === 'component'
-                        && ($dependencyRule['css'] ?? false) === true
-                        && ($dependencyRule['js'] ?? false) !== true
-                        && ($dependencyRule['relation'] ?? []) === []
+                foreach (($byName[$name]['relation'] ?? []) as $relation) {
+                    $lazyName = is_array($relation) ? ($relation['name'] ?? null) : null;
+                    if (! self::isLazyRelation($relation)
+                        || ! is_string($lazyName)
+                        || ($byName[$lazyName]['type'] ?? null) !== 'smart'
                     ) {
-                        $visit((string) $dependency);
+                        continue;
+                    }
+                    foreach (($byName[$lazyName]['relation'] ?? []) as $lazyRelation) {
+                        $dependency = is_array($lazyRelation) ? ($lazyRelation['name'] ?? null) : null;
+                        $dependencyRule = is_string($dependency) ? ($byName[$dependency] ?? null) : null;
+                        if (! self::isLazyRelation($lazyRelation)
+                            && is_array($dependencyRule)
+                            && ($dependencyRule['type'] ?? null) === 'component'
+                            && ($dependencyRule['css'] ?? false) === true
+                            && ($dependencyRule['js'] ?? false) !== true
+                            && ($dependencyRule['relation'] ?? []) === []
+                        ) {
+                            $visit((string) $dependency);
+                        }
                     }
                 }
             }
-        }
-        $ordered = self::breakpointOrdered($ordered);
+
+            return self::breakpointOrdered($ordered);
+        };
+        $ordered = $closureOf($selected);
+        // What the first screen of the page draws (see firstScreenHtml()).
+        $firstScreenRules = array_flip($closureOf($firstScreenSelected));
 
         $cssInputs = [];
+        $afterPaintSources = [];
         $dependencyAssets = [];
         $smartAssets = [];
         $modules = [];
@@ -1545,6 +1532,9 @@ final readonly class FrameworkAssetPlanner
                             $this->repository->bundledAsset($relative),
                             'smart',
                         );
+                        if (! isset($firstScreenRules[$name])) {
+                            $afterPaintSources[$cssInputs[array_key_last($cssInputs)]['source']] = true;
+                        }
                         $seenCss['smart/' . $relative] = true;
                     }
                 }
@@ -1605,6 +1595,11 @@ final readonly class FrameworkAssetPlanner
                         $this->repository->bundledRuntimeAsset($path),
                         'runtime',
                     );
+                    // Utilities style the shell and every block, so they
+                    // never wait for the first paint.
+                    if ($type !== 'utility' && ! isset($firstScreenRules[$name])) {
+                        $afterPaintSources[$cssInputs[array_key_last($cssInputs)]['source']] = true;
+                    }
                     $seenCss['runtime/' . $path] = true;
                 }
             }
@@ -1643,7 +1638,10 @@ final readonly class FrameworkAssetPlanner
         );
         // Docara's own stylesheets of those elements come first, where the
         // page linked them before, and are bundled with the rest.
-        $generatedAssets = $this->generatedShellCss([...$docaraSmartCss, ...$cssInputs]);
+        $generatedAssets = $this->afterFirstPaint(
+            $this->generatedShellCss([...$docaraSmartCss, ...$cssInputs]),
+            $afterPaintSources,
+        );
         $modules = array_values(array_unique($modules));
         $runtimeTags = array_values(array_unique($runtimeTags));
         sort($runtimeTags, SORT_STRING);
@@ -1679,6 +1677,196 @@ final readonly class FrameworkAssetPlanner
             'runtime_tags' => $runtimeTags,
             'preloaded_tags' => $preloadedTags,
         ];
+    }
+
+    /**
+     * What the Loader rules are matched against in a page's markup: its body
+     * with the documents of its examples, without code blocks (and with them,
+     * for the rules of code markup), its class tokens and the stylesheets of
+     * the Docara Smart elements it draws.
+     *
+     * @return array{scan:string, code:string, class_tokens:list<string>, docara_smart_css:list<array{source:string,path:string,sha256:string,content:string,root:string}>}
+     */
+    private function scanMarkup(string $html): array
+    {
+        $scanHtml = preg_match('~<body\b[^>]*>.*</body\s*>~is', $html, $bodyMatch) === 1
+            ? (string) $bodyMatch[0]
+            : $html;
+        $exampleHtml = '';
+        if (preg_match_all(
+            '~<iframe\b(?=[^>]*\bdata-docara-example-frame\b)[^>]*\b(?:data-docara-)?srcdoc\s*=\s*(["\'])(.*?)\1[^>]*>~is',
+            $scanHtml,
+            $exampleMatches,
+            PREG_SET_ORDER,
+        ) === false) {
+            throw new FrameworkComponentException('FRAMEWORK_ASSET_PLAN_HTML_INVALID');
+        }
+        foreach ($exampleMatches as $exampleMatch) {
+            $exampleHtml .= "\n" . html_entity_decode(
+                (string) ($exampleMatch[2] ?? ''),
+                ENT_QUOTES | ENT_HTML5,
+                'UTF-8',
+            );
+        }
+        $scanHtml = preg_replace(
+            '/\b(?:data-docara-)?srcdoc\s*=\s*(?:"[^"]*"|\'[^\']*\')/is',
+            '',
+            $scanHtml,
+        );
+        if (! is_string($scanHtml)) {
+            throw new FrameworkComponentException('FRAMEWORK_ASSET_PLAN_HTML_INVALID');
+        }
+        // The Docara Smart elements the page itself draws (not its examples).
+        $docaraSmartCss = $this->docaraSmartCssInputs($scanHtml);
+        $scanHtml .= $exampleHtml;
+        // Code blocks are left out of the scan below, so that the text of a
+        // code sample never selects a component. The Loader's own rules for
+        // code markup (`<pre><code>`, `language-*`) still match the page in
+        // the browser, so those rules alone are matched against the markup
+        // with its code blocks kept.
+        $codeScanHtml = preg_replace('~<(script|style)\b[^>]*>.*?</\1\s*>~is', '', $scanHtml);
+        if (! is_string($codeScanHtml)) {
+            throw new FrameworkComponentException('FRAMEWORK_ASSET_PLAN_HTML_INVALID');
+        }
+        $scanHtml = preg_replace(
+            '~<(pre|code|script|style)\b[^>]*>.*?</\1\s*>~is',
+            '',
+            $scanHtml,
+        );
+        if (! is_string($scanHtml)) {
+            throw new FrameworkComponentException('FRAMEWORK_ASSET_PLAN_HTML_INVALID');
+        }
+        $classTokens = $this->htmlClassTokens($scanHtml);
+
+        return [
+            'scan' => $scanHtml,
+            'code' => $codeScanHtml,
+            'class_tokens' => $classTokens,
+            'docara_smart_css' => $docaraSmartCss,
+        ];
+    }
+
+    /**
+     * The markup of a page's first screen: the page up to its main region's
+     * first second-level heading, and its footer.
+     *
+     * The header, the navigation and the sidebar come before the main
+     * region and are all kept, and so is the start of the main region: the
+     * title, the lead and the first block (a hero, and the blocks after it
+     * up to the first section heading). A main region without a
+     * second-level heading is kept whole. After the main region only the
+     * footer is kept: the dialogs the page places there (search, reader
+     * settings) are closed until the reader opens them.
+     *
+     * The rule is deliberately generous: a stylesheet it keeps for the
+     * first screen only costs a little time before the first paint, while
+     * one it leaves out would restyle what the reader already sees. Markup
+     * without a main region is all first screen.
+     */
+    public static function firstScreenHtml(string $html): string
+    {
+        $main = strpos($html, 'data-docara-region="main"');
+        $end = strrpos($html, '</main>');
+        if ($main === false || $end === false || $end < $main) {
+            return $html;
+        }
+        $cut = preg_match('/<h2\b/i', $html, $heading, PREG_OFFSET_CAPTURE, $main) === 1 && $heading[0][1] < $end
+            ? $heading[0][1]
+            : $end;
+        $footer = preg_match('~<footer\b.*?</footer\s*>~is', $html, $match, 0, $end) === 1 ? $match[0] : '';
+
+        return substr($html, 0, $cut) . '</main>' . $footer . '</body></html>';
+    }
+
+    /**
+     * Order a page's shell segments for loading and mark those the page
+     * links after its first paint: the ones its first screen does not need.
+     *
+     * The page links them where they stand among the others, so the cascade
+     * stays the page's own. To keep those places few, the segments are
+     * reordered as far as the cascade allows ({@see ShellStylesheetCascade}):
+     * a segment the first screen needs comes as early as it may, so the
+     * others gather in a few runs, the largest at the end.
+     *
+     * @param  list<array<string, mixed>>  $segments  generated shell assets in page order
+     * @param  array<string, true>  $afterPaintSources  sources the first screen does not need
+     * @return list<array<string, mixed>>
+     */
+    private function afterFirstPaint(array $segments, array $afterPaintSources): array
+    {
+        $late = [];
+        foreach ($segments as $index => $segment) {
+            if (isset($afterPaintSources[$segment['inputs'][0]['source']])) {
+                $late[$index] = true;
+            }
+        }
+        if ($late === []) {
+            return $segments;
+        }
+        $layers = $this->shellCascadeLayers();
+        $signatures = [];
+        foreach ($segments as $index => $segment) {
+            $signatures[$index] = self::shellSignature($layers, (string) $segment['sha256'], (string) $segment['content']);
+        }
+        $count = count($segments);
+        $waiting = array_fill(0, $count, 0);
+        $successors = array_fill(0, $count, []);
+        for ($later = 1; $later < $count; $later++) {
+            for ($earlier = 0; $earlier < $later; $earlier++) {
+                if (ShellStylesheetCascade::conflicts($signatures[$earlier], $signatures[$later])) {
+                    $successors[$earlier][] = $later;
+                    $waiting[$later]++;
+                }
+            }
+        }
+        $ordered = [];
+        $available = array_keys(array_filter($waiting, static fn (int $count): bool => $count === 0));
+        while ($available !== []) {
+            $next = null;
+            foreach ($available as $position => $index) {
+                if (! isset($late[$index])) {
+                    $next = $position;
+
+                    break;
+                }
+            }
+            $next ??= 0;
+            $index = $available[$next];
+            array_splice($available, $next, 1);
+            $segment = $segments[$index];
+            if (isset($late[$index])) {
+                $segment['key'] = self::AFTER_PAINT_SHELL_CSS_KEY;
+            }
+            $ordered[] = $segment;
+            foreach ($successors[$index] as $successor) {
+                if (--$waiting[$successor] === 0) {
+                    $available[] = $successor;
+                }
+            }
+            sort($available);
+        }
+        if (count($ordered) !== $count) {
+            throw new FrameworkComponentException('FRAMEWORK_SHELL_CSS_ORDER_INVALID', 'first-screen');
+        }
+
+        return $ordered;
+    }
+
+    /**
+     * The cascade signature of a shell segment, kept for the process: the
+     * same segments recur on every page of a site.
+     *
+     * @param  list<string>  $layers
+     * @return array{universal: bool, global: array<string, true>, layers: array<string, array{self: array<string, true>, anc: array<string, true>}>}
+     */
+    private static function shellSignature(array $layers, string $sha256, string $content): array
+    {
+        static $cascades = [];
+        static $signatures = [];
+        $key = implode(',', $layers);
+        $cascades[$key] ??= new ShellStylesheetCascade($layers);
+
+        return $signatures[$key][$sha256] ??= $cascades[$key]->signature($content);
     }
 
     /** @param list<string> $classTokens */

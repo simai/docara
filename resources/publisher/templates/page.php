@@ -23,10 +23,7 @@
 <?php } ?>
     <title><?= $view->documentTitle ?></title>
 <?= $view->headHtml ?>
-<?php foreach ($view->shellCssUrls as $shellCssUrl) { ?>
-    <link rel="stylesheet" href="<?= $shellCssUrl ?>" data-docara-declarative-shell-style>
-<?php } ?>
-<?php if ($view->themeCssUrl !== null) { ?>
+<?= $view->shellStylesheetLinks ?><?php if ($view->themeCssUrl !== null) { ?>
     <link rel="stylesheet" href="<?= $view->themeCssUrl ?>" data-docara-site-theme>
 <?php } ?>
 <?php if ($view->portalHome !== null) { ?>

@@ -1274,7 +1274,8 @@ final readonly class PortableSiteBuilder
             $requiredSmartAssets = [];
             $shellSegments = [];
             $shellClosures = [];
-            $shellSegmentUrls = [];
+            $shellSegmentLinks = [];
+            $shellAfterPaint = [];
             $shellPageUrls = [];
             $shellRuntimePair = '';
             foreach ($pagesToRender as $pageIndex => $page) {
@@ -1478,7 +1479,7 @@ final readonly class PortableSiteBuilder
                 $rendered = $localeLinkProjectors[$pageLocale]->project($rendered);
                 $finalFrameworkPlan = $runtime->planAssetsForHtml($rendered, $componentKeys);
                 if ($finalFrameworkPlan->headHtml() !== $exactFrameworkPlan->headHtml()
-                    || $finalFrameworkPlan->shellCssUrls() !== $exactFrameworkPlan->shellCssUrls()
+                    || $finalFrameworkPlan->shellCssLinks() !== $exactFrameworkPlan->shellCssLinks()
                 ) {
                     $page['components'] = $page['components']->withAssetPlan($finalFrameworkPlan);
                     $rendered = $publisher->render(
@@ -1491,7 +1492,7 @@ final readonly class PortableSiteBuilder
                     $rendered = $localeLinkProjectors[$pageLocale]->project($rendered);
                     $verifiedFrameworkPlan = $runtime->planAssetsForHtml($rendered, $componentKeys);
                     if ($verifiedFrameworkPlan->headHtml() !== $finalFrameworkPlan->headHtml()
-                        || $verifiedFrameworkPlan->shellCssUrls() !== $finalFrameworkPlan->shellCssUrls()
+                        || $verifiedFrameworkPlan->shellCssLinks() !== $finalFrameworkPlan->shellCssLinks()
                     ) {
                         throw new PortableConfigurationException(
                             'FRAMEWORK_ASSET_PLAN_NOT_STABLE',
@@ -1525,7 +1526,8 @@ final readonly class PortableSiteBuilder
                     );
                 }
                 $shellClosures[(string) $page['output']] = $pageShellSegments;
-                $shellSegmentUrls[(string) $page['output']] = $finalFrameworkPlan->shellCssUrls();
+                $shellSegmentLinks[(string) $page['output']] = $finalFrameworkPlan->shellCssLinks();
+                $shellAfterPaint[(string) $page['output']] = array_column($shellSegmentLinks[(string) $page['output']], 'after_paint');
                 $shellPageUrls[(string) $page['output']] = (string) $page['url'];
                 $shellRuntimePair = $finalFrameworkPlan->runtimePair;
                 $frameworkAssetPlanReceipts[(string) $page['output']] = $finalFrameworkPlan->receipt();
@@ -1572,6 +1574,7 @@ final readonly class PortableSiteBuilder
                 $shellSegments,
                 $selectedPageUrl === null ? null : $existingShellStylesheets,
                 $existingFrameworkAssetPlanReceipts,
+                $shellAfterPaint,
             );
             unset($shellSegments);
             foreach ($localeDestinations as $localeDestination) {
@@ -1595,19 +1598,19 @@ final readonly class PortableSiteBuilder
                     }
                 }
             }
-            foreach ($shellStylesheets['links'] as $output => $stylesheetUrls) {
+            foreach ($shellStylesheets['links'] as $output => $stylesheetLinks) {
                 $outputPath = rtrim($destination, '/\\') . '/' . $output;
                 $relinked = PortableShellStylesheets::relink(
                     (string) $this->files->get($outputPath),
-                    $shellSegmentUrls[$output],
-                    $stylesheetUrls,
+                    $shellSegmentLinks[$output],
+                    $stylesheetLinks,
                 );
                 $this->files->put($outputPath, $relinked);
                 $pageUrl = $shellPageUrls[$output];
                 $diagnosticsByUrl[$pageUrl]['publisher']['html_sha256'] = hash('sha256', $relinked);
                 $result->put($pageUrl, $diagnosticsByUrl[$pageUrl]);
             }
-            unset($shellClosures, $shellSegmentUrls, $shellPageUrls);
+            unset($shellClosures, $shellSegmentLinks, $shellAfterPaint, $shellPageUrls);
             $orderedDiagnostics = $this->orderedDiagnostics($contextPages, $diagnosticsByUrl);
             $discoveryFiles = $siteDiscovery === null ? [] : $this->discoveryFiles(
                 $siteDiscovery,

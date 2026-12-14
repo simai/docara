@@ -1204,8 +1204,13 @@ final class StaticBuildVerifierTest extends TestCase
     {
         $bundles = [];
         $pages = [];
+        $afterPaint = [];
         foreach ($plans as $output => $plan) {
-            foreach ($plan['generated_assets'] as $segment) {
+            $afterPaint[$output] = [];
+            foreach ($plan['generated_assets'] as $position => $segment) {
+                if ($segment['key'] === FrameworkAssetPlanner::AFTER_PAINT_SHELL_CSS_KEY) {
+                    $afterPaint[$output][] = $position;
+                }
                 $bundles[$segment['filename']] = [
                     'url' => $segment['url'],
                     'sha256' => $segment['sha256'],
@@ -1219,6 +1224,7 @@ final class StaticBuildVerifierTest extends TestCase
         }
         ksort($bundles, SORT_STRING);
         ksort($pages, SORT_STRING);
+        ksort($afterPaint, SORT_STRING);
 
         return [
             'schema' => PortableShellStylesheets::SCHEMA,
@@ -1227,17 +1233,13 @@ final class StaticBuildVerifierTest extends TestCase
             'request_weight' => 0,
             'bundles' => $bundles,
             'pages' => $pages,
+            'after_paint' => $afterPaint,
         ];
     }
 
     private function shellStylesheetLinks(FrameworkAssetPlan $plan): string
     {
-        return implode('', array_map(
-            static fn (string $url): string => '<link rel="stylesheet" href="'
-                . htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')
-                . '" data-docara-declarative-shell-style>',
-            $plan->shellCssUrls(),
-        ));
+        return PortableShellStylesheets::linkMarkup($plan->shellCssLinks());
     }
 
     /** @param list<array<string, mixed>> $pages */

@@ -30,10 +30,15 @@ use Simai\Docara\Smart\SmartRegistry;
  * bytes in order, and each page links stylesheets whose segments are its
  * closure in an order with the same cascade.
  *
+ * The stylesheets a page links after its first paint hold exactly the
+ * segments its asset plan loads after the first paint, and the others
+ * exactly the rest.
+ *
  * @param  array<string, list<string>>  $expectedSegments  page output => segment sha256s in closure order
  * @param  array<string, string>  $segmentContents  segment sha256 => bytes
  * @param  list<string>  $declaredLayers
- * @return array<string, list<string>> page output => stylesheet URLs in link order
+ * @param  array<string, array<string, true>>  $expectedAfterPaint  page output => the segments it loads after the first paint
+ * @return array{array<string, list<string>>, array<string, list<int>>} page output => stylesheet URLs in link order, and the positions of those loaded after the first paint
  */
 function docaraVerifyShellStylesheets(
     string $root,
@@ -42,14 +47,17 @@ function docaraVerifyShellStylesheets(
     array $segmentContents,
     array $declaredLayers,
     string $urlPrefix,
+    array $expectedAfterPaint = [],
 ): array {
     if (! is_array($receipt)
-        || ! docaraExactKeys($receipt, ['schema', 'target_requests', 'byte_budget_factor', 'request_weight', 'bundles', 'pages'])
+        || ! docaraExactKeys($receipt, ['schema', 'target_requests', 'byte_budget_factor', 'request_weight', 'bundles', 'pages', 'after_paint'])
         || ($receipt['schema'] ?? null) !== PortableShellStylesheets::SCHEMA
         || ! is_array($receipt['bundles'] ?? null)
         || ! is_array($receipt['pages'] ?? null)
         || ($receipt['bundles'] !== [] && array_is_list($receipt['bundles']))
         || ($receipt['pages'] !== [] && array_is_list($receipt['pages']))
+        || ! is_array($receipt['after_paint'] ?? null)
+        || ($receipt['after_paint'] !== [] && array_is_list($receipt['after_paint']))
     ) {
         throw new RuntimeException('Generated Framework shell stylesheet receipt is invalid.');
     }
@@ -109,24 +117,48 @@ function docaraVerifyShellStylesheets(
         },
     );
     $urls = [];
+    $afterPaint = [];
     $referenced = [];
     foreach ($expectedSegments as $output => $closure) {
         $links = $receipt['pages'][$output] ?? null;
-        if (! is_array($links) || ! array_is_list($links) || $links === []) {
+        $afterPaintLinks = $receipt['after_paint'][$output] ?? null;
+        if (! is_array($links) || ! array_is_list($links) || $links === []
+            || ! is_array($afterPaintLinks) || ! array_is_list($afterPaintLinks)
+            || in_array(0, $afterPaintLinks, true)
+        ) {
             throw new RuntimeException('Generated Framework shell stylesheet page links are invalid.');
         }
+        $late = [];
+        foreach ($afterPaintLinks as $position) {
+            if (! is_int($position) || ! isset($links[$position]) || isset($late[$position])
+                || ($late !== [] && $position < max(array_keys($late)))
+            ) {
+                throw new RuntimeException('Generated Framework shell stylesheet page links are invalid.');
+            }
+            $late[$position] = true;
+        }
         $linked = [];
-        foreach ($links as $filename) {
+        $expectedLate = $expectedAfterPaint[$output] ?? [];
+        $lateKept = true;
+        foreach ($links as $position => $filename) {
             if (! is_string($filename) || ! isset($bundles[$filename])) {
                 throw new RuntimeException('Generated Framework shell stylesheet page links are invalid.');
+            }
+            // A stylesheet holds segments loaded at one time only.
+            foreach ($bundles[$filename] as $segment) {
+                $lateKept = $lateKept && isset($expectedLate[$segment]) === isset($late[$position]);
             }
             array_push($linked, ...$bundles[$filename]);
             $urls[$output][] = $urlPrefix . $filename;
             $referenced[$filename] = true;
         }
-        if (! $bundler->preservesCascade($closure, $linked)) {
+        if (! $bundler->preservesCascade($closure, $linked) || ! $lateKept) {
             throw new RuntimeException("Generated Framework shell stylesheets of [$output] do not keep the page's cascade.");
         }
+        $afterPaint[$output] = $afterPaintLinks;
+    }
+    if (count($receipt['after_paint']) !== count($expectedSegments)) {
+        throw new RuntimeException('Generated Framework shell stylesheet page links are invalid.');
     }
     if (count($referenced) !== count($bundles)) {
         throw new RuntimeException('Generated Framework shell stylesheet receipt lists unused stylesheets.');
@@ -137,7 +169,7 @@ function docaraVerifyShellStylesheets(
         }
     }
 
-    return $urls;
+    return [$urls, $afterPaint];
 }
 
 /**
@@ -2668,7 +2700,9 @@ if ($manifestError !== null) {
             throw new RuntimeException('Generated Framework page asset-plan receipt is invalid.');
         }
         $expectedShellUrls = [];
+        $expectedShellAfterPaintLinks = [];
         $expectedShellSegments = [];
+        $expectedShellAfterPaint = [];
         $shellSegmentContents = [];
         $expectedShellAssetOrders = [];
         $expectedPreloadModes = [];
@@ -2706,7 +2740,7 @@ if ($manifestError !== null) {
             foreach ($generatedShellAssets as $generatedShellAsset) {
                 if (! is_array($generatedShellAsset)
                     || ! docaraExactKeys($generatedShellAsset, ['key', 'kind', 'filename', 'url', 'sha256', 'inputs'])
-                    || ($generatedShellAsset['key'] ?? null) !== 'docara.framework.shell.css'
+                    || ! in_array($generatedShellAsset['key'] ?? null, ['docara.framework.shell.css', FrameworkAssetPlanner::AFTER_PAINT_SHELL_CSS_KEY], true)
                     || ($generatedShellAsset['kind'] ?? null) !== 'shell_css'
                     || ! is_string($generatedShellAsset['filename'] ?? null)
                     || preg_match('/\Adocara-shell\.[a-f0-9]{64}\.css\z/D', $generatedShellAsset['filename']) !== 1
@@ -2732,7 +2766,11 @@ if ($manifestError !== null) {
                 // A segment is published inside the shared stylesheets the
                 // stylesheet receipt lists, not as a file of its own.
                 $expectedShellSegments[$output][] = $generatedShellAsset['sha256'];
+                if ($generatedShellAsset['key'] === FrameworkAssetPlanner::AFTER_PAINT_SHELL_CSS_KEY) {
+                    $expectedShellAfterPaint[$output][$generatedShellAsset['sha256']] = true;
+                }
             }
+            $expectedShellAfterPaint[$output] ??= [];
             $expectedShellAssetOrders[$output] = is_array($pageReceipt['preload']['asset_order'] ?? null)
                 ? $pageReceipt['preload']['asset_order']
                 : [];
@@ -2749,6 +2787,7 @@ if ($manifestError !== null) {
             $shellSegmentContents,
             $frameworkPlanner->shellCascadeLayers(),
             ($deploymentBase === '/' ? '' : rtrim($deploymentBase, '/')) . '/_docara/',
+            $expectedShellAfterPaint,
         ];
         unset($shellSegmentContents);
         $verifyProjection = static function (string $projectionRoot, array $projectedFiles, string $label): void {
@@ -2837,7 +2876,7 @@ if ($manifestError !== null) {
     }
     if (isset($shellStylesheetCheck)) {
         try {
-            $expectedShellUrls = docaraVerifyShellStylesheets($root, ...$shellStylesheetCheck);
+            [$expectedShellUrls, $expectedShellAfterPaintLinks] = docaraVerifyShellStylesheets($root, ...$shellStylesheetCheck);
         } catch (Throwable $exception) {
             $broken[] = [
                 'page' => '@build',
@@ -2847,8 +2886,11 @@ if ($manifestError !== null) {
             // The pages are still checked against the links the receipt
             // names, so a page fault is reported as well.
             $expectedShellUrls = [];
+            $expectedShellAfterPaintLinks = [];
             foreach (array_keys($shellStylesheetCheck[1]) as $output) {
                 $links = $shellStylesheetCheck[0]['pages'][$output] ?? null;
+                $afterPaintLinks = $shellStylesheetCheck[0]['after_paint'][$output] ?? null;
+                $expectedShellAfterPaintLinks[$output] = is_array($afterPaintLinks) ? array_values(array_filter($afterPaintLinks, 'is_int')) : [];
                 if (is_array($links) && array_is_list($links)) {
                     $expectedShellUrls[$output] = array_map(
                         static fn (mixed $filename): string => $shellStylesheetCheck[4] . (is_string($filename) ? $filename : ''),
@@ -2933,7 +2975,25 @@ foreach ($htmlFiles as $htmlFile) {
             static fn (string $url): string => htmlspecialchars($url, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
             $expectedPageShellUrls,
         );
+        // Those loaded after the first paint stand in noscripts of
+        // stylesheets, where the page's cascade puts them.
+        $afterPaintLinked = [];
+        preg_match_all(
+            '/<noscript data-docara-after-paint>\s*((?:<link\b[^>]*>\s*)*)<\/noscript>/i',
+            $html,
+            $afterPaintMatches,
+        );
+        foreach ($afterPaintMatches[1] as $afterPaintBlock) {
+            preg_match_all('/<link\b(?=[^>]*\bdata-docara-declarative-shell-style\b)[^>]*\bhref="([^"]*)"[^>]*>/i', $afterPaintBlock, $afterPaintLinkMatches);
+            array_push($afterPaintLinked, ...$afterPaintLinkMatches[1]);
+        }
+        $expectedAfterPaintLinked = array_map(
+            static fn (int $position): string => $expectedEscapedShellUrls[$position] ?? '',
+            $expectedShellAfterPaintLinks[$relativeHtmlFile] ?? [],
+        );
         if ($shellLinkMatches[1] !== $expectedEscapedShellUrls
+            || $afterPaintLinked !== $expectedAfterPaintLinked
+            || substr_count($html, '<noscript data-docara-after-paint>') !== count($afterPaintMatches[1])
             || str_contains($html, 'href="' . (($deploymentBase === '/' ? '' : rtrim($deploymentBase, '/')) . '/_docara/declarative-shell.css') . '"')
         ) {
             $broken[] = [

@@ -472,12 +472,12 @@
     syncSourceWrapIcon(button,active);
   }
   var exampleFontAssets=Object.create(null),exampleStylesheets=Object.create(null),exampleScripts=Object.create(null);
-  /* A frame's opaque origin shares no HTTP cache with the page, so each frame fetched every Framework script again. The page reads each script once from its own cache and sends the text; the frame runs it from a blob URL in the same order. A script still on its way to the page would be downloaded twice, so it is read once its response has arrived (its resource timing entry) or by DOMContentLoaded, when the page's deferred scripts have all arrived. A frame does not wait for that: a script whose text the page does not hold yet, or cannot read, goes to the frame by its URL, as before. */
+  /* A frame's opaque origin shares no HTTP cache with the page, so each frame fetched every Framework script again. The page reads each script once from its own cache and sends the text; the frame runs it from a blob URL in the same order. A script still on its way to the page would be downloaded twice, so it is read once its response has arrived (its resource timing entry) or by the page's load event, which waits for the scripts the page starts after its first paint. A frame does not wait for that: a script whose text the page does not hold yet, or cannot read, goes to the frame by its URL, as before. */
   function pageScriptArrived(href){
-    if(document.readyState!=='loading')return Promise.resolve();
+    if(document.readyState==='complete')return Promise.resolve();
     return new Promise(function(resolve){
       var observer=null,done=function(){if(observer)observer.disconnect();resolve()};
-      document.addEventListener('DOMContentLoaded',done,{once:true});
+      window.addEventListener('load',done,{once:true});
       try{
         if(performance.getEntriesByName(href,'resource').length){done();return}
         observer=new PerformanceObserver(function(list){if(list.getEntriesByName(href).length)done()});
@@ -730,6 +730,14 @@
     }
     return panel.getAttribute('data-docara-example-inset');
   }
+  /* The page links some stylesheets and runs the Framework scripts only after its first paint (data-docara-after-paint); a frame gets the page's styles and scripts once they are all there. */
+  var docaraAfterPaintReady=null;
+  function docaraAfterPaint(){
+    return docaraAfterPaintReady||(docaraAfterPaintReady=new Promise(function(resolve){
+      if(document.documentElement.hasAttribute('data-docara-after-paint')||!document.querySelector('template[data-docara-after-paint],noscript[data-docara-after-paint]')){resolve();return}
+      document.addEventListener('docara:after-paint',function(){resolve()},{once:true});
+    }));
+  }
   function requestExampleHeight(frame){
     /* A page example shows a built page of the site: it keeps the frame height the stylesheet gives it. */
     if(!frame.contentWindow||frame.hasAttribute('data-docara-example-page'))return;
@@ -737,7 +745,7 @@
     if(!frame.hasAttribute('srcdoc'))return;
     var state=exampleFrameState(frame),generation=state.generation;
     /* Environments reach a frame in the order they were requested: boot state goes out once, in the first one, and must arrive before any later update loads Core. */
-    state.queue=state.queue.then(function(){
+    state.queue=state.queue.then(docaraAfterPaint).then(function(){
       if(state.generation!==generation)return null;
       return exampleEnvironment(frame).then(function(environment){
         /* An environment prepared for an earlier frame document is dropped; the newer one carries the same entries. */

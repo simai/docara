@@ -20,6 +20,14 @@ All notable changes to Docara are recorded here. The format follows
   `ui.*` manifests name the new release and keep their settings. The lock
   Docara 3.23.0–3.25.1 shipped (`ui-23a7f858ed53`) keeps building with the
   bundled release.
+- **Pages show their first screen sooner.** The first paint now waits only
+  for the stylesheets of what the reader sees first: the header, the menus,
+  the footer and the start of the page up to its first second-level
+  heading. The stylesheets of components further down are linked right
+  after the first paint, in the same cascade order as before, and a browser
+  without JavaScript still gets them all. The Framework and Docara scripts also start after the first
+  paint, in their usual order, instead of competing with the first screen
+  for the network.
 
 ## [3.25.1] - 2026-12-12
 

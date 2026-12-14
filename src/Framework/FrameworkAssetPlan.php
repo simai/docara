@@ -20,9 +20,40 @@ final readonly class FrameworkAssetPlan
         public array $diagnostics = [],
     ) {}
 
+    /**
+     * Marks the markup that waits for the page's first paint: a template of
+     * scripts, or a noscript of stylesheets that a page without scripts
+     * links where it stands.
+     */
+    public const AFTER_PAINT_ATTRIBUTE = 'data-docara-after-paint';
+
+    /**
+     * Loads what waits for the first paint, once the document is parsed and
+     * a frame is painted: the stylesheets of each noscript are linked where
+     * it stands, then the scripts of each template are run, all in document
+     * order, as the deferred scripts they were. The page then has the
+     * attribute and gets the event `docara:after-paint`.
+     */
+    public const AFTER_PAINT_LOADER = '(function(){var d=document,done=false;'
+        . 'function copy(from,to){for(var i=0;i<from.attributes.length;i++){to.setAttribute(from.attributes[i].name,from.attributes[i].value)}return to}'
+        . 'function run(){if(done)return;done=true;'
+        . 'd.querySelectorAll("noscript[data-docara-after-paint]").forEach(function(n){var t=d.createElement("template");t.innerHTML=n.textContent;t.content.querySelectorAll("link").forEach(function(l){n.parentNode.insertBefore(copy(l,d.createElement("link")),n)})});'
+        . 'd.querySelectorAll("template[data-docara-after-paint]").forEach(function(t){t.content.querySelectorAll("script").forEach(function(s){var c=copy(s,d.createElement("script"));c.async=false;d.head.appendChild(c)})});'
+        . 'd.documentElement.setAttribute("data-docara-after-paint","");d.dispatchEvent(new Event("docara:after-paint"))}'
+        . 'function paint(){if(d.visibilityState==="hidden"){setTimeout(run,0);return}requestAnimationFrame(function(){setTimeout(run,0)});d.addEventListener("visibilitychange",run,{once:true})}'
+        . 'if(d.readyState==="loading"){d.addEventListener("DOMContentLoaded",paint,{once:true})}else{paint()}})();';
+
+    /**
+     * The page's Framework head. Its scripts wait for the first paint: they
+     * stand, in order, in a template that {@see self::AFTER_PAINT_LOADER}
+     * runs once the page is painted, so that no script request competes
+     * with what the first screen needs.
+     */
     public function headHtml(): string
     {
         $html = [];
+        $scripts = [];
+        $scriptsAt = null;
         foreach ($this->assets as $asset) {
             $kind = $asset['kind'] ?? null;
             if ($kind === 'boot') {
@@ -52,13 +83,15 @@ final readonly class FrameworkAssetPlan
                 continue;
             }
             if ($kind === 'javascript') {
-                $html[] = '<script defer src="' . $this->escape((string) $asset['url'])
+                $scriptsAt ??= count($html);
+                $scripts[] = '<script src="' . $this->escape((string) $asset['url'])
                     . '" data-docara-framework-asset="' . $this->escape((string) $asset['key']) . '"></script>';
 
                 continue;
             }
             if ($kind === 'preloaded_smart_javascript') {
-                $html[] = '<script defer src="' . $this->escape((string) $asset['url'])
+                $scriptsAt ??= count($html);
+                $scripts[] = '<script src="' . $this->escape((string) $asset['url'])
                     . '" data-docara-framework-preloaded-smart="' . $this->escape((string) $asset['tag'])
                     . '" data-docara-framework-asset="' . $this->escape((string) $asset['key']) . '"></script>';
 
@@ -72,26 +105,55 @@ final readonly class FrameworkAssetPlan
                 continue;
             }
         }
+        $html[] = '<script data-docara-after-paint-loader>' . self::AFTER_PAINT_LOADER . '</script>';
+        if ($scripts !== []) {
+            array_splice($html, $scriptsAt, 0, [self::afterPaintScripts($scripts)]);
+        }
 
         return implode("\n", $html);
     }
 
     /**
-     * The generated first-frame stylesheets in cascade order: one
+     * Scripts that run after the first paint, in the given order.
+     *
+     * @param  list<string>  $scripts  script elements
+     */
+    public static function afterPaintScripts(array $scripts): string
+    {
+        return '<template ' . self::AFTER_PAINT_ATTRIBUTE . '>' . implode('', $scripts) . '</template>';
+    }
+
+    /**
+     * The generated first-frame stylesheets in link order: one
      * content-addressed file per source of the page's closure.
      *
      * @return list<string>
      */
     public function shellCssUrls(): array
     {
-        $urls = [];
+        return array_column($this->shellCssLinks(), 'url');
+    }
+
+    /**
+     * The generated first-frame stylesheets in link order, each with
+     * whether the page links it only after its first paint: its first
+     * screen does not need it.
+     *
+     * @return list<array{url: string, after_paint: bool}>
+     */
+    public function shellCssLinks(): array
+    {
+        $links = [];
         foreach ($this->generatedAssets as $asset) {
             if (($asset['kind'] ?? null) === 'shell_css' && is_string($asset['url'] ?? null)) {
-                $urls[] = $asset['url'];
+                $links[] = [
+                    'url' => $asset['url'],
+                    'after_paint' => ($asset['key'] ?? null) === FrameworkAssetPlanner::AFTER_PAINT_SHELL_CSS_KEY,
+                ];
             }
         }
 
-        return $urls;
+        return $links;
     }
 
     /**

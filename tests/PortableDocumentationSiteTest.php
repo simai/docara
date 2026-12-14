@@ -525,8 +525,9 @@ final class PortableDocumentationSiteTest extends PHPUnit
         // regroup the shell stylesheets into one more group: 4129. The
         // Framework pair ui-87018fb0417e (core-data and core-shortcuts-help
         // with their minified twins, two script licence notices) and the shell
-        // groups that follow it: 4136.
-        self::assertCount(4136, $firstFiles);
+        // groups that follow it: 4136. Shell stylesheets split into
+        // first-screen and after-paint runs, bundled separately: 4174.
+        self::assertCount(4174, $firstFiles);
         self::assertSame([], array_values(array_filter(
             array_keys($firstFiles),
             static fn (string $path): bool => str_ends_with($path, '/core/css/utility.full.css'),

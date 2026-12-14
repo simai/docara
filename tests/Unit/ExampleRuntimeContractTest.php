@@ -58,7 +58,7 @@ final class ExampleRuntimeContractTest extends TestCase
         self::assertStringContainsString("pageScriptArrived(resolved.href).then(function(){return fetch(resolved.href,{credentials:'same-origin',cache:'force-cache'})})", $shell);
         self::assertStringContainsString('if(resolved.origin!==location.origin)return null;', $shell);
         self::assertStringContainsString("if(performance.getEntriesByName(href,'resource').length){done();return}", $shell);
-        self::assertStringContainsString("document.addEventListener('DOMContentLoaded',done,{once:true});", $shell);
+        self::assertStringContainsString("window.addEventListener('load',done,{once:true});", $shell);
         // The page reads script text when its first frame boots, not at page start; the
         // frame's environment waits for those reads (they come from the page's HTTP cache),
         // and a script that could not be read goes by URL.
@@ -326,7 +326,7 @@ JS;
         self::assertStringContainsString("event.data.type!=='docara:example-ready'", $shell);
         self::assertStringContainsString('state.sent=Object.create(null);', $shell);
         self::assertStringContainsString('if(state.generation!==generation)return;', $shell);
-        self::assertStringContainsString('state.queue=state.queue.then(function(){', $shell);
+        self::assertStringContainsString('state.queue=state.queue.then(docaraAfterPaint).then(function(){', $shell);
         self::assertStringContainsString("parent.postMessage({type:'docara:example-ready'},'*');", $renderer);
     }
 

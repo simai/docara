@@ -15,7 +15,7 @@ final readonly class PortablePageViewModel
      * @param  list<array{locale:string,url:string}>  $alternates
      * @param  list<array{locale:string,label:string,url:string,current:bool}>  $languageOptions
      * @param  array<string, string>  $chrome
-     * @param  list<string>  $shellCssUrls
+     * @param  string  $shellStylesheetLinks  the link markup of the generated shell stylesheets, already escaped HTML
      * @param  string|null  $themeCssUrl  the site theme stylesheet (docara.json `theme`), escaped
      * @param  string|null  $socialMeta  Open Graph and Twitter card tags (site_url set), already escaped HTML
      * @param  string|null  $robots  the robots meta value (noindex pages and held-back translations), escaped
@@ -44,7 +44,7 @@ final readonly class PortablePageViewModel
         public bool $searchEnabled,
         public ?string $searchRuntimeUrl,
         public ?string $searchIndexUrl,
-        public array $shellCssUrls,
+        public string $shellStylesheetLinks,
         public string $shellRuntimeUrl,
         public array $regions,
         public array $breadcrumbs,

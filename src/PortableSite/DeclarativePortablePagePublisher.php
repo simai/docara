@@ -289,7 +289,7 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
             $searchEnabled,
             $searchEnabled ? $this->escape((string) $page['search_runtime_url']) : null,
             $searchEnabled ? $this->escape((string) $page['search_index_url']) : null,
-            $this->shellCssUrls($assets),
+            $this->shellStylesheetLinks($assets),
             $this->publisherAssetUrl($assetBase, 'declarative-shell.js'),
             $regions,
             $breadcrumbs,
@@ -469,31 +469,32 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
         return $logo;
     }
 
-    /** @return list<string> */
-    private function shellCssUrls(FrameworkAssetPlan $assets): array
+    /**
+     * The links of the page's generated stylesheets: those its first screen
+     * needs, and the ones it links after its first paint where they stand.
+     */
+    private function shellStylesheetLinks(FrameworkAssetPlan $assets): string
     {
-        $urls = $assets->shellCssUrls();
-        if ($urls === []) {
+        $links = $assets->shellCssLinks();
+        if ($links === [] || $links[0]['after_paint']) {
             throw new PortableConfigurationException(
                 'DECLARATIVE_SHELL_ASSET_MISSING',
                 'The Framework asset plan has no safe generated Docara shell stylesheet.',
             );
         }
-        $escaped = [];
-        foreach ($urls as $url) {
+        foreach ($links as $link) {
             if (preg_match(
                 '#^/(?:[A-Za-z0-9._~-]+/)*_docara/docara-shell\.[a-f0-9]{64}\.css$#D',
-                $url,
+                $link['url'],
             ) !== 1) {
                 throw new PortableConfigurationException(
                     'DECLARATIVE_SHELL_ASSET_MISSING',
                     'The Framework asset plan has no safe generated Docara shell stylesheet.',
                 );
             }
-            $escaped[] = $this->escape($url);
         }
 
-        return $escaped;
+        return PortableShellStylesheets::linkMarkup($links);
     }
 
     /**
@@ -774,6 +775,7 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
     private function smartAssetHead(array $assetKeys, string $assetBase, array $shellAssetKeys = []): string
     {
         $tags = [];
+        $scripts = [];
         foreach (array_values(array_unique($assetKeys)) as $key) {
             if (in_array($key, $shellAssetKeys, true)) {
                 continue;
@@ -791,9 +793,16 @@ final readonly class DeclarativePortablePagePublisher implements PortablePagePub
             $url = $this->escape(
                 $assetBase . '/' . $asset['public'] . '?docara_v=' . $asset['version'],
             );
-            $tags[] = $asset['kind'] === 'css'
-                ? '<link rel="stylesheet" href="' . $url . '" data-docara-smart-asset="' . $this->escape($key) . '">'
-                : '<script defer src="' . $url . '" data-docara-smart-asset="' . $this->escape($key) . '"></script>';
+            if ($asset['kind'] === 'css') {
+                $tags[] = '<link rel="stylesheet" href="' . $url . '" data-docara-smart-asset="' . $this->escape($key) . '">';
+            } else {
+                $scripts[] = '<script src="' . $url . '" data-docara-smart-asset="' . $this->escape($key) . '"></script>';
+            }
+        }
+        // The scripts run after the first paint, after the Framework's, as
+        // the deferred scripts they were.
+        if ($scripts !== []) {
+            $tags[] = FrameworkAssetPlan::afterPaintScripts($scripts);
         }
 
         return $tags === [] ? '' : "\n" . implode("\n", $tags);

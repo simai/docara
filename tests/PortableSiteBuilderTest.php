@@ -1376,7 +1376,7 @@ MD);
             self::assertStringContainsString('[data-docara-component-details-summary]:focus-visible', $surface);
             self::assertStringNotContainsString('sf-button>button:focus-visible', $surface);
             self::assertStringContainsString(
-                '/_docara/vendor/simai-framework/runtime/23a7f858ed53bfdbf42a7a187dc97ccd15d61de0/distr/',
+                '/_docara/vendor/simai-framework/runtime/87018fb0417e44798c45131c1a679827e6b441eb/distr/',
                 $html,
             );
             self::assertStringNotContainsString('cdn.jsdelivr.net', $html);
@@ -1645,7 +1645,7 @@ MD);
 
         foreach ([
             'smart/alert/js/alert.js' => 'a2177dd9ba1559150b0085c5bf2cd9b1bc272703690b7ffaa92639d180aff07e',
-            'smart/button/js/button.js' => '2709fd500c7414876a5de04b8541fb6cc3d31242ddfb1bea3be7a9cfec760b2f',
+            'smart/button/js/button.js' => '68d5759d3d191701cb955785d1e5ed95e3ff1dec95157a08537689403c8042ae',
             'smart/icon/js/icon.js' => '3a21cbb64334889f30ff529eb1596330ca09a7859ec3078bc98d3c0b8f755c6a',
         ] as $relativePath => $sha256) {
             $published = $this->tmpPath('build_local/_docara/framework-runtime/' . $relativePath);
@@ -1743,7 +1743,7 @@ MD);
         );
         $componentCatalog = $this->jsonFile($this->tmpPath('build_local/_docara/component-catalog.json'));
         self::assertSame('docara.effective_component_catalog.v1', $componentCatalog['schema']);
-        self::assertSame('ui-23a7f858ed53', $componentCatalog['framework_pair']);
+        self::assertSame('ui-87018fb0417e', $componentCatalog['framework_pair']);
         self::assertCount(48, $componentCatalog['entries']);
         self::assertEquals(
             [
@@ -2355,7 +2355,7 @@ MD;
             $this->tmpPath('build_local.docara/resolved-page-plans.json'),
         );
         self::assertMatchesRegularExpression(
-            '#/project~/docs/_docara/framework-runtime/smart/alert/js/alert\.min\.js\?sf_v=ui-23a7f858ed53-[a-f0-9]{16}#',
+            '#/project~/docs/_docara/framework-runtime/smart/alert/js/alert\.min\.js\?sf_v=ui-87018fb0417e-[a-f0-9]{16}#',
             $diagnostics,
         );
         self::assertFileExists($this->tmpPath('build_local/_docara/framework-runtime/smart/alert/js/alert.js'));

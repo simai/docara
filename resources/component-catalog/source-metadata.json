@@ -566,7 +566,7 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-alert.json",
-            "source_sha256": "2696d4c7fc7dbb76689864974a3dc76fda3087adc2ecd54700a6439830eb8cd4",
+            "source_sha256": "182d87cce42c4fdc0b670b7e38d4c025dbb7c05525058e5be67eed5b7726fade",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-alert.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-alert.json",
@@ -574,7 +574,7 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-avatar.json",
-            "source_sha256": "a6632f89bd6ba77a46925dfceb18171713371ba488264ff1c8412e872b95fccd",
+            "source_sha256": "00a77914baa0765238b26e0f36c8ca73f34f8ead0f70599ba4d3c2ac6c15af8c",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-avatar.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-avatar.json",
@@ -582,7 +582,7 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-badge.json",
-            "source_sha256": "d2284dbb78b5a46664df470eb6f856eab928f2677a1371210632791cc9e58b11",
+            "source_sha256": "61f138f56182862a473c68cf58463469ea206289f87ca7989e1963228ca5ace6",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-badge.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-badge.json",
@@ -590,7 +590,7 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-button-copy.json",
-            "source_sha256": "2f168525878da3b0c4425c7e4de05645a9e5975d5afd77de2c49841d92f9654f",
+            "source_sha256": "4fb709341b10a2a6935180e9010f551e82e1f77a96cb2342a85d79ffc780d29b",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-button-copy.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-button-copy.json",
@@ -598,7 +598,7 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-button.json",
-            "source_sha256": "f3aad63a975d818ef76b263ab8be0281ac2de2b5280ba1a392eaa3af667bebc5",
+            "source_sha256": "42cba15a6fc4e7be2142fb510e87b85784b0fae1cb13e42b9bf5c7fd726659ac",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-button.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-button.json",
@@ -606,7 +606,7 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-progress-bar.json",
-            "source_sha256": "6a2bc30071995b07e64b4ce08766678fde22faa3711b002d4bde0190ed890ad4",
+            "source_sha256": "0597247f4b4747c7c4a67f55d204fabc6c9c146bfa87512900d096ee30ac2fda",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-progress-bar.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-progress-bar.json",
@@ -614,7 +614,7 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-reference-link.json",
-            "source_sha256": "2d8c2c69f7d97954d21b4155f983ae56548e0e53e5b809c44406cfb4e382dc72",
+            "source_sha256": "12f9e68b1027755995653eb31ba09a953bff79ecc326ace137a595204dd9b119",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-reference-link.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-reference-link.json",
@@ -622,7 +622,7 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-tag.json",
-            "source_sha256": "2049c843ae6d12b2296ff7b87ab7ba56888f66bc766075460cc6e2a73ed64824",
+            "source_sha256": "9d8f3df0e3556d5da13a56243ebadec6c57f94954b536263347d75e6684a5cb9",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-tag.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-tag.json",
@@ -630,12 +630,12 @@
         },
         {
             "source_ref": "resources/framework/manifests/ui-tooltip.json",
-            "source_sha256": "9a0f4ba694192c63b7223a28039577e1b8271490b67010101c1640150ac09a39",
+            "source_sha256": "965d67c323d702644a2a397a208f787da36b96415f0a9f1e6c112f9d7403b2db",
             "release": "3.25.1",
             "source_url": "https://github.com/simai/docara/blob/v3.25.1/resources/framework/manifests/ui-tooltip.json",
             "history_url": "https://github.com/simai/docara/commits/v3.25.1/resources/framework/manifests/ui-tooltip.json",
             "history_exact": false
         }
     ],
-    "content_sha256": "a2374d63a5c0165ba541715af4f78891ac678908aa0a47ccc7f76ff8c6ec010a"
+    "content_sha256": "89403ca8a07ab662c565d43a75de154ad4b525be69748f47a9b74ef617a7672b"
 }

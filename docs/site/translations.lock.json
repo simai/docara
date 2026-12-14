@@ -1450,12 +1450,12 @@
             "locale": "en",
             "review": "ai_verified",
             "source_path": "content/ru/build/update.md",
-            "source_sha256": "5bb7fe5cb882fa80aa56a5082b1a8f0bd78a14469aac27ef802f6e669e9b9484",
+            "source_sha256": "3a19cdc9eae24a11c06206848389972cee1ab39c82799ff872810861bf42a03f",
             "source_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3",
             "target_path": "content/en/build/update.md",
-            "target_sha256": "56e7a8443bca14bcf55da735f4f9617702d822390c2ed874e9134e16d4279e4b",
+            "target_sha256": "bc61b0467b3054825e0ea96398cc4dfdbd9186d1e6c6b12090c0ba6a9499c505",
             "target_structure_sha256": "0727012f1f63fb4272242ff0cc5d2b775c93116bc4a4aaa1712d4ebaa2ebf6b3",
-            "translated_at": "2026-12-05"
+            "translated_at": "2026-12-14"
         },
         {
             "key": "build/verify.md",

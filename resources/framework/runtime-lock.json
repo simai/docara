@@ -163,6 +163,12 @@
                 "runtime_projection_packet_sha256": "7a066ada1f9f990514a254d8b0baab7d6c9e04aceaee0b7a336d74672a40d025",
                 "runtime_projection_files": 2918,
                 "runtime_projection_manifest_sha256": "c02168d2c8b7b9830a521310e264f588f9331532d028f4a80dd9952f7783ec38"
+            },
+            {
+                "runtime_sha256": "af9e049410d8734f245bdc9220870a1d245a0d4e51960a3566b95b2d81f4e39f",
+                "runtime_projection_packet_sha256": "f752222d536f3ddcb4391e4c255f7b05976bcb0b433fe0eea5161acf4193bebf",
+                "runtime_projection_files": 2918,
+                "runtime_projection_manifest_sha256": "1a26938d6805eda4ecc175d929783fc36e8091369553d59ac88e9919f1c3a80c"
             }
         ],
         "superseded_typography_projections": [
@@ -177,44 +183,44 @@
         ]
     },
     "runtime": "simai-framework",
-    "pair_id": "ui-23a7f858ed53",
-    "bundle_id": "ui-23a7f858ed53-registry-389757e7-verified-commit-candidate-v1",
+    "pair_id": "ui-87018fb0417e",
+    "bundle_id": "ui-87018fb0417e-registry-eeeffa32-verified-commit-candidate-v1",
     "publication_profile": "verified-commit-candidate-v1",
     "tag": null,
     "ui": {
         "tag": null,
-        "commit": "23a7f858ed53bfdbf42a7a187dc97ccd15d61de0",
+        "commit": "87018fb0417e44798c45131c1a679827e6b441eb",
         "tree": "distr",
         "mount": "ui",
-        "sha256": "eb118f019bef3350a63c7c5b186fae2a8db8979fbe0ac9448ca9f7ef3859da3c",
-        "files": 18455
+        "sha256": "c5a611775d00e024db3639523c0f1dff620381c1f7dd4482c4a5f23d386d29e2",
+        "files": 18805
     },
     "ui_smart": {
         "tag": null,
-        "commit": "23a7f858ed53bfdbf42a7a187dc97ccd15d61de0",
+        "commit": "87018fb0417e44798c45131c1a679827e6b441eb",
         "tree": "distr/smart",
         "mount": "ui",
-        "sha256": "ee3e819352059ffbb9a8b1d0a3461868982cdbaa98ba6a682ef3a868f6473849",
-        "files": 5680
+        "sha256": "babfa4b166dc826e49f1d108ef32e24bfe0cd3691c3ef3da628a753237a1c8d2",
+        "files": 5690
     },
     "framework_registry": {
         "schema_id": "simai.framework.contract-registry",
-        "compatibility_id": "ui-23a7f858ed53",
+        "compatibility_id": "ui-87018fb0417e",
         "profile": "plain-assets-v1",
         "relative_path": "contracts/generated/framework-contract-registry.json",
-        "file_sha256": "389757e7732d3aa1f13b3552489172080f6021642ab075dff34daa925bbec14a",
+        "file_sha256": "eeeffa32c86cdb30b008a5f62f0dcc852bbbf49362ac9135b148bda84b528c9c",
         "source": {
-            "commit": "7a9e9a4ce64769cd1ccce8e357149c14f18966d2",
+            "commit": "27bb15097d45e54650b6782e134a3e1c380eafb2",
             "tree": "contracts/generated",
-            "tree_oid": "95ab791ee7046458c4b3f6da3b6a254875afd242",
+            "tree_oid": "1fd5a207c1ec05ce36bc2434667928144e7e1c38",
             "mount": "contract",
-            "sha256": "90854fd81194d4721f60d85a91374316f7b4410cbe707e46c5f99e8245212028",
+            "sha256": "0322bf83c567868f2c1bfa4fb4ace0f012459a0b1d9e841169dafb88f4b16456",
             "files": 2
         },
         "documentation_source": {
             "schema": "docara.documentation_source.v1",
             "relative_path": "contracts/generated/documentation-source.json",
-            "file_sha256": "baf4c50c2aae7a6c83ca97261492e5bc19cba06c200bbf5104915c207c9591a5"
+            "file_sha256": "9162e32defe0ef8e91f540300e647107f9ebb28683bde7c97ef1247e8c705364"
         }
     },
     "boot": {
@@ -815,7 +821,8 @@
                 "size",
                 "state",
                 "status",
-                "template"
+                "template",
+                "waiting-text"
             ],
             "requires": [
                 "sf-button",
@@ -840,7 +847,8 @@
                 "root-style",
                 "state",
                 "status",
-                "template"
+                "template",
+                "waiting-text"
             ],
             "requires": [
                 "sf-button",
@@ -1299,6 +1307,7 @@
                 "layout",
                 "lightbox",
                 "lightbox-class",
+                "loading",
                 "loop",
                 "modal-id",
                 "open",
@@ -1332,6 +1341,7 @@
                 "sf-button-close",
                 "sf-button-icon",
                 "sf-close",
+                "sf-empty-state",
                 "sf-icon-button"
             ]
         },
@@ -2043,6 +2053,7 @@
                 "missing",
                 "mode",
                 "name",
+                "published",
                 "remember",
                 "root-class",
                 "root-style",
@@ -2181,6 +2192,7 @@
                 "items",
                 "label",
                 "live",
+                "loading",
                 "root-class",
                 "root-style",
                 "template"
@@ -2289,6 +2301,7 @@
                 "items",
                 "keep-current",
                 "label",
+                "loading",
                 "more-label",
                 "open-on",
                 "orientation",
@@ -2305,6 +2318,7 @@
                 "toggle-label"
             ],
             "requires": [
+                "sf-empty-state",
                 "sf-input"
             ]
         },
@@ -2493,6 +2507,7 @@
                 "href",
                 "last-label",
                 "load",
+                "loading",
                 "main-class",
                 "middle",
                 "next-label",
@@ -2531,6 +2546,7 @@
                 "sf-checkbox",
                 "sf-context-menu",
                 "sf-dropdown",
+                "sf-empty-state",
                 "sf-icon",
                 "sf-icon-button",
                 "sf-input",
@@ -3370,6 +3386,7 @@
                 "file-types",
                 "icons",
                 "items",
+                "loading",
                 "reorder",
                 "root-class",
                 "root-style",
@@ -3381,6 +3398,7 @@
                 "template"
             ],
             "requires": [
+                "sf-empty-state",
                 "sf-tree-item"
             ]
         },

@@ -26,7 +26,7 @@ final class FrameworkTypographyProjectionTest extends TestCase
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($project));
 
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
     }
 
     #[Test]
@@ -40,8 +40,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
         );
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
         self::assertSame('sf-v5.6.1-34f5ff45-23d00d92', $previous['runtime']['pair_id']);
 
         $previous['runtime']['ui']['files'] = 6772;
@@ -61,8 +61,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-4f5e5067afeb-smart-7d932ed51408', $previous['runtime']['pair_id']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
 
         $previous['runtime']['ui']['files'] = 6144;
         $this->expectException(FrameworkComponentException::class);
@@ -81,8 +81,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-82fc0ba882ba', $previous['runtime']['pair_id']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
 
         $previous['runtime']['ui']['files'] = 8090;
         $this->expectException(FrameworkComponentException::class);
@@ -102,8 +102,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-25beeb814ae8', $previous['runtime']['pair_id']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
 
         $previous['runtime']['ui']['files'] = 8558;
         $this->expectException(FrameworkComponentException::class);
@@ -122,8 +122,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-32c7a64e4575', $previous['runtime']['pair_id']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
     }
 
     #[Test]
@@ -138,8 +138,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-7153f7a9c092', $previous['runtime']['pair_id']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
     }
 
     #[Test]
@@ -154,8 +154,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-c3015f76bcc2', $previous['runtime']['pair_id']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
     }
 
     #[Test]
@@ -173,8 +173,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-2a671352d67b', $previous['runtime']['pair_id']);
         self::assertSame(2228, $previous['runtime_projection']['files']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
     }
 
     #[Test]
@@ -192,8 +192,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-141822273efe', $previous['runtime']['pair_id']);
         self::assertSame(2252, $previous['runtime_projection']['files']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
     }
 
     #[Test]
@@ -211,8 +211,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-dc9fc39aeb26', $previous['runtime']['pair_id']);
         self::assertSame(2323, $previous['runtime_projection']['files']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
     }
 
     #[Test]
@@ -230,8 +230,8 @@ final class FrameworkTypographyProjectionTest extends TestCase
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-73df5d1b4d4c', $previous['runtime']['pair_id']);
         self::assertSame(2918, $previous['runtime_projection']['files']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
     }
 
     #[Test]
@@ -249,8 +249,27 @@ final class FrameworkTypographyProjectionTest extends TestCase
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
         self::assertSame('ui-da57c86bfa12', $previous['runtime']['pair_id']);
         self::assertSame(2918, $previous['runtime_projection']['files']);
-        self::assertSame('ui-23a7f858ed53', $repository->runtime()['pair_id']);
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
+    }
+
+    #[Test]
+    public function the_lock_docara_3_23_to_3_25_shipped_builds_with_the_bundled_release(): void
+    {
+        // Docara 3.23.0 to 3.25.1 pinned ui-23a7f858ed53; a site that kept
+        // that lock builds with the bundled release without editing it.
+        $previous = json_decode(
+            (string) file_get_contents(dirname(__DIR__) . '/fixtures/framework/simai-framework-3.25.1.lock.json'),
+            true,
+            512,
+            JSON_THROW_ON_ERROR,
+        );
+
+        $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($previous));
+        self::assertSame('ui-23a7f858ed53', $previous['runtime']['pair_id']);
+        self::assertSame(2918, $previous['runtime_projection']['files']);
+        self::assertSame('ui-87018fb0417e', $repository->runtime()['pair_id']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
     }
 
     #[Test]
@@ -303,7 +322,7 @@ final class FrameworkTypographyProjectionTest extends TestCase
         $legacy['runtime_projection']['manifest']['sha256'] = '8c917f69a678df084260ded24c5e39e78aaa4fc12c317bf98afaf11ee2a29a8e';
 
         $repository = FrameworkManifestRepository::bundled(FrameworkLock::fromArray($legacy));
-        self::assertSame(2918, $repository->runtimeProjection()['files']);
+        self::assertSame(2922, $repository->runtimeProjection()['files']);
         self::assertArrayHasKey('rule/rule.json', $repository->runtimeManifest()['files']);
         self::assertSame(117, $legacy['runtime_projection']['files']);
 
@@ -430,9 +449,9 @@ final class FrameworkTypographyProjectionTest extends TestCase
         }
         $runtime = $repository->runtimeProjection();
         self::assertIsArray($runtime);
-        self::assertSame(2918, $runtime['files']);
+        self::assertSame(2922, $runtime['files']);
         $runtimeFiles = $repository->runtimeManifest()['files'];
-        self::assertCount(2918, $runtimeFiles);
+        self::assertCount(2922, $runtimeFiles);
         self::assertArrayHasKey('rule/rule.json', $runtimeFiles);
         self::assertArrayHasKey('utility/theme/default/css/default.css', $runtimeFiles);
         self::assertArrayHasKey('component/highlight/js/highlight.js', $runtimeFiles);
@@ -479,7 +498,7 @@ final class FrameworkTypographyProjectionTest extends TestCase
             }
         }
         self::assertSame(
-            'f752222d536f3ddcb4391e4c255f7b05976bcb0b433fe0eea5161acf4193bebf',
+            '225c21e97e021a2becbb325af78b6ce0b2941fb0b1f9887c45d9d6a15fb27ade',
             $runtime['packet_sha256'],
         );
         $coreLoader = $repository->bundledRuntimeAsset('core/js/core-loader.js');
@@ -489,7 +508,7 @@ final class FrameworkTypographyProjectionTest extends TestCase
         self::assertStringNotContainsString('cdn.jsdelivr.net', $assets['simai.framework.boot']['content']);
         foreach (['simai.framework.smart_base.js', 'simai.framework.core.js'] as $assetKey) {
             self::assertStringStartsWith('/_docara/vendor/simai-framework/runtime/', $assets[$assetKey]['url']);
-            self::assertSame('23a7f858ed53bfdbf42a7a187dc97ccd15d61de0', $assets[$assetKey]['source_revision']);
+            self::assertSame('87018fb0417e44798c45131c1a679827e6b441eb', $assets[$assetKey]['source_revision']);
             self::assertMatchesRegularExpression('/^[a-f0-9]{64}$/', $assets[$assetKey]['sha256']);
         }
         self::assertStringContainsString(
@@ -815,7 +834,7 @@ final class FrameworkTypographyProjectionTest extends TestCase
         // core.js carries no query: Core preloads its chunks with core.js's
         // query while the chunk imports carry none, so a query fetched them twice.
         self::assertSame(
-            '/project~/docs/_docara/vendor/simai-framework/runtime/23a7f858ed53bfdbf42a7a187dc97ccd15d61de0/distr/core/js/core.min.js',
+            '/project~/docs/_docara/vendor/simai-framework/runtime/87018fb0417e44798c45131c1a679827e6b441eb/distr/core/js/core.min.js',
             $nestedAssets['simai.framework.core.js']['url'],
         );
     }

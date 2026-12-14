@@ -6,6 +6,21 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **SIMAI Framework pair `ui-87018fb0417e`.** Docara pins Framework group
+  build 33 (core.runtime 1.88.0; runtime projection of 2,922 files; contract
+  registry bound at `27bb15097`; npm `@simai-studio/ui` 5.20261213.2224). The
+  Smart runtime follows the release: sf-menu 1.18.0, sf-settings 1.13.4,
+  sf-tabs 1.7.3, sf-language 1.10.4, sf-search 1.14.0, sf-button 1.20.0 and
+  sf-button-copy 1.7.9 among others. The lock names the new settings the
+  release declares (`loading` on sf-menu, sf-tree, sf-pagination, sf-gallery
+  and sf-list-feed, which now need sf-empty-state; `waiting-text` on
+  sf-confirm and sf-confirm-change; `published` on sf-language). The admitted
+  `ui.*` manifests name the new release and keep their settings. The lock
+  Docara 3.23.0–3.25.1 shipped (`ui-23a7f858ed53`) keeps building with the
+  bundled release.
+
 ## [3.25.1] - 2026-12-12
 
 ### Fixed

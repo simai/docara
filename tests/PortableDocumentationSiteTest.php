@@ -522,8 +522,10 @@ final class PortableDocumentationSiteTest extends PHPUnit
         // row, counted on the merged main: 4127. :::tabs as the Smart sf-tabs
         // with page panels (its script and the shell groups that follow): 4128.
         // The RTL inline code isolation and the header language trigger
-        // regroup the shell stylesheets into one more group: 4129.
-        self::assertCount(4129, $firstFiles);
+        // regroup the shell stylesheets into one more group: 4129. Shell
+        // stylesheets split into first-screen and after-paint runs, bundled
+        // separately: 4165.
+        self::assertCount(4165, $firstFiles);
         self::assertSame([], array_values(array_filter(
             array_keys($firstFiles),
             static fn (string $path): bool => str_ends_with($path, '/core/css/utility.full.css'),

@@ -3261,7 +3261,7 @@ MD;
         self::assertSame('docara.framework_asset_plans.v2', $shell['schema']);
         $plans = $shell['plans'];
         $stylesheets = $shell['stylesheets'];
-        self::assertSame('docara.shell_stylesheets.v1', $stylesheets['schema']);
+        self::assertSame('docara.shell_stylesheets.v2', $stylesheets['schema']);
         self::assertGreaterThan(1, count($plans));
         self::assertSame(array_keys($plans), array_keys($stylesheets['pages']));
         $segments = [];
@@ -3324,7 +3324,9 @@ MD;
             // project demo page links 20 of its 69 segments, getting-started
             // 15. The side panel drawn by sf-settings (its panel look and
             // the menu sheets it composes) brings the project demo page to 21.
-            self::assertLessThanOrEqual(21, count($links), $page);
+            // Splitting each closure into first-screen and after-paint runs,
+            // bundled separately, brings the project demo page to 27.
+            self::assertLessThanOrEqual(27, count($links), $page);
             self::assertLessThan(count($closure), count($links), $page);
             $linked = array_merge(...array_map(
                 static fn (string $filename): array => array_column($stylesheets['bundles'][$filename]['inputs'], 'sha256'),
@@ -3371,8 +3373,20 @@ MD;
         // stylesheets (at most 23) and 12.0 stylesheets in all instead of
         // 18.4 (at most 25 instead of 29).
         // The side panel drawn by sf-settings adds its sheets: 8.26.
+        // Each closure is now split into first-screen runs, which block the
+        // first paint, and after-paint runs, which a page links after it; the
+        // runs are bundled separately. The stub site's pages link 10.33
+        // first-screen stylesheets on average and 15.44 in all.
+        $afterPaintLinks = array_sum(array_map(
+            static fn (string $page): int => count($stylesheets['after_paint'][$page] ?? []),
+            array_keys($pageFiles),
+        ));
         self::assertLessThanOrEqual(
-            ShellStylesheetBundler::TARGET_REQUESTS + 2.3,
+            ShellStylesheetBundler::TARGET_REQUESTS + 4.4,
+            (array_sum(array_map('count', $pageFiles)) - $afterPaintLinks) / count($pageFiles),
+        );
+        self::assertLessThanOrEqual(
+            ShellStylesheetBundler::TARGET_REQUESTS + 9.5,
             array_sum(array_map('count', $pageFiles)) / count($pageFiles),
         );
         self::assertLessThanOrEqual(
@@ -3456,7 +3470,13 @@ MD;
         self::assertIsString($reordered);
         $pageHtml = (string) file_get_contents($output . '/' . $reordered);
         $urls = array_map(static fn (string $filename): string => $stylesheets['bundles'][$filename]['url'], $pageFiles[$reordered]);
-        file_put_contents($output . '/' . $reordered, PortableShellStylesheets::relink($pageHtml, $urls, array_reverse($urls)));
+        $late = array_flip($stylesheets['after_paint'][$reordered] ?? []);
+        $linksOf = static fn (array $urls): array => array_map(
+            static fn (int $i, string $url): array => ['url' => $url, 'after_paint' => isset($late[$i])],
+            array_keys($urls),
+            $urls,
+        );
+        file_put_contents($output . '/' . $reordered, PortableShellStylesheets::relink($pageHtml, $linksOf($urls), $linksOf(array_reverse($urls))));
         $relinked = $verify();
         self::assertSame(1, $relinked->getExitCode(), $relinked->getOutput());
         self::assertStringContainsString('@framework-shell-stylesheet', $relinked->getOutput());

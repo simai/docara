@@ -9,6 +9,7 @@ use Simai\Docara\File\ProjectFilesystemGuard;
 use Simai\Docara\Portable\CanonicalJson;
 use Simai\Docara\Portable\PortableConfigurationException;
 use Simai\Docara\PortableSite\BuildReceipts;
+use Simai\Docara\PortableSite\ResolvedPagePlans;
 
 final readonly class PreviewShell
 {
@@ -74,8 +75,20 @@ final readonly class PreviewShell
             );
         }
         $receipt = BuildReceipts::existing($source) . '/resolved-page-plans.json';
-        $manifest = json_decode((string) @file_get_contents($receipt), true);
-        if (! is_array($manifest) || ($manifest['build']['purpose'] ?? null) !== 'preview') {
+        $build = null;
+        try {
+            // Read record by record: a large site's receipt runs to gigabytes.
+            $plans = ResolvedPagePlans::open($receipt, [['framework', 'shell', 'plans']]);
+            try {
+                $plans->finish();
+                $build = $plans->build();
+            } finally {
+                $plans->close();
+            }
+        } catch (\Throwable) {
+            $build = null;
+        }
+        if (! is_array($build) || ($build['purpose'] ?? null) !== 'preview') {
             throw new PortableConfigurationException(
                 'PREVIEW_PUBLIC_ROOT_PURPOSE_INVALID',
                 'Preview public source must carry a preview-purpose build receipt.',

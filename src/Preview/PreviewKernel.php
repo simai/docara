@@ -7,7 +7,6 @@ namespace Simai\Docara\Preview;
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
-use JsonException;
 use Simai\Docara\File\Filesystem;
 use Simai\Docara\File\ProjectFilesystemGuard;
 use Simai\Docara\Portable\PortableConfigurationException;
@@ -15,6 +14,7 @@ use Simai\Docara\PortableSite\BuildPurpose;
 use Simai\Docara\PortableSite\BuildReceipts;
 use Simai\Docara\PortableSite\HtmlAttributeQuoting;
 use Simai\Docara\PortableSite\PortableSiteBuilder;
+use Simai\Docara\PortableSite\ResolvedPagePlans;
 use Simai\Docara\Smart\SmartRegistry;
 
 final readonly class PreviewKernel
@@ -143,15 +143,25 @@ final readonly class PreviewKernel
     /** @return array<string, mixed> */
     private function record(string $receipt, string $page): array
     {
+        // Read record by record: a large site's receipt runs to gigabytes.
+        $found = null;
         try {
-            $decoded = json_decode((string) file_get_contents($receipt), true, 512, JSON_THROW_ON_ERROR);
-        } catch (JsonException $exception) {
+            $plans = ResolvedPagePlans::open($receipt);
+            try {
+                foreach ($plans->pages() as $record) {
+                    if ($found === null && is_array($record) && ($record['url'] ?? null) === $page) {
+                        $found = $record;
+                    }
+                }
+                $plans->finish();
+            } finally {
+                $plans->close();
+            }
+        } catch (\Throwable $exception) {
             throw new PortableConfigurationException('PREVIEW_RECEIPT_INVALID', 'Preview production receipt is invalid.', $exception);
         }
-        foreach ($decoded['pages'] ?? [] as $record) {
-            if (is_array($record) && ($record['url'] ?? null) === $page) {
-                return $record;
-            }
+        if ($found !== null) {
+            return $found;
         }
 
         throw new PortableConfigurationException('PREVIEW_PAGE_UNKNOWN', "Preview page [$page] is not a public route.");

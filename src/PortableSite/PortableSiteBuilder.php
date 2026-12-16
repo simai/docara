@@ -276,8 +276,7 @@ final readonly class PortableSiteBuilder
                     'A single-page build requires an existing complete build. Run a full build first.',
                 );
             }
-            $existingDiagnostics = $this->existingDiagnosticsByUrl($finalDestination);
-            $existingBuild = $this->existingBuildProvenance($finalDestination);
+            [$existingDiagnostics, $existingBuild] = $this->existingDiagnostics($finalDestination);
             $existingFrameworkShell = $existingBuild['framework']['shell'] ?? null;
             if (! is_array($existingFrameworkShell)
                 || ($existingFrameworkShell['schema'] ?? null) !== 'docara.framework_asset_plans.v2'
@@ -2426,9 +2425,35 @@ final readonly class PortableSiteBuilder
     /** @return array<string, array<string, mixed>> */
     private function existingDiagnosticsByUrl(string $destination): array
     {
+        return $this->existingDiagnostics($destination)[0];
+    }
+
+    /**
+     * The page records and build provenance of the complete build, read one
+     * record at a time: a large site's file runs to gigabytes.
+     *
+     * @return array{array<string, array<string, mixed>>, array<string, mixed>}
+     */
+    private function existingDiagnostics(string $destination): array
+    {
         $path = BuildReceipts::existing($destination) . '/resolved-page-plans.json';
+        $indexed = [];
+        $invalidRecord = false;
         try {
-            $document = json_decode((string) $this->files->get($path), true, 512, JSON_THROW_ON_ERROR);
+            $plans = ResolvedPagePlans::open($path);
+            try {
+                foreach ($plans->pages() as $record) {
+                    if (! is_array($record) || ! is_string($record['url'] ?? null)) {
+                        $invalidRecord = true;
+
+                        break;
+                    }
+                    $indexed[$record['url']] = $record;
+                }
+                $plans->finish();
+            } finally {
+                $plans->close();
+            }
         } catch (\Throwable $exception) {
             throw new PortableConfigurationException(
                 'PORTABLE_INCREMENTAL_DIAGNOSTICS_INVALID',
@@ -2436,48 +2461,20 @@ final readonly class PortableSiteBuilder
                 $exception,
             );
         }
-        if (! is_array($document) || ! is_array($document['pages'] ?? null)) {
+        if ($plans->pagesKind() !== 'list' || ! is_array($plans->build())) {
             throw new PortableConfigurationException(
                 'PORTABLE_INCREMENTAL_DIAGNOSTICS_INVALID',
                 'The existing build diagnostics are incomplete. Run a full build first.',
             );
         }
-
-        $indexed = [];
-        foreach ($document['pages'] as $record) {
-            if (! is_array($record) || ! is_string($record['url'] ?? null)) {
-                throw new PortableConfigurationException(
-                    'PORTABLE_INCREMENTAL_DIAGNOSTICS_INVALID',
-                    'The existing build diagnostics contain an invalid page record. Run a full build first.',
-                );
-            }
-            $indexed[$record['url']] = $record;
-        }
-
-        return $indexed;
-    }
-
-    /** @return array<string, mixed> */
-    private function existingBuildProvenance(string $destination): array
-    {
-        $path = BuildReceipts::existing($destination) . '/resolved-page-plans.json';
-        try {
-            $document = json_decode((string) $this->files->get($path), true, 512, JSON_THROW_ON_ERROR);
-        } catch (\Throwable $exception) {
+        if ($invalidRecord) {
             throw new PortableConfigurationException(
                 'PORTABLE_INCREMENTAL_DIAGNOSTICS_INVALID',
-                'The existing build does not contain valid complete provenance. Run a full build first.',
-                $exception,
-            );
-        }
-        if (! is_array($document) || ! is_array($document['build'] ?? null)) {
-            throw new PortableConfigurationException(
-                'PORTABLE_INCREMENTAL_DIAGNOSTICS_INVALID',
-                'The existing build provenance is incomplete. Run a full build first.',
+                'The existing build diagnostics contain an invalid page record. Run a full build first.',
             );
         }
 
-        return $document['build'];
+        return [$indexed, $plans->build()];
     }
 
     /** @return array<string,mixed> */

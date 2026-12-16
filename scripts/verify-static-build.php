@@ -16,11 +16,13 @@ use Simai\Docara\I18n\LocaleInternalLinkProjector;
 use Simai\Docara\I18n\LocaleRegistry;
 use Simai\Docara\I18n\LocaleTag;
 use Simai\Docara\Portable\JsonSchemaValidator;
+use Simai\Docara\Portable\JsonSpan;
 use Simai\Docara\Portable\SchemaRepository;
 use Simai\Docara\PortableSite\PortablePerformanceReceipt;
 use Simai\Docara\PortableSite\PortableRedirectPublisher;
 use Simai\Docara\PortableSite\PortableShellStylesheets;
 use Simai\Docara\PortableSite\PortableVendorAssetSelection;
+use Simai\Docara\PortableSite\ResolvedPagePlans;
 use Simai\Docara\PortableSite\SiteDiscovery;
 use Simai\Docara\PortableSite\SiteDiscoveryVerifier;
 use Simai\Docara\Smart\SmartRegistry;
@@ -381,6 +383,58 @@ function docaraCanonicalJson(mixed $value): string
         docaraCanonicalValue($value),
         JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRESERVE_ZERO_FRACTION,
     );
+}
+
+/**
+ * What the checks after the page loop read from a resolved page record. The
+ * file holds hundreds of kilobytes per page; only this much is kept.
+ *
+ * The first record keeps its whole configuration: the site-wide checks read
+ * site settings from it.
+ *
+ * @param  array<string, mixed>  $page
+ * @return array<string, mixed>
+ */
+function docaraManifestPageRecord(array $page, bool $first): array
+{
+    $record = array_intersect_key($page, array_flip([
+        'description',
+        'locale',
+        'output',
+        'page_source_kind',
+        'title',
+        'translation_fallback',
+        'translation_key',
+        'url',
+    ]));
+    $assets = $page['declarative_pipeline']['assets'] ?? null;
+    if ($assets !== null) {
+        $record['declarative_pipeline'] = ['assets' => $assets];
+    }
+    $plan = $page['resolved_page_plan'] ?? null;
+    if (is_array($plan)) {
+        $record['resolved_page_plan'] = [];
+        $configuration = $plan['configuration'] ?? null;
+        if ($configuration !== null) {
+            $record['resolved_page_plan']['configuration'] = $first || ! is_array($configuration)
+                ? $configuration
+                : array_intersect_key($configuration, array_flip([
+                    'base_url',
+                    'default_locale',
+                    'documentation_version',
+                    'locale',
+                    'locale_routing',
+                    'locales',
+                    'redirects_file',
+                    'search',
+                ]));
+        }
+        if (is_array($plan['front_matter'] ?? null) && array_key_exists('noindex', $plan['front_matter'])) {
+            $record['resolved_page_plan']['front_matter'] = ['noindex' => $plan['front_matter']['noindex']];
+        }
+    }
+
+    return $record;
 }
 
 /**
@@ -2044,6 +2098,9 @@ $expectedRedirectSource = null;
 $redirectSourceInitialized = false;
 $trustedCatalog = null;
 $trustedCatalogVerified = false;
+// The shell asset plans stay in the file and are read page by page.
+$manifestPlans = null;
+$manifestBuild = null;
 $manifestDirectoryStat = @lstat($manifestDirectory);
 if (is_link($manifestDirectory)
     || ! is_array($manifestDirectoryStat)
@@ -2060,189 +2117,197 @@ if (is_link($manifestDirectory)
         $manifestError = 'Resolved page-plan manifest is missing or unsafe.';
     } else {
         try {
-            $manifest = json_decode((string) file_get_contents($manifestPath), true, 512, JSON_THROW_ON_ERROR);
-            if (! is_array($manifest) || ($manifest['schema'] ?? null) !== 'docara.resolved_page_plans.v1') {
-                throw new RuntimeException('Resolved page-plan manifest has an unsupported schema.');
-            }
-            $pages = $manifest['pages'] ?? null;
-            if (! is_array($pages) || ! array_is_list($pages) || $pages === []) {
-                throw new RuntimeException('Resolved page-plan manifest must contain a non-empty page list.');
-            }
+            // Read record by record: a large site's file runs to gigabytes.
+            // A syntax or schema fault anywhere in it is reported before a
+            // fault in a page record, as when the file was decoded whole.
+            $manifestPlans = ResolvedPagePlans::open($manifestPath, [['framework', 'shell', 'plans']]);
             $bases = [];
             $outputs = [];
-            foreach ($pages as $index => $page) {
-                if (! is_array($page)) {
-                    throw new RuntimeException("Resolved page-plan record [$index] must be an object.");
-                }
-                $configuration = $page['resolved_page_plan']['configuration'] ?? null;
-                if (! is_array($configuration)) {
-                    throw new RuntimeException("Resolved page-plan record [$index] has no configuration.");
-                }
-                $base = $configuration['base_url'] ?? null;
-                if (! is_string($base) || $base === '') {
-                    throw new RuntimeException("Resolved page-plan record [$index] is missing base_url.");
-                }
-                $bases[$base] = true;
-                $pageLocale = $configuration['locale']
-                    ?? $configuration['default_locale']
-                    ?? 'en';
-                $buildLocale = $configuration['default_locale']
-                    ?? $configuration['locale']
-                    ?? 'en';
-                $documentationVersion = $configuration['documentation_version'] ?? 'current';
-                if (! is_string($pageLocale)
-                    || ! is_string($buildLocale)
-                    || ! is_string($documentationVersion)
-                    || ! LocaleTag::isWellFormed($pageLocale)
-                    || ! LocaleTag::isWellFormed($buildLocale)
-                    || preg_match('/\A[A-Za-z0-9](?:[A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\z/D', $documentationVersion) !== 1
-                ) {
-                    throw new RuntimeException("Resolved page-plan record [$index] has invalid locale or documentation version metadata.");
-                }
-                $configuredLocales = $configuration['locales'] ?? null;
-                if (is_array($configuredLocales)
-                    && (! isset($configuredLocales[$pageLocale]) || ! isset($configuredLocales[$buildLocale]))
-                ) {
-                    throw new RuntimeException("Resolved page-plan record [$index] references a locale outside its registry.");
-                }
-                $redirectSource = $configuration['redirects_file'] ?? null;
-                if ($redirectSource !== null
-                    && (! is_string($redirectSource) || ! docaraCatalogSafePath($redirectSource))
-                ) {
-                    throw new RuntimeException("Resolved page-plan record [$index] has an unsafe redirect source.");
-                }
-                if (! $redirectSourceInitialized) {
-                    $expectedRedirectSource = $redirectSource;
-                    $redirectSourceInitialized = true;
-                } elseif ($redirectSource !== $expectedRedirectSource) {
-                    throw new RuntimeException('Resolved pages do not share one redirect source contract.');
-                }
-                $expectedBuildLocale ??= $buildLocale;
-                $expectedDocumentationVersion ??= $documentationVersion;
-                if ($buildLocale !== $expectedBuildLocale
-                    || $documentationVersion !== $expectedDocumentationVersion
-                ) {
-                    throw new RuntimeException('Resolved pages do not share one locale and documentation version.');
-                }
+            $expectedFrameworkLockJson = null;
+            try {
+                foreach ($manifestPlans->pages() as $index => $page) {
+                    if (! is_array($page)) {
+                        throw new RuntimeException("Resolved page-plan record [$index] must be an object.");
+                    }
+                    $configuration = $page['resolved_page_plan']['configuration'] ?? null;
+                    if (! is_array($configuration)) {
+                        throw new RuntimeException("Resolved page-plan record [$index] has no configuration.");
+                    }
+                    $base = $configuration['base_url'] ?? null;
+                    if (! is_string($base) || $base === '') {
+                        throw new RuntimeException("Resolved page-plan record [$index] is missing base_url.");
+                    }
+                    $bases[$base] = true;
+                    $pageLocale = $configuration['locale']
+                        ?? $configuration['default_locale']
+                        ?? 'en';
+                    $buildLocale = $configuration['default_locale']
+                        ?? $configuration['locale']
+                        ?? 'en';
+                    $documentationVersion = $configuration['documentation_version'] ?? 'current';
+                    if (! is_string($pageLocale)
+                        || ! is_string($buildLocale)
+                        || ! is_string($documentationVersion)
+                        || ! LocaleTag::isWellFormed($pageLocale)
+                        || ! LocaleTag::isWellFormed($buildLocale)
+                        || preg_match('/\A[A-Za-z0-9](?:[A-Za-z0-9._-]{0,62}[A-Za-z0-9])?\z/D', $documentationVersion) !== 1
+                    ) {
+                        throw new RuntimeException("Resolved page-plan record [$index] has invalid locale or documentation version metadata.");
+                    }
+                    $configuredLocales = $configuration['locales'] ?? null;
+                    if (is_array($configuredLocales)
+                        && (! isset($configuredLocales[$pageLocale]) || ! isset($configuredLocales[$buildLocale]))
+                    ) {
+                        throw new RuntimeException("Resolved page-plan record [$index] references a locale outside its registry.");
+                    }
+                    $redirectSource = $configuration['redirects_file'] ?? null;
+                    if ($redirectSource !== null
+                        && (! is_string($redirectSource) || ! docaraCatalogSafePath($redirectSource))
+                    ) {
+                        throw new RuntimeException("Resolved page-plan record [$index] has an unsafe redirect source.");
+                    }
+                    if (! $redirectSourceInitialized) {
+                        $expectedRedirectSource = $redirectSource;
+                        $redirectSourceInitialized = true;
+                    } elseif ($redirectSource !== $expectedRedirectSource) {
+                        throw new RuntimeException('Resolved pages do not share one redirect source contract.');
+                    }
+                    $expectedBuildLocale ??= $buildLocale;
+                    $expectedDocumentationVersion ??= $documentationVersion;
+                    if ($buildLocale !== $expectedBuildLocale
+                        || $documentationVersion !== $expectedDocumentationVersion
+                    ) {
+                        throw new RuntimeException('Resolved pages do not share one locale and documentation version.');
+                    }
 
-                $output = $page['output'] ?? null;
-                if (! is_string($output)
-                    || preg_match('#\A(?:[A-Za-z0-9][A-Za-z0-9._~-]*/)*[A-Za-z0-9][A-Za-z0-9._~-]*\.html\z#', $output) !== 1
-                ) {
-                    throw new RuntimeException("Resolved page-plan record [$index] has an unsafe output.");
-                }
-                if (isset($outputs[$output])) {
-                    throw new RuntimeException("Resolved page-plan output [$output] is duplicated.");
-                }
-                $outputs[$output] = true;
-                $manifestPageRecords[] = $page;
+                    $output = $page['output'] ?? null;
+                    if (! is_string($output)
+                        || preg_match('#\A(?:[A-Za-z0-9][A-Za-z0-9._~-]*/)*[A-Za-z0-9][A-Za-z0-9._~-]*\.html\z#', $output) !== 1
+                    ) {
+                        throw new RuntimeException("Resolved page-plan record [$index] has an unsafe output.");
+                    }
+                    if (isset($outputs[$output])) {
+                        throw new RuntimeException("Resolved page-plan output [$output] is duplicated.");
+                    }
+                    $outputs[$output] = true;
+                    $manifestPageRecords[] = docaraManifestPageRecord($page, $manifestPageRecords === []);
 
-                $inputChain = $page['input_chain'] ?? null;
-                $trace = is_array($inputChain) ? ($inputChain['trace'] ?? null) : null;
-                if (! is_array($inputChain)
-                    || ! docaraExactKeys($inputChain, [
+                    $inputChain = $page['input_chain'] ?? null;
+                    $trace = is_array($inputChain) ? ($inputChain['trace'] ?? null) : null;
+                    if (! is_array($inputChain)
+                        || ! docaraExactKeys($inputChain, [
+                            'resolved_plan_sha256',
+                            'trace',
+                            'document_ir_sha256',
+                            'framework_lock_sha256',
+                            'component_runtime_sha256',
+                        ])
+                        || ! is_array($trace)
+                        || ! array_is_list($trace)
+                        || $trace === []
+                    ) {
+                        throw new RuntimeException("Resolved page-plan record [$index] has no exact input chain.");
+                    }
+                    foreach ([
                         'resolved_plan_sha256',
-                        'trace',
                         'document_ir_sha256',
                         'framework_lock_sha256',
                         'component_runtime_sha256',
-                    ])
-                    || ! is_array($trace)
-                    || ! array_is_list($trace)
-                    || $trace === []
-                ) {
-                    throw new RuntimeException("Resolved page-plan record [$index] has no exact input chain.");
-                }
-                foreach ([
-                    'resolved_plan_sha256',
-                    'document_ir_sha256',
-                    'framework_lock_sha256',
-                    'component_runtime_sha256',
-                ] as $hashField) {
-                    if (! is_string($inputChain[$hashField] ?? null)
-                        || preg_match('/\A[a-f0-9]{64}\z/D', $inputChain[$hashField]) !== 1
-                    ) {
-                        throw new RuntimeException("Resolved page-plan record [$index] has an invalid [$hashField].");
+                    ] as $hashField) {
+                        if (! is_string($inputChain[$hashField] ?? null)
+                            || preg_match('/\A[a-f0-9]{64}\z/D', $inputChain[$hashField]) !== 1
+                        ) {
+                            throw new RuntimeException("Resolved page-plan record [$index] has an invalid [$hashField].");
+                        }
                     }
-                }
-                foreach ($trace as $traceIndex => $traceRecord) {
-                    if (! is_array($traceRecord)
-                        || ! is_string($traceRecord['role'] ?? null)
-                        || ! is_string($traceRecord['source'] ?? null)
-                        || ! docaraCatalogSafePath($traceRecord['source'])
-                        || ! is_string($traceRecord['sha256'] ?? null)
-                        || preg_match('/\A[a-f0-9]{64}\z/D', $traceRecord['sha256']) !== 1
-                    ) {
-                        throw new RuntimeException("Resolved page-plan trace [$index:$traceIndex] is incomplete or unsafe.");
+                    foreach ($trace as $traceIndex => $traceRecord) {
+                        if (! is_array($traceRecord)
+                            || ! is_string($traceRecord['role'] ?? null)
+                            || ! is_string($traceRecord['source'] ?? null)
+                            || ! docaraCatalogSafePath($traceRecord['source'])
+                            || ! is_string($traceRecord['sha256'] ?? null)
+                            || preg_match('/\A[a-f0-9]{64}\z/D', $traceRecord['sha256']) !== 1
+                        ) {
+                            throw new RuntimeException("Resolved page-plan trace [$index:$traceIndex] is incomplete or unsafe.");
+                        }
                     }
-                }
 
-                $diagnostics = $page['component_runtime']['diagnostics'] ?? null;
-                $runtimePair = is_array($diagnostics) ? ($diagnostics['runtime_pair'] ?? null) : null;
-                $providerRevision = is_array($diagnostics) ? ($diagnostics['provider_revision'] ?? null) : null;
-                $supportedComponents = is_array($diagnostics) ? ($diagnostics['supported_components'] ?? null) : null;
-                $consumerPolicyHash = is_array($diagnostics) ? ($diagnostics['consumer_policy_sha256'] ?? null) : null;
-                $frameworkLock = $page['resolved_page_plan']['framework_lock'] ?? null;
-                $smartRevision = is_array($frameworkLock)
-                    ? ($frameworkLock['runtime']['ui_smart']['commit'] ?? null)
-                    : null;
-                if (! is_string($runtimePair)
-                    || preg_match('/\A[a-z0-9][a-z0-9._-]+\z/D', $runtimePair) !== 1
-                    || ! is_string($providerRevision)
-                    || preg_match('/\A[a-f0-9]{40}\z/D', $providerRevision) !== 1
-                    || ! is_array($supportedComponents)
-                    || ! array_is_list($supportedComponents)
-                    || $supportedComponents === []
-                    || ! is_string($consumerPolicyHash)
-                    || preg_match('/\A[a-f0-9]{64}\z/D', $consumerPolicyHash) !== 1
-                    || ! is_array($frameworkLock)
-                    || array_is_list($frameworkLock)
-                    || ! is_string($smartRevision)
-                    || preg_match('/\A[a-f0-9]{40}\z/D', $smartRevision) !== 1
-                ) {
-                    throw new RuntimeException("Resolved page-plan record [$index] has an incomplete component runtime contract.");
-                }
-                foreach ($supportedComponents as $component) {
-                    if (! is_string($component)
-                        || preg_match('/\Aui(?:\.[a-z][a-z0-9_]*(?:-[a-z0-9][a-z0-9_]*)*)+\z/D', $component) !== 1
+                    $diagnostics = $page['component_runtime']['diagnostics'] ?? null;
+                    $runtimePair = is_array($diagnostics) ? ($diagnostics['runtime_pair'] ?? null) : null;
+                    $providerRevision = is_array($diagnostics) ? ($diagnostics['provider_revision'] ?? null) : null;
+                    $supportedComponents = is_array($diagnostics) ? ($diagnostics['supported_components'] ?? null) : null;
+                    $consumerPolicyHash = is_array($diagnostics) ? ($diagnostics['consumer_policy_sha256'] ?? null) : null;
+                    $frameworkLock = $page['resolved_page_plan']['framework_lock'] ?? null;
+                    $smartRevision = is_array($frameworkLock)
+                        ? ($frameworkLock['runtime']['ui_smart']['commit'] ?? null)
+                        : null;
+                    if (! is_string($runtimePair)
+                        || preg_match('/\A[a-z0-9][a-z0-9._-]+\z/D', $runtimePair) !== 1
+                        || ! is_string($providerRevision)
+                        || preg_match('/\A[a-f0-9]{40}\z/D', $providerRevision) !== 1
+                        || ! is_array($supportedComponents)
+                        || ! array_is_list($supportedComponents)
+                        || $supportedComponents === []
+                        || ! is_string($consumerPolicyHash)
+                        || preg_match('/\A[a-f0-9]{64}\z/D', $consumerPolicyHash) !== 1
+                        || ! is_array($frameworkLock)
+                        || array_is_list($frameworkLock)
+                        || ! is_string($smartRevision)
+                        || preg_match('/\A[a-f0-9]{40}\z/D', $smartRevision) !== 1
                     ) {
-                        throw new RuntimeException("Resolved page-plan record [$index] has an invalid supported component.");
+                        throw new RuntimeException("Resolved page-plan record [$index] has an incomplete component runtime contract.");
+                    }
+                    foreach ($supportedComponents as $component) {
+                        if (! is_string($component)
+                            || preg_match('/\Aui(?:\.[a-z][a-z0-9_]*(?:-[a-z0-9][a-z0-9_]*)*)+\z/D', $component) !== 1
+                        ) {
+                            throw new RuntimeException("Resolved page-plan record [$index] has an invalid supported component.");
+                        }
+                    }
+                    $sortedSupportedComponents = array_values(array_unique($supportedComponents));
+                    sort($sortedSupportedComponents, SORT_STRING);
+                    if ($supportedComponents !== $sortedSupportedComponents) {
+                        throw new RuntimeException("Resolved page-plan record [$index] has unsorted or duplicate supported components.");
+                    }
+                    $expectedFrameworkPair ??= $runtimePair;
+                    $expectedFrameworkProviderRevision ??= $providerRevision;
+                    $expectedFrameworkSmartRevision ??= $smartRevision;
+                    $expectedSupportedComponents ??= $supportedComponents;
+                    $expectedConsumerPolicyHash ??= $consumerPolicyHash;
+                    $expectedFrameworkLock ??= $frameworkLock;
+                    $expectedFrameworkLockJson ??= docaraCanonicalJson($expectedFrameworkLock);
+                    if ($runtimePair !== $expectedFrameworkPair
+                        || $providerRevision !== $expectedFrameworkProviderRevision
+                        || $smartRevision !== $expectedFrameworkSmartRevision
+                        || $supportedComponents !== $expectedSupportedComponents
+                        || $consumerPolicyHash !== $expectedConsumerPolicyHash
+                        || docaraCanonicalJson($frameworkLock) !== $expectedFrameworkLockJson
+                    ) {
+                        throw new RuntimeException('Resolved pages do not share one exact component runtime contract.');
+                    }
+
+                    $outputPath = $root . '/' . $output;
+                    $outputStat = @lstat($outputPath);
+                    $realOutput = realpath($outputPath);
+                    if (is_link($outputPath)
+                        || ! is_array($outputStat)
+                        || (($outputStat['mode'] ?? 0) & 0170000) !== 0100000
+                        || ($outputStat['nlink'] ?? 1) > 1
+                        || $realOutput === false
+                        || ($realOutput !== $root && ! str_starts_with($realOutput, $root . DIRECTORY_SEPARATOR))
+                    ) {
+                        throw new RuntimeException("Resolved page-plan output [$output] is missing or unsafe.");
                     }
                 }
-                $sortedSupportedComponents = array_values(array_unique($supportedComponents));
-                sort($sortedSupportedComponents, SORT_STRING);
-                if ($supportedComponents !== $sortedSupportedComponents) {
-                    throw new RuntimeException("Resolved page-plan record [$index] has unsorted or duplicate supported components.");
-                }
-                $expectedFrameworkPair ??= $runtimePair;
-                $expectedFrameworkProviderRevision ??= $providerRevision;
-                $expectedFrameworkSmartRevision ??= $smartRevision;
-                $expectedSupportedComponents ??= $supportedComponents;
-                $expectedConsumerPolicyHash ??= $consumerPolicyHash;
-                $expectedFrameworkLock ??= $frameworkLock;
-                if ($runtimePair !== $expectedFrameworkPair
-                    || $providerRevision !== $expectedFrameworkProviderRevision
-                    || $smartRevision !== $expectedFrameworkSmartRevision
-                    || $supportedComponents !== $expectedSupportedComponents
-                    || $consumerPolicyHash !== $expectedConsumerPolicyHash
-                    || docaraCanonicalJson($frameworkLock) !== docaraCanonicalJson($expectedFrameworkLock)
-                ) {
-                    throw new RuntimeException('Resolved pages do not share one exact component runtime contract.');
-                }
-
-                $outputPath = $root . '/' . $output;
-                $outputStat = @lstat($outputPath);
-                $realOutput = realpath($outputPath);
-                if (is_link($outputPath)
-                    || ! is_array($outputStat)
-                    || (($outputStat['mode'] ?? 0) & 0170000) !== 0100000
-                    || ($outputStat['nlink'] ?? 1) > 1
-                    || $realOutput === false
-                    || ($realOutput !== $root && ! str_starts_with($realOutput, $root . DIRECTORY_SEPARATOR))
-                ) {
-                    throw new RuntimeException("Resolved page-plan output [$output] is missing or unsafe.");
-                }
+            } catch (Throwable $exception) {
+                $manifestPlans->finish();
+                throw $exception;
             }
+            $manifestPlans->finish();
+            if ($manifestPlans->pagesKind() !== 'list' || $manifestPlans->pageCount() === 0) {
+                throw new RuntimeException('Resolved page-plan manifest must contain a non-empty page list.');
+            }
+            unset($page);
             $manifestOutputs = array_keys($outputs);
             sort($manifestOutputs, SORT_STRING);
             $contentPageOutputs = $manifestOutputs;
@@ -2259,7 +2324,7 @@ if (is_link($manifestDirectory)
                 }
             }
             $deploymentBase = $configuredBase === '/' ? '/' : '/' . trim($configuredBase, '/') . '/';
-            $manifestBuild = $manifest['build'] ?? null;
+            $manifestBuild = $manifestPlans->build();
             if (is_array($manifestBuild) && ($manifestBuild['purpose'] ?? null) === 'preview') {
                 throw new RuntimeException(
                     '[PREVIEW_BUILD_PURPOSE_FORBIDDEN] Preview-purpose output cannot be accepted as a production static build.',
@@ -2718,6 +2783,7 @@ if ($manifestError !== null) {
             }
             $expectedPlan = $frameworkPlanner->planForHtml($pageHtml, []);
             $pageReceipt = $shellReceipt['plans'][$output];
+            $pageReceipt = $pageReceipt instanceof JsonSpan ? $manifestPlans->decode($pageReceipt) : $pageReceipt;
             if (! is_array($pageReceipt)
                 || ! hash_equals(
                     hash('sha256', docaraCanonicalJson($expectedPlan->receipt())),

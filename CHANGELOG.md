@@ -29,6 +29,18 @@ All notable changes to Docara are recorded here. The format follows
   paint, in their usual order, instead of competing with the first screen
   for the network.
 
+### Fixed
+
+- **Large sites can be checked and rebuilt page by page on macOS.** On a site
+  with thousands of pages in many languages, the build's page record
+  (`resolved-page-plans.json`) grows past 2 GB. macOS refuses to read a file
+  that large in one go, so the static build check reported a bare "Syntax
+  error", and single-page rebuilds and previews asked for a full build again.
+  Docara now reads the file one page at a time, so its size no longer
+  limits the check: reading a 4.5 GB record takes about 150 MB of memory
+  instead of many gigabytes. A damaged or incomplete file is still refused,
+  now with the byte where it breaks. The file format is unchanged.
+
 ## [3.25.1] - 2026-12-12
 
 ### Fixed

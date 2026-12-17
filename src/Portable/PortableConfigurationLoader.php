@@ -20,6 +20,15 @@ final class PortableConfigurationLoader
 {
     private readonly string $root;
 
+    /**
+     * The decoded, validated site, lock and section files by their bytes:
+     * every page of a build reads the same ones, and its plan then shares one
+     * copy of each (the Framework lock alone is hundreds of kilobytes).
+     *
+     * @var array<string, array{contents: string, decoded: array<string, mixed>, trace: array<string, mixed>}>
+     */
+    private array $sharedJson = [];
+
     public function __construct(
         string $root,
         private readonly SchemaRepository $schemas = new SchemaRepository,
@@ -345,6 +354,12 @@ final class PortableConfigurationLoader
                 "Portable input [$relative] could not be read.",
             );
         }
+        // A page's own settings file is read once; the shared ones are
+        // decoded and validated again only when their bytes change.
+        $sharedKey = $role === 'page' ? null : $relative . "\0" . $schema . "\0" . $role;
+        if ($sharedKey !== null && ($this->sharedJson[$sharedKey]['contents'] ?? null) === $contents) {
+            return [$this->sharedJson[$sharedKey]['decoded'], $this->sharedJson[$sharedKey]['trace']];
+        }
 
         try {
             $decoded = json_decode($contents, true, 512, JSON_THROW_ON_ERROR);
@@ -367,7 +382,12 @@ final class PortableConfigurationLoader
             throw new PortableConfigurationException('JSON_OBJECT_REQUIRED', "File [$relative] must contain a JSON object.");
         }
 
-        return [$decoded, $this->trace($role, $relative, $contents, (string) $decoded['schema'])];
+        $trace = $this->trace($role, $relative, $contents, (string) $decoded['schema']);
+        if ($sharedKey !== null) {
+            $this->sharedJson[$sharedKey] = ['contents' => $contents, 'decoded' => $decoded, 'trace' => $trace];
+        }
+
+        return [$decoded, $trace];
     }
 
     /**

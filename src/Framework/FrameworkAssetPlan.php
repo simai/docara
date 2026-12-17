@@ -220,6 +220,20 @@ final readonly class FrameworkAssetPlan
     private function generatedAssetMetadata(array $asset): array
     {
         unset($asset['content']);
+        // The same segment recurs in the plans of many pages, which a build
+        // keeps until it writes its receipt: equal records share one copy.
+        static $shared = [];
+        $sha256 = $asset['sha256'] ?? null;
+        if (! is_string($sha256)) {
+            return $asset;
+        }
+        $key = $sha256 . "\0" . (is_string($asset['key'] ?? null) ? $asset['key'] : '');
+        if (isset($shared[$key]) && $shared[$key] === $asset) {
+            return $shared[$key];
+        }
+        if (! isset($shared[$key]) && count($shared) < 20_000) {
+            $shared[$key] = $asset;
+        }
 
         return $asset;
     }

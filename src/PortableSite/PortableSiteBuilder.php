@@ -91,7 +91,13 @@ final readonly class PortableSiteBuilder
         $this->recipeCompiler = $recipeCompiler;
     }
 
-    /** @return Collection<string, array<string, mixed>> */
+    /**
+     * The rendered pages by URL, each with its record from
+     * resolved-page-plans.json minus resolved_page_plan and
+     * component_runtime, which only the receipt carries.
+     *
+     * @return Collection<string, array<string, mixed>>
+     */
     public function build(
         string $root,
         string $destination,
@@ -349,6 +355,7 @@ final readonly class PortableSiteBuilder
         $pages = [];
         $outputs = [];
         $frameworkLockCanonical = null;
+        $frameworkLockArray = null;
         $runtime = null;
         $declarativePipeline = null;
         // locales.missing_page_policy source: once every written page is
@@ -435,14 +442,19 @@ final readonly class PortableSiteBuilder
                 );
                 $translationKey = (string) $publication['key'];
             }
-            $currentFrameworkLock = CanonicalJson::encode($plan->frameworkLock);
-            if ($frameworkLockCanonical !== null && $frameworkLockCanonical !== $currentFrameworkLock) {
-                throw new PortableConfigurationException(
-                    'FRAMEWORK_LOCK_CHANGED_DURING_BUILD',
-                    'The Framework lock changed while the portable build was resolving pages.',
-                );
+            // The loader hands every page the same lock array while the file
+            // is unchanged; only a different one is compared in full.
+            if ($frameworkLockArray === null || $plan->frameworkLock !== $frameworkLockArray) {
+                $currentFrameworkLock = CanonicalJson::encode($plan->frameworkLock);
+                if ($frameworkLockCanonical !== null && $frameworkLockCanonical !== $currentFrameworkLock) {
+                    throw new PortableConfigurationException(
+                        'FRAMEWORK_LOCK_CHANGED_DURING_BUILD',
+                        'The Framework lock changed while the portable build was resolving pages.',
+                    );
+                }
+                $frameworkLockCanonical ??= $currentFrameworkLock;
+                $frameworkLockArray ??= $plan->frameworkLock;
             }
-            $frameworkLockCanonical ??= $currentFrameworkLock;
             $runtime ??= FrameworkComponentRuntime::fromLock(
                 $plan->frameworkLock,
                 $this->frameworkAssetBase($plan->frameworkLock, (string) ($site['base_url'] ?? '/')),
@@ -1232,9 +1244,19 @@ final readonly class PortableSiteBuilder
                 );
             }
             $result = collect();
-            $diagnosticsByUrl = $selectedPageUrl === null
-                ? []
-                : $this->existingDiagnosticsByUrl($destination);
+            // Each page record goes to disk as soon as it is final; an
+            // isolated page rebuild starts from the complete build's records.
+            $diagnostics = new ResolvedPagePlanSpool;
+            if ($selectedPageUrl !== null) {
+                $this->existingDiagnostics(
+                    $destination,
+                    static function (string $url, array $record) use ($diagnostics): void {
+                        $diagnostics->put($url, $record);
+                    },
+                );
+            }
+            $renderedHtmlHashes = [];
+            $frameworkLockHash = null;
             $docaraOutputDirectory = rtrim($destination, '/\\') . '/_docara';
             $this->files->ensureDirectoryExists($docaraOutputDirectory);
             if ($selectedPageUrl === null) {
@@ -1277,7 +1299,13 @@ final readonly class PortableSiteBuilder
             $shellAfterPaint = [];
             $shellPageUrls = [];
             $shellRuntimePair = '';
-            foreach ($pagesToRender as $pageIndex => $page) {
+            // A page's document, HTML and components are needed only while
+            // it renders: the pages after the loop keep their other fields.
+            $contextPages = self::withoutRenderInputs($contextPages);
+            unset($pages);
+            foreach (array_keys($pagesToRender) as $pageIndex) {
+                $page = $pagesToRender[$pageIndex];
+                unset($pagesToRender[$pageIndex]);
                 $declarative = null;
                 $pageLocale = (string) $page['locale'];
                 $page['branding'] = $brandPlan['pages'][$pageIndex];
@@ -1561,12 +1589,14 @@ final readonly class PortableSiteBuilder
                         'resolved_plan_sha256' => $plan->canonicalHash(),
                         'trace' => $plan->trace,
                         'document_ir_sha256' => $documentIr->canonicalHash(),
-                        'framework_lock_sha256' => hash('sha256', CanonicalJson::encode($plan->frameworkLock)),
+                        'framework_lock_sha256' => self::frameworkLockHash($plan->frameworkLock, $frameworkLockHash),
                         'component_runtime_sha256' => hash('sha256', CanonicalJson::encode($page['components']->toArray())),
                     ],
                 ];
-                $diagnosticsByUrl[(string) $page['url']] = $record;
-                $result->put((string) $page['url'], $record);
+                $diagnostics->put((string) $page['url'], $record);
+                $renderedHtmlHashes[(string) $page['url']] = $record['publisher']['html_sha256'];
+                $result->put((string) $page['url'], self::buildResultRecord($record));
+                unset($record, $page, $plan, $document, $documentIr, $declarative, $draft, $rendered);
             }
             $shellStylesheets = (new PortableShellStylesheets($runtime))->plan(
                 $shellClosures,
@@ -1606,11 +1636,14 @@ final readonly class PortableSiteBuilder
                 );
                 $this->files->put($outputPath, $relinked);
                 $pageUrl = $shellPageUrls[$output];
-                $diagnosticsByUrl[$pageUrl]['publisher']['html_sha256'] = hash('sha256', $relinked);
-                $result->put($pageUrl, $diagnosticsByUrl[$pageUrl]);
+                $relinkedHash = hash('sha256', $relinked);
+                $diagnostics->replaceHtmlHash($pageUrl, $renderedHtmlHashes[$pageUrl], $relinkedHash);
+                $resultRecord = $result->get($pageUrl);
+                $resultRecord['publisher']['html_sha256'] = $relinkedHash;
+                $result->put($pageUrl, $resultRecord);
             }
             unset($shellClosures, $shellSegmentLinks, $shellAfterPaint, $shellPageUrls);
-            $orderedDiagnostics = $this->orderedDiagnostics($contextPages, $diagnosticsByUrl);
+            $orderedDiagnosticUrls = $this->orderedDiagnosticUrls($contextPages, $diagnostics);
             $discoveryFiles = $siteDiscovery === null ? [] : $this->discoveryFiles(
                 $siteDiscovery,
                 $contextPages,
@@ -1619,13 +1652,11 @@ final readonly class PortableSiteBuilder
                 $localeRegistry,
                 $localeUrls,
             );
-            unset($pagesToRender, $pages, $contextPages, $initialFrameworkPlans);
+            unset($pagesToRender, $contextPages, $initialFrameworkPlans, $renderedHtmlHashes);
             gc_collect_cycles();
-            foreach ($diagnosticsByUrl as $diagnosticRecord) {
-                foreach (($diagnosticRecord['declarative_pipeline']['assets'] ?? []) as $assetKey) {
-                    if (is_string($assetKey)) {
-                        $requiredSmartAssets[] = $assetKey;
-                    }
+            foreach ($diagnostics->pipelineAssets() as $assetKey) {
+                if (is_string($assetKey)) {
+                    $requiredSmartAssets[] = $assetKey;
                 }
             }
             $requiredSmartAssets = array_values(array_unique($requiredSmartAssets));
@@ -1701,7 +1732,7 @@ final readonly class PortableSiteBuilder
             $performanceReceipt = (new PortablePerformanceReceipt($this->files))->publish(
                 $destination,
                 (string) ($site['base_url'] ?? '/'),
-                $orderedDiagnostics,
+                $diagnostics->outputs($orderedDiagnosticUrls),
             );
             $diagnosticPath = rtrim($destination, '/\\') . '/.docara/resolved-page-plans.json';
             $this->files->ensureDirectoryExists(dirname($diagnosticPath));
@@ -1748,10 +1779,11 @@ final readonly class PortableSiteBuilder
                         'locale_sources' => $this->localeSourceHashes($root, $contentContexts),
                         ...($themeStylesheet === null ? [] : ['theme' => $themeStylesheet['receipt']]),
                     ],
-                    'pages' => $orderedDiagnostics,
+                    'pages' => $diagnostics->fragments($orderedDiagnosticUrls),
                 ]);
             } finally {
                 fclose($diagnosticStream);
+                $diagnostics->close();
             }
             $this->promoteCandidate($root, $destination, $finalDestination);
         } catch (\Throwable $exception) {
@@ -2422,19 +2454,15 @@ final readonly class PortableSiteBuilder
         return $pages;
     }
 
-    /** @return array<string, array<string, mixed>> */
-    private function existingDiagnosticsByUrl(string $destination): array
-    {
-        return $this->existingDiagnostics($destination)[0];
-    }
-
     /**
      * The page records and build provenance of the complete build, read one
-     * record at a time: a large site's file runs to gigabytes.
+     * record at a time: a large site's file runs to gigabytes. With $each,
+     * each valid record is handed over (URL, record) instead of being kept.
      *
+     * @param  (callable(string, array<string, mixed>): void)|null  $each
      * @return array{array<string, array<string, mixed>>, array<string, mixed>}
      */
-    private function existingDiagnostics(string $destination): array
+    private function existingDiagnostics(string $destination, ?callable $each = null): array
     {
         $path = BuildReceipts::existing($destination) . '/resolved-page-plans.json';
         $indexed = [];
@@ -2447,6 +2475,11 @@ final readonly class PortableSiteBuilder
                         $invalidRecord = true;
 
                         break;
+                    }
+                    if ($each !== null) {
+                        $each($record['url'], $record);
+
+                        continue;
                     }
                     $indexed[$record['url']] = $record;
                 }
@@ -2535,24 +2568,77 @@ final readonly class PortableSiteBuilder
 
     /**
      * @param  array<int, array<string, mixed>>  $pages
-     * @param  array<string, array<string, mixed>>  $diagnosticsByUrl
-     * @return array<int, array<string, mixed>>
+     * @return list<string>
      */
-    private function orderedDiagnostics(array $pages, array $diagnosticsByUrl): array
+    private function orderedDiagnosticUrls(array $pages, ResolvedPagePlanSpool $diagnostics): array
     {
         $ordered = [];
         foreach ($pages as $page) {
             $url = (string) $page['url'];
-            if (! isset($diagnosticsByUrl[$url])) {
+            if (! $diagnostics->has($url)) {
                 throw new PortableConfigurationException(
                     'PORTABLE_INCREMENTAL_DIAGNOSTICS_INCOMPLETE',
                     "The existing build has no diagnostic record for [$url]. Run a full build first.",
                 );
             }
-            $ordered[] = $diagnosticsByUrl[$url];
+            $ordered[] = $url;
         }
 
         return $ordered;
+    }
+
+    /**
+     * What build() returns for a page: its record in resolved-page-plans.json
+     * without the resolved plan and component runtime, which stay in the
+     * receipt instead of being held for every page of the build.
+     *
+     * @param  array<string, mixed>  $record
+     * @return array<string, mixed>
+     */
+    private static function buildResultRecord(array $record): array
+    {
+        unset($record['resolved_page_plan'], $record['component_runtime']);
+
+        return $record;
+    }
+
+    /**
+     * The pages without what only their rendering reads: the Document IR,
+     * the rendered document and content, and the component runtime.
+     *
+     * @param  array<int, array<string, mixed>>  $pages
+     * @return array<int, array<string, mixed>>
+     */
+    private static function withoutRenderInputs(array $pages): array
+    {
+        foreach ($pages as $index => $page) {
+            unset(
+                $page['document_artifact'],
+                $page['document_ir'],
+                $page['content_html'],
+                $page['components'],
+                $page['component_calls'],
+            );
+            $pages[$index] = $page;
+        }
+
+        return $pages;
+    }
+
+    /**
+     * The hash of a Framework lock array, worked out once for the array that
+     * every page of the build shares.
+     *
+     * @param  array<string, mixed>  $lock
+     * @param  array{lock: array<string, mixed>, sha256: string}|null  $last
+     */
+    private static function frameworkLockHash(array $lock, ?array &$last): string
+    {
+        if ($last === null || $last['lock'] !== $lock) {
+            $last = ['lock' => $lock, 'sha256' => hash('sha256', CanonicalJson::encode($lock))];
+        }
+
+        return $last['sha256'];
     }
 
     private function prepareDestination(string $root, string $destination): void

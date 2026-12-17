@@ -46,10 +46,13 @@ final readonly class FrameworkAssetPlanner
 
     private const ICON_FILLED_SELECTOR = ':is(.sf-icon-filled,.sf-icon--filled,.sf-icon-solid)';
 
+    private FrameworkAssetPlannerMemo $memo;
+
     public function __construct(
         private FrameworkManifestRepository $repository,
         private string $assetBase,
     ) {
+        $this->memo = new FrameworkAssetPlannerMemo;
         $segments = explode('/', ltrim($assetBase, '/'));
         if (preg_match('#^/(?:[A-Za-z0-9._~-]+/)*[A-Za-z0-9._~-]+$#', $assetBase) !== 1
             || in_array('.', $segments, true)
@@ -67,7 +70,11 @@ final readonly class FrameworkAssetPlanner
         array $componentKeys,
         array $additionalRuntimeTags = [],
     ): FrameworkAssetPlan {
-        return $this->buildPlan($componentKeys, $additionalRuntimeTags, null);
+        // Without HTML the plan depends on the component keys and tags only.
+        return $this->memo->remember(
+            'plan:' . json_encode([$componentKeys, $additionalRuntimeTags], JSON_THROW_ON_ERROR),
+            fn (): FrameworkAssetPlan => $this->buildPlan($componentKeys, $additionalRuntimeTags, null),
+        );
     }
 
     /**
@@ -103,8 +110,8 @@ final readonly class FrameworkAssetPlanner
         $smartCommit = (string) $runtime['ui_smart']['commit'];
         $runtimeProjection = $this->repository->runtimeProjection();
         $iconProjection = $this->repository->iconProjection();
-        $iconSubset = $this->iconShellSubset();
-        $iconCatalog = $this->iconCatalog($iconSubset);
+        $iconSubset = $this->memo->remember('icon_subset', $this->iconShellSubset(...));
+        $iconCatalog = $this->memo->remember('icon_catalog', fn (): array => $this->iconCatalog($iconSubset));
         $iconFont = $runtimeProjection === null
             ? 'component/icons/fonts/MaterialSymbols-Outlined.woff2'
             : (string) $runtimeProjection['icon_font'];
@@ -169,7 +176,7 @@ final readonly class FrameworkAssetPlanner
         $assets = [[
             'key' => 'docara.framework.storage.compatibility',
             'kind' => 'boot',
-            'content' => $this->storageFallbackRuntime(),
+            'content' => $this->memo->remember('storage_fallback_runtime', $this->storageFallbackRuntime(...)),
         ], [
             'key' => 'simai.framework.boot',
             'kind' => 'boot',
@@ -206,13 +213,13 @@ final readonly class FrameworkAssetPlanner
             )] : []), [
                 'key' => 'simai.framework.icon_font.css',
                 'kind' => 'inline_css',
-                'content' => $this->iconSubsetCss($iconSubset),
+                'content' => $this->memo->remember('icon_subset_css', fn (): string => $this->iconSubsetCss($iconSubset)),
                 'source_revision' => $iconSubset['manifest']['source']['revision'],
                 'sha256' => $iconSubset['manifest']['files']['font']['sha256'],
             ], [
                 'key' => 'simai.framework.icon_catalog.css',
                 'kind' => 'inline_css',
-                'content' => $this->iconCatalogCss($iconSubset, $iconCatalog),
+                'content' => $this->memo->remember('icon_catalog_css', fn (): string => $this->iconCatalogCss($iconSubset, $iconCatalog)),
                 'source_revision' => $iconCatalog['revision'],
                 'sha256' => $iconCatalog['index_sha256'],
             ], [
@@ -241,13 +248,16 @@ final readonly class FrameworkAssetPlanner
             ]]), [
                 'key' => 'simai.framework.icon_font.ready',
                 'kind' => 'boot',
-                'content' => $this->iconFallbackReadyRuntime(
-                    $iconProjection !== null,
-                    $iconSubset,
-                    $iconCatalog,
-                    $iconProjection === null
-                        ? $uiBase . '/' . $iconFont
-                        : $this->projectedPublicUrl((string) $iconProjection['files']['outlined']['public']),
+                'content' => $this->memo->remember(
+                    'icon_fallback_ready_runtime',
+                    fn (): string => $this->iconFallbackReadyRuntime(
+                        $iconProjection !== null,
+                        $iconSubset,
+                        $iconCatalog,
+                        $iconProjection === null
+                            ? $uiBase . '/' . $iconFont
+                            : $this->projectedPublicUrl((string) $iconProjection['files']['outlined']['public']),
+                    ),
                 ),
             ], [
                 'key' => 'simai.framework.smart_base.js',
@@ -2037,6 +2047,22 @@ final readonly class FrameworkAssetPlanner
     /** @return array{source:string,path:string,sha256:string,content:string,root:string} */
     private function cssInput(string $source, string $path, string $content, string $root): array
     {
+        // The same file recurs on every page: its input is worked out once
+        // for the same bytes.
+        $key = 'css_input:' . $root . "\0" . $source . "\0" . $path;
+        $remembered = $this->memo->get($key);
+        if (is_array($remembered) && $remembered['given'] === $content) {
+            return $remembered['input'];
+        }
+        $input = $this->freshCssInput($source, $path, $content, $root);
+        $this->memo->set($key, ['given' => $content, 'input' => $input]);
+
+        return $input;
+    }
+
+    /** @return array{source:string,path:string,sha256:string,content:string,root:string} */
+    private function freshCssInput(string $source, string $path, string $content, string $root): array
+    {
         // A stylesheet the release also ships minified contributes its twin's
         // bytes: the same rules, and url() references resolve from the same
         // directory.
@@ -2081,22 +2107,30 @@ final readonly class FrameworkAssetPlanner
     {
         $assets = [];
         foreach ($inputs as $input) {
-            $content = '/* docara-shell-source: ' . $input['source'] . ' */' . "\n"
-                . $this->rewriteCssUrls($input['content'], $input['path'], $input['root']) . "\n";
-            $sha256 = hash('sha256', $content);
-            $filename = 'docara-shell.' . $sha256 . '.css';
-            $assets[] = [
-                'key' => 'docara.framework.shell.css',
-                'kind' => 'shell_css',
-                'filename' => $filename,
-                'url' => $this->publisherBase() . '/' . $filename,
-                'sha256' => $sha256,
-                'inputs' => [[
-                    'source' => $input['source'],
-                    'sha256' => $input['sha256'],
-                ]],
-                'content' => $content,
-            ];
+            // One segment per input bytes: every page that uses the input
+            // shares the same segment and its CSS text.
+            $assets[] = $this->memo->remember(
+                'shell_segment:' . $input['root'] . "\0" . $input['source'] . "\0" . $input['path'] . "\0" . $input['sha256'],
+                function () use ($input): array {
+                    $content = '/* docara-shell-source: ' . $input['source'] . ' */' . "\n"
+                        . $this->rewriteCssUrls($input['content'], $input['path'], $input['root']) . "\n";
+                    $sha256 = hash('sha256', $content);
+                    $filename = 'docara-shell.' . $sha256 . '.css';
+
+                    return [
+                        'key' => 'docara.framework.shell.css',
+                        'kind' => 'shell_css',
+                        'filename' => $filename,
+                        'url' => $this->publisherBase() . '/' . $filename,
+                        'sha256' => $sha256,
+                        'inputs' => [[
+                            'source' => $input['source'],
+                            'sha256' => $input['sha256'],
+                        ]],
+                        'content' => $content,
+                    ];
+                },
+            );
         }
         if ($assets === []) {
             throw new FrameworkComponentException('FRAMEWORK_SHELL_CSS_INVALID', 'empty');
@@ -2121,9 +2155,9 @@ final readonly class FrameworkAssetPlanner
             return [];
         }
 
-        return ShellStylesheetCascade::declaredLayers(
+        return $this->memo->remember('shell_cascade_layers', fn (): array => ShellStylesheetCascade::declaredLayers(
             $this->repository->bundledRuntimeAsset('core/css/core.css'),
-        );
+        ));
     }
 
     /**

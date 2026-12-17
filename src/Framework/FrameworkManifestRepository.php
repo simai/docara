@@ -561,15 +561,19 @@ final readonly class FrameworkManifestRepository
             'FRAMEWORK_RUNTIME_ASSET_MISSING',
             $relativePath,
         );
-        $bytes = @file_get_contents($path);
-        if (! is_string($bytes) || ($bytes === '' && ! self::isEmptyMinifiedTwin($relativePath, $record['sha256']))) {
-            throw new FrameworkComponentException('FRAMEWORK_RUNTIME_ASSET_MISSING', $relativePath);
-        }
-        if (! hash_equals($record['sha256'], hash('sha256', $bytes))) {
-            throw new FrameworkComponentException('FRAMEWORK_RUNTIME_ASSET_HASH_MISMATCH', $relativePath);
-        }
+        $expected = $record['sha256'];
 
-        return $bytes;
+        return BundledResourceMemo::read($resources, $path, 'sha256:' . $expected, static function () use ($path, $relativePath, $expected): string {
+            $bytes = @file_get_contents($path);
+            if (! is_string($bytes) || ($bytes === '' && ! self::isEmptyMinifiedTwin($relativePath, $expected))) {
+                throw new FrameworkComponentException('FRAMEWORK_RUNTIME_ASSET_MISSING', $relativePath);
+            }
+            if (! hash_equals($expected, hash('sha256', $bytes))) {
+                throw new FrameworkComponentException('FRAMEWORK_RUNTIME_ASSET_HASH_MISMATCH', $relativePath);
+            }
+
+            return $bytes;
+        });
     }
 
     public function bundledPortableAsset(string $relativePath): string
@@ -584,15 +588,18 @@ final readonly class FrameworkManifestRepository
             'FRAMEWORK_PORTABLE_ASSET_MISSING',
             $relativePath,
         );
-        $bytes = @file_get_contents($path);
-        if (! is_string($bytes) || $bytes === '') {
-            throw new FrameworkComponentException('FRAMEWORK_PORTABLE_ASSET_MISSING', $relativePath);
-        }
-        if (preg_match('//u', $bytes) !== 1) {
-            throw new FrameworkComponentException('FRAMEWORK_PORTABLE_ASSET_ENCODING_INVALID', $relativePath);
-        }
 
-        return $bytes;
+        return BundledResourceMemo::read($resources, $path, 'utf-8', static function () use ($path, $relativePath): string {
+            $bytes = @file_get_contents($path);
+            if (! is_string($bytes) || $bytes === '') {
+                throw new FrameworkComponentException('FRAMEWORK_PORTABLE_ASSET_MISSING', $relativePath);
+            }
+            if (preg_match('//u', $bytes) !== 1) {
+                throw new FrameworkComponentException('FRAMEWORK_PORTABLE_ASSET_ENCODING_INVALID', $relativePath);
+            }
+
+            return $bytes;
+        });
     }
 
     public function bundledPortableBinaryAsset(string $relativePath, string $sha256): string
@@ -610,15 +617,18 @@ final readonly class FrameworkManifestRepository
             'FRAMEWORK_PORTABLE_ASSET_MISSING',
             $relativePath,
         );
-        $bytes = @file_get_contents($path);
-        if (! is_string($bytes) || $bytes === '') {
-            throw new FrameworkComponentException('FRAMEWORK_PORTABLE_ASSET_MISSING', $relativePath);
-        }
-        if (! hash_equals($sha256, hash('sha256', $bytes))) {
-            throw new FrameworkComponentException('FRAMEWORK_PORTABLE_ASSET_HASH_MISMATCH', $relativePath);
-        }
 
-        return $bytes;
+        return BundledResourceMemo::read($resources, $path, 'sha256:' . $sha256, static function () use ($path, $relativePath, $sha256): string {
+            $bytes = @file_get_contents($path);
+            if (! is_string($bytes) || $bytes === '') {
+                throw new FrameworkComponentException('FRAMEWORK_PORTABLE_ASSET_MISSING', $relativePath);
+            }
+            if (! hash_equals($sha256, hash('sha256', $bytes))) {
+                throw new FrameworkComponentException('FRAMEWORK_PORTABLE_ASSET_HASH_MISMATCH', $relativePath);
+            }
+
+            return $bytes;
+        });
     }
 
     public function bundledTypographyAsset(string $key): string
@@ -714,15 +724,19 @@ final readonly class FrameworkManifestRepository
             'FRAMEWORK_BUNDLED_ASSET_MISSING',
             $relativePath,
         );
-        $bytes = @file_get_contents($path);
-        if (! is_string($bytes)) {
-            throw new FrameworkComponentException('FRAMEWORK_BUNDLED_ASSET_MISSING', $relativePath);
-        }
-        if (! hash_equals($record['sha256'], hash('sha256', $bytes))) {
-            throw new FrameworkComponentException('FRAMEWORK_BUNDLED_ASSET_HASH_MISMATCH', $relativePath);
-        }
+        $expected = $record['sha256'];
 
-        return $bytes;
+        return BundledResourceMemo::read(dirname($this->resourceRoot), $path, 'sha256:' . $expected, static function () use ($path, $relativePath, $expected): string {
+            $bytes = @file_get_contents($path);
+            if (! is_string($bytes)) {
+                throw new FrameworkComponentException('FRAMEWORK_BUNDLED_ASSET_MISSING', $relativePath);
+            }
+            if (! hash_equals($expected, hash('sha256', $bytes))) {
+                throw new FrameworkComponentException('FRAMEWORK_BUNDLED_ASSET_HASH_MISMATCH', $relativePath);
+            }
+
+            return $bytes;
+        });
     }
 
     public function bundledDynamicAsset(string $relativePath): string

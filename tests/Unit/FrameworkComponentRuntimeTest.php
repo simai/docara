@@ -42,6 +42,21 @@ final class FrameworkComponentRuntimeTest extends TestCase
         );
     }
 
+    public function test_a_plan_without_html_is_made_once_per_component_set_and_shares_its_css(): void
+    {
+        $runtime = FrameworkComponentRuntime::fromLock($this->lock());
+        $first = $runtime->planAssets(['ui.alert'], ['sf-icon']);
+        $html = '<!doctype html><html lang="en"><body><sf-alert></sf-alert></body></html>';
+        $drawn = $runtime->planAssetsForHtml($html);
+        $redrawn = $runtime->planAssetsForHtml($html);
+
+        self::assertSame($first, $runtime->planAssets(['ui.alert'], ['sf-icon']));
+        self::assertNotSame($first, $runtime->planAssets(['ui.alert']));
+        self::assertSame($drawn->toArray(), $redrawn->toArray());
+        self::assertSame($drawn->generatedAssets, $redrawn->generatedAssets);
+        self::assertSame($runtime->shellCascadeLayers(), $runtime->shellCascadeLayers());
+    }
+
     public function test_gateway_call_record_fails_closed_on_invalid_identity(): void
     {
         $this->expectException(FrameworkComponentException::class);

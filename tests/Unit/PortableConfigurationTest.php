@@ -225,6 +225,22 @@ final class PortableConfigurationTest extends TestCase
         self::assertEquals($first->configuration, $second->configuration);
     }
 
+    public function test_one_loader_reads_the_shared_files_again_when_their_bytes_change(): void
+    {
+        $loader = new PortableConfigurationLoader($this->root);
+        $first = $loader->resolve('content/docs/deep/install.md');
+        $again = $loader->resolve('content/docs/deep/install.md');
+        $lock = $this->frameworkLock();
+        $lock['nonclaims'][] = 'A claim added while the build runs.';
+        $this->writeJson('framework.lock.json', $lock);
+        $changed = $loader->resolve('content/docs/deep/install.md');
+
+        self::assertSame($first->frameworkLock, $again->frameworkLock);
+        self::assertSame($first->trace, $again->trace);
+        self::assertSame($lock['nonclaims'], $changed->frameworkLock['nonclaims']);
+        self::assertNotSame($first->trace[1]['sha256'], $changed->trace[1]['sha256']);
+    }
+
     public function test_content_root_defaults_to_content_and_is_explained_in_provenance(): void
     {
         $site = json_decode((string) file_get_contents($this->path('docara.json')), true, 512, JSON_THROW_ON_ERROR);

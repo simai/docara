@@ -3127,7 +3127,7 @@ foreach ($htmlFiles as $htmlFile) {
     );
     foreach ($searchMatches as $match) {
         $searchIndexReferences[] = html_entity_decode(
-            $match[1] !== '' ? $match[1] : $match[2],
+            $match[1] !== '' ? $match[1] : ($match[2] ?? ''),
             ENT_QUOTES | ENT_HTML5,
         );
     }
@@ -3139,7 +3139,7 @@ foreach ($htmlFiles as $htmlFile) {
     );
     foreach ($runtimeMatches as $match) {
         $searchRuntimeReferences[] = html_entity_decode(
-            $match[1] !== '' ? $match[1] : $match[2],
+            $match[1] !== '' ? $match[1] : ($match[2] ?? ''),
             ENT_QUOTES | ENT_HTML5,
         );
     }
@@ -3154,12 +3154,12 @@ foreach ($htmlFiles as $htmlFile) {
     preg_match_all('/\b(?:href|src|poster|data-docara-search-index)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $referenceHtml, $matches, PREG_SET_ORDER);
     $references = [];
     foreach ($matches as $match) {
-        $references[] = html_entity_decode($match[1] !== '' ? $match[1] : $match[2], ENT_QUOTES | ENT_HTML5);
+        $references[] = html_entity_decode($match[1] !== '' ? $match[1] : ($match[2] ?? ''), ENT_QUOTES | ENT_HTML5);
     }
     // Each image candidate of a srcset is a reference of its own.
     preg_match_all('/\s(?:srcset|imagesrcset)\s*=\s*(?:"([^"]*)"|\'([^\']*)\')/i', $referenceHtml, $srcsetMatches, PREG_SET_ORDER);
     foreach ($srcsetMatches as $match) {
-        $srcset = html_entity_decode($match[1] !== '' ? $match[1] : $match[2], ENT_QUOTES | ENT_HTML5);
+        $srcset = html_entity_decode($match[1] !== '' ? $match[1] : ($match[2] ?? ''), ENT_QUOTES | ENT_HTML5);
         foreach (LocaleInternalLinkProjector::srcsetUrls($srcset) as [$candidate]) {
             $references[] = $candidate;
         }

@@ -31,6 +31,10 @@ All notable changes to Docara are recorded here. The format follows
 
 ### Fixed
 
+- **Verifying a build no longer stops at an empty link.** `href=""` and the
+  other empty double-quoted references made the verifier fail with a type
+  error; they are skipped as before.
+
 - **Large sites can be checked and rebuilt page by page on macOS.** On a site
   with thousands of pages in many languages, the build's page record
   (`resolved-page-plans.json`) grows past 2 GB. macOS refuses to read a file

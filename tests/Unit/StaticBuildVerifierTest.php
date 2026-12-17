@@ -171,6 +171,21 @@ final class StaticBuildVerifierTest extends TestCase
     }
 
     #[Test]
+    public function empty_double_and_single_quoted_references_are_skipped_without_failing(): void
+    {
+        $build = $this->tmpPath('empty-reference-build');
+        $this->filesystem->ensureDirectoryExists($build);
+        $this->writeResolvedPlans($build, '/', ['index.html']);
+        file_put_contents(
+            $build . '/index.html',
+            '<a href="">Self</a><a href=\'\'>Self</a><img src="" alt=""><img srcset="" alt="">',
+        );
+
+        $complete = $this->verify($build);
+        self::assertSame(0, $complete->getExitCode(), $complete->getErrorOutput() . $complete->getOutput());
+    }
+
+    #[Test]
     public function local_fragments_resolve_unicode_ids_and_duplicate_or_missing_ids_fail_closed(): void
     {
         $build = $this->tmpPath('fragment-build');

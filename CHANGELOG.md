@@ -44,6 +44,17 @@ All notable changes to Docara are recorded here. The format follows
   limits the check: reading a 4.5 GB record takes about 150 MB of memory
   instead of many gigabytes. A damaged or incomplete file is still refused,
   now with the byte where it breaks. The file format is unchanged.
+- **Large multilingual sites build faster and with far less memory.** A site
+  with thousands of pages in many languages kept every page's build record in
+  memory until the last page was written and redid the same Framework asset
+  work several times for every page, so it needed about 2.3 MB of memory per
+  page and slowed down as it went. Docara now writes each page's record to
+  disk as soon as the page is final, works out what all pages share once per
+  build, and writes the build record in large blocks. On a documentation site
+  of 1,328 pages in two languages the build needs a third of the CPU time
+  and a quarter of the memory it did (3.2 GB down to 0.8 GB), and the time
+  per page no longer grows with the size of the site. The pages and every
+  build record stay byte for byte the same.
 
 ## [3.25.1] - 2026-12-12
 

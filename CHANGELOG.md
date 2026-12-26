@@ -6,6 +6,8 @@ All notable changes to Docara are recorded here. The format follows
 
 ## [Unreleased]
 
+## [3.26.0] - 2026-12-26
+
 ### Changed
 
 - **SIMAI Framework pair `ui-87018fb0417e`.** Docara pins Framework group
